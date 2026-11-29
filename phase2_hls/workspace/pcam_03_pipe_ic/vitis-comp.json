@@ -1,0 +1,12 @@
+{
+  "name": "pcam_03_pipe_ic",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "hls_config.cfg"
+    ],
+    "work_dir": "pcam_03_pipe_ic"
+  },
+  "previousBuildStatusMap": {}
+}
