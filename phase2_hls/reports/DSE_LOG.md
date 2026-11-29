@@ -52,6 +52,7 @@
 | 02 | `pcam_02_unroll_k` | `pcam_01_padfix` + unroll `CONV_KH` and `CONV_KW` completely (one paired change, user-approved, two directive lines). **Did not converge.** | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | yes (1,024 tiles, csim -O2) |
 | 03 | `pcam_03_pipe_ic` | `pcam_02_unroll_k` + pipeline `CONV_IC` II=1 (one directive line). First run with a csynth report since 01, so the delta vs 01 combines `unroll_k` + `pipe_ic` | 13,716,378 | not pipelined (= latency) | 2.42 | 68,510 (5.3%) | 276,722 (10.6%) | 326 (8.1%) | 31 (0.3%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2) |
 | 04 | `pcam_04_noflat_col` | `pcam_03_pipe_ic` + `loop_flatten off` on `CONV_COL` (one directive line) | 8,412,210 | not pipelined (= latency) | 3.94 | 63,832 (4.9%) | 275,243 (10.6%) | 326 (8.1%) | 31 (0.3%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2) |
+| 05 | `pcam_05_unroll_ic4` | `pcam_04_noflat_col` + unroll `CONV_IC` factor=4 (one directive line). conv1 (trip 3) was unrolled completely instead and its `CONV_COL` auto-pipelined (unrequested tool action, see run 05 notes) | 3,325,170 | not pipelined (= latency) | 9.98 | 92,215 (7.1%) | 287,162 (11.0%) | 408 (10.1%) | 101 (1.1%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2) |
 
 | Run | Speedup vs 00 | Tiles/s @300 MHz | Source commit | Directives (verbatim) | Report note |
 |---|---|---|---|---|---|
@@ -60,6 +61,7 @@
 | 02 | n/a (no csynth report) | n/a (no csynth report) | 1ee636a (source); config in this commit | `syn.directive.unroll=location=conv3x3_requant/CONV_KH`<br>`syn.directive.unroll=location=conv3x3_requant/CONV_KW` | **did not converge — killed at 60 min (watchdog console, not archived) scheduling conv4; auto-pipeline moved to `CONV_OC_CONV_ROW_CONV_COL` and fully unrolled `CONV_IC`.** No `pcam_infer_csynth.rpt`; no RTL. Performance (step 3) array partition reached 1,628,713 instructions (HLS 200-1995 WARNING). conv1-3 reached II=1 in scheduler messages only (not a report). Warnings (partial, run killed): HLS 200-885 x10, SYN 201-103 x7, 200-871 x1, 200-1016 x1, 200-960 x1 (`FC_OC` only; `CONV_COL` x4 gone), 200-1995 x1. Bit-exact is C-level only. Archived as `run02_unroll_k_*`. See run 02 notes. |
 | 03 | 2.30x | 21.87 — **not timing-closed** | 1ee636a (source); config in this commit | `syn.directive.unroll=location=conv3x3_requant/CONV_KH`<br>`syn.directive.unroll=location=conv3x3_requant/CONV_KW`<br>`syn.directive.pipeline=location=conv3x3_requant/CONV_IC II=1` (new in this run) | **Faster: -18,054,120 cycles/tile vs run 01 (-56.8%), 2.30x vs 00.** Converged in 0h 1m 41s (v++). `CONV_IC` II=1, Depth 9 in all five convs (HLS 200-1470); no 214-291/214-186 on `CONV_IC`. conv2-5 faster vs run 01 (3.13x / 4.65x / 6.18x / 6.43x); **conv1 regressed as predicted, 147,482 -> 6,045,707 (+5,898,225, 41.0x)** and is now the largest stage. Outer `CONV_OC_CONV_ROW_CONV_COL` is not pipelined: 21-31 cycles per output pixel outside `CONV_IC`, 8,031,744 cycles/tile (58.6%). Inferred partitions: `c1w`..`c5w` complete dims 3,4; `x0p`/`p1p`..`p4p` cyclic 3 dims 2,3 (HLS 214-270, `directive:1:9`). BRAM_18K 297 -> 326, DSP 29 -> 31. Warnings: HLS 200-871 x8, 200-1016 x8, 200-885 x10 (LOAD_PARAMS only), 200-960 x6 (`CONV_COL` x5 incl. conv1 + `FC_OC`), SYN 201-103 x12, RTGEN 206-101 x5. Archived as `run03_pipe_ic_*`. See run 03 notes. |
 | 04 | 3.75x | 35.66 — **not timing-closed** | 1ee636a (source); config in this commit | `syn.directive.unroll=location=conv3x3_requant/CONV_KH`<br>`syn.directive.unroll=location=conv3x3_requant/CONV_KW`<br>`syn.directive.pipeline=location=conv3x3_requant/CONV_IC II=1`<br>`syn.directive.loop_flatten=location=conv3x3_requant/CONV_COL off` (new in this run) | **Faster: -5,304,168 cycles/tile vs run 03 (-38.67%, 1.63x), 3.75x vs 00.** Converged in 0h 1m 40s (v++). Loop nest is now `CONV_OC` -> `CONV_ROW` -> `CONV_COL`, none flattened, none pipelined; XFORM 203-541 on `CONV_ROW`/`CONV_OC` gone (36 -> 26, all remaining in `pcam_infer`). **All three `urem_*_seq` dividers per conv are gone, not one as projected**: no `urem`/`udiv` op in any of the five `_s` schedules. The conv2 schedule shows `add 1` / `icmp_ult 3` / `select 0` on `phi_urem` (x) and `phi_urem24` (y), and `mul ..., 86` + `partselect` bits 8-12 for the index terms; reading these as incremental mod-3 counters and a reciprocal-multiply /3 is INFERENCE. Per output pixel `CONV_COL` iteration 20/33/49/81/80 (run 03 41/52/66/96/92). `Pipeline_CONV_IC` unchanged (II=1, Depth 9). All five convs faster (conv1 2.05x, conv2 1.57x, conv3 1.34x, conv4 1.18x, conv5 1.14x vs run 03); conv1 still largest (35.09% of the tile). BRAM_18K/DSP/URAM unchanged; LUT -4,678, FF -1,479, all in the five conv `_s` modules. Warnings: HLS 200-871 x8, 200-1016 x8, 200-885 x10 (LOAD_PARAMS only), 200-960 x1 (`FC_OC` only; `CONV_COL` x5 gone), SYN 201-103 x12, RTGEN 206-101 x5. Archived as `run04_noflat_col_*`. See run 04 notes. |
+| 05 | 9.49x | 90.22 — **not timing-closed** | 1ee636a (source); config in this commit | `syn.directive.unroll=location=conv3x3_requant/CONV_KH`<br>`syn.directive.unroll=location=conv3x3_requant/CONV_KW`<br>`syn.directive.pipeline=location=conv3x3_requant/CONV_IC II=1`<br>`syn.directive.loop_flatten=location=conv3x3_requant/CONV_COL off`<br>`syn.directive.unroll=location=conv3x3_requant/CONV_IC factor=4` (new in this run) | **Faster: -5,087,040 cycles/tile vs run 04 (-60.47%, 2.53x), 9.49x vs 00.** Converged in 0h 2m 12s (v++). **Unrequested tool action on conv1:** `CONV_IC` (trip 3 < factor 4) unrolled completely (HLS 214-359/214-186), its pipeline directive removed (HLS 214-189 WARNING), and `CONV_COL` auto-pipelined (HLS 214-376; HLS 200-1470 Target II = NA, Final II = 1, Depth = 14): **conv1 2,952,257 -> 173,825 (16.98x)**, 22.90 MAC/cycle (27 MACs per II=1 iteration). conv2-5: `CONV_IC` partially unrolled by 4 (HLS 214-188), II=1, Depth 10 (was 9), trip 4/8/16/16; overheads (a)/(b)/row/OC unchanged; conv2 1.50x, conv3 1.88x, conv4 2.37x, conv5 2.41x. **conv2 is now the largest stage (48.88%).** Inferred channel partitions: `c2w`..`c5w` cyclic 4 dim 2, `p1p`..`p4p` cyclic 4 dim 1, `x0p` complete dim 1; `c1w` no longer partitioned. DSP 31 -> 101, BRAM_18K 326 -> 408, LUT +28,383, FF +11,919. Warnings: HLS 214-189 x1 (new), 200-871 x5, 200-1016 x5, 200-885 x10 (LOAD_PARAMS only), 200-960 x1 (`FC_OC`), SYN 201-103 x12, RTGEN 206-101 x5; no 200-1995 WARNING. Archived as `run05_unroll_ic4_*`. See run 05 notes. |
 
 ## Run 00 notes (2026-11-24, baseline — `pcam_base`, classic `sol1`)
 
@@ -992,6 +994,334 @@ Run 1 notes:
   the MACs (9-10 cycles of (a) + 7 fill/drain) and conv1 (35.09% of the tile
   at 1.35 MAC/cycle) are the largest costs.
 
+## Run 05 notes (`pcam_05_unroll_ic4`, 2026-11-29)
+
+- **Sources:** `run05_unroll_ic4_synth.log` (v++ console capture, total
+  0h 2m 12s, log 1461), `run05_unroll_ic4_csim.log` (vitis-run console
+  capture), `run05_unroll_ic4_pcam_infer_csynth.rpt`,
+  `run05_unroll_ic4_csynth.rpt`, `run05_unroll_ic4_csynth_design_size.rpt`,
+  and per conv the `run05_unroll_ic4_conv3x3_requant_<inst>_s_csynth.rpt`
+  (outer nest) and the inner-pipeline rpt:
+  `run05_unroll_ic4_conv3x3_requant_<inst>_Pipeline_CONV_IC_csynth.rpt` for
+  conv2-5, and
+  `run05_unroll_ic4_conv3x3_requant_3_16_96_96_Pipeline_CONV_COL_csynth.rpt`
+  for conv1 (conv1 has no `Pipeline_CONV_IC` module in this run). Also all
+  five verbose schedules
+  `run05_unroll_ic4_conv3x3_requant_<inst>_s.verbose.sched.rpt` plus
+  `run05_unroll_ic4_conv3x3_requant_3_16_96_96_Pipeline_CONV_COL.verbose.sched.rpt`
+  and the four conv2-5
+  `run05_unroll_ic4_conv3x3_requant_<inst>_Pipeline_CONV_IC.verbose.sched.rpt`
+  (copied from the component's `.autopilot/db/`), and
+  `run05_unroll_ic4_pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL3_csynth.rpt`. Log line numbers follow
+  Python `splitlines()`, as in the run 02-04 notes (synth log 1,461 lines,
+  csim log 205 lines; both contain `\r\r\n`, so `grep -n` gives smaller
+  numbers). Report line numbers are plain line numbers. Baseline for
+  comparisons: run 04 (`run04_noflat_col_*` and the run 04 notes).
+- **Change:** clone of `pcam_04_noflat_col` (same source, 1ee636a) plus one
+  directive line,
+  `syn.directive.unroll=location=conv3x3_requant/CONV_IC factor=4`
+  (`hls_config.cfg` line 20). Lines 16-19 are unchanged; a `diff` against
+  `pcam_04_noflat_col/hls_config.cfg` shows only the added line.
+- **Directive applied:** HLS 200-1465
+  `Applying ini 'syn.directive.unroll=location=conv3x3_requant/CONV_IC factor=4'`
+  citing `hls_config.cfg(20)`, synth log 104 (also csim log 104). The four
+  run 04 directives precede it at log 96, 98, 100, 102.
+- **Bit-exact (C-level):** csim in release mode (csim log 118-119) printed
+  `tiles : 1024`, `PASS: 1024/1024 tiles bit-exact against the golden model`
+  and `CSim done with 0 errors` (csim log 169, 191, 193); csim 1056.75 s
+  (log 197), vitis-run total 0h 17m 42s (log 205). RTL was generated but
+  not co-simulated, so only the C model is verified bit-exact. csim does
+  not depend on the directives, so this PASS verifies the C model only and
+  says nothing about the unrolled / auto-pipelined RTL (no cosim yet).
+- **Cycles/tile:** `TILE_LOOP` iteration latency 3,325,170
+  (`run05_unroll_ic4_pcam_infer_csynth.rpt` line 74; `Pipelined no`).
+  Versus run 04 (8,412,210): -5,087,040 (-60.47%), 2.53x. Speedup vs 00
+  9.49x; 9.98 MAC/cycle; 90.22 tiles/s at 300 MHz (not timing-closed).
+- **UNREQUESTED TOOL ACTION (conv1): `CONV_IC` unrolled completely, its
+  pipeline directive dropped, and `CONV_COL` auto-pipelined.** The
+  directive asked for a partial unroll by 4. conv1's `CONV_IC` has trip 3.
+  - HLS 214-359 (log 180): `Unrolling loop 'CONV_IC' ... in function
+    'conv3x3_requant<3, 16, 96, 96>': changing partial unrolling into
+    complete unrolling since the unrolling factor (=3) is no less than the
+    loop trip count (=3).` The message prints the factor as 3, not 4.
+  - HLS 214-186 (log 182): `Unrolling loop 'CONV_IC'
+    (pcam_infer.cpp:71:17) in function 'conv3x3_requant<3, 16, 96, 96>'
+    completely with a factor of 3`.
+  - **WARNING HLS 214-189 (log 184):** `Pipeline directive for loop
+    'CONV_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) in
+    function 'conv3x3_requant<3, 16, 96, 96>' has been removed because the
+    loop is unrolled completely
+    (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)`.
+  - The `vitis` flow then pipelined `CONV_COL` on its own: HLS 214-376
+    `automatically set the pipeline for Loop< CONV_COL> at
+    pcam_infer.cpp:67:13` (log 214). The message does not name the
+    instance, but only conv1 has a `..._Pipeline_CONV_COL` module (HLS
+    200-42 log 768). SCHED 204-61 `Pipelining loop 'CONV_COL'` /
+    `Discarding stage scheduling solution` (log 786-787), then HLS 200-1470
+    `Pipelining result : Target II = NA, Final II = 1, Depth = 14, loop
+    'CONV_COL'` (log 788).
+  - **Result: conv1 2,952,257 -> 173,825 cycles** (-2,778,432, 16.98x;
+    pcam_infer rpt line 55), 22.90 MAC/cycle.
+  - Loop structure for conv1 now (no `CONV_IC` loop left):
+    `CONV_OC` (trip 16, iteration 10,864; `_s` rpt line 49) ->
+    `CONV_ROW` (trip 96, iteration 113; line 50) ->
+    `Pipeline_CONV_COL` instance (latency 110; `_s` rpt line 41), whose
+    `CONV_COL` loop has trip 96, II 1, iteration latency 14, loop latency
+    108 (`..._Pipeline_CONV_COL_csynth.rpt` line 44; verbose schedule line
+    70: `II = 1, depth = 14`).
+  - 27 multiplier instances in `Pipeline_CONV_COL`: 15 DSP
+    `mac_muladd_8ns_8s_*` (rpt DSP section lines 156-170) plus 12 LUT
+    `mul_8ns_8s_16_1_1` (rpt instance table). DSP 15 (rpt line 64). 27
+    MACs per cycle follows from II=1.
+  - Weights: HLS 214-270 no longer names `c1w` (run 04 inferred complete
+    dims 3,4, run 04 log 254-256 and 312). `c1w` is one bank, 1 BRAM_18K
+    (pcam_infer rpt line 162; run 04: 9 LUTRAM banks). The `_s` verbose
+    schedule loads the 27 weights `c1w_load` .. `c1w_load_26` two per state
+    in states 2-16, once per output channel (lines 108-295), and passes
+    them as scalar arguments to the `Pipeline_CONV_COL` call (line 351).
+  - Inputs: `x0p` is now complete on dim 1 plus cyclic 3 on dims 2,3, i.e.
+    27 banks (HLS 214-248 log 326), and the `Pipeline_CONV_COL` verbose
+    schedule references 27 distinct `x0p` banks. Reading this as one bank
+    per tap of the 3x3x3 window is INFERENCE.
+  - Row cost = 113 - 110 = 3; OC cost = 10,864 - 96 x 113 = 16. In the
+    `_s` schedule (19 FSM states, line 74; transition `17 --> 18 2`, line
+    95), state 17 is the row header (line 309) and states 18-19 the call
+    (lines 341, 353); states 2-16 are the weight loads. Mapping 3 = states
+    17-19 and 16 = states 2-16 plus the exiting pass through state 17 is a
+    reading of the transitions, not a report figure.
+  - **Compared with run 01** (flattened `CONV_OC_CONV_ROW_CONV_COL`, II=1,
+    147,482 cycles, 27.0 MAC/cycle): run 05 conv1 is +26,343. 173,825 =
+    147,456 pixels + 1,536 rows x 17 + 16 x 16 + 1 = 147,456 + 26,112 +
+    256 + 1. That the 17 per row is the 14-cycle `CONV_COL` fill (instance
+    latency 110 - trip 96) plus the 3 row states is INFERENCE; run 01 paid
+    the fill once per layer.
+  - **Consequence:** the conv1 specialisation source change (run 02 notes:
+    "a per-instance fix would need a source change later"; ladder 04 stop
+    rule: "worth about 5.9M cycles") is now unnecessary. The remaining gap
+    to run 01 is 26,343 cycles (0.79% of the tile).
+- **Ladder 05 checklist, item by item:**
+  - *HLS 200-1465 for the unroll directive:* yes, log 104 (above).
+  - *HLS 214-186 unrolling `CONV_IC` by factor 4, and what happens for
+    conv1:* conv2-5 yes, but the ID is **HLS 214-188**, not 214-186:
+    `Unrolling loop 'CONV_IC' ... partially with a factor of 4` for conv5,
+    conv4, conv3, conv2 (log 156, 162, 168, 174). No 214-186 names
+    `CONV_IC` for conv2-5. conv1: complete unroll plus 214-189, above.
+  - *HLS 214-270/214-248 channel-dim partitions:* yes, all inferred.
+    - `c2w`..`c5w`: cyclic 4 on dim 2 plus complete on dims 3,4 (214-270
+      log 272-294; applied 214-248 log 336-342). Run 04: complete dims 3,4
+      only.
+    - `p1p`..`p4p`: cyclic 4 on dim 1 plus cyclic 3 on dims 2,3 (214-270
+      log 296-318; 214-248 log 328-334).
+    - `x0p`: complete on dim 1 plus cyclic 3 on dims 2,3 (214-270 log
+      320-324; 214-248 log 326). **The source cite differs:** the `x0p`
+      messages cite `(pcam_infer.cpp:227:0)`, the array declaration, while
+      every `c*w`/`p*p` message (and run 04's `x0p`) cites
+      `(directive:2:9)`. INFERENCE: the `x0p` partition was inferred from
+      conv1's auto-pipelined `CONV_COL`, not from the `CONV_IC` pipeline
+      directive. The feature-map arrays `a1`..`a5`, whose partitions also
+      come from auto-pipelined loops, cite their declaration lines as well
+      (log 260-270), in both runs.
+    - `c1w`: no partition (see above). `a1`..`a5`: unchanged.
+  - *HLS 200-1470 `CONV_IC` Final II and Depth:* `Target II = 1, Final II =
+    1, Depth = 10, loop 'CONV_IC'` in conv2-5 (log 858, 933, 1007, 1078;
+    modules from HLS 200-42 at log 833, 908, 982, 1053), each preceded by
+    SCHED 204-61 `Discarding stage scheduling solution` (log 857, 932,
+    1006, 1077). **Depth is 10, not 9** (run 04: 9). conv1 has no
+    `CONV_IC` pipeline (`CONV_COL` Depth 14, above).
+  - *No new HLS 200-885 on conv loops; no HLS 200-1995:* yes. HLS 200-885
+    x10, all LOAD_PARAMS `VITIS_LOOP_269_24`..`273_28` (log 654-728), as in
+    run 04. The 16 HLS 200-1995 lines are INFO (log 120-150), no WARNING.
+    Design size grew: Performance (3) array partition 25,565 instructions
+    (log 144; design-size rpt line 27; run 04: 6,287), HW Transforms (2)
+    10,182 (rpt line 32; run 04: 4,059). Converged in 0h 2m 12s (log 1461;
+    run 04: 0h 1m 40s).
+  - *DSP and BRAM growth:* DSP 31 -> 101, BRAM_18K 326 -> 408. See
+    Resources.
+  - *The HLS 200-871 list:* 5 modules (run 04: 8). See Timing.
+- **Why Depth 10 (conv2-5).** The depth is from the log. The cause is
+  INFERENCE from the archived conv2 schedule
+  `run05_unroll_ic4_conv3x3_requant_16_32_48_48_Pipeline_CONV_IC.verbose.sched.rpt`:
+  `II = 1, depth = 10` (line 70); the 36 products feed an `add_ln80_*`
+  adder tree that widens to i22 by state 9 (`add_ln80_165 = add i22`, line
+  1669), and the `acc_10 = add i32` accumulate is in state 10 (line 1680).
+  Reading this as "one more adder level than with 9 products (run 04)" is
+  the inference. XFORM 203-11
+  balanced 36 expressions in each of conv2-5 and 27 in conv1 (log
+  380-388); run 04 balanced 9 in each.
+- **Per-layer conv results.** Inner loop from
+  `..._Pipeline_CONV_IC_csynth.rpt` / `..._Pipeline_CONV_COL_csynth.rpt`
+  line 44; loop nest from `..._s_csynth.rpt` lines 49-51; module latency
+  from `run05_unroll_ic4_pcam_infer_csynth.rpt` lines 55-63. Overhead (a),
+  (b), row cost and OC cost as defined in the run 04 notes.
+
+  | Conv | Inner pipeline trip / latency / II (iter. latency) | `CONV_COL` trip x iter. (run 04 iter.) | Overhead (a) run 04 -> 05 | Overhead (b) | `CONV_ROW` iter. (row cost) | `CONV_OC` trip x iter. (OC cost) | Module latency | MAC/cycle (run 04) | Delta vs run 04 | Run 04 / Run 05 |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | conv1 (3→16 @96×96) | `CONV_COL` 96 / 108 / 1 (14); `CONV_IC` fully unrolled | pipelined, see inner (20) | 10 -> n/a | n/a | 113 (3) | 16 x 10,864 (16) | 173,825 | 22.90 (1.35) | -2,778,432 (-94.11%) | 16.98x |
+  | conv2 (16→32 @48×48) | `CONV_IC` 4 / 12 / 1 (10) | 48 x 22 (33) | 10 -> 10 | 8 | 1,058 (2) | 32 x 50,788 (4) | 1,625,217 | 6.53 (4.36) | -811,008 (-33.29%) | 1.50x |
+  | conv3 (32→64 @24×24) | `CONV_IC` 8 / 16 / 1 (10) | 24 x 26 (49) | 10 -> 10 | 8 | 626 (2) | 64 x 15,028 (4) | 961,793 | 11.04 (5.87) | -847,872 (-46.85%) | 1.88x |
+  | conv4 (64→64 @12×12) | `CONV_IC` 16 / 24 / 1 (10) | 12 x 34 (81) | 10 -> 10 | 8 | 410 (2) | 64 x 4,924 (4) | 315,137 | 16.84 (7.09) | -433,152 (-57.89%) | 2.37x |
+  | conv5 (64→128 @6×6) | `CONV_IC` 16 / 24 / 1 (10) | 6 x 33 (80) | 9 -> 9 | 7 | 200 (2) | 128 x 1,204 (4) | 154,113 | 17.22 (7.16) | -216,576 (-58.43%) | 2.41x |
+
+  - `Pipeline_CONV_IC` instance latency 14 / 18 / 26 / 26 (conv2-5; its rpt
+    line 32 and `_s` rpt line 41). Overhead (b) = `CONV_COL` iteration -
+    instance latency.
+  - Module latency = `CONV_OC` trip x iteration + 1 in every conv.
+  - conv2-5 overheads (a), (b), row cost and OC cost are identical to run
+    04. The `_s` FSMs are unchanged: 13 states for conv2-4, 12 for conv5
+    (verbose schedule line 75), transitions `5 --> 6 2` and `6 --> 7 5`
+    (lines 84-85). None of the five `_s` schedules contains a `= urem` or
+    `= udiv` op.
+  - Per pixel saved in conv2-5: 11 / 23 / 47 / 47 = run 04 `CONV_IC` loop
+    latency (23 / 39 / 71 / 71) - run 05 (12 / 16 / 24 / 24).
+  - **Reconciliation with run 04:** conv2-5 delta = -(pixels x per-pixel
+    saving), since rows and output channels cost the same: 73,728 x 11 =
+    811,008; 36,864 x 23 = 847,872; 9,216 x 47 = 433,152; 4,608 x 47 =
+    216,576. conv1: 16 x (184,516 - 10,864) = 2,778,432. The conv deltas
+    sum to -5,087,040, exactly the `TILE_LOOP` delta. In
+    `pcam_infer_csynth.rpt` the only other latency changes are
+    `VITIS_LOOP_258_1...` 509 -> 510 and `VITIS_LOOP_259_5...` 4,685 ->
+    4,684 (line 41-42; parameter loads), net 0; load, pools, GAP and FC are
+    unchanged.
+- **Projection vs actual.** The run 04 ladder PROJECTION (`CONV_IC` Depth
+  unchanged at 9, conv1 held at 2,952,257) was conv2 1,551,489 / conv3
+  924,929 / conv4 305,921 / conv5 149,505, ~5.98M cycles/tile (5,979,186
+  with the 95,085 non-conv cycles). Actual 3,325,170, 2,654,016 below.
+  - conv2-5 each come in exactly one cycle per pixel above the projection:
+    +73,728 / +36,864 / +9,216 / +4,608 = +124,416, the Depth 9 -> 10 step.
+    The projection's own note ("each +1 of pipeline depth adds ~0.12M
+    (124,416 conv2-5 pixels)") covers this; overheads (a), (b), row and OC
+    came in as projected (unchanged).
+  - conv1 came in 2,778,432 below its held value (the unrequested
+    auto-pipeline above).
+  - Net: -2,778,432 + 124,416 = -2,654,016.
+  - Run 05 (3.33M cycles) already beats the ~4.7M config-only ceiling
+    PROJECTION, which assumed conv1 unspecialised; that figure no longer
+    applies.
+- **Where the cycles go now:**
+  - Conv layers total 3,230,085 cycles (97.14% of the tile). The other
+    95,085 cycles (2.86%; load, pools, GAP, FC) are the same as in run 04.
+  - **conv2 is now the largest stage: 1,625,217 cycles, 48.88% of the
+    tile** (conv3 28.92%, conv4 9.48%, conv1 5.23%, conv5 4.63%).
+  - Over the 124,416 conv2-5 output pixels:
+    - `CONV_IC` loop latency x pixels = 1,806,336 (54.32%). Inside it, the
+      8 fill/drain cycles per pixel (loop latency - trip) are 995,328
+      (29.93%).
+    - Overhead (a) x pixels = 737,280 + 368,640 + 92,160 + 41,472 =
+      1,239,552 (37.28%).
+    - Row cost 9,216 + OC cost 1,152 + 4 module entries = 10,372.
+    - These sum to 3,056,260, the conv2-5 total.
+  - conv1: 147,456 of its 173,825 cycles issue one pixel (27 MACs) each;
+    26,369 (0.79% of the tile) are fill, row and OC overhead.
+  - MAC-issuing cycles: conv2-5 pixels x IC trip = 811,008 (36 MACs each)
+    plus conv1 147,456 = 958,464, **28.82% of the tile** (run 04: 43.82%).
+    Per pixel the MAC-issuing fraction in conv2-5 is 4/22 (18.2%), 8/26
+    (30.8%), 16/34 (47.1%), 16/33 (48.5%).
+  - **The fixed per-pixel cost now dominates:** 8 fill/drain + 10 overhead
+    (a) = 18 cycles per conv2-5 pixel (17 in conv5), 2,234,880 cycles,
+    **67.21% of the tile**. conv2 is the worst case: 4 MAC-issuing cycles
+    out of 22.
+- **Resources** (pcam_infer rpt line 95 vs run 04):
+
+  | Resource | Run 04 | Run 05 | Delta |
+  |---|---|---|---|
+  | DSP | 31 | 101 | +70 |
+  | BRAM_18K | 326 | 408 | +82 (+25.2%) |
+  | LUT | 63,832 | 92,215 | +28,383 (+44.5%) |
+  | FF | 275,243 | 287,162 | +11,919 (+4.3%) |
+  | URAM | 0 | 0 | 0 |
+
+  - **DSP +70, all in the conv instances** (pcam_infer rpt lines 112-116):
+    conv1 5 -> 15, conv2-5 5 -> 20 each. conv2-5 `Pipeline_CONV_IC`: 20 DSP
+    `mac_muladd_8ns_8s_*` (conv2 rpt DSP section lines 176-195) plus 16 LUT
+    `mul_8ns_8s_16_1_1` = 36 multipliers (run 04: 5 DSP + 4 LUT = 9). conv1
+    `Pipeline_CONV_COL`: 15 DSP + 12 LUT = 27 (run 04 `Pipeline_CONV_IC`:
+    9). The rest of the design is unchanged (`mul_32s_32s_64_2_1` 4,
+    `FC_IC` 1, `VITIS_LOOP_258` 1).
+  - **BRAM_18K +82, all in Memory** (Instance BRAM 30, `gmem_m_axi`,
+    unchanged). Per array from the Memory sections (run 05 rpt lines
+    147-533, Total line 532; run 04 lines 147-307, Total line 306),
+    run 04 -> run 05:
+    - `c1w` 0 (9 LUTRAM banks) -> 1 (1 bank, line 162): +1.
+    - `c2w` 9 -> 0: 36 banks of 128 words, now LUTRAM (e.g. line 179): -9.
+    - `c3w` 9 -> 36: +27. `c4w` 18 -> 36: +18. `c5w` 36 -> 36: 0.
+    - `x0p` 18 (9 banks) -> 27 (27 banks, e.g. line 504): +9.
+    - `p1p` 36 -> 36: 0. `p2p` 18 -> 36: +18. `p3p` 9 -> 36: +27.
+    - `p4p` 9 -> 0: 36 banks of 144 words, now LUTRAM (e.g. line 468): -9.
+    - `a1`..`a5` and the parameter arrays: unchanged.
+    - Sum +82. Banks 154 -> 380; words unchanged at 521,547 (Total lines).
+      Memory FF 952 -> 1,456 and LUT 1,529 -> 3,248 (LUTRAM banks).
+  - **LUT +28,383:** Instance +18,293 (50,917 -> 69,210, line 90),
+    Multiplexer +8,371 (7,641 -> 16,012, line 92), Memory +1,719,
+    Expression unchanged (3,745).
+    - Conv `_s` instances (lines 112-116), conv1-5: 3,463 / 3,443 / 3,391 /
+      3,330 / 3,245 -> 6,082 / 7,241 / 7,186 / 7,137 / 7,054, sum +17,828.
+      Inside each conv2-5 `Pipeline_CONV_IC`, `sparsemux_7_2_8` instances
+      went 18 -> 72 and Multiplexer LUT 531 -> 1,989 (conv2, rpt line 61).
+    - The other +465: `LOAD_TILE` +103, the four pool modules +38 net, the
+      five parameter-load pipelines (`VITIS_LOOP_258`..`262`) +324 net.
+      Attributing these to the re-banked arrays they write is INFERENCE.
+  - **FF +11,919:** Instance +11,415 (270,449 -> 281,864): conv `_s`
+    1,661 / 1,647 / 1,627 / 1,599 / 1,816 -> 2,761 / 4,105 / 4,084 / 4,056 /
+    4,272 (sum +10,928); `LOAD_TILE` +145, pools +213, parameter loads +129.
+    Memory +504. Register unchanged (3,842).
+  - Utilisation: LUT 7.1%, FF 11.0%, BRAM_18K 10.1%, DSP 1.1%, URAM 0.0% of
+    the device; per-SLR BRAM 30%, DSP 3%, FF 33%, LUT 21% (line 99).
+  - **Plausibility (INFERENCE):** the deltas split into two sources.
+    - conv1-driven (unrequested auto-pipeline): `c1w` 9 LUTRAM banks -> 1
+      BRAM bank (+1) and `x0p` 9 -> 27 banks (+9), i.e. +10 BRAM_18K;
+      conv1 multipliers x3 (9 -> 27), DSP 5 -> 15, i.e. +10 DSP.
+    - conv2-5 4x lanes (the requested change): multipliers 9 -> 36 per
+      conv, DSP +60; `c2w`..`c5w` and `p1p`..`p4p` re-banked 9 -> 36 banks,
+      BRAM_18K +72 net (smallest banks moved to LUTRAM; words unchanged).
+    - Both are consistent with the multiplier-lane changes. LUT grew most
+      in relative terms (+44.5%), mostly in the conv instances and
+      multiplexers.
+- **Timing:** top-level estimate unchanged at 2.808 ns (pcam_infer rpt line
+  23), Fmax 356.13 MHz (HLS 200-789, log 1424). **Not timing-closed.**
+  HLS 200-871 now lists five modules (run 04: eight):
+  - FC weight load `VITIS_LOOP_264_21_VITIS_LOOP_265_22` 2.808 ns (log
+    616), unchanged.
+  - conv1 `Pipeline_CONV_COL` 2.553 ns (log 789), a new module. Critical
+    path (HLS 200-1016, log 791-795): `x` load -> `add_ln68_4` -> 15-bit
+    `mul_ln81` (1.460 ns); reading it as an index multiply is INFERENCE.
+  - `POOL_COL1` 2.606 ns (log 885), `POOL_COL2` 2.663 ns (log 960),
+    unchanged.
+  - conv4 `Pipeline_CONV_IC` 2.514 ns (log 1008; run 04 2.562). Critical
+    path (log 1010-1015): `ic` load -> three adds from source line 81.
+  - No longer flagged: conv2, conv3 and conv5 `Pipeline_CONV_IC` (2.245 ns
+    each now, their rpt line 23; run 04 2.582 / 2.572 / 2.552) and
+    `POOL_COL3` (2.287 ns,
+    `run05_unroll_ic4_pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL3_csynth.rpt`
+    line 23; run 04 2.453).
+  - HLS 200-790 `All loop constraints were NOT satisfied` (log 1423), as in
+    run 04.
+- **Warnings (from `run05_unroll_ic4_synth.log`):** 0 critical warnings, 39
+  warnings in total (run 04: 44).
+
+  | ID | Run 04 | Run 05 | Kind |
+  |---|---|---|---|
+  | HLS 214-189 | 0 | 1 | pipeline directive on conv1 `CONV_IC` removed (log 184; see above) |
+  | HLS 200-1016 | 8 | 5 | critical-path report (one per 200-871; log 618, 791, 887, 962, 1010) |
+  | HLS 200-871 | 8 | 5 | clock estimate over budget (see Timing; log 616, 789, 885, 960, 1008) |
+  | HLS 200-885 | 10 | 10 | II violation from gmem ports (LOAD_PARAMS loops 269-273, log 654-728) |
+  | HLS 200-960 | 1 | 1 | cannot flatten `FC_OC` (log 496) |
+  | HLS 200-1995 (WARNING) | 0 | 0 | 16 INFO lines only (log 120-150) |
+  | SYN 201-103 | 12 | 12 | name legalization (log 506-528) |
+  | RTGEN 206-101 | 5 | 5 | AXI reset and power-on register init (log 1383-1394) |
+
+  - 200-871/200-1016 modules, run 04 -> run 05: dropped conv2, conv3,
+    conv5 `Pipeline_CONV_IC` and `POOL_COL3`; added conv1
+    `Pipeline_CONV_COL`; kept the FC weight load, `POOL_COL1`, `POOL_COL2`
+    and conv4 `Pipeline_CONV_IC`.
+  - XFORM 203-541 x26 (log 444-494) and HLS 200-2061 x26 (log 392-442),
+    all `in function 'pcam_infer'`, as in run 04. RTGEN 206-100 generates
+    the same five `urem_*_1` cores, 2 instances each (log 1238, 1265,
+    1290, 1315, 1340), and no `urem_*_seq`.
+- **Status:** best result so far (9.49x vs 00, 9.98 MAC/cycle), still about
+  110x short of the ~1,100 MAC/cycle target. conv2 (48.88% of the tile)
+  and the fixed 17-18 cycles per conv2-5 pixel (67.21% of the tile) are
+  the largest costs.
+
 ## Dead ends
 
 Pipelining an outer loop forces complete unrolling of every loop inside it,
@@ -1067,10 +1397,10 @@ report. C-level bit-exact only. See run 02 notes; replacement is run 03
 
 ### (next dead end goes here)
 
-## Run ladder (02-04 run; 05+ planned)
+## Run ladder (02-05 run; 06+ planned)
 
-Runs 02, 03 and 04 have been run; 05 onward are planned, not yet run. Each is
-one logical change in the next clone's `hls_config.cfg`.
+Runs 02, 03, 04 and 05 have been run; 06 onward are planned, not yet run.
+Each is one logical change in the next clone's `hls_config.cfg`.
 
 - **02 `unroll_k`** — unroll `CONV_KH` + `CONV_KW` (one logical change, two
   directive lines). **Run 2026-11-29: did not converge** (see run 02 notes).
@@ -1160,6 +1490,51 @@ one logical change in the next clone's `hls_config.cfg`.
     fill/drain + ~10 overhead (a)) + 95,085 non-conv cycles, as the
     `CONV_IC` issue cycles go to zero with conv1 not specialised. Going
     beyond that needs source changes (user approval).
+  - **Run 2026-11-29: converged; 3,325,170 cycles/tile (-60.47% vs run
+    04, 2.53x), 9.49x vs 00, 9.98 MAC/cycle. conv2-5 `CONV_IC` partially
+    unrolled by 4 (reported as HLS 214-188), II=1, Depth 10 (projection
+    assumed 9: +124,416 cycles); channel-dim partitions inferred.
+    Unrequested tool action: conv1 `CONV_IC` (trip 3) unrolled completely,
+    its pipeline directive removed (HLS 214-189 WARNING), and `CONV_COL`
+    auto-pipelined II=1, so conv1 went 2,952,257 -> 173,825. Actual is
+    2,654,016 below the ~5.98M projection. DSP 31 -> 101, BRAM_18K 326 ->
+    408. conv2 is now the largest stage (48.88%)** (see run 05 notes).
+  - The conv1 specialisation source change (stop rule under 04 above; run
+    02 notes) is no longer needed: conv1 173,825 vs run 01 147,482.
+  - Run 05 (3.33M cycles) already beats the ~4.7M config-only ceiling
+    PROJECTION above, which assumed conv1 unspecialised; it is superseded.
+- **06 `unroll_ic16`** (proposed after run 05) — `pcam_06_unroll_ic16` =
+  `pcam_05_unroll_ic4` with line 20 edited in place, `factor=4` ->
+  `factor=16`. Replace, not append: two unroll directives on one loop have
+  unverified precedence, so editing the one factor is the single change.
+  - Rationale: conv2 (48.9% of run 05) has `CONV_IC` trip 16 = factor, so
+    it should unroll completely. Expect the conv1 mechanism (HLS 214-359,
+    214-189, 214-376 auto-pipeline of `CONV_COL`), removing conv2's ~18
+    fixed cycles per pixel. conv3/4/5 get trip 2/4/4 at 144 MACs per
+    iteration.
+  - **PROJECTION (arithmetic, not a synthesis result; child depth D 10-11,
+    conv2 `CONV_COL` depth 14-16; conv1 173,825 and non-conv 95,085
+    held):** conv2 ~100-103k, conv3 ~741-777k, conv4 ~205-214k, conv5
+    ~99-103k, giving ~1.41-1.47M cycles/tile (~23 MAC/cycle, ~2.3x vs run
+    05).
+  - Check in the run 06 log and reports:
+    - HLS 200-1465 `Applying ini` citing `hls_config.cfg(20)` with
+      `factor=16`.
+    - HLS 214-188 factor 16 for conv3-5.
+    - conv2: HLS 214-359 / 214-189 / 214-376, and HLS 200-1470
+      `Target II = NA, Final II = 1` on `CONV_COL`.
+    - HLS 214-270 cyclic 16 on `p*p` dim 1 and `c*w` dim 2.
+    - No HLS 200-885 on conv loops.
+    - HLS 200-1995 Performance (3) instruction count (run 05 25,565; run
+      02 1,628,713; a blow-up is the run 02 signature).
+    - Pipeline depths; the HLS 200-871 list; BRAM (up to 144 banks per
+      layer).
+  - Synthesis-time risk low-moderate: in run 02 a 144-MAC body scheduled
+    in 128 s; there are four such bodies here.
+  - Fallback: if it does not converge, log it as a dead end; run 07 =
+    factor 8 (PROJECTION ~2.9-3.0M).
+  - Next after 06: factor 32 (moderate risk; run 02's 288-MAC body took
+    804 s); factor 64 high risk (run 02's 576-MAC body never scheduled).
 - ~~**05 `partition_fm`** — *stale (predates runs 02-03; re-plan after run
   04).* Partition feature maps cyclic 4 on the channel dimension.~~
   *Superseded by run 05 `unroll_ic4`*, whose channel-dim partitions are a
@@ -1168,8 +1543,12 @@ one logical change in the next clone's `hls_config.cfg`.
   04).* Pipeline `CONV_COL` II=1.~~ *Superseded.* With `CONV_COL` now its
   own loop, pipelining it fully unrolls `CONV_IC` (the run 02 exposure:
   HLS 214-291 complete unroll implied by the pipeline, 27-576 MACs per
-  iteration, did not converge).
+  iteration, did not converge). *After run 05:* a pipelined `CONV_COL`
+  with `CONV_IC` fully unrolled did converge for conv1 at 27 MACs per
+  iteration; the non-convergence risk applies to conv2-5 at 144-576 MACs.
 
 The architect's arithmetic projects a ceiling of ~90 MAC/cycle for this
 ladder (arithmetic, not a synthesis result). Load (27,725 cycles), pools
 (66,854 cycles in run 03) and conv1 are post-06 targets.
+*After run 05:* conv1 is no longer a target (173,825 cycles; see run 05
+notes).

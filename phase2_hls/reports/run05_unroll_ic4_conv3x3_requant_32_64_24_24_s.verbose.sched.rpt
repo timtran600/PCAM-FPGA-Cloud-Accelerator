@@ -1,0 +1,350 @@
+
+
+================================================================
+== Vitis HLS Report for 'conv3x3_requant_32_64_24_24_s'
+================================================================
+* Date:           Sun Nov 29 18:16:01 2026
+
+* Version:        2023.2 (Build 4023990 on Oct 11 2023)
+* Project:        pcam_05_unroll_ic4
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: virtexuplusHBM
+* Target device:  xcu280-fsvh2892-2L-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  2.344 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+--------+--------+---------+
+    |  Latency (cycles) |  Latency (absolute) |     Interval    | Pipeline|
+    |   min   |   max   |    min   |    max   |   min  |   max  |   Type  |
+    +---------+---------+----------+----------+--------+--------+---------+
+    |   961793|   961793|  3.203 ms|  3.203 ms|  961793|  961793|       no|
+    +---------+---------+----------+----------+--------+--------+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +---------------+---------+---------+----------+-----------+-----------+------+----------+
+        |               |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |   Loop Name   |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +---------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- CONV_OC      |   961792|   961792|     15028|          -|          -|    64|        no|
+        | + CONV_ROW    |    15024|    15024|       626|          -|          -|    24|        no|
+        |  ++ CONV_COL  |      624|      624|        26|          -|          -|    24|        no|
+        +---------------+---------+---------+----------+-----------+-----------+------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 0
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 13
+* Pipeline : 0
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 5 
+5 --> 6 2 
+6 --> 7 5 
+7 --> 8 
+8 --> 9 
+9 --> 10 
+10 --> 11 
+11 --> 12 
+12 --> 13 
+13 --> 6 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 0.38>
+ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%oc = alloca i32 1" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 14 'alloca' 'oc' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%acc_07_loc = alloca i64 1"   --->   Operation 15 'alloca' 'acc_07_loc' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 16 [1/1] (0.38ns)   --->   "%store_ln63 = store i7 0, i7 %oc" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 16 'store' 'store_ln63' <Predicate = true> <Delay = 0.38>
+ST_1 : Operation 17 [1/1] (0.00ns)   --->   "%br_ln63 = br void %CONV_ROW" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 17 'br' 'br_ln63' <Predicate = true> <Delay = 0.00>
+
+State 2 <SV = 1> <Delay = 0.70>
+ST_2 : Operation 18 [1/1] (0.00ns)   --->   "%oc_3 = load i7 %oc" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 18 'load' 'oc_3' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 19 [1/1] (0.00ns)   --->   "%trunc_ln63 = trunc i7 %oc_3" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 19 'trunc' 'trunc_ln63' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 20 [1/1] (0.70ns)   --->   "%icmp_ln63 = icmp_eq  i7 %oc_3, i7 64" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 20 'icmp' 'icmp_ln63' <Predicate = true> <Delay = 0.70> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'icmp'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 21 [1/1] (0.70ns)   --->   "%add_ln63 = add i7 %oc_3, i7 1" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 21 'add' 'add_ln63' <Predicate = true> <Delay = 0.70> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 22 [1/1] (0.00ns)   --->   "%br_ln63 = br i1 %icmp_ln63, void %CONV_ROW.split, void %for.end65" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 22 'br' 'br_ln63' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 23 [1/1] (0.00ns)   --->   "%zext_ln63 = zext i7 %oc_3" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 23 'zext' 'zext_ln63' <Predicate = (!icmp_ln63)> <Delay = 0.00>
+ST_2 : Operation 24 [1/1] (0.00ns)   --->   "%c3s_addr = getelementptr i32 %c3s, i64 0, i64 %zext_ln63" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 24 'getelementptr' 'c3s_addr' <Predicate = (!icmp_ln63)> <Delay = 0.00>
+ST_2 : Operation 25 [2/2] (0.69ns)   --->   "%shift = load i6 %c3s_addr" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 25 'load' 'shift' <Predicate = (!icmp_ln63)> <Delay = 0.69> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 0.69> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 64> <RAM>
+ST_2 : Operation 26 [1/1] (0.00ns)   --->   "%ret_ln90 = ret" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:90]   --->   Operation 26 'ret' 'ret_ln90' <Predicate = (icmp_ln63)> <Delay = 0.00>
+
+State 3 <SV = 2> <Delay = 0.69>
+ST_3 : Operation 27 [1/1] (0.00ns)   --->   "%c3b_addr = getelementptr i32 %c3b, i64 0, i64 %zext_ln63" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 27 'getelementptr' 'c3b_addr' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 28 [2/2] (0.69ns)   --->   "%acc = load i6 %c3b_addr" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 28 'load' 'acc' <Predicate = true> <Delay = 0.69> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 0.69> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 64> <RAM>
+ST_3 : Operation 29 [1/1] (0.00ns)   --->   "%c3m_addr = getelementptr i32 %c3m, i64 0, i64 %zext_ln63" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 29 'getelementptr' 'c3m_addr' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 30 [2/2] (0.69ns)   --->   "%m0 = load i6 %c3m_addr" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 30 'load' 'm0' <Predicate = true> <Delay = 0.69> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 0.69> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 64> <RAM>
+ST_3 : Operation 31 [1/2] (0.69ns)   --->   "%shift = load i6 %c3s_addr" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 31 'load' 'shift' <Predicate = true> <Delay = 0.69> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 0.69> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 64> <RAM>
+ST_3 : Operation 32 [1/1] (0.00ns)   --->   "%tmp_435 = bitselect i1 @_ssdm_op_BitSelect.i1.i32.i32, i32 %shift, i32 31" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 32 'bitselect' 'tmp_435' <Predicate = true> <Delay = 0.00>
+
+State 4 <SV = 3> <Delay = 2.34>
+ST_4 : Operation 33 [1/1] (0.00ns)   --->   "%tmp_427 = bitconcatenate i11 @_ssdm_op_BitConcatenate.i11.i7.i4, i7 %oc_3, i4 0" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 33 'bitconcatenate' 'tmp_427' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 34 [1/1] (0.00ns)   --->   "%zext_ln86 = zext i11 %tmp_427" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 34 'zext' 'zext_ln86' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 35 [1/1] (0.00ns)   --->   "%tmp_428 = bitconcatenate i9 @_ssdm_op_BitConcatenate.i9.i7.i2, i7 %oc_3, i2 0" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 35 'bitconcatenate' 'tmp_428' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 36 [1/1] (0.00ns)   --->   "%zext_ln86_5 = zext i9 %tmp_428" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 36 'zext' 'zext_ln86_5' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 37 [1/1] (0.73ns)   --->   "%sub_ln86 = sub i12 %zext_ln86, i12 %zext_ln86_5" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 37 'sub' 'sub_ln86' <Predicate = true> <Delay = 0.73> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.73> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_4 : Operation 38 [1/1] (0.00ns)   --->   "%speclooptripcount_ln63 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 64, i64 64, i64 64" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 38 'speclooptripcount' 'speclooptripcount_ln63' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 39 [1/1] (0.00ns)   --->   "%specloopname_ln63 = specloopname void @_ssdm_op_SpecLoopName, void @empty_23" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 39 'specloopname' 'specloopname_ln63' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 40 [1/2] (0.69ns)   --->   "%acc = load i6 %c3b_addr" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 40 'load' 'acc' <Predicate = true> <Delay = 0.69> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 0.69> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 64> <RAM>
+ST_4 : Operation 41 [1/2] (0.69ns)   --->   "%m0 = load i6 %c3m_addr" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 41 'load' 'm0' <Predicate = true> <Delay = 0.69> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 0.69> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 64> <RAM>
+ST_4 : Operation 42 [1/1] (0.00ns)   --->   "%conv_i137_i = sext i32 %m0" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 42 'sext' 'conv_i137_i' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 43 [1/1] (0.00ns)   --->   "%conv3_i_i_i_i = sext i32 %shift" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 43 'sext' 'conv3_i_i_i_i' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 44 [1/1] (0.88ns)   --->   "%sub_i_i_i = add i33 %conv3_i_i_i_i, i33 8589934591" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 44 'add' 'sub_i_i_i' <Predicate = true> <Delay = 0.88> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.88> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_4 : Operation 45 [1/1] (0.00ns)   --->   "%tmp = bitselect i1 @_ssdm_op_BitSelect.i1.i33.i32, i33 %sub_i_i_i, i32 32" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 45 'bitselect' 'tmp' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 46 [1/1] (0.88ns)   --->   "%sub_i_i_i74_i = sub i32 1, i32 %shift" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 46 'sub' 'sub_i_i_i74_i' <Predicate = true> <Delay = 0.88> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.88> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_4 : Operation 47 [1/1] (0.00ns)   --->   "%sh_prom_i10_i_i = zext i32 %sub_i_i_i74_i" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 47 'zext' 'sh_prom_i10_i_i' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 48 [1/1] (1.05ns)   --->   "%round = lshr i64 1, i64 %sh_prom_i10_i_i" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 48 'lshr' 'round' <Predicate = true> <Delay = 1.05> <CoreInst = "Shifter">   --->   Core 75 'Shifter' <Latency = 0> <II = 1> <Delay = 1.05> <FuncUnit> <Opcode : 'shl' 'lshr' 'ashr'> <InPorts = 2> <OutPorts = 1>
+ST_4 : Operation 49 [1/1] (0.00ns)   --->   "%empty = trunc i33 %sub_i_i_i" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 49 'trunc' 'empty' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 50 [1/1] (0.00ns)   --->   "%sh_prom_i_i88_i = zext i32 %empty" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 50 'zext' 'sh_prom_i_i88_i' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 51 [1/1] (1.05ns)   --->   "%shl_i_i89_i = shl i64 1, i64 %sh_prom_i_i88_i" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 51 'shl' 'shl_i_i89_i' <Predicate = true> <Delay = 1.05> <CoreInst = "Shifter">   --->   Core 75 'Shifter' <Latency = 0> <II = 1> <Delay = 1.05> <FuncUnit> <Opcode : 'shl' 'lshr' 'ashr'> <InPorts = 2> <OutPorts = 1>
+ST_4 : Operation 52 [1/1] (0.88ns)   --->   "%sub_i_i_i_i = sub i32 0, i32 %shift" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 52 'sub' 'sub_i_i_i_i' <Predicate = (tmp_435)> <Delay = 0.88> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.88> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_4 : Operation 53 [1/1] (0.00ns)   --->   "%sh_prom_i9_i_i = zext i32 %sub_i_i_i_i" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 53 'zext' 'sh_prom_i9_i_i' <Predicate = (tmp_435)> <Delay = 0.00>
+ST_4 : Operation 54 [1/1] (0.00ns)   --->   "%sh_prom_i_i_i = zext i32 %shift" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 54 'zext' 'sh_prom_i_i_i' <Predicate = (!tmp_435)> <Delay = 0.00>
+ST_4 : Operation 55 [1/1] (0.41ns)   --->   "%round_5 = select i1 %tmp, i64 %round, i64 %shl_i_i89_i" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 55 'select' 'round_5' <Predicate = true> <Delay = 0.41> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.41> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_4 : Operation 56 [1/1] (0.00ns)   --->   "%conv3_i12_i_i = sext i64 %round_5" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 56 'sext' 'conv3_i12_i_i' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 57 [1/1] (0.38ns)   --->   "%br_ln65 = br void %CONV_COL" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 57 'br' 'br_ln65' <Predicate = true> <Delay = 0.38>
+
+State 5 <SV = 4> <Delay = 1.97>
+ST_5 : Operation 58 [1/1] (0.00ns)   --->   "%y = phi i5 %add_ln65_3, void %for.inc60, i5 0, void %CONV_ROW.split" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 58 'phi' 'y' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 59 [1/1] (0.00ns)   --->   "%phi_mul22 = phi i11 %add_ln65_6, void %for.inc60, i11 0, void %CONV_ROW.split" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 59 'phi' 'phi_mul22' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 60 [1/1] (0.00ns)   --->   "%phi_urem24 = phi i5 %select_ln65, void %for.inc60, i5 0, void %CONV_ROW.split" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 60 'phi' 'phi_urem24' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 61 [1/1] (0.73ns)   --->   "%add_ln65_6 = add i11 %phi_mul22, i11 43" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 61 'add' 'add_ln65_6' <Predicate = true> <Delay = 0.73> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.73> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_5 : Operation 62 [1/1] (0.70ns)   --->   "%icmp_ln65 = icmp_eq  i5 %y, i5 24" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 62 'icmp' 'icmp_ln65' <Predicate = true> <Delay = 0.70> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'icmp'> <InPorts = 2> <OutPorts = 1>
+ST_5 : Operation 63 [1/1] (0.70ns)   --->   "%add_ln65_3 = add i5 %y, i5 1" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 63 'add' 'add_ln65_3' <Predicate = true> <Delay = 0.70> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_5 : Operation 64 [1/1] (0.00ns)   --->   "%br_ln65 = br i1 %icmp_ln65, void %CONV_COL.split, void %for.inc63" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 64 'br' 'br_ln65' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 65 [1/1] (0.00ns)   --->   "%trunc_ln65 = trunc i5 %y" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 65 'trunc' 'trunc_ln65' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_5 : Operation 66 [1/1] (0.00ns)   --->   "%speclooptripcount_ln65 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 24, i64 24, i64 24" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 66 'speclooptripcount' 'speclooptripcount_ln65' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_5 : Operation 67 [1/1] (0.00ns)   --->   "%specloopname_ln65 = specloopname void @_ssdm_op_SpecLoopName, void @empty_3" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 67 'specloopname' 'specloopname_ln65' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_5 : Operation 68 [1/1] (0.00ns)   --->   "%lshr_ln = partselect i4 @_ssdm_op_PartSelect.i4.i5.i32.i32, i5 %y, i32 1, i32 4" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 68 'partselect' 'lshr_ln' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_5 : Operation 69 [1/1] (0.00ns)   --->   "%zext_ln86_6 = zext i4 %lshr_ln" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 69 'zext' 'zext_ln86_6' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_5 : Operation 70 [1/1] (0.74ns)   --->   "%add_ln86 = add i12 %sub_ln86, i12 %zext_ln86_6" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 70 'add' 'add_ln86' <Predicate = (!icmp_ln65)> <Delay = 0.74> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.74> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_5 : Operation 71 [1/1] (0.00ns)   --->   "%trunc_ln86 = trunc i12 %add_ln86" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 71 'trunc' 'trunc_ln86' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_5 : Operation 72 [1/1] (0.00ns)   --->   "%tmp_436 = bitconcatenate i15 @_ssdm_op_BitConcatenate.i15.i10.i5, i10 %trunc_ln86, i5 0" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 72 'bitconcatenate' 'tmp_436' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_5 : Operation 73 [1/1] (0.00ns)   --->   "%tmp_437 = bitconcatenate i15 @_ssdm_op_BitConcatenate.i15.i12.i3, i12 %add_ln86, i3 0" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 73 'bitconcatenate' 'tmp_437' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_5 : Operation 74 [1/1] (0.77ns)   --->   "%sub_ln86_2 = sub i15 %tmp_436, i15 %tmp_437" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 74 'sub' 'sub_ln86_2' <Predicate = (!icmp_ln65)> <Delay = 0.77> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.77> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_5 : Operation 75 [1/1] (0.70ns)   --->   "%add_ln65 = add i5 %y, i5 2" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 75 'add' 'add_ln65' <Predicate = (!icmp_ln65)> <Delay = 0.70> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_5 : Operation 76 [1/1] (0.00ns)   --->   "%udiv_ln_cast = partselect i3 @_ssdm_op_PartSelect.i3.i11.i32.i32, i11 %phi_mul22, i32 7, i32 9" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 76 'partselect' 'udiv_ln_cast' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_5 : Operation 77 [1/1] (0.00ns)   --->   "%trunc_ln65_2 = trunc i5 %phi_urem24" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 77 'trunc' 'trunc_ln65_2' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_5 : Operation 78 [1/1] (0.00ns)   --->   "%add_ln65_3_cast = zext i5 %add_ln65_3" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 78 'zext' 'add_ln65_3_cast' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_5 : Operation 79 [1/1] (1.27ns)   --->   "%mul3 = mul i11 %add_ln65_3_cast, i11 43" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 79 'mul' 'mul3' <Predicate = (!icmp_ln65)> <Delay = 1.27> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 0> <II = 1> <Delay = 1.27> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_5 : Operation 80 [1/1] (0.00ns)   --->   "%tmp_431_cast = partselect i4 @_ssdm_op_PartSelect.i4.i11.i32.i32, i11 %mul3, i32 7, i32 10" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67]   --->   Operation 80 'partselect' 'tmp_431_cast' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_5 : Operation 81 [1/1] (0.00ns)   --->   "%zext_ln67 = zext i5 %add_ln65" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67]   --->   Operation 81 'zext' 'zext_ln67' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_5 : Operation 82 [1/1] (1.27ns)   --->   "%mul_ln67 = mul i11 %zext_ln67, i11 43" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67]   --->   Operation 82 'mul' 'mul_ln67' <Predicate = (!icmp_ln65)> <Delay = 1.27> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 0> <II = 1> <Delay = 1.27> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_5 : Operation 83 [1/1] (0.00ns)   --->   "%udiv_ln10_cast = partselect i4 @_ssdm_op_PartSelect.i4.i11.i32.i32, i11 %mul_ln67, i32 7, i32 10" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67]   --->   Operation 83 'partselect' 'udiv_ln10_cast' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_5 : Operation 84 [1/1] (0.38ns)   --->   "%br_ln67 = br void %CONV_IC" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67]   --->   Operation 84 'br' 'br_ln67' <Predicate = (!icmp_ln65)> <Delay = 0.38>
+ST_5 : Operation 85 [1/1] (0.38ns)   --->   "%store_ln63 = store i7 %add_ln63, i7 %oc" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 85 'store' 'store_ln63' <Predicate = (icmp_ln65)> <Delay = 0.38>
+ST_5 : Operation 86 [1/1] (0.00ns)   --->   "%br_ln63 = br void %CONV_ROW" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 86 'br' 'br_ln63' <Predicate = (icmp_ln65)> <Delay = 0.00>
+
+State 6 <SV = 5> <Delay = 1.97>
+ST_6 : Operation 87 [1/1] (0.00ns)   --->   "%x = phi i5 %add_ln68_3, void %arrayidx56230.exit, i5 0, void %CONV_COL.split" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:68]   --->   Operation 87 'phi' 'x' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 88 [1/1] (0.00ns)   --->   "%phi_mul = phi i11 %add_ln67, void %arrayidx56230.exit, i11 0, void %CONV_COL.split" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67]   --->   Operation 88 'phi' 'phi_mul' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 89 [1/1] (0.00ns)   --->   "%phi_urem = phi i5 %select_ln67, void %arrayidx56230.exit, i5 0, void %CONV_COL.split" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67]   --->   Operation 89 'phi' 'phi_urem' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 90 [1/1] (0.73ns)   --->   "%add_ln67 = add i11 %phi_mul, i11 43" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67]   --->   Operation 90 'add' 'add_ln67' <Predicate = true> <Delay = 0.73> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.73> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_6 : Operation 91 [1/1] (0.70ns)   --->   "%icmp_ln67 = icmp_eq  i5 %x, i5 24" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67]   --->   Operation 91 'icmp' 'icmp_ln67' <Predicate = true> <Delay = 0.70> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'icmp'> <InPorts = 2> <OutPorts = 1>
+ST_6 : Operation 92 [1/1] (0.70ns)   --->   "%add_ln68_3 = add i5 %x, i5 1" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:68]   --->   Operation 92 'add' 'add_ln68_3' <Predicate = true> <Delay = 0.70> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_6 : Operation 93 [1/1] (0.00ns)   --->   "%br_ln67 = br i1 %icmp_ln67, void %CONV_IC.split, void %for.inc60" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67]   --->   Operation 93 'br' 'br_ln67' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 94 [1/1] (0.00ns)   --->   "%zext_ln86_7 = zext i5 %x" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 94 'zext' 'zext_ln86_7' <Predicate = (!icmp_ln67)> <Delay = 0.00>
+ST_6 : Operation 95 [1/1] (0.77ns)   --->   "%add_ln86_2 = add i15 %sub_ln86_2, i15 %zext_ln86_7" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 95 'add' 'add_ln86_2' <Predicate = (!icmp_ln67)> <Delay = 0.77> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.77> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_6 : Operation 96 [1/1] (0.70ns)   --->   "%add_ln68 = add i5 %x, i5 2" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:68]   --->   Operation 96 'add' 'add_ln68' <Predicate = (!icmp_ln67)> <Delay = 0.70> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_6 : Operation 97 [1/1] (0.00ns)   --->   "%udiv_ln11_cast = partselect i3 @_ssdm_op_PartSelect.i3.i11.i32.i32, i11 %phi_mul, i32 7, i32 9" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:68]   --->   Operation 97 'partselect' 'udiv_ln11_cast' <Predicate = (!icmp_ln67)> <Delay = 0.00>
+ST_6 : Operation 98 [1/1] (0.00ns)   --->   "%add_ln68_3_cast = zext i5 %add_ln68_3" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:68]   --->   Operation 98 'zext' 'add_ln68_3_cast' <Predicate = (!icmp_ln67)> <Delay = 0.00>
+ST_6 : Operation 99 [1/1] (1.27ns)   --->   "%mul13 = mul i11 %add_ln68_3_cast, i11 43" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:68]   --->   Operation 99 'mul' 'mul13' <Predicate = (!icmp_ln67)> <Delay = 1.27> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 0> <II = 1> <Delay = 1.27> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_6 : Operation 100 [1/1] (0.00ns)   --->   "%tmp_432_cast = partselect i4 @_ssdm_op_PartSelect.i4.i11.i32.i32, i11 %mul13, i32 7, i32 10" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71]   --->   Operation 100 'partselect' 'tmp_432_cast' <Predicate = (!icmp_ln67)> <Delay = 0.00>
+ST_6 : Operation 101 [1/1] (0.00ns)   --->   "%zext_ln71 = zext i5 %add_ln68" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71]   --->   Operation 101 'zext' 'zext_ln71' <Predicate = (!icmp_ln67)> <Delay = 0.00>
+ST_6 : Operation 102 [1/1] (1.27ns)   --->   "%mul_ln71 = mul i11 %zext_ln71, i11 43" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71]   --->   Operation 102 'mul' 'mul_ln71' <Predicate = (!icmp_ln67)> <Delay = 1.27> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 0> <II = 1> <Delay = 1.27> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_6 : Operation 103 [1/1] (0.00ns)   --->   "%udiv_ln12_cast = partselect i4 @_ssdm_op_PartSelect.i4.i11.i32.i32, i11 %mul_ln71, i32 7, i32 10" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71]   --->   Operation 103 'partselect' 'udiv_ln12_cast' <Predicate = (!icmp_ln67)> <Delay = 0.00>
+ST_6 : Operation 104 [1/1] (0.70ns)   --->   "%add_ln65_7 = add i5 %phi_urem24, i5 1" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 104 'add' 'add_ln65_7' <Predicate = (icmp_ln67)> <Delay = 0.70> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_6 : Operation 105 [1/1] (0.70ns)   --->   "%icmp_ln65_2 = icmp_ult  i5 %add_ln65_7, i5 3" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 105 'icmp' 'icmp_ln65_2' <Predicate = (icmp_ln67)> <Delay = 0.70> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'icmp'> <InPorts = 2> <OutPorts = 1>
+ST_6 : Operation 106 [1/1] (0.27ns)   --->   "%select_ln65 = select i1 %icmp_ln65_2, i5 %add_ln65_7, i5 0" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 106 'select' 'select_ln65' <Predicate = (icmp_ln67)> <Delay = 0.27> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_6 : Operation 107 [1/1] (0.00ns)   --->   "%br_ln65 = br void %CONV_COL" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 107 'br' 'br_ln65' <Predicate = (icmp_ln67)> <Delay = 0.00>
+
+State 7 <SV = 6> <Delay = 1.43>
+ST_7 : Operation 108 [1/1] (0.00ns)   --->   "%trunc_ln68 = trunc i5 %phi_urem" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:68]   --->   Operation 108 'trunc' 'trunc_ln68' <Predicate = true> <Delay = 0.00>
+ST_7 : Operation 109 [2/2] (1.43ns)   --->   "%call_ln63 = call void @conv3x3_requant<32, 64, 24, 24>_Pipeline_CONV_IC, i32 %acc, i6 %trunc_ln63, i3 %udiv_ln_cast, i3 %udiv_ln11_cast, i4 %tmp_432_cast, i4 %udiv_ln12_cast, i4 %tmp_431_cast, i4 %udiv_ln10_cast, i2 %trunc_ln68, i2 %trunc_ln65_2, i32 %acc_07_loc, i8 %p_ZZ10pcam_inferE3c3w_0_0_0, i8 %p_ZZ10pcam_inferE3p2p_0_0_0, i8 %p_ZZ10pcam_inferE3p2p_0_0_1, i8 %p_ZZ10pcam_inferE3p2p_0_0_2, i8 %p_ZZ10pcam_inferE3p2p_0_1_0, i8 %p_ZZ10pcam_inferE3p2p_0_1_1, i8 %p_ZZ10pcam_inferE3p2p_0_1_2, i8 %p_ZZ10pcam_inferE3p2p_0_2_0, i8 %p_ZZ10pcam_inferE3p2p_0_2_1, i8 %p_ZZ10pcam_inferE3p2p_0_2_2, i8 %p_ZZ10pcam_inferE3c3w_0_0_1, i8 %p_ZZ10pcam_inferE3c3w_0_0_2, i8 %p_ZZ10pcam_inferE3c3w_0_1_0, i8 %p_ZZ10pcam_inferE3c3w_0_1_1, i8 %p_ZZ10pcam_inferE3c3w_0_1_2, i8 %p_ZZ10pcam_inferE3c3w_0_2_0, i8 %p_ZZ10pcam_inferE3c3w_0_2_1, i8 %p_ZZ10pcam_inferE3c3w_0_2_2, i8 %p_ZZ10pcam_inferE3c3w_1_0_0, i8 %p_ZZ10pcam_inferE3p2p_1_0_0, i8 %p_ZZ10pcam_inferE3p2p_1_0_1, i8 %p_ZZ10pcam_inferE3p2p_1_0_2, i8 %p_ZZ10pcam_inferE3p2p_1_1_0, i8 %p_ZZ10pcam_inferE3p2p_1_1_1, i8 %p_ZZ10pcam_inferE3p2p_1_1_2, i8 %p_ZZ10pcam_inferE3p2p_1_2_0, i8 %p_ZZ10pcam_inferE3p2p_1_2_1, i8 %p_ZZ10pcam_inferE3p2p_1_2_2, i8 %p_ZZ10pcam_inferE3c3w_1_0_1, i8 %p_ZZ10pcam_inferE3c3w_1_0_2, i8 %p_ZZ10pcam_inferE3c3w_1_1_0, i8 %p_ZZ10pcam_inferE3c3w_1_1_1, i8 %p_ZZ10pcam_inferE3c3w_1_1_2, i8 %p_ZZ10pcam_inferE3c3w_1_2_0, i8 %p_ZZ10pcam_inferE3c3w_1_2_1, i8 %p_ZZ10pcam_inferE3c3w_1_2_2, i8 %p_ZZ10pcam_inferE3c3w_2_0_0, i8 %p_ZZ10pcam_inferE3p2p_2_0_0, i8 %p_ZZ10pcam_inferE3p2p_2_0_1, i8 %p_ZZ10pcam_inferE3p2p_2_0_2, i8 %p_ZZ10pcam_inferE3p2p_2_1_0, i8 %p_ZZ10pcam_inferE3p2p_2_1_1, i8 %p_ZZ10pcam_inferE3p2p_2_1_2, i8 %p_ZZ10pcam_inferE3p2p_2_2_0, i8 %p_ZZ10pcam_inferE3p2p_2_2_1, i8 %p_ZZ10pcam_inferE3p2p_2_2_2, i8 %p_ZZ10pcam_inferE3c3w_2_0_1, i8 %p_ZZ10pcam_inferE3c3w_2_0_2, i8 %p_ZZ10pcam_inferE3c3w_2_1_0, i8 %p_ZZ10pcam_inferE3c3w_2_1_1, i8 %p_ZZ10pcam_inferE3c3w_2_1_2, i8 %p_ZZ10pcam_inferE3c3w_2_2_0, i8 %p_ZZ10pcam_inferE3c3w_2_2_1, i8 %p_ZZ10pcam_inferE3c3w_2_2_2, i8 %p_ZZ10pcam_inferE3c3w_3_0_0, i8 %p_ZZ10pcam_inferE3p2p_3_0_0, i8 %p_ZZ10pcam_inferE3p2p_3_0_1, i8 %p_ZZ10pcam_inferE3p2p_3_0_2, i8 %p_ZZ10pcam_inferE3p2p_3_1_0, i8 %p_ZZ10pcam_inferE3p2p_3_1_1, i8 %p_ZZ10pcam_inferE3p2p_3_1_2, i8 %p_ZZ10pcam_inferE3p2p_3_2_0, i8 %p_ZZ10pcam_inferE3p2p_3_2_1, i8 %p_ZZ10pcam_inferE3p2p_3_2_2, i8 %p_ZZ10pcam_inferE3c3w_3_0_1, i8 %p_ZZ10pcam_inferE3c3w_3_0_2, i8 %p_ZZ10pcam_inferE3c3w_3_1_0, i8 %p_ZZ10pcam_inferE3c3w_3_1_1, i8 %p_ZZ10pcam_inferE3c3w_3_1_2, i8 %p_ZZ10pcam_inferE3c3w_3_2_0, i8 %p_ZZ10pcam_inferE3c3w_3_2_1, i8 %p_ZZ10pcam_inferE3c3w_3_2_2" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 109 'call' 'call_ln63' <Predicate = true> <Delay = 1.43> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+
+State 8 <SV = 7> <Delay = 0.00>
+ST_8 : Operation 110 [1/2] (0.00ns)   --->   "%call_ln63 = call void @conv3x3_requant<32, 64, 24, 24>_Pipeline_CONV_IC, i32 %acc, i6 %trunc_ln63, i3 %udiv_ln_cast, i3 %udiv_ln11_cast, i4 %tmp_432_cast, i4 %udiv_ln12_cast, i4 %tmp_431_cast, i4 %udiv_ln10_cast, i2 %trunc_ln68, i2 %trunc_ln65_2, i32 %acc_07_loc, i8 %p_ZZ10pcam_inferE3c3w_0_0_0, i8 %p_ZZ10pcam_inferE3p2p_0_0_0, i8 %p_ZZ10pcam_inferE3p2p_0_0_1, i8 %p_ZZ10pcam_inferE3p2p_0_0_2, i8 %p_ZZ10pcam_inferE3p2p_0_1_0, i8 %p_ZZ10pcam_inferE3p2p_0_1_1, i8 %p_ZZ10pcam_inferE3p2p_0_1_2, i8 %p_ZZ10pcam_inferE3p2p_0_2_0, i8 %p_ZZ10pcam_inferE3p2p_0_2_1, i8 %p_ZZ10pcam_inferE3p2p_0_2_2, i8 %p_ZZ10pcam_inferE3c3w_0_0_1, i8 %p_ZZ10pcam_inferE3c3w_0_0_2, i8 %p_ZZ10pcam_inferE3c3w_0_1_0, i8 %p_ZZ10pcam_inferE3c3w_0_1_1, i8 %p_ZZ10pcam_inferE3c3w_0_1_2, i8 %p_ZZ10pcam_inferE3c3w_0_2_0, i8 %p_ZZ10pcam_inferE3c3w_0_2_1, i8 %p_ZZ10pcam_inferE3c3w_0_2_2, i8 %p_ZZ10pcam_inferE3c3w_1_0_0, i8 %p_ZZ10pcam_inferE3p2p_1_0_0, i8 %p_ZZ10pcam_inferE3p2p_1_0_1, i8 %p_ZZ10pcam_inferE3p2p_1_0_2, i8 %p_ZZ10pcam_inferE3p2p_1_1_0, i8 %p_ZZ10pcam_inferE3p2p_1_1_1, i8 %p_ZZ10pcam_inferE3p2p_1_1_2, i8 %p_ZZ10pcam_inferE3p2p_1_2_0, i8 %p_ZZ10pcam_inferE3p2p_1_2_1, i8 %p_ZZ10pcam_inferE3p2p_1_2_2, i8 %p_ZZ10pcam_inferE3c3w_1_0_1, i8 %p_ZZ10pcam_inferE3c3w_1_0_2, i8 %p_ZZ10pcam_inferE3c3w_1_1_0, i8 %p_ZZ10pcam_inferE3c3w_1_1_1, i8 %p_ZZ10pcam_inferE3c3w_1_1_2, i8 %p_ZZ10pcam_inferE3c3w_1_2_0, i8 %p_ZZ10pcam_inferE3c3w_1_2_1, i8 %p_ZZ10pcam_inferE3c3w_1_2_2, i8 %p_ZZ10pcam_inferE3c3w_2_0_0, i8 %p_ZZ10pcam_inferE3p2p_2_0_0, i8 %p_ZZ10pcam_inferE3p2p_2_0_1, i8 %p_ZZ10pcam_inferE3p2p_2_0_2, i8 %p_ZZ10pcam_inferE3p2p_2_1_0, i8 %p_ZZ10pcam_inferE3p2p_2_1_1, i8 %p_ZZ10pcam_inferE3p2p_2_1_2, i8 %p_ZZ10pcam_inferE3p2p_2_2_0, i8 %p_ZZ10pcam_inferE3p2p_2_2_1, i8 %p_ZZ10pcam_inferE3p2p_2_2_2, i8 %p_ZZ10pcam_inferE3c3w_2_0_1, i8 %p_ZZ10pcam_inferE3c3w_2_0_2, i8 %p_ZZ10pcam_inferE3c3w_2_1_0, i8 %p_ZZ10pcam_inferE3c3w_2_1_1, i8 %p_ZZ10pcam_inferE3c3w_2_1_2, i8 %p_ZZ10pcam_inferE3c3w_2_2_0, i8 %p_ZZ10pcam_inferE3c3w_2_2_1, i8 %p_ZZ10pcam_inferE3c3w_2_2_2, i8 %p_ZZ10pcam_inferE3c3w_3_0_0, i8 %p_ZZ10pcam_inferE3p2p_3_0_0, i8 %p_ZZ10pcam_inferE3p2p_3_0_1, i8 %p_ZZ10pcam_inferE3p2p_3_0_2, i8 %p_ZZ10pcam_inferE3p2p_3_1_0, i8 %p_ZZ10pcam_inferE3p2p_3_1_1, i8 %p_ZZ10pcam_inferE3p2p_3_1_2, i8 %p_ZZ10pcam_inferE3p2p_3_2_0, i8 %p_ZZ10pcam_inferE3p2p_3_2_1, i8 %p_ZZ10pcam_inferE3p2p_3_2_2, i8 %p_ZZ10pcam_inferE3c3w_3_0_1, i8 %p_ZZ10pcam_inferE3c3w_3_0_2, i8 %p_ZZ10pcam_inferE3c3w_3_1_0, i8 %p_ZZ10pcam_inferE3c3w_3_1_1, i8 %p_ZZ10pcam_inferE3c3w_3_1_2, i8 %p_ZZ10pcam_inferE3c3w_3_2_0, i8 %p_ZZ10pcam_inferE3c3w_3_2_1, i8 %p_ZZ10pcam_inferE3c3w_3_2_2" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 110 'call' 'call_ln63' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+
+State 9 <SV = 8> <Delay = 2.29>
+ST_9 : Operation 111 [1/1] (0.00ns)   --->   "%acc_07_loc_load = load i32 %acc_07_loc"   --->   Operation 111 'load' 'acc_07_loc_load' <Predicate = true> <Delay = 0.00>
+ST_9 : Operation 112 [1/1] (0.00ns)   --->   "%sext_ln33 = sext i32 %acc_07_loc_load" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:33->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 112 'sext' 'sext_ln33' <Predicate = true> <Delay = 0.00>
+ST_9 : Operation 113 [2/2] (2.29ns)   --->   "%prod = mul i64 %sext_ln33, i64 %conv_i137_i" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:33->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 113 'mul' 'prod' <Predicate = true> <Delay = 2.29> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 1> <II = 1> <Delay = 2.29> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 10 <SV = 9> <Delay = 2.29>
+ST_10 : Operation 114 [1/2] (2.29ns)   --->   "%prod = mul i64 %sext_ln33, i64 %conv_i137_i" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:33->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 114 'mul' 'prod' <Predicate = true> <Delay = 2.29> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 1> <II = 1> <Delay = 2.29> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 11 <SV = 10> <Delay = 2.24>
+ST_11 : Operation 115 [1/1] (0.00ns)   --->   "%sext_ln35 = sext i64 %prod" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:35->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 115 'sext' 'sext_ln35' <Predicate = true> <Delay = 0.00>
+ST_11 : Operation 116 [1/1] (1.14ns)   --->   "%add_ln35 = add i65 %sext_ln35, i65 %conv3_i12_i_i" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:35->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 116 'add' 'add_ln35' <Predicate = true> <Delay = 1.14> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.14> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_11 : Operation 117 [1/1] (1.09ns)   --->   "%shl_ln35 = shl i65 %add_ln35, i65 %sh_prom_i9_i_i" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:35->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 117 'shl' 'shl_ln35' <Predicate = (tmp_435)> <Delay = 1.09> <CoreInst = "Shifter">   --->   Core 75 'Shifter' <Latency = 0> <II = 1> <Delay = 1.09> <FuncUnit> <Opcode : 'shl' 'lshr' 'ashr'> <InPorts = 2> <OutPorts = 1>
+ST_11 : Operation 118 [1/1] (1.09ns)   --->   "%ashr_ln35 = ashr i65 %add_ln35, i65 %sh_prom_i_i_i" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:35->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 118 'ashr' 'ashr_ln35' <Predicate = (!tmp_435)> <Delay = 1.09> <CoreInst = "Shifter">   --->   Core 75 'Shifter' <Latency = 0> <II = 1> <Delay = 1.09> <FuncUnit> <Opcode : 'shl' 'lshr' 'ashr'> <InPorts = 2> <OutPorts = 1>
+
+State 12 <SV = 11> <Delay = 1.74>
+ST_12 : Operation 119 [1/1] (0.40ns)   --->   "%select_ln35 = select i1 %tmp_435, i65 %shl_ln35, i65 %ashr_ln35" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:35->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 119 'select' 'select_ln35' <Predicate = true> <Delay = 0.40> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.40> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_12 : Operation 120 [1/1] (0.00ns) (grouped into LUT with out node select_ln38)   --->   "%trunc_ln40 = trunc i65 %select_ln35" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:40->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 120 'trunc' 'trunc_ln40' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 121 [1/1] (0.00ns)   --->   "%tmp_438 = bitselect i1 @_ssdm_op_BitSelect.i1.i65.i32, i65 %select_ln35, i32 63" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:38->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 121 'bitselect' 'tmp_438' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 122 [1/1] (0.00ns)   --->   "%tmp_439 = partselect i56 @_ssdm_op_PartSelect.i56.i65.i32.i32, i65 %select_ln35, i32 8, i32 63" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:39->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 122 'partselect' 'tmp_439' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 123 [1/1] (1.04ns)   --->   "%icmp_ln39 = icmp_sgt  i56 %tmp_439, i56 0" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:39->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 123 'icmp' 'icmp_ln39' <Predicate = true> <Delay = 1.04> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 1.04> <FuncUnit> <Opcode : 'icmp'> <InPorts = 2> <OutPorts = 1>
+ST_12 : Operation 124 [1/1] (0.00ns) (grouped into LUT with out node select_ln38)   --->   "%xor_ln38 = xor i1 %tmp_438, i1 1" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:38->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 124 'xor' 'xor_ln38' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 74 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.12> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_12 : Operation 125 [1/1] (0.00ns) (grouped into LUT with out node select_ln38)   --->   "%select_ln38_4 = select i1 %xor_ln38, i8 255, i8 0" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:38->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 125 'select' 'select_ln38_4' <Predicate = true> <Delay = 0.00> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_12 : Operation 126 [1/1] (0.00ns) (grouped into LUT with out node select_ln38)   --->   "%or_ln38 = or i1 %tmp_438, i1 %icmp_ln39" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:38->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 126 'or' 'or_ln38' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 74 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.12> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_12 : Operation 127 [1/1] (0.30ns) (out node of the LUT)   --->   "%select_ln38 = select i1 %or_ln38, i8 %select_ln38_4, i8 %trunc_ln40" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:38->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 127 'select' 'select_ln38' <Predicate = true> <Delay = 0.30> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.30> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+
+State 13 <SV = 12> <Delay = 1.69>
+ST_13 : Operation 128 [1/1] (0.00ns)   --->   "%zext_ln86_8 = zext i15 %add_ln86_2" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 128 'zext' 'zext_ln86_8' <Predicate = true> <Delay = 0.00>
+ST_13 : Operation 129 [1/1] (0.00ns)   --->   "%a3_addr = getelementptr i8 %a3, i64 0, i64 %zext_ln86_8" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 129 'getelementptr' 'a3_addr' <Predicate = true> <Delay = 0.00>
+ST_13 : Operation 130 [1/1] (0.00ns)   --->   "%a3_3_addr = getelementptr i8 %a3_3, i64 0, i64 %zext_ln86_8" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 130 'getelementptr' 'a3_3_addr' <Predicate = true> <Delay = 0.00>
+ST_13 : Operation 131 [1/1] (0.00ns)   --->   "%speclooptripcount_ln68 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 24, i64 24, i64 24" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:68]   --->   Operation 131 'speclooptripcount' 'speclooptripcount_ln68' <Predicate = true> <Delay = 0.00>
+ST_13 : Operation 132 [1/1] (0.00ns)   --->   "%specloopname_ln67 = specloopname void @_ssdm_op_SpecLoopName, void @empty_24" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67]   --->   Operation 132 'specloopname' 'specloopname_ln67' <Predicate = true> <Delay = 0.00>
+ST_13 : Operation 133 [1/1] (0.00ns)   --->   "%br_ln86 = br i1 %trunc_ln65, void %arrayidx56230.case.0, void %arrayidx56230.case.1" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 133 'br' 'br_ln86' <Predicate = true> <Delay = 0.00>
+ST_13 : Operation 134 [1/1] (1.24ns)   --->   "%store_ln86 = store i8 %select_ln38, i15 %a3_addr" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 134 'store' 'store_ln86' <Predicate = (!trunc_ln65)> <Delay = 1.24> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.24> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 18432> <RAM>
+ST_13 : Operation 135 [1/1] (0.00ns)   --->   "%br_ln86 = br void %arrayidx56230.exit" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 135 'br' 'br_ln86' <Predicate = (!trunc_ln65)> <Delay = 0.00>
+ST_13 : Operation 136 [1/1] (1.24ns)   --->   "%store_ln86 = store i8 %select_ln38, i15 %a3_3_addr" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 136 'store' 'store_ln86' <Predicate = (trunc_ln65)> <Delay = 1.24> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.24> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 18432> <RAM>
+ST_13 : Operation 137 [1/1] (0.00ns)   --->   "%br_ln86 = br void %arrayidx56230.exit" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 137 'br' 'br_ln86' <Predicate = (trunc_ln65)> <Delay = 0.00>
+ST_13 : Operation 138 [1/1] (0.70ns)   --->   "%add_ln67_2 = add i5 %phi_urem, i5 1" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67]   --->   Operation 138 'add' 'add_ln67_2' <Predicate = true> <Delay = 0.70> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_13 : Operation 139 [1/1] (0.70ns)   --->   "%icmp_ln67_2 = icmp_ult  i5 %add_ln67_2, i5 3" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67]   --->   Operation 139 'icmp' 'icmp_ln67_2' <Predicate = true> <Delay = 0.70> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'icmp'> <InPorts = 2> <OutPorts = 1>
+ST_13 : Operation 140 [1/1] (0.27ns)   --->   "%select_ln67 = select i1 %icmp_ln67_2, i5 %add_ln67_2, i5 0" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67]   --->   Operation 140 'select' 'select_ln67' <Predicate = true> <Delay = 0.27> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_13 : Operation 141 [1/1] (0.00ns)   --->   "%br_ln67 = br void %CONV_IC" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67]   --->   Operation 141 'br' 'br_ln67' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 3.330ns, clock uncertainty: 0.899ns.
+
+ <State 1>: 0.387ns
+The critical path consists of the following:
+	'alloca' operation 7 bit ('oc', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63) [78]  (0.000 ns)
+	'store' operation 0 bit ('store_ln63', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63) of constant 0 on local variable 'oc', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63 [80]  (0.387 ns)
+
+ <State 2>: 0.706ns
+The critical path consists of the following:
+	'load' operation 7 bit ('oc', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63) on local variable 'oc', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63 [83]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln63', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63) [85]  (0.706 ns)
+
+ <State 3>: 0.699ns
+The critical path consists of the following:
+	'getelementptr' operation 6 bit ('c3b_addr', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63) [97]  (0.000 ns)
+	'load' operation 32 bit ('acc', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63) on array 'c3b' [98]  (0.699 ns)
+
+ <State 4>: 2.344ns
+The critical path consists of the following:
+	'add' operation 33 bit ('sub_i_i_i', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63) [105]  (0.880 ns)
+	'shl' operation 64 bit ('shl_i_i89_i', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63) [113]  (1.053 ns)
+	'select' operation 64 bit ('round', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63) [117]  (0.411 ns)
+
+ <State 5>: 1.977ns
+The critical path consists of the following:
+	'phi' operation 5 bit ('y', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65) with incoming values : ('add_ln65_3', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65) [121]  (0.000 ns)
+	'add' operation 5 bit ('add_ln65_3', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65) [126]  (0.707 ns)
+	'mul' operation 11 bit ('mul3', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65) [143]  (1.270 ns)
+
+ <State 6>: 1.977ns
+The critical path consists of the following:
+	'phi' operation 5 bit ('x', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:68) with incoming values : ('add_ln68_3', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:68) [150]  (0.000 ns)
+	'add' operation 5 bit ('add_ln68_3', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:68) [155]  (0.707 ns)
+	'mul' operation 11 bit ('mul13', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:68) [169]  (1.270 ns)
+
+ <State 7>: 1.431ns
+The critical path consists of the following:
+	'call' operation 0 bit ('call_ln63', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63) to 'conv3x3_requant<32, 64, 24, 24>_Pipeline_CONV_IC' [174]  (1.431 ns)
+
+ <State 8>: 0.000ns
+The critical path consists of the following:
+
+ <State 9>: 2.291ns
+The critical path consists of the following:
+	'load' operation 32 bit ('acc_07_loc_load') on local variable 'acc_07_loc' [175]  (0.000 ns)
+	'mul' operation 64 bit ('prod', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:33->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86) [177]  (2.291 ns)
+
+ <State 10>: 2.291ns
+The critical path consists of the following:
+	'mul' operation 64 bit ('prod', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:33->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86) [177]  (2.291 ns)
+
+ <State 11>: 2.245ns
+The critical path consists of the following:
+	'add' operation 65 bit ('add_ln35', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:35->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86) [179]  (1.147 ns)
+	'shl' operation 65 bit ('shl_ln35', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:35->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86) [180]  (1.098 ns)
+
+ <State 12>: 1.749ns
+The critical path consists of the following:
+	'select' operation 65 bit ('select_ln35', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:35->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86) [182]  (0.406 ns)
+	'icmp' operation 1 bit ('icmp_ln39', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:39->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86) [186]  (1.040 ns)
+	'or' operation 1 bit ('or_ln38', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:38->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86) [189]  (0.000 ns)
+	'select' operation 8 bit ('select_ln38', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:38->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86) [190]  (0.303 ns)
+
+ <State 13>: 1.692ns
+The critical path consists of the following:
+	'add' operation 5 bit ('add_ln67_2', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67) [199]  (0.707 ns)
+	'icmp' operation 1 bit ('icmp_ln67_2', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67) [200]  (0.707 ns)
+	'select' operation 5 bit ('select_ln67', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67) [201]  (0.278 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+	State 4
+	State 5
+	State 6
+	State 7
+	State 8
+	State 9
+	State 10
+	State 11
+	State 12
+	State 13
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A
