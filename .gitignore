@@ -10,6 +10,8 @@ phase3_cloud/xclbin/
 _x/
 .Xil/
 *.log
+# archived DSE evidence (synthesis/csim logs cited by DSE_LOG.md rows)
+!phase2_hls/reports/*.log
 *.jou
 
 # python

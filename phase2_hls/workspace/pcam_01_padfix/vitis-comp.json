@@ -1,0 +1,12 @@
+{
+  "name": "pcam_01_padfix",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "hls_config.cfg"
+    ],
+    "work_dir": "pcam_01_padfix"
+  },
+  "previousBuildStatusMap": {}
+}

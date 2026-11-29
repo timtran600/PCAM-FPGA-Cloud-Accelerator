@@ -13,11 +13,11 @@ phase2_hls/
   src/                      shared kernel source (all components compile it)
   tb/                       shared testbench
   workspace/                unified Vitis workspace  (vitis -w workspace)
-    pcam_base/              baseline component, run 1, no directives
+    pcam_base/              baseline component, run 00, no directives
       hls_config.cfg        the component's configuration (tracked)
       vitis-comp.json       component descriptor (tracked)
       pcam_base/            build output (work_dir, gitignored)
-    pcam_dseNN/             one directory per DSE variant
+    pcam_NN_shortname/      one directory per DSE run (e.g. pcam_01_padfix)
   reports/DSE_LOG.md        one row per synthesis run
   scripts/run_hls.tcl       DEPRECATED classic Tcl flow (kept for reference)
 ```
@@ -91,12 +91,16 @@ Copy the numbers from there into `reports/DSE_LOG.md`.
 
 Each variant is a copy of its parent component that differs **only** by
 directives in its own `hls_config.cfg`. CLAUDE.md allows one change per
-synthesis run. Name variants `pcam_dseNN` to match the DSE_LOG run number.
+synthesis run. Name variants `pcam_NN_shortname` (e.g. `pcam_01_padfix`),
+where `NN` is the DSE_LOG run number. Runs are numbered from 00, which is
+`pcam_base`. Each run is cloned from the previous run's component.
 
 ### 1. Clone the parent
 
-After cloning, make sure the clone has no copy of the parent's build directory
-(`<parent>/<parent>/`), and delete one if it is there. Clone and config
+The clone copies the parent's build directory into `<clone>/<parent>/`
+(observed with `clone_component` on 2023.2). Delete that directory after
+every clone. Then set the clone's `csim.argv` tile count to 1024, so that
+its csim is the 1,024-tile verification run. Clone and config
 behaviour below was verified with the 2023.2 Python CLI. The IDE's own clone
 menu entry was not tested.
 
@@ -106,7 +110,7 @@ menu entry was not tested.
   import vitis
   c = vitis.create_client()
   c.set_workspace(r"C:/GitRepos/PCAMCNN/phase2_hls/workspace")
-  c.clone_component(name="pcam_base", new_name="pcam_dse03")
+  c.clone_component(name="pcam_base", new_name="pcam_01_padfix")
   vitis.dispose()
   ```
 
@@ -117,8 +121,8 @@ menu entry was not tested.
   process.
 
 - **By hand:** this is equivalent. Copy `hls_config.cfg` and `vitis-comp.json` into
-  `workspace/pcam_dseNN/`, and set `"name"` and `"work_dir"` in the JSON to
-  `pcam_dseNN`. Do not copy the parent's build directory.
+  `workspace/pcam_NN_shortname/`, and set `"name"` and `"work_dir"` in the JSON to
+  `pcam_NN_shortname`. Do not copy the parent's build directory.
 
 ### 2. Add exactly one change
 
@@ -142,7 +146,7 @@ been confirmed in a synthesis run.
 
 ### 3. Run csim, then synthesize
 
-Use the two commands above with `--work_dir pcam_dseNN`. A directive must
+Use the two commands above with `--work_dir pcam_NN_shortname`. A directive must
 never change results. Re-verify with csim (1,024 tiles) and record
 bit-exact yes or no in the log.
 
@@ -170,6 +174,6 @@ copied. As a result:
 
 ## Classic flow (deprecated)
 
-`scripts/run_hls.tcl` and its `scripts/pcam_infer_prj/` (`sol1` = run 1
+`scripts/run_hls.tcl` and its `scripts/pcam_infer_prj/` (`sol1` = run 00
 baseline) still work, and are kept only as the reference the migration was
 verified against. Use the components above for new work.

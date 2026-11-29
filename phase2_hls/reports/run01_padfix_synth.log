@@ -1,0 +1,1072 @@
+
+****** v++ v2023.2 (64-bit)
+  **** SW Build 4026344 on 2023-10-11-15:42:11
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+Running Dispatch Server on port: 63481
+INFO: [v++ 60-1548] Creating build summary session with primary output C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix\pcam_01_padfix.hlscompile_summary, at 11/29/26 15:16:54
+INFO: [v++ 82-31] Launching vitis_hls: vitis_hls -nolog -run csynth -work_dir C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix -config C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/hls_config.cfg -cmdlineconfig C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/config.cmdline
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2023.2 (64-bit)
+  **** SW Build 4023990 on Oct 11 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source C:/Xilinx/Vitis_HLS/2023.2/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] Running 'C:/Xilinx/Vitis_HLS/2023.2/bin/unwrapped/win64.o/vitis_hls.exe'
+INFO: [HLS 200-10] For user 'theec' on host 'icarus' (Windows NT_amd64 version 6.2) on Sun Nov 29 15:16:55 -0500 2026
+INFO: [HLS 200-10] In directory 'C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix'
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/hls_config.cfg
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/config.cmdline
+INFO: [HLS 200-2005] Using work_dir C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix 
+INFO: [HLS 200-1510] Running: open_project C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix -diskless 
+INFO: [HLS 200-1510] Running: open_solution hls 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1510] Running: apply_ini C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/hls_config.cfg 
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/hls_config.cfg
+INFO: [HLS 200-1465] Applying ini 'syn.file=../../src/pcam_infer.cpp' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/hls_config.cfg(9)
+INFO: [HLS 200-10] Adding design file 'C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file_cflags=../../src/pcam_infer.cpp,-IC:/GitRepos/PCAMCNN/phase2_hls/src -IC:/GitRepos/PCAMCNN/artifacts/weights -std=c++14' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/hls_config.cfg(10)
+INFO: [HLS 200-1465] Applying ini 'syn.file_csimflags=../../src/pcam_infer.cpp,-O2' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/hls_config.cfg(11)
+INFO: [HLS 200-1465] Applying ini 'tb.file=../../tb/tb_top.cpp' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/hls_config.cfg(12)
+INFO: [HLS 200-10] Adding test bench file 'C:/GitRepos/PCAMCNN/phase2_hls/tb/tb_top.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file_cflags=../../tb/tb_top.cpp,-IC:/GitRepos/PCAMCNN/phase2_hls/src -IC:/GitRepos/PCAMCNN/artifacts/weights -std=c++14 -O2' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/hls_config.cfg(13)
+INFO: [HLS 200-1465] Applying ini 'syn.top=pcam_infer' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/hls_config.cfg(8)
+INFO: [HLS 200-1465] Applying ini 'flow_target=vitis' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/hls_config.cfg(4)
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_latency=64
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
+INFO: [HLS 200-1465] Applying ini 'part=xcu280-fsvh2892-2L-e' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xcu280-fsvh2892-2L-e'
+INFO: [HLS 200-1465] Applying ini 'clock=3.33ns' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/hls_config.cfg(7)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 3.33ns.
+INFO: [HLS 200-1465] Applying ini 'csim.O=true' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/hls_config.cfg(14)
+INFO: [HLS 200-1465] Applying ini 'csim.argv=1024 C:/GitRepos/PCAMCNN/artifacts' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/hls_config.cfg(15)
+INFO: [HLS 200-1465] Applying ini 'package.output.format=xo' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/hls_config.cfg(5)
+INFO: [HLS 200-1510] Running: apply_ini C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/config.cmdline 
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/config.cmdline
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.088 seconds; current allocated memory: 167.801 MB.
+INFO: [HLS 200-10] Analyzing design file 'C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp' ... 
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 3.272 seconds; current allocated memory: 171.594 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vitis' flow target.
+INFO: [HLS 200-1995] There were 10,249 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,798 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,498 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,497 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,245 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,070 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,070 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,070 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,070 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,233 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,248 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,643 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 5,981 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 2,935 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 2,991 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 3,229 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 214-178] Inlining function 'requantize(ap_int<32>, ap_int<32>, ap_int<32>)' into 'void conv3x3_requant<3, 16, 96, 96>(ap_uint<8> const (*) [(96) + (2)][(96) + (2)], ap_int<8> const (*) [3][3][3], ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, ap_uint<8> (*) [96][96])' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-178] Inlining function 'requantize(ap_int<32>, ap_int<32>, ap_int<32>)' into 'void conv3x3_requant<16, 32, 48, 48>(ap_uint<8> const (*) [(48) + (2)][(48) + (2)], ap_int<8> const (*) [16][3][3], ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, ap_uint<8> (*) [48][48])' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-178] Inlining function 'requantize(ap_int<32>, ap_int<32>, ap_int<32>)' into 'void conv3x3_requant<32, 64, 24, 24>(ap_uint<8> const (*) [(24) + (2)][(24) + (2)], ap_int<8> const (*) [32][3][3], ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, ap_uint<8> (*) [24][24])' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-178] Inlining function 'requantize(ap_int<32>, ap_int<32>, ap_int<32>)' into 'void conv3x3_requant<64, 64, 12, 12>(ap_uint<8> const (*) [(12) + (2)][(12) + (2)], ap_int<8> const (*) [64][3][3], ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, ap_uint<8> (*) [12][12])' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-178] Inlining function 'requantize(ap_int<32>, ap_int<32>, ap_int<32>)' into 'void conv3x3_requant<64, 128, 6, 6>(ap_uint<8> const (*) [(6) + (2)][(6) + (2)], ap_int<8> const (*) [64][3][3], ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, ap_uint<8> (*) [6][6])' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-178] Inlining function 'requantize(ap_int<32>, ap_int<32>, ap_int<32>)' into 'void global_sum_requant<128, 6, 6>(ap_uint<8> const (*) [6][6], ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, ap_uint<8>*)' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:156:0)
+INFO: [HLS 214-178] Inlining function 'void maxpool2x2<16, 96, 96>(ap_uint<8> const (*) [96][96], ap_uint<8> (*) [((96) / (2)) + (2)][((96) / (2)) + (2)])' into 'pcam_infer' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:206:0)
+INFO: [HLS 214-178] Inlining function 'void maxpool2x2<32, 48, 48>(ap_uint<8> const (*) [48][48], ap_uint<8> (*) [((48) / (2)) + (2)][((48) / (2)) + (2)])' into 'pcam_infer' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:206:0)
+INFO: [HLS 214-178] Inlining function 'void maxpool2x2<64, 24, 24>(ap_uint<8> const (*) [24][24], ap_uint<8> (*) [((24) / (2)) + (2)][((24) / (2)) + (2)])' into 'pcam_infer' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:206:0)
+INFO: [HLS 214-178] Inlining function 'void maxpool2x2<64, 12, 12>(ap_uint<8> const (*) [12][12], ap_uint<8> (*) [((12) / (2)) + (2)][((12) / (2)) + (2)])' into 'pcam_infer' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:206:0)
+INFO: [HLS 214-178] Inlining function 'void global_sum_requant<128, 6, 6>(ap_uint<8> const (*) [6][6], ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, ap_uint<8>*)' into 'pcam_infer' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:206:0)
+INFO: [HLS 214-178] Inlining function 'void dense<128, 2>(ap_uint<8> const*, ap_int<8> const (*) [128], ap_int<32> const*, ap_int<32>*)' into 'pcam_infer' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:206:0)
+INFO: [HLS 214-376] automatically set the pipeline for Loop< CONV_KW> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:75:25 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< CONV_COL> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67:13 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_258_4> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:175 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_259_8> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:176 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_260_12> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:179 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_261_16> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:180 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_262_20> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:181 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_265_22> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:265:32 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_268_23> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:268:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_269_24> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:269:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_270_25> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:270:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_271_26> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:271:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_272_27> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:272:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_273_28> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:273:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_275_29> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:275:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< STORE_SCORES> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:326:9 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< FC_IC> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:183:9 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< GAP_C> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:158:5 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< POOL_COL> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:105:13 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_304_31> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:304:36 
+INFO: [HLS 214-291] Loop 'GAP_ROW' is marked as complete unroll implied by the pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:161:9)
+INFO: [HLS 214-291] Loop 'GAP_COL' is marked as complete unroll implied by the pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:163:13)
+INFO: [HLS 214-291] Loop 'CONV_IC' is marked as complete unroll implied by the pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17)
+INFO: [HLS 214-291] Loop 'CONV_KH' is marked as complete unroll implied by the pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21)
+INFO: [HLS 214-291] Loop 'CONV_KW' is marked as complete unroll implied by the pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:75:25)
+INFO: [HLS 214-186] Unrolling loop 'GAP_ROW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:161:9) in function 'pcam_infer' completely with a factor of 6 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:206:0)
+INFO: [HLS 214-186] Unrolling loop 'GAP_COL' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:163:13) in function 'pcam_infer' completely with a factor of 6 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:206:0)
+INFO: [HLS 214-186] Unrolling loop 'CONV_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) in function 'conv3x3_requant<3, 16, 96, 96>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-186] Unrolling loop 'CONV_KH' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21) in function 'conv3x3_requant<3, 16, 96, 96>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-186] Unrolling loop 'CONV_KW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:75:25) in function 'conv3x3_requant<3, 16, 96, 96>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=2 dim=2' for array 'pcam_infer::a1' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:228:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=2 dim=2' for array 'pcam_infer::a2' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:229:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=2 dim=2' for array 'pcam_infer::a3' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:230:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=2 dim=2' for array 'pcam_infer::a4' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:231:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=3' for array 'pcam_infer::a5' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:232:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=2' for array 'pcam_infer::a5' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:232:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=3' for array 'pcam_infer::c1w' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:209:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=2' for array 'pcam_infer::c1w' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:209:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=4' for array 'pcam_infer::c1w' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:209:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=1' for array 'pcam_infer::x0p' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:227:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=3' for array 'pcam_infer::x0p' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:227:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=2' for array 'pcam_infer::x0p' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:227:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE3x0p': Complete partitioning on dimension 1. Cyclic partitioning with factor 3 on dimension 2. Cyclic partitioning with factor 3 on dimension 3. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:227:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE3c1w': Complete partitioning on dimension 2. Complete partitioning on dimension 3. Complete partitioning on dimension 4. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:209:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE2a5': Complete partitioning on dimension 2. Complete partitioning on dimension 3. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:232:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE2a4': Cyclic partitioning with factor 2 on dimension 2. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:231:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE2a3': Cyclic partitioning with factor 2 on dimension 2. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:230:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE2a2': Cyclic partitioning with factor 2 on dimension 2. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:229:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE2a1': Cyclic partitioning with factor 2 on dimension 2. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:228:0)
+INFO: [HLS 214-115] Multiple burst reads of length 3 and bit width 512 has been inferred on bundle 'gmem'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:268:28)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 12.828 seconds; current allocated memory: 176.309 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.001 seconds; current allocated memory: 176.309 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.282 seconds; current allocated memory: 186.699 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.19 seconds; current allocated memory: 191.699 MB.
+INFO: [XFORM 203-102] Automatically partitioning small array 'logits' completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'fcb' completely based on array size.
+INFO: [XFORM 203-101] Partitioning array 'logits' in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'fcb' in dimension 1 completely.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:158:14) to (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:158:5) in function 'pcam_infer'... converting 7 basic blocks.
+INFO: [XFORM 203-11] Balancing expressions in function 'pcam_infer' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:33:5)...100 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'conv3x3_requant<3, 16, 96, 96>' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63:13)...27 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.117 seconds; current allocated memory: 220.375 MB.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_258_3'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:126) and 'VITIS_LOOP_258_4'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:175) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_258_2'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:77) and 'VITIS_LOOP_258_3'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:126) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_258_1'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:27) and 'VITIS_LOOP_258_2'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:77) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_259_7'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:127) and 'VITIS_LOOP_259_8'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:176) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_259_6'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:77) and 'VITIS_LOOP_259_7'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:127) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_259_5'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:27) and 'VITIS_LOOP_259_6'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:77) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_260_11'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:129) and 'VITIS_LOOP_260_12'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:179) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_260_10'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:78) and 'VITIS_LOOP_260_11'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:129) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_260_9'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:27) and 'VITIS_LOOP_260_10'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:78) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_261_15'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:130) and 'VITIS_LOOP_261_16'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:180) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_261_14'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:79) and 'VITIS_LOOP_261_15'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:130) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_261_13'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:28) and 'VITIS_LOOP_261_14'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:79) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_262_19'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:131) and 'VITIS_LOOP_262_20'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:181) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_262_18'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:80) and 'VITIS_LOOP_262_19'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:131) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_262_17'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:28) and 'VITIS_LOOP_262_18'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:80) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_264_21'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:264:28) and 'VITIS_LOOP_265_22'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:265:32) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_303_30'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:303:32) and 'VITIS_LOOP_304_31'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:304:36) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'LOAD_TILE'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:302:9) and 'VITIS_LOOP_303_30'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:303:32) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'POOL_ROW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) and 'POOL_COL'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:105:13) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'POOL_C'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101:5) and 'POOL_ROW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'POOL_ROW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) and 'POOL_COL'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:105:13) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'POOL_C'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101:5) and 'POOL_ROW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'POOL_ROW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) and 'POOL_COL'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:105:13) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'POOL_C'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101:5) and 'POOL_ROW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'POOL_ROW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) and 'POOL_COL'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:105:13) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'POOL_C'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101:5) and 'POOL_ROW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'CONV_KH'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21) and 'CONV_KW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:75:25) in function 'conv3x3_requant<64, 64, 12, 12>' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'CONV_IC'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) and 'CONV_KH'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21) in function 'conv3x3_requant<64, 64, 12, 12>' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'CONV_KH'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21) and 'CONV_KW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:75:25) in function 'conv3x3_requant<64, 128, 6, 6>' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'CONV_IC'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) and 'CONV_KH'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21) in function 'conv3x3_requant<64, 128, 6, 6>' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'CONV_KH'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21) and 'CONV_KW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:75:25) in function 'conv3x3_requant<32, 64, 24, 24>' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'CONV_IC'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) and 'CONV_KH'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21) in function 'conv3x3_requant<32, 64, 24, 24>' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'CONV_ROW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65:9) and 'CONV_COL'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67:13) in function 'conv3x3_requant<3, 16, 96, 96>' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'CONV_OC'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63:5) and 'CONV_ROW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65:9) in function 'conv3x3_requant<3, 16, 96, 96>' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'CONV_KH'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21) and 'CONV_KW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:75:25) in function 'conv3x3_requant<16, 32, 48, 48>' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'CONV_IC'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) and 'CONV_KH'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21) in function 'conv3x3_requant<16, 32, 48, 48>' into perfectly nested loops.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_258_3' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:126) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_258_2' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:77) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_258_1' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:27) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_259_7' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:127) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_259_6' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:77) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_259_5' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:27) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_260_11' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:129) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_260_10' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:78) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_260_9' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:27) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_261_15' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:130) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_261_14' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:79) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_261_13' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:28) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_262_19' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:131) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_262_18' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:80) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_262_17' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:28) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_264_21' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:264:28) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_303_30' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:303:32) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'LOAD_TILE' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:302:9) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'POOL_ROW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'POOL_C' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101:5) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'POOL_ROW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'POOL_C' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101:5) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'POOL_ROW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'POOL_C' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101:5) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'POOL_ROW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'POOL_C' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101:5) in function 'pcam_infer'.
+WARNING: [HLS 200-960] Cannot flatten loop 'FC_OC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:180:5) in function 'pcam_infer' the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop.
+Resolution: For help on HLS 200-960 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-960.html
+INFO: [XFORM 203-541] Flattening a loop nest 'CONV_KH' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21) in function 'conv3x3_requant<64, 64, 12, 12>'.
+INFO: [XFORM 203-541] Flattening a loop nest 'CONV_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) in function 'conv3x3_requant<64, 64, 12, 12>'.
+WARNING: [HLS 200-960] Cannot flatten loop 'CONV_COL' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67:13) in function 'conv3x3_requant<64, 64, 12, 12>' the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop.
+Resolution: For help on HLS 200-960 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-960.html
+INFO: [XFORM 203-541] Flattening a loop nest 'CONV_ROW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65:9) in function 'conv3x3_requant<64, 64, 12, 12>'.
+INFO: [XFORM 203-541] Flattening a loop nest 'CONV_OC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63:5) in function 'conv3x3_requant<64, 64, 12, 12>'.
+INFO: [XFORM 203-541] Flattening a loop nest 'CONV_KH' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21) in function 'conv3x3_requant<64, 128, 6, 6>'.
+INFO: [XFORM 203-541] Flattening a loop nest 'CONV_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) in function 'conv3x3_requant<64, 128, 6, 6>'.
+WARNING: [HLS 200-960] Cannot flatten loop 'CONV_COL' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67:13) in function 'conv3x3_requant<64, 128, 6, 6>' the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop.
+Resolution: For help on HLS 200-960 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-960.html
+INFO: [XFORM 203-541] Flattening a loop nest 'CONV_ROW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65:9) in function 'conv3x3_requant<64, 128, 6, 6>'.
+INFO: [XFORM 203-541] Flattening a loop nest 'CONV_OC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63:5) in function 'conv3x3_requant<64, 128, 6, 6>'.
+INFO: [XFORM 203-541] Flattening a loop nest 'CONV_KH' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21) in function 'conv3x3_requant<32, 64, 24, 24>'.
+INFO: [XFORM 203-541] Flattening a loop nest 'CONV_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) in function 'conv3x3_requant<32, 64, 24, 24>'.
+WARNING: [HLS 200-960] Cannot flatten loop 'CONV_COL' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67:13) in function 'conv3x3_requant<32, 64, 24, 24>' the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop.
+Resolution: For help on HLS 200-960 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-960.html
+INFO: [XFORM 203-541] Flattening a loop nest 'CONV_ROW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65:9) in function 'conv3x3_requant<32, 64, 24, 24>'.
+INFO: [XFORM 203-541] Flattening a loop nest 'CONV_OC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63:5) in function 'conv3x3_requant<32, 64, 24, 24>'.
+INFO: [XFORM 203-541] Flattening a loop nest 'CONV_ROW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65:9) in function 'conv3x3_requant<3, 16, 96, 96>'.
+INFO: [XFORM 203-541] Flattening a loop nest 'CONV_OC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63:5) in function 'conv3x3_requant<3, 16, 96, 96>'.
+INFO: [XFORM 203-541] Flattening a loop nest 'CONV_KH' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21) in function 'conv3x3_requant<16, 32, 48, 48>'.
+INFO: [XFORM 203-541] Flattening a loop nest 'CONV_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) in function 'conv3x3_requant<16, 32, 48, 48>'.
+WARNING: [HLS 200-960] Cannot flatten loop 'CONV_COL' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67:13) in function 'conv3x3_requant<16, 32, 48, 48>' the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop.
+Resolution: For help on HLS 200-960 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-960.html
+INFO: [XFORM 203-541] Flattening a loop nest 'CONV_ROW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65:9) in function 'conv3x3_requant<16, 32, 48, 48>'.
+INFO: [XFORM 203-541] Flattening a loop nest 'CONV_OC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63:5) in function 'conv3x3_requant<16, 32, 48, 48>'.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 8.092 seconds; current allocated memory: 492.547 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'pcam_infer' ...
+WARNING: [SYN 201-103] Legalizing function name 'pcam_infer_Pipeline_VITIS_LOOP_261_13_VITIS_LOOP_261_14_VITIS_LOOP_261_15_VITIS_' to 'pcam_infer_Pipeline_VITIS_LOOP_261_13_VITIS_LOOP_261_14_VITIS_LOOP_261_15_VITIS_s'.
+WARNING: [SYN 201-103] Legalizing function name 'pcam_infer_Pipeline_VITIS_LOOP_262_17_VITIS_LOOP_262_18_VITIS_LOOP_262_19_VITIS_' to 'pcam_infer_Pipeline_VITIS_LOOP_262_17_VITIS_LOOP_262_18_VITIS_LOOP_262_19_VITIS_s'.
+WARNING: [SYN 201-103] Legalizing function name 'conv3x3_requant<3, 16, 96, 96>' to 'conv3x3_requant_3_16_96_96_s'.
+WARNING: [SYN 201-103] Legalizing function name 'conv3x3_requant<16, 32, 48, 48>_Pipeline_CONV_IC_CONV_KH_CONV_KW' to 'conv3x3_requant_16_32_48_48_Pipeline_CONV_IC_CONV_KH_CONV_KW'.
+WARNING: [SYN 201-103] Legalizing function name 'conv3x3_requant<16, 32, 48, 48>' to 'conv3x3_requant_16_32_48_48_s'.
+WARNING: [SYN 201-103] Legalizing function name 'conv3x3_requant<32, 64, 24, 24>_Pipeline_CONV_IC_CONV_KH_CONV_KW' to 'conv3x3_requant_32_64_24_24_Pipeline_CONV_IC_CONV_KH_CONV_KW'.
+WARNING: [SYN 201-103] Legalizing function name 'conv3x3_requant<32, 64, 24, 24>' to 'conv3x3_requant_32_64_24_24_s'.
+WARNING: [SYN 201-103] Legalizing function name 'conv3x3_requant<64, 64, 12, 12>_Pipeline_CONV_IC_CONV_KH_CONV_KW' to 'conv3x3_requant_64_64_12_12_Pipeline_CONV_IC_CONV_KH_CONV_KW'.
+WARNING: [SYN 201-103] Legalizing function name 'conv3x3_requant<64, 64, 12, 12>' to 'conv3x3_requant_64_64_12_12_s'.
+WARNING: [SYN 201-103] Legalizing function name 'conv3x3_requant<64, 128, 6, 6>_Pipeline_CONV_IC_CONV_KH_CONV_KW' to 'conv3x3_requant_64_128_6_6_Pipeline_CONV_IC_CONV_KH_CONV_KW'.
+WARNING: [SYN 201-103] Legalizing function name 'conv3x3_requant<64, 128, 6, 6>' to 'conv3x3_requant_64_128_6_6_s'.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_258_1_VITIS_LOOP_258_2_VITIS_LOOP_258_3_VITIS_LOO' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln258_7) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_258_1_VITIS_LOOP_258_2_VITIS_LOOP_258_3_VITIS_LOOP_258_4'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 77, loop 'VITIS_LOOP_258_1_VITIS_LOOP_258_2_VITIS_LOOP_258_3_VITIS_LOOP_258_4'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.761 seconds; current allocated memory: 502.840 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.129 seconds; current allocated memory: 504.039 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_259_5_VITIS_LOOP_259_6_VITIS_LOOP_259_7_VITIS_LOO' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_259_5_VITIS_LOOP_259_6_VITIS_LOOP_259_7_VITIS_LOOP_259_8'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 77, loop 'VITIS_LOOP_259_5_VITIS_LOOP_259_6_VITIS_LOOP_259_7_VITIS_LOOP_259_8'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.124 seconds; current allocated memory: 504.309 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.074 seconds; current allocated memory: 504.312 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_260_9_VITIS_LOOP_260_10_VITIS_LOOP_260_11_VITIS_L' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_260_9_VITIS_LOOP_260_10_VITIS_LOOP_260_11_VITIS_LOOP_260_12'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 77, loop 'VITIS_LOOP_260_9_VITIS_LOOP_260_10_VITIS_LOOP_260_11_VITIS_LOOP_260_12'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 1.29 seconds; current allocated memory: 505.074 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.079 seconds; current allocated memory: 505.129 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_261_13_VITIS_LOOP_261_14_VITIS_LOOP_261_15_VITIS_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_261_13_VITIS_LOOP_261_14_VITIS_LOOP_261_15_VITIS_LOOP_261_16'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 77, loop 'VITIS_LOOP_261_13_VITIS_LOOP_261_14_VITIS_LOOP_261_15_VITIS_LOOP_261_16'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.147 seconds; current allocated memory: 505.898 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 506.031 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_262_17_VITIS_LOOP_262_18_VITIS_LOOP_262_19_VITIS_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_262_17_VITIS_LOOP_262_18_VITIS_LOOP_262_19_VITIS_LOOP_262_20'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 77, loop 'VITIS_LOOP_262_17_VITIS_LOOP_262_18_VITIS_LOOP_262_19_VITIS_LOOP_262_20'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.121 seconds; current allocated memory: 507.066 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.087 seconds; current allocated memory: 507.270 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_264_21_VITIS_LOOP_265_22' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_264_21_VITIS_LOOP_265_22'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 76, loop 'VITIS_LOOP_264_21_VITIS_LOOP_265_22'
+WARNING: [HLS 200-871] Estimated clock period (2.808 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 0.899 ns, effective delay budget: 2.431 ns).
+Resolution: For help on HLS 200-871 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'pcam_infer_Pipeline_VITIS_LOOP_264_21_VITIS_LOOP_265_22' consists of the following:
+	'store' operation 0 bit ('ic_write_ln265', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:265) of constant 0 on local variable 'ic', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:265 [12]  (0.387 ns)
+	'load' operation 8 bit ('ic_load', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:265) on local variable 'ic', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:265 [23]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln265', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:265) [28]  (0.705 ns)
+	'select' operation 8 bit ('select_ln264', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:264) [29]  (0.303 ns)
+	'add' operation 8 bit ('add_ln266', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:266) [35]  (0.705 ns)
+	'icmp' operation 1 bit ('icmp_ln266', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:266) [41]  (0.708 ns)
+
+Resolution: For help on HLS 200-1016 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.414 seconds; current allocated memory: 508.285 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.084 seconds; current allocated memory: 508.328 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_268_23' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_268_23'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_268_23'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.106 seconds; current allocated memory: 508.402 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.065 seconds; current allocated memory: 508.770 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_269_24' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_269_24'.
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_269_24' (loop 'VITIS_LOOP_269_24'): Unable to schedule bus request operation ('gmem_load_7_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:269) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:269) due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_269_24' (loop 'VITIS_LOOP_269_24'): Unable to schedule bus request operation ('gmem_load_8_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:269) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:269) due to limited memory ports (II = 2). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 3, Depth = 76, loop 'VITIS_LOOP_269_24'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.721 seconds; current allocated memory: 509.965 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.096 seconds; current allocated memory: 510.105 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_270_25' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_270_25'.
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_270_25' (loop 'VITIS_LOOP_270_25'): Unable to schedule bus request operation ('gmem_load_10_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:270) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:270) due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_270_25' (loop 'VITIS_LOOP_270_25'): Unable to schedule bus request operation ('gmem_load_11_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:270) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:270) due to limited memory ports (II = 2). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 3, Depth = 76, loop 'VITIS_LOOP_270_25'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.14 seconds; current allocated memory: 511.219 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.087 seconds; current allocated memory: 511.398 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_271_26' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_271_26'.
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_271_26' (loop 'VITIS_LOOP_271_26'): Unable to schedule bus request operation ('gmem_load_13_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:271) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:271) due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_271_26' (loop 'VITIS_LOOP_271_26'): Unable to schedule bus request operation ('gmem_load_14_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:271) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:271) due to limited memory ports (II = 2). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 3, Depth = 76, loop 'VITIS_LOOP_271_26'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.651 seconds; current allocated memory: 512.504 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.065 seconds; current allocated memory: 512.723 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_272_27' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_272_27'.
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_272_27' (loop 'VITIS_LOOP_272_27'): Unable to schedule bus request operation ('gmem_load_16_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:272) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:272) due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_272_27' (loop 'VITIS_LOOP_272_27'): Unable to schedule bus request operation ('gmem_load_17_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:272) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:272) due to limited memory ports (II = 2). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 3, Depth = 76, loop 'VITIS_LOOP_272_27'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.134 seconds; current allocated memory: 513.797 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.094 seconds; current allocated memory: 513.859 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_273_28' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_273_28'.
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_273_28' (loop 'VITIS_LOOP_273_28'): Unable to schedule bus request operation ('gmem_load_20_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:273) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:273) due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_273_28' (loop 'VITIS_LOOP_273_28'): Unable to schedule bus request operation ('gmem_load_21_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:273) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:273) due to limited memory ports (II = 2). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 3, Depth = 76, loop 'VITIS_LOOP_273_28'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.688 seconds; current allocated memory: 515.184 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.077 seconds; current allocated memory: 515.578 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_275_29' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_275_29'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_275_29'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.101 seconds; current allocated memory: 516.008 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.065 seconds; current allocated memory: 516.008 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_LOAD_TILE_VITIS_LOOP_303_30_VITIS_LOOP_304_31' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'LOAD_TILE_VITIS_LOOP_303_30_VITIS_LOOP_304_31'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 77, loop 'LOAD_TILE_VITIS_LOOP_303_30_VITIS_LOOP_304_31'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.178 seconds; current allocated memory: 520.559 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.095 seconds; current allocated memory: 520.570 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3x3_requant_3_16_96_96_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_22) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_21) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_20) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_19) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_16) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_15) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_14) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_13) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_9) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_8) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_7) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_6) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_3) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_2) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'CONV_OC_CONV_ROW_CONV_COL'.
+INFO: [SCHED 204-61] Discarding stage scheduling solution.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 27, loop 'CONV_OC_CONV_ROW_CONV_COL'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 2 seconds. CPU system time: 0 seconds. Elapsed time: 2.727 seconds; current allocated memory: 532.293 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.358 seconds; current allocated memory: 532.406 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln112_5) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'POOL_C_POOL_ROW_POOL_COL'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 6, loop 'POOL_C_POOL_ROW_POOL_COL'
+WARNING: [HLS 200-871] Estimated clock period (2.692 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 0.899 ns, effective delay budget: 2.431 ns).
+Resolution: For help on HLS 200-871 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL' consists of the following:
+	'add' operation 11 bit of DSP[83] ('add_ln112_4', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:112->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:309) [56]  (1.696 ns)
+	'mul' operation 16 bit of DSP[83] ('mul_ln105', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:105->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:309) [58]  (0.996 ns)
+
+Resolution: For help on HLS 200-1016 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.251 seconds; current allocated memory: 532.625 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.063 seconds; current allocated memory: 532.625 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3x3_requant_16_32_48_48_Pipeline_CONV_IC_CONV_KH_CONV_KW' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=acc) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln81_17) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'CONV_IC_CONV_KH_CONV_KW'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 9, loop 'CONV_IC_CONV_KH_CONV_KW'
+WARNING: [HLS 200-871] Estimated clock period (2.793 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 0.899 ns, effective delay budget: 2.431 ns).
+Resolution: For help on HLS 200-871 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'conv3x3_requant_16_32_48_48_Pipeline_CONV_IC_CONV_KH_CONV_KW' consists of the following:
+	'store' operation 0 bit ('indvar_flatten_write_ln0') of constant 0 on local variable 'indvar_flatten' [21]  (0.387 ns)
+	'load' operation 4 bit ('indvar_flatten_load', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73) on local variable 'indvar_flatten' [35]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln73', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73) [40]  (0.708 ns)
+	'select' operation 2 bit ('select_ln68', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:68) [41]  (0.278 ns)
+	'add' operation 2 bit ('add_ln73', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73) [46]  (0.436 ns)
+	'select' operation 2 bit ('select_ln73', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73) [49]  (0.278 ns)
+	'add' operation 6 bit ('empty', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73) [61]  (0.706 ns)
+
+Resolution: For help on HLS 200-1016 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.135 seconds; current allocated memory: 532.629 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.055 seconds; current allocated memory: 532.629 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3x3_requant_16_32_48_48_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 532.754 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 532.754 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln112_3) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'POOL_C_POOL_ROW_POOL_COL'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 6, loop 'POOL_C_POOL_ROW_POOL_COL'
+WARNING: [HLS 200-871] Estimated clock period (2.692 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 0.899 ns, effective delay budget: 2.431 ns).
+Resolution: For help on HLS 200-871 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL1' consists of the following:
+	'add' operation 11 bit of DSP[83] ('add_ln112', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:112->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:312) [56]  (1.696 ns)
+	'mul' operation 15 bit of DSP[83] ('mul_ln105', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:105->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:312) [58]  (0.996 ns)
+
+Resolution: For help on HLS 200-1016 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.665 seconds; current allocated memory: 532.891 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.093 seconds; current allocated memory: 532.891 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3x3_requant_32_64_24_24_Pipeline_CONV_IC_CONV_KH_CONV_KW' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=acc) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln81_4) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'CONV_IC_CONV_KH_CONV_KW'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 9, loop 'CONV_IC_CONV_KH_CONV_KW'
+WARNING: [HLS 200-871] Estimated clock period (2.794 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 0.899 ns, effective delay budget: 2.431 ns).
+Resolution: For help on HLS 200-871 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'conv3x3_requant_32_64_24_24_Pipeline_CONV_IC_CONV_KH_CONV_KW' consists of the following:
+	'store' operation 0 bit ('indvar_flatten_write_ln0') of constant 0 on local variable 'indvar_flatten' [21]  (0.387 ns)
+	'load' operation 4 bit ('indvar_flatten_load', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73) on local variable 'indvar_flatten' [35]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln73', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73) [40]  (0.708 ns)
+	'select' operation 2 bit ('select_ln68', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:68) [41]  (0.278 ns)
+	'add' operation 2 bit ('add_ln73', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73) [46]  (0.436 ns)
+	'select' operation 2 bit ('select_ln73', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73) [49]  (0.278 ns)
+	'add' operation 5 bit ('empty', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73) [62]  (0.707 ns)
+
+Resolution: For help on HLS 200-1016 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.15 seconds; current allocated memory: 533.055 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.063 seconds; current allocated memory: 533.055 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3x3_requant_32_64_24_24_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 533.828 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.121 seconds; current allocated memory: 534.180 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'POOL_C_POOL_ROW_POOL_COL'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 6, loop 'POOL_C_POOL_ROW_POOL_COL'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.156 seconds; current allocated memory: 535.152 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.091 seconds; current allocated memory: 535.152 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3x3_requant_64_64_12_12_Pipeline_CONV_IC_CONV_KH_CONV_KW' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=acc) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'CONV_IC_CONV_KH_CONV_KW'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 7, loop 'CONV_IC_CONV_KH_CONV_KW'
+WARNING: [HLS 200-871] Estimated clock period (2.474 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 0.899 ns, effective delay budget: 2.431 ns).
+Resolution: For help on HLS 200-871 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'conv3x3_requant_64_64_12_12_Pipeline_CONV_IC_CONV_KH_CONV_KW' consists of the following:
+	'store' operation 0 bit ('indvar_flatten_write_ln0') of constant 0 on local variable 'indvar_flatten' [21]  (0.387 ns)
+	'load' operation 4 bit ('indvar_flatten_load', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73) on local variable 'indvar_flatten' [35]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln73', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73) [40]  (0.708 ns)
+	'select' operation 2 bit ('select_ln68', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:68) [41]  (0.278 ns)
+	'add' operation 2 bit ('add_ln73', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73) [46]  (0.436 ns)
+	'select' operation 2 bit ('select_ln73', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73) [49]  (0.278 ns)
+	'store' operation 0 bit ('kh_write_ln73', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73) of variable 'select_ln73', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73 on local variable 'kh', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73 [97]  (0.387 ns)
+
+Resolution: For help on HLS 200-1016 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.41 seconds; current allocated memory: 536.062 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.128 seconds; current allocated memory: 536.262 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3x3_requant_64_64_12_12_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.123 seconds; current allocated memory: 536.848 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.071 seconds; current allocated memory: 537.148 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'POOL_C_POOL_ROW_POOL_COL'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 5, loop 'POOL_C_POOL_ROW_POOL_COL'
+WARNING: [HLS 200-871] Estimated clock period (2.608 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 0.899 ns, effective delay budget: 2.431 ns).
+Resolution: For help on HLS 200-871 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL3' consists of the following:
+	'store' operation 0 bit ('indvar_flatten328_write_ln0') of constant 0 on local variable 'indvar_flatten328' [11]  (0.387 ns)
+	'load' operation 6 bit ('indvar_flatten328_load', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:318) on local variable 'indvar_flatten328' [23]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln103', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:318) [28]  (0.706 ns)
+	'select' operation 3 bit ('select_ln101', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:318) [29]  (0.278 ns)
+	'add' operation 3 bit ('indvars_iv_next13_i293_dup', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:318) [37]  (0.572 ns)
+	'select' operation 3 bit ('select_ln103_2', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:318) [42]  (0.278 ns)
+	'store' operation 0 bit ('y_write_ln103', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:318) of variable 'select_ln103_2', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:318 on local variable 'y', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:318 [87]  (0.387 ns)
+
+Resolution: For help on HLS 200-1016 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.619 seconds; current allocated memory: 537.746 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.096 seconds; current allocated memory: 537.973 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3x3_requant_64_128_6_6_Pipeline_CONV_IC_CONV_KH_CONV_KW' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=acc) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'CONV_IC_CONV_KH_CONV_KW'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 7, loop 'CONV_IC_CONV_KH_CONV_KW'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.151 seconds; current allocated memory: 538.500 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.084 seconds; current allocated memory: 538.504 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3x3_requant_64_128_6_6_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.173 seconds; current allocated memory: 539.594 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.099 seconds; current allocated memory: 540.004 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_GAP_C' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'GAP_C'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 8, loop 'GAP_C'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.267 seconds; current allocated memory: 541.125 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.091 seconds; current allocated memory: 541.434 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_FC_IC' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=acc_3) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'FC_IC'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 5, loop 'FC_IC'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.974 seconds; current allocated memory: 541.816 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 541.816 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_STORE_SCORES' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'STORE_SCORES'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'STORE_SCORES'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.101 seconds; current allocated memory: 541.961 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.066 seconds; current allocated memory: 542.199 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.117 seconds; current allocated memory: 543.652 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.2 seconds; current allocated memory: 545.383 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_258_1_VITIS_LOOP_258_2_VITIS_LOOP_258_3_VITIS_LOO' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_258_1_VITIS_LOOP_258_2_VITIS_LOOP_258_3_VITIS_LOO' pipeline 'VITIS_LOOP_258_1_VITIS_LOOP_258_2_VITIS_LOOP_258_3_VITIS_LOOP_258_4' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_5ns_5ns_2ns_9_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_258_1_VITIS_LOOP_258_2_VITIS_LOOP_258_3_VITIS_LOO'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.239 seconds; current allocated memory: 550.059 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_259_5_VITIS_LOOP_259_6_VITIS_LOOP_259_7_VITIS_LOO' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_259_5_VITIS_LOOP_259_6_VITIS_LOOP_259_7_VITIS_LOO' pipeline 'VITIS_LOOP_259_5_VITIS_LOOP_259_6_VITIS_LOOP_259_7_VITIS_LOOP_259_8' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_259_5_VITIS_LOOP_259_6_VITIS_LOOP_259_7_VITIS_LOO'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.125 seconds; current allocated memory: 556.199 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_260_9_VITIS_LOOP_260_10_VITIS_LOOP_260_11_VITIS_L' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_260_9_VITIS_LOOP_260_10_VITIS_LOOP_260_11_VITIS_L' pipeline 'VITIS_LOOP_260_9_VITIS_LOOP_260_10_VITIS_LOOP_260_11_VITIS_LOOP_260_12' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_260_9_VITIS_LOOP_260_10_VITIS_LOOP_260_11_VITIS_L'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.309 seconds; current allocated memory: 560.441 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_261_13_VITIS_LOOP_261_14_VITIS_LOOP_261_15_VITIS_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_261_13_VITIS_LOOP_261_14_VITIS_LOOP_261_15_VITIS_s' pipeline 'VITIS_LOOP_261_13_VITIS_LOOP_261_14_VITIS_LOOP_261_15_VITIS_LOOP_261_16' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_261_13_VITIS_LOOP_261_14_VITIS_LOOP_261_15_VITIS_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.274 seconds; current allocated memory: 564.305 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_262_17_VITIS_LOOP_262_18_VITIS_LOOP_262_19_VITIS_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_262_17_VITIS_LOOP_262_18_VITIS_LOOP_262_19_VITIS_s' pipeline 'VITIS_LOOP_262_17_VITIS_LOOP_262_18_VITIS_LOOP_262_19_VITIS_LOOP_262_20' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_262_17_VITIS_LOOP_262_18_VITIS_LOOP_262_19_VITIS_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.282 seconds; current allocated memory: 569.102 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_264_21_VITIS_LOOP_265_22' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_264_21_VITIS_LOOP_265_22' pipeline 'VITIS_LOOP_264_21_VITIS_LOOP_265_22' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_264_21_VITIS_LOOP_265_22'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.269 seconds; current allocated memory: 573.645 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_268_23' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_268_23' pipeline 'VITIS_LOOP_268_23' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_268_23'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.797 seconds; current allocated memory: 576.117 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_269_24' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_269_24' pipeline 'VITIS_LOOP_269_24' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_269_24'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.245 seconds; current allocated memory: 577.621 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_270_25' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_270_25' pipeline 'VITIS_LOOP_270_25' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_270_25'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.256 seconds; current allocated memory: 581.531 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_271_26' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_271_26' pipeline 'VITIS_LOOP_271_26' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_271_26'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.272 seconds; current allocated memory: 584.430 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_272_27' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_272_27' pipeline 'VITIS_LOOP_272_27' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_272_27'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.296 seconds; current allocated memory: 588.664 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_273_28' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_273_28' pipeline 'VITIS_LOOP_273_28' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_273_28'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.3 seconds; current allocated memory: 591.586 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_275_29' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_275_29' pipeline 'VITIS_LOOP_275_29' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_275_29'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.538 seconds; current allocated memory: 593.750 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_LOAD_TILE_VITIS_LOOP_303_30_VITIS_LOOP_304_31' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_LOAD_TILE_VITIS_LOOP_303_30_VITIS_LOOP_304_31' pipeline 'LOAD_TILE_VITIS_LOOP_303_30_VITIS_LOOP_304_31' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mul_7ns_9ns_15_1_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'urem_7ns_3ns_2_11_1': 2 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_LOAD_TILE_VITIS_LOOP_303_30_VITIS_LOOP_304_31'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.325 seconds; current allocated memory: 598.562 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3x3_requant_3_16_96_96_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv3x3_requant_3_16_96_96_s' pipeline 'CONV_OC_CONV_ROW_CONV_COL' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-104] Estimated max fanout for 'conv3x3_requant_3_16_96_96_s' is 6902 from HDL expression: (1'b0 == ap_block_pp0_stage0_11001)
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_16s_17_4_1': 12 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_17s_18_4_1': 3 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_64_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_7ns_9ns_15_1_1': 6 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_8ns_8s_16_1_1': 12 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_7_2_8_1_1': 54 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'urem_7ns_3ns_2_11_1': 2 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3x3_requant_3_16_96_96_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.757 seconds; current allocated memory: 611.246 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL' pipeline 'POOL_C_POOL_ROW_POOL_COL' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'ama_addmuladd_11ns_6ns_6ns_6ns_16_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_5ns_7ns_11_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.361 seconds; current allocated memory: 628.039 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3x3_requant_16_32_48_48_Pipeline_CONV_IC_CONV_KH_CONV_KW' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv3x3_requant_16_32_48_48_Pipeline_CONV_IC_CONV_KH_CONV_KW' pipeline 'CONV_IC_CONV_KH_CONV_KW' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'ama_addmuladd_11ns_6ns_6ns_6ns_16_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_32s_32_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_5ns_7ns_11_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3x3_requant_16_32_48_48_Pipeline_CONV_IC_CONV_KH_CONV_KW'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.295 seconds; current allocated memory: 628.039 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3x3_requant_16_32_48_48_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_64_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3x3_requant_16_32_48_48_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.202 seconds; current allocated memory: 630.254 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL1' pipeline 'POOL_C_POOL_ROW_POOL_COL' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'ama_addmuladd_11ns_5ns_5ns_5ns_15_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_6ns_6ns_11_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.307 seconds; current allocated memory: 633.195 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3x3_requant_32_64_24_24_Pipeline_CONV_IC_CONV_KH_CONV_KW' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv3x3_requant_32_64_24_24_Pipeline_CONV_IC_CONV_KH_CONV_KW' pipeline 'CONV_IC_CONV_KH_CONV_KW' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'ama_addmuladd_11ns_5ns_5ns_5ns_15_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_32s_32_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_6ns_6ns_11_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3x3_requant_32_64_24_24_Pipeline_CONV_IC_CONV_KH_CONV_KW'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.694 seconds; current allocated memory: 635.762 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3x3_requant_32_64_24_24_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_64_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3x3_requant_32_64_24_24_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.303 seconds; current allocated memory: 637.773 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL2' pipeline 'POOL_C_POOL_ROW_POOL_COL' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.348 seconds; current allocated memory: 640.719 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3x3_requant_64_64_12_12_Pipeline_CONV_IC_CONV_KH_CONV_KW' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv3x3_requant_64_64_12_12_Pipeline_CONV_IC_CONV_KH_CONV_KW' pipeline 'CONV_IC_CONV_KH_CONV_KW' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_32s_32_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3x3_requant_64_64_12_12_Pipeline_CONV_IC_CONV_KH_CONV_KW'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.31 seconds; current allocated memory: 643.145 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3x3_requant_64_64_12_12_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_64_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3x3_requant_64_64_12_12_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.294 seconds; current allocated memory: 645.594 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL3' pipeline 'POOL_C_POOL_ROW_POOL_COL' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.355 seconds; current allocated memory: 648.473 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3x3_requant_64_128_6_6_Pipeline_CONV_IC_CONV_KH_CONV_KW' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv3x3_requant_64_128_6_6_Pipeline_CONV_IC_CONV_KH_CONV_KW' pipeline 'CONV_IC_CONV_KH_CONV_KW' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_32s_32_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3x3_requant_64_128_6_6_Pipeline_CONV_IC_CONV_KH_CONV_KW'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.317 seconds; current allocated memory: 651.262 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3x3_requant_64_128_6_6_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_64_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3x3_requant_64_128_6_6_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.216 seconds; current allocated memory: 653.816 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_GAP_C' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_GAP_C' pipeline 'GAP_C' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_64_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_GAP_C'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.431 seconds; current allocated memory: 658.523 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_FC_IC' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_FC_IC' pipeline 'FC_IC' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_32s_32_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_FC_IC'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.474 seconds; current allocated memory: 663.738 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_STORE_SCORES' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_STORE_SCORES' pipeline 'STORE_SCORES' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_STORE_SCORES'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.189 seconds; current allocated memory: 666.875 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pcam_infer/gmem' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pcam_infer/w_blob' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pcam_infer/p_blob' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pcam_infer/tiles' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pcam_infer/scores' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pcam_infer/n_tiles' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'pcam_infer' to 's_axilite & ap_ctrl_chain'.
+WARNING: [RTGEN 206-101] Register 'fcb_0' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'fcb_1' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'logits_0' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'logits_1' is power-on initialization.
+INFO: [RTGEN 206-100] Bundling port 'w_blob', 'p_blob', 'tiles', 'scores', 'n_tiles' and 'return' to AXI-Lite port control.
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_64_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer'.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_p_ZZ10pcam_inferE3c1w_0_0_0_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_c2w_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_c3w_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_c4w_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_c5w_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_fcw_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_c1b_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_c2s_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_c3s_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_c5s_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_p_ZZ10pcam_inferE3x0p_0_0_0_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_a1_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_p1p_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_a2_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_p2p_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_a3_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_p3p_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_a4_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_p4p_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_p_ZZ10pcam_inferE2a5_0_0_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.152 seconds; current allocated memory: 678.832 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 2.223 seconds; current allocated memory: 690.551 MB.
+INFO: [HLS 200-1603] Design has inferred MAXI bursts and missed bursts, see Vitis HLS GUI synthesis summary report for detailed information.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 2.668 seconds; current allocated memory: 709.852 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for pcam_infer.
+INFO: [VLOG 209-307] Generating Verilog RTL for pcam_infer.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were NOT satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 356.13 MHz
+INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 17 seconds. CPU system time: 6 seconds. Elapsed time: 71.672 seconds; current allocated memory: 542.293 MB.
+INFO: [HLS 200-1510] Running: export_design -flow none -format xo 
+INFO: [IMPL 213-8] Exporting RTL as a Vivado IP.
+
+****** Vivado v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source run_ippack.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2023.2/data/ip'.
+Running package_xo -xo_path C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/pcam_infer.xo -kernel_name pcam_infer -kernel_xml C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/impl/ip/../kernel/kernel.xml -kernel_files C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp -ip_directory C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/impl/ip/ip_unzip_dir -design_xml C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/.autopilot/db/pcam_infer.design.xml -debug_directory C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/.debug -hls_directory C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/impl/ip/hls_files -kernel_json C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_01_padfix/pcam_01_padfix/hls/hls_data.json
+INFO: [Common 17-206] Exiting Vivado at Sun Nov 29 15:18:35 2026...
+INFO: [HLS 200-802] Generated output file pcam_01_padfix/pcam_infer.xo
+INFO: [HLS 200-111] Finished Command export_design CPU user time: 2 seconds. CPU system time: 1 seconds. Elapsed time: 27.075 seconds; current allocated memory: 4.375 MB.
+INFO: [HLS 200-1510] Running: close_project 
+INFO: [HLS 200-112] Total CPU user time: 21 seconds. Total CPU system time: 8 seconds. Total elapsed time: 100.941 seconds; peak allocated memory: 714.312 MB.
+INFO: [Common 17-206] Exiting vitis_hls at Sun Nov 29 15:18:36 2026...
+INFO: [v++ 60-791] Total elapsed time: 0h 1m 44s

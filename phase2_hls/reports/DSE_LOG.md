@@ -1,5 +1,65 @@
 # DSE Log — pcam_infer
 
+- **Tool:** Vitis HLS 2023.2 (Build 4023990), on this machine (the same
+  version as the OCT build VM). Part `xcu280-fsvh2892-2L-e`, target clock
+  3.33 ns (300 MHz), flow target `vitis`.
+- **Flow:** unified component flow (`phase2_hls/workspace/`). One component
+  per run, named `pcam_NN_shortname`, cloned from the previous run's
+  component. Run 00 is `pcam_base`.
+- `workspace/pcam_conv_col_pipeline/` exists (tracked since 7b6f826,
+  `csim.argv=16`) and was created outside this ladder. It has no logged
+  synthesis result and is not part of the `pcam_NN` sequence.
+- **Directives** live in each component's `hls_config.cfg` and are quoted
+  verbatim per row. One pragma/directive change per synthesis run
+  (CLAUDE.md §1).
+- **Bit-exact** = a 1,024-tile csim that compared 1,024 tiles against the
+  golden model (`PASS: 1024/1024 tiles bit-exact against the golden model`).
+- **User's stated target:** ~1,100 MAC/cycle, i.e. ~30.2k cycles/tile,
+  ~10,000 tiles/s at 300 MHz.
+
+## Definitions
+
+- **Cycles/tile** is the `TILE_LOOP` iteration latency from the csynth
+  report. The top-level latency reports `?` because the tile count is a
+  runtime argument. It is a latency, not an interval.
+- **II** is the top-level interval. While `TILE_LOOP` is not pipelined, the
+  interval between tiles equals the per-tile latency.
+- **MACs/tile** = 33,177,856 = conv 33,177,600 + FC 256. Per conv layer
+  (C_in x C_out x 9 x H x W, pad 1, stride 1): conv1 3,981,312;
+  conv2 10,616,832; conv3 10,616,832; conv4 5,308,416; conv5 2,654,208.
+  These match `layer_table()` in `phase1_software/model.py`
+  (`weights * h * w` per conv, `fc_w` for FC). Definition used here:
+  multiply-accumulates against a weight only. `model.py` additionally counts
+  the GAP sum (128 x 6 x 6 = 4,608 adds) in its total, which is excluded
+  here; both round to 33.2 MMAC.
+- **MAC/cycle** = MACs/tile / Cycles/tile.
+- **Speedup vs 00** = 31,549,338 / Cycles/tile.
+- **Tiles/s @300 MHz** = 300e6 / Cycles/tile.
+- **Utilisation %** is of U280 device totals: LUT 1,303,680, FF 2,607,360,
+  BRAM_18K 4,032, DSP 9,024, URAM 960. Per-SLR availability (from
+  `run1_baseline_pcam_infer_csynth.rpt`, "Available SLR"): BRAM_18K 1,344,
+  DSP 3,008, FF 869,120, LUT 434,560, URAM 320.
+- **Fmax** is the HLS estimate (`HLS 200-789`), not a post-route result.
+  Rows whose report contains `HLS 200-871` (estimated clock over budget) are
+  flagged **not timing-closed** on Fmax and Tiles/s.
+
+## Comparison
+
+| Run | Component | Change | Cycles/tile | II | MAC/cycle | LUT | FF | BRAM_18K | DSP | URAM | Fmax | Bit-exact |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 00 | `pcam_base` | Baseline, no pragmas or directives | 31,549,338 | not pipelined (= latency) | 1.05 | 63,254 (4.9%) | 276,350 (10.6%) | 292 (7.2%) | 69 (0.8%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2) |
+| 01 | `pcam_01_padfix` | Source: padded conv inputs [C][H+2][W+2], border zeroed once per call in the C model only (in RTL the border is zero from all-zero BRAM init; see run 01 notes); removes the CONV_KW bounds branch (affects all later runs) | 31,770,498 | not pipelined (= latency) | 1.04 | 61,405 (4.7%) | 272,953 (10.5%) | 297 (7.4%) | 29 (0.3%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2) |
+
+| Run | Speedup vs 00 | Tiles/s @300 MHz | Source commit | Directives (verbatim) | Report note |
+|---|---|---|---|---|---|
+| 00 | 1.00x | 9.51 — **not timing-closed** | 4cacb5c | none | Numbers from classic flow `sol1` (2026-11-24), reproduced line-for-line by unified component `pcam_base` (2026-11-25). Warnings: HLS 200-871 x6 (clock over budget), HLS 200-885 x10 (II violation from gmem ports), HLS 200-960 x5 (cannot flatten `CONV_COL`/`FC_OC`). Default `vitis` auto-pipelining still applied: conv1 `CONV_OC_CONV_ROW_CONV_COL` II=1 with 59 DSP; several load/copy loops II=1; `VITIS_LOOP_239_24`/`VITIS_LOOP_240_25` II=3 (gmem-limited). |
+| 01 | 0.993x | 9.44 — **not timing-closed** | 1ee636a | none | **Slower, +221,160 cycles/tile (+0.70%).** conv2 +147,456 and conv3 +73,728: inner `CONV_IC_CONV_KH_CONV_KW` depth 7 -> 9 (still II=1), so +2 cycles per output pixel. conv1 -24 (iteration latency 50 -> 26 (log Depth 51 -> 27), DSP 59 -> 15, no directive). conv4/conv5, load, pools unchanged. DSP 69 -> 29, BRAM_18K 292 -> 297, LUT -1,849, FF -3,397. HLS 200-960 x5 **still present** (`CONV_COL` in conv2-5 + `FC_OC`), so the padding did not make the nest perfect. Warnings: HLS 200-871 x7, 200-1016 x7, 200-885 x10, 200-960 x5, RTGEN 206-101 x5, SYN 201-103 x11; XFORM 203-561 x0 (was 27). `ZB_*` border stores deleted by the front end (border is zero via BRAM init). Archived as `run01_padfix_*`. See run 01 notes. |
+
+## Run 00 notes (2026-11-24, baseline — `pcam_base`, classic `sol1`)
+
+Original classic-flow log conventions (preserved from the first version of
+this log):
+
 One pragma change per synthesis run (CLAUDE.md §1). Every number below comes
 from Vitis HLS 2023.2 (Build 4023990) synthesis reports, part
 `xcu280-fsvh2892-2L-e`, target clock 3.33 ns (300 MHz), flow target `vitis`.
@@ -19,12 +79,13 @@ Column notes:
   the notes.
 - **Fmax** is the HLS estimate (`HLS 200-789`), not a post-route result.
 
+Original row, as logged (classic-flow run numbering, Run 1 = run 00):
+
 | Run | What changed | Latency (cycles/tile) | II | LUT | FF | BRAM_18K | URAM | DSP | Fmax (est.) | Bit-exact | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Baseline, no pragmas | 31,549,338 | not pipelined (= latency) | 63,254 (4%) | 276,350 (10%) | 292 (7%) | 0 (0%) | 69 (~0%) | 356.13 MHz (2.808 ns est. vs 3.33 ns target) | yes (1,024 tiles, csim -O2) | See run 1 notes below. |
-| 2 (**reverted**) | `#pragma HLS PIPELINE` on TILE_LOOP | — | — | — | — | — | — | — | — | yes (1,024 tiles, csim -O2) | Front end stalled past 45 min at 9,568 instructions after Compile/Link; killed with no schedule produced. Whole-network pipelining is infeasible while the five convolutions share static feature-map arrays, since tile n+1 cannot overlap tile n. Motivates the structural change to streamed line buffers plus DATAFLOW. Pragma reverted; source back to zero pragmas. See run 2 notes below. |
 
-## Run 1 notes (2026-11-24, baseline)
+Run 1 notes:
 
 - **Full-split status:** full 32,768-tile verification is pending a working
   fast native build. The native `-O2` g++ 8.3.0 build ran at 0.79 s/tile.
@@ -62,7 +123,218 @@ Column notes:
   | SYN 201-103 | 11 | name legalization |
   | RTGEN 206-101 | 5 | AXI reset and power-on register init |
 
-## Run 2 notes (2026-11-24, PIPELINE on TILE_LOOP)
+## Run 01 notes (`pcam_01_padfix`)
+
+- **Source change:** commit 1ee636a, on top of 4cacb5c (the run 00
+  source). No directives; the change is in the shared source, so it
+  affects every later run.
+- **Padded buffers:** `x0p[3][98][98]`, `p1p[16][50][50]`,
+  `p2p[32][26][26]`, `p3p[64][14][14]`, `p4p[64][8][8]`. In the C model
+  the border is zeroed once per call (`ZERO_BORDERS`). This is not true of
+  the synthesized RTL; see the hardware contract under Results. The
+  `CONV_KW` bounds branch is gone.
+- **Storage cost:** +12,620 B on-chip vs unpadded (x0 +1,164, p1 +3,136,
+  p2 +3,200, p3 +3,328, p4 +1,792). Any BRAM change in this row must not be
+  credited to removing the branch.
+- **Static checks:** `static_assert`s on `ACT_MIN == 0` and
+  `H1 == TILE_H == TILE_W`.
+- **Native checks:** native g++ build 64/64 bit-exact. A scratch variant with
+  a 0xFF border failed 16/16, which proves the border is actually read.
+- **Reviewer caveats:**
+  - The `ZB_C` nest is imperfect; expect `HLS 200-960` on the `ZB_*` loops.
+  - The border-zeroed-once scheme (C model; in RTL the border comes from
+    the BRAM init, see Results) must be moved into the producer stage
+    before any DATAFLOW: PIPO buffers would get un-zeroed borders, and two
+    writers (zeroing + producer) violate single-producer.
+- **Results (2026-11-29).** Sources: `run01_padfix_pcam_infer_csynth.rpt`,
+  `run01_padfix_csynth.rpt`, `run01_padfix_synth.log` (v++ total
+  0h 1m 44s, exit 0) and `run01_padfix_csim.log`. Baseline for every
+  comparison: `run1_baseline_*.rpt` and the run 00 notes.
+  - The two archived `.log` files are console captures of the v++
+    (synth) and vitis-run (csim) output. Each starts with a 7-line banner
+    and has CRLF line endings. Apart from that, their content is identical
+    to the component's `logs/hls_compile.log` and `logs/hls_run_csim.log`.
+- **Bit-exact:** the csim log shows `tiles : 1024`,
+  `PASS: 1024/1024 tiles bit-exact against the golden model` and
+  `CSim done with 0 errors`. It ran in release mode with `-O2` and took
+  17m 25s.
+- **Cycles/tile:** `TILE_LOOP` iteration latency is 31,770,498, up from
+  31,549,338: +221,160 (+0.70%), speedup 0.993x. The whole delta is in
+  three conv layers: conv1 -24, conv2 +147,456 and conv3 +73,728, which
+  sums to +221,160. Load, pools, GAP and FC are unchanged.
+- **Per-layer conv latency** (cycles/tile, module latency):
+
+  | Stage | Run 00 | Run 01 | Delta |
+  |---|---|---|---|
+  | conv1 (3→16 @96×96) | 147,506 | 147,482 | -24 |
+  | conv2 (16→32 @48×48) | 11,870,211 | 12,017,667 | +147,456 |
+  | conv3 (32→64 @24×24) | 11,243,523 | 11,317,251 | +73,728 |
+  | conv4 (64→64 @12×12) | 5,465,091 | 5,465,091 | 0 |
+  | conv5 (64→128 @6×6) | 2,727,939 | 2,727,939 | 0 |
+
+- **Why conv2 and conv3 got slower (from the reports):**
+  - In conv2 and conv3, the inner `CONV_IC_CONV_KH_CONV_KW` pipeline got
+    deeper: iteration latency 7 -> 9 (HLS 200-1470 `Depth = 9`). It is
+    still II=1, with trip counts 144 and 288.
+  - So the per-output-pixel `CONV_OC_CONV_ROW_CONV_COL` iteration grew
+    161 -> 163 (conv2) and 305 -> 307 (conv3): +2 cycles per output
+    pixel. That is 2 x 73,728 = +147,456 and 2 x 36,864 = +73,728.
+  - conv4 and conv5 keep depth 7 and iterations 593 and 592.
+  - Hypothesis, not shown by any report: the extra two stages likely come
+    from padded-row address arithmetic (row strides 50 and 26).
+  - The conv2 and conv3 inner pipelines also grew from 1 to 2 DSP each.
+    Their estimated clock went 2.523 -> 2.793 ns (conv2) and 2.794 ns
+    (conv3), and module slack went -0.09 -> -0.36 ns.
+- **conv1:** the flattened `CONV_OC_CONV_ROW_CONV_COL` is still II=1 over
+  147,456 iterations. Iteration latency went 50 -> 26 (log Depth
+  51 -> 27). Module DSP went 59 -> 15,
+  FF 7,720 -> 4,565 and LUT 8,052 -> 6,524. The tool did this by itself;
+  there is no directive in this run.
+- **Totals vs run 00:**
+
+  | Resource | Run 00 | Run 01 | Delta |
+  |---|---|---|---|
+  | DSP | 69 | 29 | -40 |
+  | BRAM_18K | 292 | 297 | +5 |
+  | LUT | 63,254 | 61,405 | -1,849 (-2.9%) |
+  | FF | 276,350 | 272,953 | -3,397 (-1.2%) |
+  | URAM | 0 | 0 | 0 |
+
+  - The DSP drop is conv1 (-44). It is partly offset by conv2 and conv3
+    (+1 each) and by the pool modules `POOL_COL` and `POOL_COL1`
+    (`pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL` / `..._COL1`), which
+    go 0 -> 1 DSP each and write into the padded `p1p` / `p2p`.
+  - The BRAM increase is all in the Memory section, 262 -> 267: p1 -> p1p
+    18 -> 20, p2 -> p2p 9 -> 11, p3 -> p3p 5 -> 6. It comes from the
+    padded buffers (+12,620 B), not from removing the branch. Per-SLR
+    BRAM is 22% (was 21%).
+- **KEY FINDING: HLS 200-960 is not fixed.**
+  - `Cannot flatten loop 'CONV_COL' ... the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop`
+    still fires for all four conv2-5 instantiations
+    (`conv3x3_requant<16,32,48,48>`, `<32,64,24,24>`, `<64,64,12,12>`,
+    `<64,128,6,6>`). `FC_OC` also still fires: 5 in total, the same as
+    run 00.
+  - So the `CONV_KW` bounds branch was not the cause of 200-960. It sat
+    inside the inner pipelined `CONV_IC_CONV_KH_CONV_KW` nest, so it could
+    not be the logic "before entering the inner loop". XFORM 203-561 went
+    27 -> 0, which is consistent with the branch being gone.
+  - The tool's text only says "nontrivial logic before entering the inner
+    loop". Hypothesis: the `acc` = bias load/init before the `CONV_IC`
+    nest is the plausible candidate. The requantize/store comes after the
+    inner loop, so the message does not implicate it.
+  - The run 01 premise ("removes the bounds branch, makes the loop nest
+    perfect") was not borne out.
+  - No HLS 200-960 was reported on any `ZB_*` loop. The reviewer caveat
+    above did not materialise; see the ZB entry below.
+- **Timing:** the top-level estimate is unchanged at 2.808 ns
+  (356.13 MHz, HLS 200-789). It is still set by the FC weight-load module
+  `pcam_infer_Pipeline_VITIS_LOOP_264_21_VITIS_LOOP_265_22`. HLS 200-871
+  now names a different set of modules:
+  - New: `POOL_COL` and `POOL_COL1` (2.692 ns each).
+  - Worse: conv2 and conv3 inner pipelines (2.793 and 2.794 ns, were
+    2.523).
+  - Better: the conv4 inner pipeline (2.474 ns, was 2.523).
+  - No longer flagged: the conv5 inner pipeline.
+  - Unchanged: `POOL_COL3` (2.608 ns).
+  - `POOL_COL2` has no 200-871 in either run.
+- **Warnings (from `run01_padfix_synth.log`):** 0 critical warnings and
+  45 warnings in total (run 00: 70). The run 00 counts come from the
+  classic `sol1` log.
+
+  | ID | Run 00 | Run 01 | Kind |
+  |---|---|---|---|
+  | HLS 200-1016 | 6 | 7 | critical-path report (one per 200-871) |
+  | HLS 200-871 | 6 | 7 | clock estimate over budget |
+  | HLS 200-885 | 10 | 10 | II violation from gmem ports |
+  | HLS 200-960 | 5 | 5 | cannot flatten `CONV_COL` x4 / `FC_OC` x1 |
+  | XFORM 203-561 | 27 | 0 | loop bound updates (all were in `conv3x3_requant`) |
+  | SYN 201-103 | 11 | 11 | name legalization |
+  | RTGEN 206-101 | 5 | 5 | AXI reset and power-on register init |
+
+  - The 10 HLS 200-885 are the same kind as in run 00: two per loop on
+    `VITIS_LOOP_269_24` .. `VITIS_LOOP_273_28` (the LOAD_PARAMS loops,
+    lines 269-273; lines 239-243 in run 00). These are `gmem` bus-request
+    II violations, and those loops still finish at II=3.
+- **ZERO_BORDERS / `zero_border` (`ZB_*`): absent from the synthesized
+  design, so no latency is reported for them.** The reports alone do not
+  show where they went; the front-end database below does.
+  - `csynth_design_size.rpt` lists `zero_border<3,96,96>`,
+    `<16,48,48>`, `<32,24,24>`, `<64,12,12>` and `<64,6,6>`
+    (pcam_infer.cpp:129). Each has 148 instructions at Compile/Link and
+    nothing in any later phase.
+  - No report, instance, loop table or log message names `ZB_*`,
+    `ZERO_BORDERS` or a `VITIS_LOOP` at lines 129-140 or 283-289.
+  - `pcam_infer.verbose.sched.rpt` has no operation at those lines. The
+    only constant-0 stores at top level are loop-counter inits.
+  - **The front end deleted the border stores.**
+    - The five `zero_border` calls and their stores are present in
+      `.autopilot/db/pcam_infer.pp.0.cpp` and in `a.g.ld.5.gdce.bc`.
+    - They are absent from `a.o.1.tmp.bc`. No `store i8 0` remains there;
+      the only stores to `p1p`..`p4p` are pool interior stores, and the
+      only stores to the `x0p` banks are LOAD_TILE stores.
+    - `cmplx.3.000.fe.link.json` lists `zero_border` with 4 stores per
+      instance, but `cmplx.3.001.fe.unroll-raw.json` does not list it.
+    - There is no HLS 214-178 inline message for `zero_border`.
+    - So the front end deleted the stores before Unroll/Inline step 1, and
+      no tool message says why. The reports above are consistent with
+      this; they do not explain it.
+    - Inference: the arrays are zero-initialised statics, and every other
+      store writes only the interior `[y+1][x+1]`. Storing 0 to the border
+      is therefore provably redundant.
+    - The deleted stores were outside `TILE_LOOP`, so they could not
+      affect Cycles/tile.
+  - **Hardware contract (verified from RTL):**
+    - The `p1p`..`p4p` RAMs and the `x0p` bank module are initialised via
+      `$readmemh` from all-zero `.dat` files: p1p 40,000, p2p 21,632,
+      p3p 12,544, p4p 4,096 and x0p bank 1,089.
+    - The RAM reset port is unused.
+    - The `p*p` write enables are driven only by the four pool instances.
+      The `x0p` bank write enables are driven only by LOAD_TILE.
+    - So the borders are zero because of the bitstream-loaded BRAM initial
+      contents. No logic ever writes them.
+  - **Consequences (inference):**
+    - Safe across repeated kernel invocations after one xclbin load.
+    - Not valid under DATAFLOW, PIPO or streams: the producer must write
+      the border itself.
+    - Check URAM initialisation semantics before binding any `p*p` buffer
+      to URAM.
+  - RTL co-sim also loads the zero `.dat` files, so it cannot tell the
+    two cases apart. The meaningful hardware check is several kernel
+    invocations after a fresh xclbin load (Phase 3).
+- **What the tool did unasked:**
+  - Re-scheduled conv1: iteration latency 50 -> 26 (log Depth 51 -> 27)
+    with 15 DSP.
+  - Added a DSP to each conv2/conv3 inner pipeline and to `POOL_COL` and
+    `POOL_COL1`.
+  - Emitted no XFORM 203-561 bound updates.
+  - Deleted the `zero_border` border stores in the front end, before
+    Unroll/Inline step 1 (see above). This was not an inline; no
+    HLS 214-178 names `zero_border`.
+  - As in run 00, the `vitis` flow auto-pipelined `CONV_KW` / `CONV_COL`
+    and the load/copy loops (HLS 214-376).
+  - As in run 00 (x0 there), it partitions `x0p` into 27 banks (HLS
+    214-248): complete on dim 1, cyclic factor 3 on dims 2 and 3.
+  - The conv1 inner `CONV_IC`, `CONV_KH` and `CONV_KW` are completely
+    unrolled (HLS 214-186).
+- **Status:** dead end for performance (see Dead ends). The run stays in
+  the table because its source (commit 1ee636a) is the base for later
+  runs.
+
+## Dead ends
+
+Pipelining an outer loop forces complete unrolling of every loop inside it,
+which put the whole network into one scheduling region; the ladder therefore
+starts at inner loops.
+
+### Classic-flow `sol2`: PIPELINE on TILE_LOOP (outside the pcam_NN numbering)
+
+Original row, as logged:
+
+| Run | What changed | Latency (cycles/tile) | II | LUT | FF | BRAM_18K | URAM | DSP | Fmax (est.) | Bit-exact | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2 (**reverted**) | `#pragma HLS PIPELINE` on TILE_LOOP | — | — | — | — | — | — | — | — | yes (1,024 tiles, csim -O2) | Front end stalled past 45 min at 9,568 instructions after Compile/Link; killed with no schedule produced. Whole-network pipelining is infeasible while the five convolutions share static feature-map arrays, since tile n+1 cannot overlap tile n. Motivates the structural change to streamed line buffers plus DATAFLOW. Pragma reverted; source back to zero pragmas. See run 2 notes below. |
+
+Run 2 notes (2026-11-24, PIPELINE on TILE_LOOP):
 
 - **Change:** one line, `#pragma HLS PIPELINE`, as the first statement in
   the `TILE_LOOP` body (pcam_infer.cpp:254). No other pragmas or
@@ -100,3 +372,34 @@ Column notes:
 - **Reverted (2026-11-24):** the pragma was removed from `TILE_LOOP`, and
   `phase2_hls/src/` again has zero pragmas. The run 1 baseline
   (`sol1`) remains the reference for the next run.
+
+### Run 01 `pcam_01_padfix`: no speedup, -0.70%; did not fix 200-960
+
+Padded conv inputs removed the `CONV_KW` bounds branch but made conv2/conv3
+slower: the inner pipeline is 2 stages deeper, +221,160 cycles/tile, 0.993x.
+HLS 200-960 still fires on `CONV_COL` in conv2-5, so the branch (which was
+inside the inner pipelined nest) was not the cause. Hypothesis: the
+pre-loop logic is the `acc` bias load/init.
+Gains: DSP 69 -> 29 (conv1). Row 01 stays in the table, and its source
+(1ee636a) remains the base for later runs. See run 01 notes.
+
+### (next dead end goes here)
+
+## Run ladder (plan)
+
+Planned, not yet run. Each is one logical change in the next clone's
+`hls_config.cfg`.
+
+- **02 `unroll_k`** — unroll `CONV_KH` + `CONV_KW` (one logical change, two
+  directive lines).
+- **03 `partition_window`** — partition the weight array dims 3,4 complete
+  and the input dims 2,3 cyclic 3. Planned; may be adjusted from run 02's
+  report.
+- **04 `unroll_ic`** — unroll `CONV_IC` factor 4.
+- **05 `partition_fm`** — partition feature maps cyclic 4 on the channel
+  dimension.
+- **06 `pipeline_col`** — pipeline `CONV_COL` II=1.
+
+The architect's arithmetic projects a ceiling of ~90 MAC/cycle for this
+ladder (arithmetic, not a synthesis result). Load (27,725 cycles), pools
+(66,837 cycles) and conv1 are post-06 targets.
