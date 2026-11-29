@@ -59,8 +59,8 @@ static void conv3x3_requant(const px_t  in[CIN][H][W],
 CONV_OC:
     for (int oc = 0; oc < COUT; oc++) {
     CONV_ROW:
-        for (int y = 0; y < H; y++) {:
-#pragma HLS PIPELINE II=1
+        for (int y = 0; y < H; y++) {
+        CONV_COL:
             for (int x = 0; x < W; x++) {
                 acc_t acc = bias[oc];
 
