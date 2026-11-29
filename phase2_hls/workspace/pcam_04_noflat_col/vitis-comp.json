@@ -1,0 +1,12 @@
+{
+  "name": "pcam_04_noflat_col",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "hls_config.cfg"
+    ],
+    "work_dir": "pcam_04_noflat_col"
+  },
+  "previousBuildStatusMap": {}
+}
