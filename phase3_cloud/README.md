@@ -7,46 +7,63 @@ hardware run passes only if every tile's score equals
 tolerance.
 
 **Status: nothing on hardware has been run or measured.** No link, no
-`.xclbin`, no throughput figures exist yet.
+`.xclbin`, no throughput figures exist yet. The XRT backend
+(`host/run_kernel_xrt.cpp`) is written but has never been compiled
+against real XRT headers or run.
 
 ```
 phase3_cloud/
   host/
-    pcam_blobs.hpp    weights.bin split, tile slicing, scoring, exact compare (no XRT)
-    selfcheck.cpp     CPU-only checks; -DPCAM_EMUL builds the emul target
-    pcam_host.cpp     XRT native-API host for the U280
-    Makefile          selfcheck / emul / host (Linux, OCT VM)
-    build_local.bat   selfcheck + emul on this Windows machine
+    host.cpp            THE host program: CLI, file I/O, blocks, sentinel,
+                        compare, timing, report, exit codes
+    run_kernel.hpp      the seam: backend_open / run_kernel / backend_close
+    run_kernel_cpu.cpp  CPU backend: calls pcam_infer() (phase2_hls/src)
+    run_kernel_xrt.cpp  XRT backend: device, xclbin, BOs, sync, run, wait
+    pcam_blobs.hpp      tile slicing, golden read, scoring, sentinel, exact
+                        compare, run_pass() block loop, cu_slice (no XRT)
+    selfcheck.cpp       CPU self-tests (split vs kernel offsets, compare,
+                        run_pass, cu_slice)
+    Makefile            selfcheck / host_cpu / host (Linux, OCT VM)
+    build_local.bat     selfcheck + host_cpu on this Windows machine
   xclbin/
-    link.cfg          v++ connectivity (HBM[0], SLR0), TBCs in comments
-    README.md         link command, where clock/util/WNS are read
-  xo/                 exported .xo per design point
-  results/            one log per hardware run (see step 7)
+    link.cfg            v++ connectivity (HBM[0], SLR0), TBCs in comments
+    README.md           link command, where clock/util/WNS are read
+  xo/                   exported .xo per design point
+  results/              one log per hardware run (see step 7)
+
+phase2_hls/tb/weights_split.hpp   the ONE weights.bin -> w_blob/p_blob split,
+                                  used by tb_top.cpp AND host.cpp
+phase2_hls/src/pcam_infer.hpp     kernel signature and blob offsets
 ```
 
-`split_weights()` is a port of `phase2_hls/tb/tb_top.cpp`. Tile `i` is
-the bytes `[i*27648, (i+1)*27648)` of `test_tiles.bin`, and the score is
-`out[2i+1] - out[2i]`.
+## What the CPU build proves about the hardware build
 
-What emul and the hardware host share is the code in `pcam_blobs.hpp`:
+`host.cpp` is compiled into two programs that differ only in which
+`run_kernel_*.cpp` is linked:
 
-- `split_weights()`;
-- `TileFile` (slicing at 64-bit offsets);
-- `read_golden()`;
-- `run_batches()`: batching, the sentinel pre-fill of the output, the
-  "not written" check, `score_of()` and the exact `compare()`;
-- `cu_slice()` / `cu_cap()`. The hardware host uses these to split
-  batches over CUs. emul has no CUs, so selfcheck unit-tests them
-  instead.
+| target | kernel |
+|---|---|
+| `host_cpu` | `run_kernel_cpu.cpp`: `pcam_infer()` from `phase2_hls/src/pcam_infer.cpp`, called as a C++ function (raw types copied element-by-element into `ap_int` vectors; `sizeof(ap_int<8>) == 1` is not assumed) |
+| `host` | `run_kernel_xrt.cpp`: XRT native API on the U280 |
 
-What is **not** shared is the device I/O in `pcam_host.cpp`: BO
-allocation, memcpy and sync, kernel start and wait, and the timeouts. An
-emul pass says nothing about that code.
+The only code that differs is the bodies of `backend_open()`,
+`run_kernel()` and `backend_close()` (`run_kernel.hpp`). Everything else
+— the weights split, block reads, sentinel fill, scoring, exact compare,
+timing and exit codes — is the same compiled source. A `host_cpu` PASS
+therefore exercises every line of the hardware program except the XRT
+device I/O (BO allocation, memcpy/sync, kernel start and wait, timeout).
 
-Blob sizes: `w_blob` = 134,320 int8 and `p_blob` = 1,298 int32 (5,192 B).
-Together they make up weights.bin, 139,512 B.
+The weights.bin split is `phase2_hls/tb/weights_split.hpp`, the same
+function `tb_top.cpp` calls in csim. It sits next to `tb_top.cpp` so the
+csim flow finds it with no new `-I` flag (quote-include searches the
+including file's directory first); the host builds add
+`-I phase2_hls/tb`. There is no second copy.
 
-## 1. Local: build and run selfcheck / emul (Windows)
+Tile `i` is the bytes `[i*27648, (i+1)*27648)` of `test_tiles.bin`, and
+the score is `out[2i+1] - out[2i]`. Blob sizes: `w_blob` = 134,320 int8
+and `p_blob` = 1,298 int32 (5,192 B), together weights.bin, 139,512 B.
+
+## 1. Local: build and run selfcheck / host_cpu (Windows)
 
 ```
 C:\GitRepos\PCAMCNN\phase3_cloud\host\build_local.bat
@@ -57,43 +74,55 @@ path (`C:\Xilinx\Vitis_HLS\2023.2\tps\mingw\8.3.0\win64.o\nt\bin\g++.exe`).
 The compile lines it runs are:
 
 ```
-g++ -std=c++14 -O2 -Wall -static -I<repo>\artifacts\weights ^
+g++ -std=c++14 -O2 -Wall -static ^
+    -I<repo>\phase2_hls\tb -I<repo>\artifacts\weights -I<repo>\phase2_hls\src ^
+    -isystem C:\Xilinx\Vitis_HLS\2023.2\include ^
     host\selfcheck.cpp -o host\build\selfcheck.exe
 
-g++ -std=c++14 -O2 -static -DPCAM_EMUL ^
-    -I<repo>\phase2_hls\src -I<repo>\artifacts\weights ^
+g++ -std=c++14 -O2 -static ^
+    -I<repo>\phase2_hls\tb -I<repo>\artifacts\weights -I<repo>\phase2_hls\src ^
     -IC:\Xilinx\Vitis_HLS\2023.2\include ^
-    host\selfcheck.cpp <repo>\phase2_hls\src\pcam_infer.cpp -o host\build\emul.exe
+    host\host.cpp host\run_kernel_cpu.cpp <repo>\phase2_hls\src\pcam_infer.cpp ^
+    -o host\build\host_cpu.exe
 ```
 
 Run:
 
 ```
 host\build\selfcheck.exe --artifacts C:\GitRepos\PCAMCNN\artifacts [--dump-blobs DIR]
-host\build\emul.exe      --artifacts C:\GitRepos\PCAMCNN\artifacts --tiles 1024 [--batch B]
-host\build\emul.exe      --artifacts C:\GitRepos\PCAMCNN\artifacts --tiles 8 --skip-kernel
+host\build\host_cpu.exe  --artifacts C:\GitRepos\PCAMCNN\artifacts --n-tiles 1024
+host\build\host_cpu.exe  --artifacts C:\GitRepos\PCAMCNN\artifacts --first 31768 --n-tiles 1000 --block 384
+host\build\host_cpu.exe  --artifacts C:\GitRepos\PCAMCNN\artifacts --n-tiles 8 --block 3 --test-skip-kernel
+host\build\host_cpu.exe  --artifacts C:\GitRepos\PCAMCNN\artifacts --first 200 --n-tiles 6 --block 4 --test-corrupt-golden 205
 ```
 
-- selfcheck checks the file sizes, the blob sizes and the layer
-  constants, and reads the last tile at its 64-bit offset. It also checks
-  that:
-  - `compare()` catches a flipped LSB, a short comparison, and a
-    zero-tile comparison;
-  - `run_batches()` fails tiles that a fake kernel left at the sentinel
-    ("not written");
-  - `cu_slice()` covers every tile exactly once, contiguously and within
-    the cap, for K = 1, 2 and 3.
+- selfcheck checks the file sizes and reads the last tile at its 64-bit
+  offset. It checks the shared split two ways:
+  - a synthetic weights.bin, written independently in
+    `export.py::write_bin` order with every value encoding (layer,
+    array, index), must land exactly where the kernel reads it
+    (`WOFF_*`, `PB/PM/PS(POFF_*)` from `pcam_infer.hpp`);
+  - on the real weights.bin, every requant shift must be in [1, 62].
 
-  `--dump-blobs DIR` writes `w_blob.bin` and `p_blob.bin`.
-- emul uses the C++ kernel (`phase2_hls/src/pcam_infer.cpp`) as the
-  device. It prints `PASS: N/N tiles bit-exact against the golden model`
-  only if all N tiles match. It runs at about 1 s/tile at -O2, so 1,024
-  tiles takes about 17 min. `--skip-kernel` is the negative test: the
-  kernel is not called, so the run must FAIL with "not written" and exit
-  1.
+  It also checks that `compare()` catches a flipped LSB and reports the
+  index, got and golden, and refuses a short or zero-tile comparison;
+  that `run_pass()` (host.cpp's block loop) reads the right blocks
+  including a partial last one, and fails a kernel that writes nothing,
+  one unwritten tile and one wrong score at the right index; and that
+  `cu_slice()` covers every tile exactly once. `--dump-blobs DIR` writes
+  `w_blob.bin` and `p_blob.bin`.
+- host_cpu prints `PASS: N/N tiles bit-exact against the golden model`
+  only if all N tiles were compared and matched. The single-threaded
+  `ap_int` C model runs at about 1 tile/s, so 1,024 tiles take about
+  17 min or longer on a loaded machine.
+- `--test-skip-kernel` and `--test-corrupt-golden T` are the negative
+  tests, and both must FAIL with exit 1. With `--test-skip-kernel`,
+  `run_kernel()` is not called, so every tile stays at the sentinel and
+  is reported as "not written". With `--test-corrupt-golden T`, the LSB
+  of `golden[T]` is flipped in memory (no file is touched), and the run
+  reports the first divergence at tile T.
 
-On Linux the equivalent is `make selfcheck` and
-`make emul HLS_INC=<Vitis_HLS 2023.2>/include`.
+On Linux the equivalent is `make selfcheck host_cpu HLS_INC=<Vitis_HLS 2023.2>/include`.
 
 ## 2. What goes to the OCT build VM
 
@@ -109,12 +138,15 @@ needs, whatever route it takes.
 |---|---:|---|
 | `artifacts/weights/weights.bin` | 139,512 | `35A4E7EA5509094696D2B2D6326B7E571CD07EBE043B6CD2A7B0E9AF2F277B65` |
 | `artifacts/weights/params.h` (needed to compile the host) | 734 | `3E18302E7535598896D186E8D784C5B640955C956E0D5FA94F4BE7C4D2025181` |
-| `artifacts/vectors/test_tiles.bin` | 905,969,664 | `3CE4BC8EBCCF2A881AC43017188AB08FD81157589A02F5AEAC324201317D9F57` |
+| `artifacts/vectors/test_tiles.bin` (**regenerate on OCT, do not copy**) | 905,969,664 | `3CE4BC8EBCCF2A881AC43017188AB08FD81157589A02F5AEAC324201317D9F57` |
 | `artifacts/vectors/test_golden_scores.i32` | 131,072 | `A4C0EA1B62BC9EB0F155957BDD6A4B5769788600806BF5B48291067B83F0291B` |
 | `phase3_cloud/xo/pcam_11b_oc_conv1_part/pcam_infer.xo` (**link target**) | 8,587,376 | `2EB9B15FC3BB88114C2827BE2011B822C4C21EBDDD2F5DEAA4901B4277F719B3` |
 | `phase3_cloud/xo/pcam_09_icperlayer/pcam_infer.xo` (fallback) | 8,323,690 | `349F740F83F7A6EF1A1344BA030782D53B50723A01327DE0B304C56C99357CC8` |
 | `phase3_cloud/xo/pcam_06_unroll_ic16/pcam_infer.xo` (second fallback) | 9,305,981 | `527E55A6114D49FD9E0AE94BDC2C02F915C9360DCCBEC21CCA277578AF2210BC` |
-| `phase3_cloud/host/` (3 sources: `pcam_blobs.hpp`, `selfcheck.cpp`, `pcam_host.cpp`; plus `Makefile` and `build_local.bat`) | small | — |
+| `phase3_cloud/host/` (`host.cpp`, `run_kernel.hpp`, `run_kernel_cpu.cpp`, `run_kernel_xrt.cpp`, `pcam_blobs.hpp`, `selfcheck.cpp`, `Makefile`, `build_local.bat`) | small | — |
+| `phase2_hls/tb/weights_split.hpp` (shared split; `make TB_DIR=`) | small | — |
+| `phase2_hls/src/pcam_infer.hpp` (`selfcheck`, `host_cpu`; `make HLS_SRC=`) | small | — |
+| `phase2_hls/src/pcam_infer.cpp` (only for `host_cpu` on the VM) | small | — |
 
 Link **run 11b's `.xo`**: it is the shipping candidate in DSE_LOG.md
 "Hardware handoff" (run 11b `.xo` provenance). If 11b fails the link or
@@ -123,11 +155,11 @@ files have the same kernel interface: one `M_AXI_GMEM`, 512-bit, args at
 0x10 / 0x1C / 0x28 / 0x34, `n_tiles` at 0x40. The host and `link.cfg`
 work with any of them unchanged.
 
-If `test_tiles.bin` is regenerated on the OCT side (`data.py --dump-bin`),
-its SHA-256 must equal the value above before anything is run against
-it:
+Regenerate `test_tiles.bin` on the OCT side, and check that its SHA-256
+equals the value above before running anything against it:
 
 ```
+python phase1_software/data.py --root ./data --dump-bin ./artifacts/vectors/test_tiles.bin
 sha256sum artifacts/vectors/test_tiles.bin
 ```
 
@@ -153,28 +185,35 @@ utilization and the WNS.
 ```
 source /opt/xilinx/xrt/setup.sh
 cd phase3_cloud/host
-make selfcheck ART=<path to artifacts>  &&  ./build/selfcheck --artifacts <path to artifacts>
-make host ART=<path to artifacts>
+make selfcheck HLS_INC=<Vitis_HLS 2023.2>/include ART=<artifacts>  &&  ./build/selfcheck --artifacts <artifacts>
+make host ART=<artifacts>
 ```
 
-`make host` compiles with `-std=c++17 -I$XILINX_XRT/include` and links
-with `-L$XILINX_XRT/lib -lxrt_coreutil -pthread`. `pcam_host.cpp` has
-never been compiled against real XRT headers. It was only syntax-checked
-against stub headers on the Windows machine, so expect possible
-API-signature fixes on the first build.
+`make host` compiles `host.cpp run_kernel_xrt.cpp` with
+`-std=c++17 -I$XILINX_XRT/include -I$(TB_DIR) -I$(ART)/weights` and links
+with `-L$XILINX_XRT/lib -lxrt_coreutil -pthread`. It does not need
+`ap_int.h`. `run_kernel_xrt.cpp` has never been compiled against real
+XRT headers. It was only syntax-checked (g++ 8.3.0 `-std=c++17
+-fsyntax-only`) against minimal stub headers on the Windows machine, so
+expect possible API-signature fixes on the first build. Any such fix
+belongs in `run_kernel_xrt.cpp` only.
+
+If the VM has Vitis HLS 2023.2, `make host_cpu HLS_INC=...` followed by
+a short `./build/host_cpu --artifacts <art> --n-tiles 16` checks the
+regenerated `test_tiles.bin` and the copied weights/golden files with
+the same program before the card is involved.
 
 ## 5. Fresh-load test
 
 ```
-./build/pcam_host --xclbin pcam_infer.xclbin --artifacts <art> --fresh-load-test --reps 1
+./build/host --xclbin pcam_infer.xclbin --artifacts <art> --fresh-load-test
 ```
 
-The test loads the xclbin, then runs the same 64 tiles 5 times. Every run
-must be bit-exact. It then runs the full set. Next it releases every
-buffer and kernel handle, reloads the xclbin, and repeats the sequence.
-Before every invocation, the scores buffer is reset to the "not written"
-sentinel and synced to the device. Invocations 2-5 therefore cannot pass
-on scores left over from invocation 1 or from an earlier process.
+`--fresh-load-test` runs exactly one checked pass over the slice, with
+no warm-up, no timed reps and no sweep. It is meant as the first run
+after a cold load. As before every call, the scores buffer is set to the
+"not written" sentinel and synced to the device first, so the run cannot
+pass on scores left over from an earlier process.
 
 **The host cannot detect whether the card was actually reprogrammed.**
 XRT skips the download when an xclbin with the same UUID is already
@@ -184,54 +223,76 @@ the operator made it one:
 
 1. Clear the card. Either run `xbutil reset --device <bdf>`, or program a
    **different** xclbin first.
-2. Program `pcam_infer.xclbin`, or let `pcam_host` load it.
+2. Program `pcam_infer.xclbin`, or let `host` load it.
 3. Confirm that the download happened. Check `xbutil examine --device
    <bdf>` for the loaded xclbin UUID, or `dmesg` for the xclbin download
    message.
-4. Run the fresh-load test **before any other `pcam_host` run** on that
-   load.
+4. Run the fresh-load test **before any other `host` run** on that load.
 
-The "after reload" half of the test reloads the same UUID, so it is
-probably not a cold start. It checks that releasing and re-creating every
-buffer and kernel handle is clean.
+To check a second load, repeat steps 1-4.
 
 ## 6. Full run and timing
 
 ```
-./build/pcam_host --xclbin pcam_infer.xclbin --artifacts <art> \
-    --batch 8192 --reps 5 --device 0 [--sweep] 2>&1 | tee ../results/<run>.log
+./build/host --xclbin pcam_infer.xclbin --artifacts <art> \
+    --block 8192 --warmup 1 --reps 5 --device 0 [--sweep] 2>&1 | tee ../results/<run>.log
 ```
 
-- All 32,768 tiles are read into host memory first, so file I/O is not
-  timed.
-- One untimed warm-up pass over the full set is bit-exact checked.
-- Then R reps run. Each rep has two parts:
-  - **kernel-only**: the tiles and the sentinel are uploaded untimed.
-    The measured time is the host-observed start-to-wait interval,
-    summed over the batches. That interval includes XRT launch and
-    completion latency. It is **not** a device cycle count.
-  - **end-to-end**: memcpy and sync to the device (tiles and sentinel),
-    the run, sync back, scoring and compare.
-  Every rep is compared exactly. The median is reported, together with
-  the raw seconds and the tile count.
-- Every kernel call whose output is checked first gets a fresh sentinel
-  in its scores buffer, and a tile still holding the sentinel fails as
-  "not written". This applies to full passes, reps, fresh-load
-  invocations and every sweep call.
-- `--sweep`: kernel-only time per call for n_tiles in {1, 64, 1024,
-  8192}, and every call is compared. The kernel reloads all weights on
-  every call, so the fixed per-call cost shows up as the intercept.
-- `--ncu K`: one contiguous slice per CU (`cu_slice`), stitched by tile
-  index. This needs a link with K CUs (`nk=pcam_infer:K:...`), which is
-  not set up.
+Each pass reads `test_tiles.bin` in blocks of `--block` tiles (default
+8,192, which is 216 MiB) into one host buffer, laid out the way HBM
+holds the tiles: contiguous, 27,648 B each, CHW. For each block, the
+host fills the scores buffer with the sentinel, calls `run_kernel()`,
+then scores and compares the tiles exactly. Warm-up passes are untimed
+but still compared. Every timed pass is compared, and the median over
+the timed passes is reported.
+
+**Timed region (printed by the host on every run):**
+
+- **Inside `kernel exec`**: the `exec` part of each `run_kernel()` call.
+  - XRT: kernel start to `run.wait()` returning COMPLETED, over all CUs.
+    This includes XRT launch and completion latency. It is not a device
+    cycle count.
+  - CPU: the `pcam_infer()` call alone.
+- **Inside `run_kernel total`**: each whole `run_kernel()` call, which is
+  `prep + h2d + exec + d2h + post`.
+  - XRT: `prep` is the memcpy of w, p, tiles and the sentinel into the
+    mapped BOs. `h2d` is `bo.sync(TO_DEVICE)` of those four buffers (w
+    and p are re-uploaded on every call, 139,512 B). `d2h` is the scores
+    `bo.sync(FROM_DEVICE)`. `post` is the memcpy of the scores out.
+  - CPU: `prep` and `post` are the raw-to-`ap_int` copies; `h2d` and
+    `d2h` are 0.
+- **Outside both, and timed separately**: reading `test_tiles.bin`, the
+  sentinel fill, `score = logit[1] - logit[0]`, the exact compare,
+  reading and splitting weights.bin, reading golden, host buffer
+  allocation, and `backend_open`/`backend_close` (device open, xclbin
+  load and BO allocation on XRT).
+
+A GPU comparison must say which of the two figures it is compared
+against. `run_kernel total` is the closest match to a GPU timing that
+includes host-to-device copies. `kernel exec` is the closest match to a
+GPU timing that includes only the kernel.
+
+Other options:
+
+- `--sweep`: per-call time for n_tiles in {1, 64, 1024, 8192}, where
+  each size is at most `--block` and the slice. Every call is compared.
+  The kernel reloads all weights on every call, so the fixed per-call
+  cost shows up as the intercept.
+- `--first T --n-tiles N`: run the slice `[T, T+N)` instead of the whole
+  file. Tile indices printed are global.
+- `--ncu K`: each call is split into one contiguous slice per CU
+  (`cu_slice`) inside the XRT backend, then stitched by tile index. This
+  needs a link with K CUs (`nk=pcam_infer:K:...`), which is not set up.
 - `--timeout-s S` (default 600): the maximum wait for each kernel run.
   If the run is not COMPLETED by then, the host exits 3.
-- Exit codes:
-  - 0: bit-exact.
-  - 1: mismatch or tile not written. The first such tile index is
-    printed.
-  - 2: I/O or size error, or the host is out of memory.
-  - 3: XRT runtime error, or the kernel timed out.
+
+Exit codes:
+
+- 0: bit-exact.
+- 1: mismatch or tile not written. The host prints the count compared
+  and the first divergent tile as global index, got and golden.
+- 2: I/O or size error, bad argument, or the host is out of memory.
+- 3: XRT/backend runtime error, or the kernel timed out.
 
 If a hardware run is not bit-exact, stop. Report the first divergent
 tile. Do not adjust anything to make it pass.
@@ -245,7 +306,7 @@ via `tee`. Next to it, record:
 - the platform name and the XRT version (`xbutil --version`);
 - the achieved kernel clock from `xclbinutil --info`;
 - utilization and WNS from the routed reports;
-- the exact `pcam_host` command line.
+- the exact `host` command line.
 
 Every tiles/s figure must be quoted with the achieved clock. Do not
 quote a throughput figure that was not measured on the card.

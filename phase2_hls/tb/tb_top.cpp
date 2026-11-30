@@ -28,6 +28,7 @@
 #include <string>
 
 #include "pcam_infer.hpp"
+#include "weights_split.hpp"   // same directory; no extra -I needed
 
 static std::vector<unsigned char> read_file(const std::string &path) {
     FILE *f = fopen(path.c_str(), "rb");
@@ -87,61 +88,24 @@ static std::vector<unsigned char> read_range(const std::string &path,
     return buf;
 }
 
-// ---------------------------------------------------------------------
-// Split export.py's weights.bin into the two blobs the kernel expects.
-// ---------------------------------------------------------------------
-// weights.bin is written per layer as [weights int8][bias int32]
-// [m0 int32][shift int32], in the order conv1..conv5, gap, fc. GAP has no
-// weight array; FC has no m0 or shift. This function must mirror
-// export.py::write_bin exactly — if the two disagree, every score is
-// wrong and the cause looks like a kernel bug.
+// The weights.bin -> w_blob / p_blob split lives in weights_split.hpp
+// (same directory), shared with the Phase 3 host so there is exactly one
+// implementation. It works on raw int8/int32; this testbench converts to
+// the kernel's ap types below. The layout constants must agree with the
+// kernel's own offsets in pcam_infer.hpp.
+static_assert(pcam::kWTotal == W_TOTAL, "weights_split.hpp vs pcam_infer.hpp W_TOTAL");
+static_assert(pcam::kPTotal == P_TOTAL, "weights_split.hpp vs pcam_infer.hpp P_TOTAL");
+
 static void split_weights(const std::vector<unsigned char> &bin,
                           std::vector<wt_t> &w_blob,
                           std::vector<acc_t> &p_blob) {
-    struct Layer { int n_w, n_ch; bool has_w, has_req; };
-    const Layer layers[] = {
-        {W_CONV1, CONV1_OUT, true,  true },
-        {W_CONV2, CONV2_OUT, true,  true },
-        {W_CONV3, CONV3_OUT, true,  true },
-        {W_CONV4, CONV4_OUT, true,  true },
-        {W_CONV5, CONV5_OUT, true,  true },
-        {0,       GAP_CH,    false, true },
-        {W_FC,    FC_OUT,    true,  false},
-    };
-
-    w_blob.clear();
-    p_blob.clear();
-    size_t off = 0;
-
-    for (const Layer &L : layers) {
-        if (L.has_w) {
-            for (int i = 0; i < L.n_w; i++)
-                w_blob.push_back((wt_t)(signed char)bin[off + i]);
-            off += L.n_w;
-        }
-        // bias always present
-        const int n_p = L.has_req ? 3 : 1;      // bias [, m0, shift]
-        for (int k = 0; k < n_p; k++) {
-            for (int i = 0; i < L.n_ch; i++) {
-                int v;
-                memcpy(&v, &bin[off + 4 * i], 4);
-                p_blob.push_back((acc_t)v);
-            }
-            off += 4 * L.n_ch;
-        }
-    }
-
-    printf("weights.bin : %zu B consumed of %zu\n", off, bin.size());
-    printf("w_blob      : %zu int8  (expected %d)\n", w_blob.size(), W_TOTAL);
-    printf("p_blob      : %zu int32 (expected %d)\n", p_blob.size(), P_TOTAL);
-
-    if (off != bin.size() || (int)w_blob.size() != W_TOTAL ||
-        (int)p_blob.size() != P_TOTAL) {
-        printf("ERROR: weights.bin layout does not match params.h.\n"
-               "       Re-run export.py, or reconcile split_weights()\n"
-               "       with export.py::write_bin.\n");
-        exit(2);
-    }
+    std::vector<std::int8_t>  w_raw;
+    std::vector<std::int32_t> p_raw;
+    pcam::split_weights(bin, w_raw, p_raw);   // prints, exits 2 on mismatch
+    w_blob.assign(w_raw.size(), wt_t(0));
+    p_blob.assign(p_raw.size(), acc_t(0));
+    for (size_t i = 0; i < w_raw.size(); i++) w_blob[i] = (wt_t)w_raw[i];
+    for (size_t i = 0; i < p_raw.size(); i++) p_blob[i] = (acc_t)p_raw[i];
 }
 
 int main(int argc, char **argv) {

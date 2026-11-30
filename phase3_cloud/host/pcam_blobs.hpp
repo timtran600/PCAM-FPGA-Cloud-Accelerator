@@ -1,19 +1,18 @@
-// pcam_blobs.hpp — host-side data plumbing shared by every Phase 3 host
-// build (selfcheck, emul, and the XRT hardware host).
+// pcam_blobs.hpp — host-side data plumbing for the Phase 3 host program
+// (host.cpp, both backends) and its CPU self-tests (selfcheck.cpp).
 //
 // Header-only. No XRT, no ap_int.h, no float. Everything here is the host
 // half of the contract the Phase 2 testbench (phase2_hls/tb/tb_top.cpp)
 // already exercises in C simulation:
 //
-//   weights.bin  -> split_weights() -> w_blob (int8) + p_blob (int32)
+//   weights.bin    -> split_weights() -> w_blob (int8) + p_blob (int32)
+//                     phase2_hls/tb/weights_split.hpp: the SAME function
+//                     tb_top.cpp calls. There is no host-side copy.
 //   test_tiles.bin -> tile i = bytes [i*27648, (i+1)*27648), untouched
 //   kernel scores  -> score_i = out[2i+1] - out[2i]
-//   compare()      -> exact int32 equality against test_golden_scores.i32
+//   compare        -> exact int32 equality against test_golden_scores.i32
 //
-// If any of these disagrees with tb_top.cpp, tb_top.cpp is right: it is
-// the path that has been proven bit-exact against golden.py.
-//
-// C++14-compatible on purpose: the emul build compiles it next to
+// C++14 on purpose: the CPU host build compiles next to
 // phase2_hls/src/pcam_infer.cpp with the same -std=c++14 the HLS csim uses.
 
 #ifndef PCAM_BLOBS_HPP
@@ -28,82 +27,24 @@
 #include <string>
 #include <vector>
 
-// Dimensions-only header written by export.py (artifacts/weights/params.h).
-// It is pure #defines, no ap_int. It is included only to cross-check the
-// hard-coded table below; nothing here reads a value from it at run time.
-#include "params.h"
+// The shared split: layer table (static_asserted against params.h) and
+// split_weights(). Found via -I phase2_hls/tb (Makefile TB_DIR,
+// build_local.bat). It includes params.h (-I artifacts/weights).
+#include "weights_split.hpp"
 
 namespace pcam {
 
-// ---------------------------------------------------------------------
-// Layer table (hard-coded; cross-checked against params.h below)
-// ---------------------------------------------------------------------
 constexpr int kTileC = 3, kTileH = 96, kTileW = 96;
 constexpr std::size_t kTileBytes = 27648;          // CHW, contiguous
 
-constexpr int kConvIn[5]  = {3, 16, 32, 64, 64};
-constexpr int kConvOut[5] = {16, 32, 64, 64, 128};
-constexpr int kGapCh = 128;
-constexpr int kFcIn  = 128;
-constexpr int kFcOut = 2;
-
-constexpr int kWConv1 = 432;
-constexpr int kWConv2 = 4608;
-constexpr int kWConv3 = 18432;
-constexpr int kWConv4 = 36864;
-constexpr int kWConv5 = 73728;
-constexpr int kWFc    = 256;
-constexpr int kWTotal = 134320;                    // int8 weights
-
-// p_blob: each conv layer and GAP contribute bias, m0, shift (3 x OUT
-// int32); FC contributes bias only. Same layout as POFF_* in
-// phase2_hls/src/pcam_infer.hpp.
-constexpr int kPoffConv1 = 0;
-constexpr int kPoffConv2 = kPoffConv1 + 3 * 16;    //   48
-constexpr int kPoffConv3 = kPoffConv2 + 3 * 32;    //  144
-constexpr int kPoffConv4 = kPoffConv3 + 3 * 64;    //  336
-constexpr int kPoffConv5 = kPoffConv4 + 3 * 64;    //  528
-constexpr int kPoffGap   = kPoffConv5 + 3 * 128;   //  912
-constexpr int kPoffFc    = kPoffGap   + 3 * 128;   // 1296
-constexpr int kPTotal    = kPoffFc + 2;            // 1298 int32
-
-constexpr std::size_t kWBlobBytes   = kWTotal;                 // 134,320
-constexpr std::size_t kPBlobBytes   = 4u * kPTotal;            //   5,192
-constexpr std::size_t kWeightsBinBytes = kWBlobBytes + kPBlobBytes; // 139,512
-
 constexpr int kTestTiles = 32768;
 constexpr unsigned long long kTestTilesBytes =
-    (unsigned long long)kTestTiles * kTileBytes;               // 905,969,664
-constexpr std::size_t kGoldenBytes = 4u * kTestTiles;          // 131,072
+    (unsigned long long)kTestTiles * kTileBytes;   // 905,969,664
+constexpr std::size_t kGoldenBytes = 4u * kTestTiles;   // 131,072
 
-// ---- cross-check against params.h ---------------------------------
 static_assert(TILE_C == kTileC && TILE_H == kTileH && TILE_W == kTileW,
               "params.h tile shape changed");
 static_assert(TILE_BYTES == (int)kTileBytes, "params.h TILE_BYTES changed");
-static_assert(CONV1_IN == kConvIn[0] && CONV1_OUT == kConvOut[0] && CONV1_K == 3,
-              "params.h conv1 changed");
-static_assert(CONV2_IN == kConvIn[1] && CONV2_OUT == kConvOut[1] && CONV2_K == 3,
-              "params.h conv2 changed");
-static_assert(CONV3_IN == kConvIn[2] && CONV3_OUT == kConvOut[2] && CONV3_K == 3,
-              "params.h conv3 changed");
-static_assert(CONV4_IN == kConvIn[3] && CONV4_OUT == kConvOut[3] && CONV4_K == 3,
-              "params.h conv4 changed");
-static_assert(CONV5_IN == kConvIn[4] && CONV5_OUT == kConvOut[4] && CONV5_K == 3,
-              "params.h conv5 changed");
-static_assert(GAP_CH == kGapCh && FC_IN == kFcIn && FC_OUT == kFcOut,
-              "params.h GAP/FC changed");
-static_assert(kWConv1 == CONV1_OUT * CONV1_IN * 9, "W_CONV1");
-static_assert(kWConv2 == CONV2_OUT * CONV2_IN * 9, "W_CONV2");
-static_assert(kWConv3 == CONV3_OUT * CONV3_IN * 9, "W_CONV3");
-static_assert(kWConv4 == CONV4_OUT * CONV4_IN * 9, "W_CONV4");
-static_assert(kWConv5 == CONV5_OUT * CONV5_IN * 9, "W_CONV5");
-static_assert(kWFc    == FC_OUT * FC_IN,           "W_FC");
-static_assert(kWTotal == kWConv1 + kWConv2 + kWConv3 + kWConv4 + kWConv5 + kWFc,
-              "W_TOTAL");
-static_assert(kPTotal == 3 * (CONV1_OUT + CONV2_OUT + CONV3_OUT + CONV4_OUT +
-                              CONV5_OUT + GAP_CH) + FC_OUT,
-              "P_TOTAL");
-static_assert(kWeightsBinBytes == 139512, "weights.bin size");
 static_assert(kTestTilesBytes == 905969664ULL, "test_tiles.bin size");
 
 // ---------------------------------------------------------------------
@@ -145,79 +86,6 @@ inline void require_size(const std::string &path, unsigned long long expected) {
     if ((unsigned long long)n != expected) {
         std::printf("ERROR: %s is %lld B, expected %llu B\n",
                     path.c_str(), n, expected);
-        std::exit(2);
-    }
-}
-
-// ---------------------------------------------------------------------
-// split_weights — byte-for-byte port of tb_top.cpp::split_weights.
-// ---------------------------------------------------------------------
-// weights.bin is written per layer as [weights int8][bias int32]
-// [m0 int32][shift int32], in the order conv1..conv5, gap, fc. GAP has no
-// weight array; FC has no m0 or shift. This must mirror
-// export.py::write_bin exactly. Every byte must be consumed, and both
-// blobs must come out at exactly W_TOTAL / P_TOTAL, or the run aborts
-// with exit code 2.
-//
-// int32 values are copied with memcpy from the file's bytes, i.e. in host
-// byte order — the same as tb_top.cpp. export.py writes little-endian and
-// every host this runs on (x86-64) is little-endian.
-inline void split_weights(const std::vector<unsigned char> &bin,
-                          std::vector<std::int8_t> &w_blob,
-                          std::vector<std::int32_t> &p_blob,
-                          bool verbose = true) {
-    struct Layer { int n_w, n_ch; bool has_w, has_req; };
-    const Layer layers[] = {
-        {kWConv1, kConvOut[0], true,  true },
-        {kWConv2, kConvOut[1], true,  true },
-        {kWConv3, kConvOut[2], true,  true },
-        {kWConv4, kConvOut[3], true,  true },
-        {kWConv5, kConvOut[4], true,  true },
-        {0,       kGapCh,      false, true },
-        {kWFc,    kFcOut,      true,  false},
-    };
-
-    w_blob.clear();
-    p_blob.clear();
-    std::size_t off = 0;
-
-    for (const Layer &L : layers) {
-        if (L.has_w) {
-            if (off + (std::size_t)L.n_w > bin.size()) {
-                std::printf("ERROR: weights.bin truncated (%zu B)\n", bin.size());
-                std::exit(2);
-            }
-            for (int i = 0; i < L.n_w; i++)
-                w_blob.push_back((std::int8_t)(signed char)bin[off + i]);
-            off += L.n_w;
-        }
-        // bias always present
-        const int n_p = L.has_req ? 3 : 1;      // bias [, m0, shift]
-        for (int k = 0; k < n_p; k++) {
-            if (off + 4 * (std::size_t)L.n_ch > bin.size()) {
-                std::printf("ERROR: weights.bin truncated (%zu B)\n", bin.size());
-                std::exit(2);
-            }
-            for (int i = 0; i < L.n_ch; i++) {
-                std::int32_t v;
-                std::memcpy(&v, &bin[off + 4 * i], 4);
-                p_blob.push_back(v);
-            }
-            off += 4 * (std::size_t)L.n_ch;
-        }
-    }
-
-    if (verbose) {
-        std::printf("weights.bin : %zu B consumed of %zu\n", off, bin.size());
-        std::printf("w_blob      : %zu int8  (expected %d)\n", w_blob.size(), kWTotal);
-        std::printf("p_blob      : %zu int32 (expected %d)\n", p_blob.size(), kPTotal);
-    }
-
-    if (off != bin.size() || (int)w_blob.size() != kWTotal ||
-        (int)p_blob.size() != kPTotal) {
-        std::printf("ERROR: weights.bin layout does not match params.h.\n"
-                    "       Re-run export.py, or reconcile split_weights()\n"
-                    "       with export.py::write_bin.\n");
         std::exit(2);
     }
 }
@@ -292,7 +160,7 @@ inline std::vector<std::int32_t> read_golden(const std::string &path,
 }
 
 // ---------------------------------------------------------------------
-// Score derivation — identical to tb_top.cpp line ~200:
+// Score derivation — identical to tb_top.cpp:
 //     got = (int)out[2*i+1] - (int)out[2*i]
 // The kernel emits two int32 logits per tile; the golden file holds their
 // difference. The subtraction is done in uint32 and cast back so a
@@ -309,8 +177,9 @@ inline std::int32_t score_of(const std::int32_t *out, std::size_t i) {
 // "Not written" sentinel for the kernel's output buffer.
 // ---------------------------------------------------------------------
 // Before every kernel call whose output is compared, the host fills the
-// call's slice of the scores buffer with this logit pair (and, on
-// hardware, syncs it to the device). If a tile's pair still equals the
+// call's scores buffer with this logit pair, and the backend puts it in
+// the kernel's output buffer before the kernel starts (hardware: copy into
+// the scores BO and sync to the device). If a tile's pair still equals the
 // sentinel after the call, the kernel did not write it — e.g. it
 // COMPLETED with n_tiles = 0, or the buffer still holds an earlier call's
 // (or an earlier process's) scores. That tile is a failure, independent of
@@ -321,7 +190,7 @@ inline std::int32_t score_of(const std::int32_t *out, std::size_t i) {
 // A genuine output equal to the sentinel pair would be reported as "not
 // written" — a false FAIL, never a false PASS. Both values sit at the
 // int32 extremes, far outside any logit golden.py has produced.
-constexpr std::int32_t kSentinelLo = 0x7FFFFFFF;            // out[2i]
+constexpr std::int32_t kSentinelLo = 0x7FFFFFFF;                // out[2i]
 constexpr std::int32_t kSentinelHi = (std::int32_t)0x80000001;  // out[2i+1]
 
 inline void fill_sentinel(std::int32_t *logits, std::size_t n_tiles) {
@@ -336,9 +205,10 @@ inline bool is_sentinel(const std::int32_t *logits, std::size_t i) {
 }
 
 // ---------------------------------------------------------------------
-// Multi-CU slicing: batch of n tiles split over K compute units into
+// Multi-CU slicing: a call of n tiles split over K compute units into
 // contiguous, near-equal slices. CU k gets [off, off+len); the first
 // n % K CUs get one extra tile. Every tile is covered exactly once.
+// Used inside the XRT backend; unit-tested by selfcheck.
 // ---------------------------------------------------------------------
 inline void cu_slice(long long n, int K, int k, long long &off, long long &len) {
     const long long base = n / K, rem = n % K;
@@ -346,95 +216,124 @@ inline void cu_slice(long long n, int K, int k, long long &off, long long &len) 
     len = base + (k < rem ? 1 : 0);
 }
 
-// Tiles each CU's buffers must hold for batches of up to `batch` tiles.
-inline long long cu_cap(long long batch, int K) {
-    return (batch + K - 1) / K;
+// Tiles each CU's buffers must hold for calls of up to `block` tiles.
+inline long long cu_cap(long long block, int K) {
+    return (block + K - 1) / K;
 }
 
 // ---------------------------------------------------------------------
 // compare — exact int32 equality. No tolerance, ever.
 // ---------------------------------------------------------------------
-// got[i] is the score for absolute tile index (first_tile + i); gold is
-// indexed by absolute tile index. n_expected is how many tiles the caller
-// meant to compare; comparing fewer is a failure (a vacuous PASS is not a
-// PASS). Prints up to 10 diffs and the first bad absolute tile index.
+// Accumulates over blocks: compare_block() per block, then finish() once
+// with the number of tiles the caller meant to compare. Comparing fewer is
+// a failure (a vacuous PASS is not a PASS), and so is any tile whose
+// output still held the sentinel ("not written").
 struct CompareResult {
     long long compared = 0;
     long long bad = 0;
     long long first_bad = -1;          // absolute tile index
+    std::int32_t first_got = 0;        // score at first_bad
+    std::int32_t first_gold = 0;       // golden score at first_bad
     long long not_written = 0;         // tiles whose logits kept the sentinel
     long long first_not_written = -1;  // absolute tile index
     bool ok = false;
 };
 
-inline CompareResult compare(const std::int32_t *got, long long n_got,
-                             const std::vector<std::int32_t> &gold,
-                             long long first_tile, long long n_expected,
-                             bool verbose = true) {
-    CompareResult r;
+// got[i] is the score for absolute tile index (first_tile + i); gold is
+// indexed by absolute tile index. If written is non-null, tiles with
+// written[i] == 0 are counted as compared but not diffed (the caller has
+// already counted them as not written; their score is meaningless).
+// Prints up to 10 diff lines over the whole accumulation.
+inline void compare_block(const std::int32_t *got, long long n_got,
+                          const std::vector<std::int32_t> &gold,
+                          long long first_tile, CompareResult &r,
+                          const unsigned char *written = nullptr,
+                          bool verbose = true) {
     for (long long i = 0; i < n_got; i++) {
         const long long t = first_tile + i;
         if (t < 0 || t >= (long long)gold.size()) break;
         r.compared++;
+        if (written && !written[i]) continue;
         if (got[i] != gold[(std::size_t)t]) {
-            if (r.first_bad < 0) r.first_bad = t;
+            if (r.first_bad < 0) {
+                r.first_bad  = t;
+                r.first_got  = got[i];
+                r.first_gold = gold[(std::size_t)t];
+            }
             if (verbose && r.bad < 10)
                 std::printf("  tile %6lld: got %12d  golden %12d\n",
                             t, (int)got[i], (int)gold[(std::size_t)t]);
             r.bad++;
         }
     }
-    r.ok = (r.bad == 0 && r.compared == n_expected && n_expected > 0);
+}
+
+inline void finish(CompareResult &r, long long n_expected, bool verbose = true) {
+    r.ok = (r.bad == 0 && r.not_written == 0 && r.compared == n_expected &&
+            n_expected > 0);
     if (verbose && r.compared != n_expected)
         std::printf("FAIL: compared %lld of %lld tiles\n", r.compared, n_expected);
+}
+
+// One-shot form: compare n_got scores, expecting n_expected.
+inline CompareResult compare(const std::int32_t *got, long long n_got,
+                             const std::vector<std::int32_t> &gold,
+                             long long first_tile, long long n_expected,
+                             bool verbose = true) {
+    CompareResult r;
+    compare_block(got, n_got, gold, first_tile, r, nullptr, verbose);
+    finish(r, n_expected, verbose);
     return r;
 }
 
 // ---------------------------------------------------------------------
-// run_batches — the batching / sentinel / scoring / comparing loop shared
-// by the emul build and the hardware host (full passes, kernel-only
-// passes, fresh-load invocations and sweep calls all go through it).
+// run_pass — the block loop of the host program.
 // ---------------------------------------------------------------------
-// tiles  : host copy of tiles [0, n_total), n_total * 27648 bytes
-// run_fn : void(const unsigned char *batch_tiles, int n, std::int32_t *logits)
-//          On entry logits[0, 2n) holds the sentinel pair for every tile.
-//          run_fn must put exactly those values into the kernel's output
-//          buffer before starting the kernel (hardware: copy into the
-//          scores BO and sync to device), run the kernel on n tiles, and
-//          copy the kernel's 2n int32 logits back into logits.
-// Scores for every tile are written to scores_out (size n_total). Any
-// tile whose logit pair is still the sentinel fails as "not written";
-// then the whole set is compared exactly against gold.
-template <class RunFn>
-CompareResult run_batches(const unsigned char *tiles, long long n_total,
-                          long long batch,
-                          const std::vector<std::int32_t> &gold,
-                          std::vector<std::int32_t> &scores_out,
-                          RunFn run_fn, bool verbose = true) {
-    scores_out.assign((std::size_t)n_total, 0);
-    std::vector<std::int32_t> logits((std::size_t)(batch * kFcOut));
-    long long not_written = 0, first_not_written = -1;
-    for (long long b0 = 0; b0 < n_total; b0 += batch) {
-        const long long n = (n_total - b0 < batch) ? (n_total - b0) : batch;
-        fill_sentinel(logits.data(), (std::size_t)n);
-        run_fn(tiles + (std::size_t)b0 * kTileBytes, (int)n, logits.data());
+// Tiles [first, first + n_total) in blocks of up to `block` tiles (the
+// last block may be partial). Per block:
+//   1. read_fn(first_tile, n, tile_buf)  tiles into the host block buffer,
+//                                        laid out exactly as HBM holds
+//                                        them: n x 27,648 B, CHW,
+//                                        contiguous
+//   2. fill_sentinel(logit_buf, n)       "not written" marker
+//   3. run_fn(tile_buf, n, logit_buf)    the kernel call. On entry
+//                                        logit_buf holds the sentinel; the
+//                                        backend must put it in the
+//                                        kernel's output buffer before
+//                                        starting, and copy the kernel's
+//                                        2n int32 logits back after.
+//   4. sentinel check, score_of(), compare_block() against gold
+// tile_buf must hold block * 27,648 B, logit_buf block * 2 int32. The
+// caller times read_fn and run_fn; nothing in here is timed.
+template <class ReadFn, class RunFn>
+CompareResult run_pass(long long first, long long n_total, long long block,
+                       const std::vector<std::int32_t> &gold,
+                       unsigned char *tile_buf, std::int32_t *logit_buf,
+                       ReadFn read_fn, RunFn run_fn, bool verbose = true) {
+    CompareResult r;
+    std::vector<std::int32_t> sc((std::size_t)block);
+    std::vector<unsigned char> wr((std::size_t)block);
+    for (long long b0 = 0; b0 < n_total; b0 += block) {
+        const long long n = (n_total - b0 < block) ? (n_total - b0) : block;
+        read_fn(first + b0, n, tile_buf);
+        fill_sentinel(logit_buf, (std::size_t)n);
+        run_fn(tile_buf, (int)n, logit_buf);
         for (long long i = 0; i < n; i++) {
-            if (is_sentinel(logits.data(), (std::size_t)i)) {
-                if (first_not_written < 0) first_not_written = b0 + i;
-                not_written++;
+            const bool w = !is_sentinel(logit_buf, (std::size_t)i);
+            wr[(std::size_t)i] = w ? 1 : 0;
+            if (!w) {
+                if (r.first_not_written < 0) r.first_not_written = first + b0 + i;
+                r.not_written++;
             }
-            scores_out[(std::size_t)(b0 + i)] = score_of(logits.data(), (std::size_t)i);
+            sc[(std::size_t)i] = score_of(logit_buf, (std::size_t)i);
         }
+        compare_block(sc.data(), n, gold, first + b0, r, wr.data(), verbose);
     }
-    if (verbose && not_written > 0)
+    if (verbose && r.not_written > 0)
         std::printf("FAIL: %lld/%lld tiles not written by the kernel "
                     "(output still the sentinel; first at tile %lld)\n",
-                    not_written, n_total, first_not_written);
-    CompareResult r = compare(scores_out.data(), n_total, gold, 0, n_total,
-                              verbose && not_written == 0);
-    r.not_written = not_written;
-    r.first_not_written = first_not_written;
-    if (not_written > 0) r.ok = false;
+                    r.not_written, n_total, r.first_not_written);
+    finish(r, n_total, verbose);
     return r;
 }
 
