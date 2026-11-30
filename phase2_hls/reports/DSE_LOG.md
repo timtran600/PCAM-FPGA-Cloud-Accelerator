@@ -18,6 +18,43 @@
   golden model (`PASS: 1024/1024 tiles bit-exact against the golden model`).
 - **User's stated target:** ~1,100 MAC/cycle, i.e. ~30.2k cycles/tile,
   ~10,000 tiles/s at 300 MHz.
+- **Standing rules (2026-11-29, effective from run 08):**
+  1. **No `export_design` (.xo) on exploration runs, from run 09 on.** The
+     export affects no synthesis number (cycles, II, resources, Fmax
+     estimate all come from csynth) and its cost grew with the design:
+     33 s (run 05), 591.7 s (run 06), and ~40 min in run 07 (≤ 40 min
+     27 s: export began ≥ 20:02:12, killed 20:42:39), killed by the 60-min
+     watchdog with no .xo. Export is done once, uncapped, on the design
+     chosen for hardware.
+     - **Mechanism.** Vitis 2023.2 `vitis-run` has no `--syn` option (its
+       `--help` lists only `--csim`, `--cosim`, `--impl`, `--package`). So
+       exploration runs keep
+       `v++ -c --mode hls --config hls_config.cfg --work_dir <comp>` with an
+       unchanged cfg, and the synthesis watchdog kills the process tree
+       15 s after the log prints `Finished Command csynth_design`, before
+       `export_design` starts. The kill is recorded in
+       `<comp>_watchdog.txt`. In run 07 all csynth reports were already
+       written before the export began.
+     - **Consequence:** the v++ exit code is non-zero by design on these
+       runs. The reports, not the exit code, are the success criterion.
+  2. **Timing closure.** Every row reports the HLS estimate (`HLS 200-789`).
+     Any row whose estimate + clock uncertainty exceeds the 3.33 ns target
+     (i.e. `HLS 200-871` is present; 2.808 + 0.90 ns so far) is marked
+     **not timing-closed**, and every Tiles/s figure for such a row assumes
+     an undemonstrated 300 MHz clock. A run that does close timing must say
+     so prominently (in the Change column and at the top of its notes).
+  3. **Exchange rate, from run 08 on.** Each design-point row's notes report
+     the LUT and DSP cost of its speedup against the previous design point,
+     defined as **ΔLUT% per 1x of speedup ratio** = (LUT_new / LUT_old - 1)
+     x 100 / (cycles_old / cycles_new - 1), and likewise for DSP. A row with
+     no speedup (ratio <= 1) has no rate; report "no speedup" instead.
+     Worked example, run 06 -> 07: speedup ratio 1,533,362 / 762,930 =
+     2.01x; LUT 226,214 -> 422,231 (+86.7%), **85.8% LUT per 1x**; DSP
+     342 -> 583 (+70.5%), **69.8% DSP per 1x**. (For reference, run
+     05 -> 06: 2.17x, LUT +145.3% = 124.4% per 1x, DSP +238.6% = 204.2%
+     per 1x.) A run that buys speed at a worse rate than its predecessor is
+     a signal to change direction, not to take the next step in the same
+     direction.
 
 ## Definitions
 
@@ -57,6 +94,7 @@
 | 05 | `pcam_05_unroll_ic4` | `pcam_04_noflat_col` + unroll `CONV_IC` factor=4 (one directive line). conv1 (trip 3) was unrolled completely instead and its `CONV_COL` auto-pipelined (unrequested tool action, see run 05 notes) | 3,325,170 | not pipelined (= latency) | 9.98 | 92,215 (7.1%) | 287,162 (11.0%) | 408 (10.1%) | 101 (1.1%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2) |
 | 06 | `pcam_06_unroll_ic16` | `pcam_05_unroll_ic4` with the `CONV_IC` unroll factor edited in place, 4 -> 16 (one directive line). conv2 (trip 16) was unrolled completely and its `CONV_COL` auto-pipelined, the conv1 mechanism predicted in ladder 06 (see run 06 notes) | 1,533,362 | not pipelined (= latency) | 21.64 | 226,214 (17.4%) | 338,147 (13.0%) | 484 (12.0%) | 342 (3.8%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2) |
 | 07 | `pcam_07_unroll_ic32` | `pcam_06_unroll_ic16` with the `CONV_IC` unroll factor edited in place, 16 -> 32 (one directive line). conv3 (trip 32) was unrolled completely and its `CONV_COL` auto-pipelined, as predicted in ladder 07; conv4 (+9,984) and conv5 (0) did not improve (see run 07 notes). **csynth completed; `export_design` (.xo) was killed by the 60-min watchdog, no .xo** | 762,930 | not pipelined (= latency) | 43.49 | 422,231 (32.4%) | 419,120 (16.1%) | 349 (8.7%) | 583 (6.5%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2) |
+| 08 | `pcam_06_unroll_ic16` | **Export-only, not a new design point.** Archive run 06's `.xo` for Phase 3. No source, directive or synthesis change; no re-export was run, because run 06's own synthesis already produced the `.xo` (see run 08 notes) | = run 06 | = run 06 | = run 06 | = run 06 | = run 06 | = run 06 | = run 06 | = run 06 | = run 06 — **not timing-closed** (HLS 200-871) | = run 06 |
 
 | Run | Speedup vs 00 | Tiles/s @300 MHz | Source commit | Directives (verbatim) | Report note |
 |---|---|---|---|---|---|
@@ -68,6 +106,7 @@
 | 05 | 9.49x | 90.22 — **not timing-closed** | 1ee636a (source); config in this commit | `syn.directive.unroll=location=conv3x3_requant/CONV_KH`<br>`syn.directive.unroll=location=conv3x3_requant/CONV_KW`<br>`syn.directive.pipeline=location=conv3x3_requant/CONV_IC II=1`<br>`syn.directive.loop_flatten=location=conv3x3_requant/CONV_COL off`<br>`syn.directive.unroll=location=conv3x3_requant/CONV_IC factor=4` (new in this run) | **Faster: -5,087,040 cycles/tile vs run 04 (-60.47%, 2.53x), 9.49x vs 00.** Converged in 0h 2m 12s (v++). **Unrequested tool action on conv1:** `CONV_IC` (trip 3 < factor 4) unrolled completely (HLS 214-359/214-186), its pipeline directive removed (HLS 214-189 WARNING), and `CONV_COL` auto-pipelined (HLS 214-376; HLS 200-1470 Target II = NA, Final II = 1, Depth = 14): **conv1 2,952,257 -> 173,825 (16.98x)**, 22.90 MAC/cycle (27 MACs per II=1 iteration). conv2-5: `CONV_IC` partially unrolled by 4 (HLS 214-188), II=1, Depth 10 (was 9), trip 4/8/16/16; overheads (a)/(b)/row/OC unchanged; conv2 1.50x, conv3 1.88x, conv4 2.37x, conv5 2.41x. **conv2 is now the largest stage (48.88%).** Inferred channel partitions: `c2w`..`c5w` cyclic 4 dim 2, `p1p`..`p4p` cyclic 4 dim 1, `x0p` complete dim 1; `c1w` no longer partitioned. DSP 31 -> 101, BRAM_18K 326 -> 408, LUT +28,383, FF +11,919. Warnings: HLS 214-189 x1 (new), 200-871 x5, 200-1016 x5, 200-885 x10 (LOAD_PARAMS only), 200-960 x1 (`FC_OC`), SYN 201-103 x12, RTGEN 206-101 x5; no 200-1995 WARNING. Archived as `run05_unroll_ic4_*`. See run 05 notes. |
 | 06 | 20.58x | 195.65 — **not timing-closed** | 1ee636a (source); config in this commit | `syn.directive.unroll=location=conv3x3_requant/CONV_KH`<br>`syn.directive.unroll=location=conv3x3_requant/CONV_KW`<br>`syn.directive.pipeline=location=conv3x3_requant/CONV_IC II=1`<br>`syn.directive.loop_flatten=location=conv3x3_requant/CONV_COL off`<br>`syn.directive.unroll=location=conv3x3_requant/CONV_IC factor=16` (edited in this run; was `factor=4`) | **Faster: -1,791,808 cycles/tile vs run 05 (-53.89%, 2.17x), 20.58x vs 00.** Converged in 0h 18m 30s (v++; run 05 0h 2m 12s). **conv2 (trip 16 = factor):** `CONV_IC` unrolled completely (HLS 214-359/214-186), its pipeline directive removed (HLS 214-189 WARNING), `CONV_COL` auto-pipelined (HLS 214-376; HLS 200-1470 Target II = NA, Final II = 1, Depth = 15). This is the run 05 conv1 mechanism, predicted in ladder 06 and the intended effect of the run, not an unrequested action: **conv2 1,625,217 -> 103,745 (15.67x)**, 102.34 MAC/cycle. conv3-5: `CONV_IC` partially unrolled by 16 (HLS 214-188), II=1, Depth 8/10/11, trip 2/4/4; conv4 1.54x, conv5 1.49x. **conv3 only 1.13x: overhead (a) 10 -> 15 and row cost 2 -> 3**; its `_s` FSM now issues 2,592 `p2p` loads per pixel before each `CONV_IC` call. **conv3 is now the largest stage (55.61%)** and the whole miss against the ~1.41-1.47M projection (actual ~0.06-0.12M above). Inferred partitions: `c4w`/`c5w` cyclic 16 dim 2, `p3p`/`p4p` cyclic 16 dim 1; `c3w` complete dim 2, `p1p`/`p2p` complete dim 1; `c2w` no longer partitioned. DSP 101 -> 342, BRAM_18K 408 -> 484, LUT +133,999 (+145.3%), FF +50,985. **HLS 200-1995 WARNING: Performance (3) 234,888 instructions** (run 05 25,565; run 02 1,628,713). Warnings: HLS 214-189 x2, 200-871 x3, 200-1016 x3, 200-885 x10 (LOAD_PARAMS only), 200-960 x1 (`FC_OC`), 200-1995 x1, SYN 201-103 x12, RTGEN 206-101 x5. Archived as `run06_unroll_ic16_*`. See run 06 notes. |
 | 07 | 41.35x | 393.22 — **not timing-closed** | 1ee636a (source); config in this commit | `syn.directive.unroll=location=conv3x3_requant/CONV_KH`<br>`syn.directive.unroll=location=conv3x3_requant/CONV_KW`<br>`syn.directive.pipeline=location=conv3x3_requant/CONV_IC II=1`<br>`syn.directive.loop_flatten=location=conv3x3_requant/CONV_COL off`<br>`syn.directive.unroll=location=conv3x3_requant/CONV_IC factor=32` (edited in this run; was `factor=16`) | **Faster: -770,432 cycles/tile vs run 06 (-50.24%, 2.01x), 41.35x vs 00.** **csynth_design completed (1169.58 s, log 1903), so the reports are valid; `export_design -flow none -format xo` (log 1904) then ran until the 60-min watchdog killed it (20:42:39; synth exit code 1 from the kill, operator-reported). No .xo was produced.** **conv3 (trip 32 = factor):** `CONV_IC` unrolled completely (HLS 214-359/214-186), its pipeline directive removed (HLS 214-189 WARNING), `CONV_COL` auto-pipelined (HLS 214-376; HLS 200-1470 Target II = NA, Final II = 1, Depth = 14), as predicted in ladder 07: **conv3 852,737 -> 72,321 (11.79x)**, 146.80 MAC/cycle. conv4/conv5: `CONV_IC` partially unrolled by 32 (HLS 214-188), trip 2, II=1, Depth 8; both `_s` FSMs now issue 5,184 `p3p`/`p4p` loads per pixel, read as the run 06 conv3 window-gather hoist (INFERENCE): overhead (a) 10 -> 15 / 9 -> 14, so **conv4 regressed 204,545 -> 214,529 (+9,984)** and conv5 is unchanged at 103,425. **conv4 is now the largest stage (28.12%).** Partitions: `c4w`/`c5w` and `p3p`/`p4p` now complete on the channel dim; `c3w` no longer partitioned. **LUT 422,231 = 97% of one SLR** (Multiplexer LUT 117,048). DSP 342 -> 583, **BRAM_18K 484 -> 349** (`c5w` moved from 144 BRAM banks to 576 LUTRAM banks), LUT +196,017 (+86.7%), FF +80,973. **HLS 200-1995 WARNING: Performance (3) 855,507 instructions** (run 06 234,888; run 02 1,628,713). Warnings: HLS 214-189 x3, 200-871 x5, 200-1016 x5, 200-885 x10 (LOAD_PARAMS only), 200-960 x1 (`FC_OC`), 200-1995 x1, SYN 201-103 x12, RTGEN 206-101 x5. Archived as `run07_unroll_ic32_*`. See run 07 notes. |
+| 08 | = run 06 | = run 06 — **not timing-closed** | 1ee636a (source) and run 06 config, both unchanged since acce6b6 | = run 06 (no change) | **Export-only; nothing newly measured.** `.xo` from run 06's own synthesis (`export_design` 591.745 s), archived at `phase3_cloud/xo/pcam_06_unroll_ic16/pcam_infer.xo` (9,305,981 B, not committed). No v++ link run; post-link Fmax unknown. Exchange rate n/a (not a design point). See run 08 notes. |
 
 ## Run 00 notes (2026-11-24, baseline — `pcam_base`, classic `sol1`)
 
@@ -2211,6 +2250,86 @@ Run 1 notes:
   SLR. conv4 (28.12% of the tile) is the largest stage; the conv4/conv5
   window-gather overhead (a) is 26.58% of the tile.
 
+## Run 08 notes (export of run 06, `pcam_06_unroll_ic16`, 2026-11-29) — export-only, not a new design point
+
+- **Purpose:** an insurance `.xo` for Phase 3. Run 06 is the best design
+  that exported: 1,533,362 cycles/tile, 20.58x vs 00, LUT 226,214 (17.4% of
+  the device). Run 07 is faster but has no `.xo` (export killed by the
+  watchdog) and its LUT estimate is 97% of one SLR (run 07 notes).
+- **No re-export was run.** Run 06's own synthesis already produced the
+  `.xo`:
+  - The archived `run06_unroll_ic16_synth.log` ends with
+    `INFO: [HLS 200-802] Generated output file pcam_06_unroll_ic16/pcam_infer.xo`
+    and `Finished Command export_design ... Elapsed time: 591.745 seconds`
+    (log 1667), v++ total 0h 18m 30s (log 1671), 2026-11-29 19:08:19.
+  - The source (`phase2_hls/src/pcam_infer.cpp`) and the run 06
+    `hls_config.cfg` are unchanged since commit acce6b6 (`git diff` empty).
+  - `cpu_sources/pcam_infer.cpp` inside the `.xo` has SHA-256
+    `5A9DFFE7CB43E0F3D96F9D7212A9E8E16FB018C1BBED6940123952EBB7B09DD2`,
+    identical to the committed source.
+  - Provenance of the untracked include `artifacts/weights/params.h`
+    (`pcam_infer.hpp:15`; not embedded in the `.xo`): SHA-256
+    `3E18302E7535598896D186E8D784C5B640955C956E0D5FA94F4BE7C4D2025181`,
+    734 B, mtime 2026-10-28T18:42:48 (before run 06).
+  - A re-export would reproduce the same design (same source, config and
+    tool version), though not a byte-identical file, since `.xo` archives
+    embed timestamps and paths. So it was not repeated.
+    Every number in row 08 is therefore "= run 06"; nothing was newly
+    measured.
+- **Archived** at `phase3_cloud/xo/pcam_06_unroll_ic16/pcam_infer.xo`,
+  9,305,981 bytes, SHA-256
+  `527E55A6114D49FD9E0AE94BDC2C02F915C9360DCCBEC21CCA277578AF2210BC`.
+  Source copy:
+  `phase2_hls/workspace/pcam_06_unroll_ic16/pcam_06_unroll_ic16/pcam_infer.xo`.
+  **Not committed:** `*.xo` is gitignored (`.gitignore` line 9) and
+  CLAUDE.md §1 forbids committing `.xo`.
+- **Kernel interface (from `kernel.xml` in the `.xo`):**
+  - Kernel `pcam_infer`, vlnv `xilinx.com:hls:pcam_infer:1.0`.
+  - One `M_AXI_GMEM` master, 512-bit data width, carrying all four pointer
+    arguments: `w_blob` (offset 0x10), `p_blob` (0x1C), `tiles` (0x28),
+    `scores` (0x34).
+  - `S_AXI_CONTROL` (range 0x48) with `n_tiles` at 0x40 (`unsigned int`).
+  - **Note for the v++ link:** all four pointers share one m_axi bundle
+    (`gmem`), so they map to the same HBM bank(s) unless the source is
+    changed to split the bundle. This matters for HBM bank mapping in the
+    `--connectivity.sp` settings.
+- **Caveat: not timing-closed.** Run 06 has HLS 200-871 (2.808 ns estimate
+  + 0.90 ns uncertainty vs the 3.33 ns target). Its 195.65 tiles/s assumes
+  an undemonstrated 300 MHz clock. The actual post-link Fmax is unknown
+  until a v++ link on the OCT build machine. **No v++ link has been run.**
+- **Hardware caveat: zero borders.** Verified by the reviewer on the run 06
+  RTL inside the archived `.xo`:
+  - (a) All five `zero_border<...>` instances (`pcam_infer.cpp:129`) appear
+    in `hls/syn/report/csynth_design_size.rpt` (lines 41-45 of the run 06
+    workspace copy) with 148 instructions at Compile only and nothing in
+    later phases. `ZERO_BORDERS` is deleted by the front end, as run 01
+    recorded. No RTL file mentions `zero_border` or `ZB_*`.
+  - (b) In `hdl/verilog/pcam_infer.v`, every `we0` of the `x0p` and
+    `p1p`..`p4p` banks is driven only by `POOL_COL` / `POOL_COL1` /
+    `POOL_COL2` / `POOL_COL3`, by `LOAD_TILE_VITIS_LOOP_303_30_..._304_31`,
+    or by `1'b0`. All of these write interiors only
+    (`pcam_infer.cpp:112`, `305`).
+  - (c) The RAM modules
+    `pcam_infer_p_ZZ10pcam_inferE3{p1p,p2p,p3p,p4p,x0p}_0_0_0_RAM_AUTO_1R1W.v`
+    load via `$readmemh` from all-zero `.dat` files (289 / 81 / 100 / 36 /
+    1,089 entries) packaged in the `.xo`.
+  - **Conclusion:** the run 06 hardware gets its zero borders only from
+    configuration-time memory contents. Repeated invocations are fine,
+    because no logic writes a border cell.
+  - RTL cosim also loads the `.dat` files, so it cannot detect an init
+    problem; only hardware can. The Phase 3 test (run 01 notes, hardware
+    contract): several kernel invocations after a fresh xclbin load, with
+    scores bit-exact against the golden model.
+  - The source comments at `pcam_infer.cpp:19-21` and `:278-281` ("zeroed
+    once per invocation by ZERO_BORDERS") describe the C model, not the
+    RTL.
+- **Exchange rate:** n/a (export-only; no new design point, standing
+  rule 3).
+- **OPEN (user decision, not resolved here): how the `.xo` reaches the OCT
+  build VM.** CLAUDE.md names `artifacts/` as the only GPU-box -> OCT
+  handoff, and `artifacts/` is off-limits to the DSE. The transfer path for
+  `phase3_cloud/xo/` is for the user to decide.
+
 ## Dead ends
 
 Pipelining an outer loop forces complete unrolling of every loop inside it,
@@ -2284,12 +2403,25 @@ and unrolled `CONV_IC` completely (27-576 MACs per iteration). Performance
 report. C-level bit-exact only. See run 02 notes; replacement is run 03
 `pcam_03_pipe_ic`.
 
+### Out of scope (user decision, 2026-11-29)
+
+- **DATAFLOW and a streamed line-buffer rewrite** are out of scope until
+  hardware results exist. This supersedes, for now, the `sol2` note above
+  ("Motivates the structural change to streamed line buffers plus
+  DATAFLOW") and the run 01 DATAFLOW caveat, which stay as records.
+- **No alternative toolchains.** Vitis HLS 2023.2 only (see the top of
+  this log and CLAUDE.md §3).
+
 ### (next dead end goes here)
 
-## Run ladder (02-07 run; 08 not yet planned)
+## Run ladder (02-08 run; 09-12 planned)
 
-Runs 02, 03, 04, 05, 06 and 07 have been run; no run 08 is planned yet.
-Each is one logical change in the next clone's `hls_config.cfg`.
+Runs 02, 03, 04, 05, 06 and 07 have been run; run 08 is the export-only
+archive of run 06. The forward plan is the 2026-11-29 sequence 08-12 below,
+which supersedes earlier forward items (struck through where they appear).
+Each design-point run is one logical change (one directive, or one
+user-approved source change as planned for run 09); run 12 is not an HLS
+component change.
 
 - **02 `unroll_k`** — unroll `CONV_KH` + `CONV_KW` (one logical change, two
   directive lines). **Run 2026-11-29: did not converge** (see run 02 notes).
@@ -2423,7 +2555,8 @@ Each is one logical change in the next clone's `hls_config.cfg`.
   - Fallback: if it does not converge, log it as a dead end; run 07 =
     factor 8 (PROJECTION ~2.9-3.0M).
   - Next after 06: factor 32 (moderate risk; run 02's 288-MAC body took
-    804 s); factor 64 high risk (run 02's 576-MAC body never scheduled).
+    804 s); ~~factor 64 high risk (run 02's 576-MAC body never
+    scheduled).~~ *Superseded 2026-11-29 by the 08-12 sequence below.*
   - **Run 2026-11-29: converged in 0h 18m 30s (csynth 512 s, export_design
     592 s); 1,533,362 cycles/tile (-53.89% vs run 05, 2.17x), 20.58x vs 00,
     21.64 MAC/cycle. conv2 `CONV_IC` unrolled completely and `CONV_COL`
@@ -2463,9 +2596,10 @@ Each is one logical change in the next clone's `hls_config.cfg`.
     - HLS 214-270/214-248 partitions.
     - No HLS 200-885 on conv loops.
     - Resources; the HLS 200-871 list.
-  - Fallback: if it does not converge, log it as a dead end; then either
+  - ~~Fallback: if it does not converge, log it as a dead end; then either
     the per-instance source change (needs user approval) or `CONV_COL`
-    factor=2.
+    factor=2.~~ *Not triggered (csynth converged); superseded 2026-11-29 by
+    the 08-12 sequence below.*
   - **Run 2026-11-29: csynth converged (1169.58 s); `export_design` (.xo)
     was killed by the 60-min watchdog, no .xo. 762,930 cycles/tile
     (-50.24% vs run 06, 2.01x), 41.35x vs 00, 43.49 MAC/cycle. conv3
@@ -2480,6 +2614,36 @@ Each is one logical change in the next clone's `hls_config.cfg`.
     (projection ~580), BRAM_18K 349 (down from 484; projection up to
     ~900-1,000), LUT 422,231 (projection ~310-330k; 97% of one SLR)**
     (see run 07 notes).
+- **08 `export run 06`** (user sequence, 2026-11-29) — archive run 06's
+  `.xo` (`pcam_06_unroll_ic16`) as the Phase 3 insurance kernel; not a new
+  design point. **Done 2026-11-29:** run 06's own synthesis had already
+  exported the `.xo`, so no re-export was run; archived at
+  `phase3_cloud/xo/pcam_06_unroll_ic16/pcam_infer.xo` (not committed). No
+  v++ link run (see run 08 notes).
+- **09 per-layer `CONV_IC` unroll factor** — make the `CONV_IC` unroll
+  factor a template parameter of `conv3x3_requant`, so each conv instance
+  gets its own factor (a source change). Plan pending. First run without
+  `export_design` (standing rule 1); report the exchange rate against its
+  predecessor (standing rule 3).
+  - **Zero-border re-check (required):** re-verify from the RTL whether
+    `ZERO_BORDERS` is present or absent, and which modules drive the
+    `we0` of the padded buffers (`x0p`, `p1p`..`p4p`). The front-end
+    deletion is undocumented tool behaviour and may change with source
+    edits (run 08 notes, hardware caveat).
+- **10 `bind_storage` to URAM** — bind the largest buffers / weight arrays
+  to URAM (0 of 960 used in every run so far) to free BRAM and LUT. Little
+  speed change expected. Check URAM initialisation semantics first for any
+  padded buffer, `x0p` as well as `p1p`..`p4p` (run 01 notes and run 08
+  hardware caveat: the padded borders rely on zero BRAM init). URAM preload
+  capability is unverified; check UG573 before run 10.
+  - **Zero-border re-check (required):** as for run 09, re-verify from the
+    RTL whether `ZERO_BORDERS` is present or absent, and which modules
+    drive the padded-buffer write enables.
+- **11 partial `CONV_OC` unroll** — small factor first, measure the slope
+  (cycles and exchange rate) before going further.
+- **12 multi-instance** — one kernel per SLR, each with its own HBM banks,
+  the host splitting tiles across them. A Phase 3 v++ / host investigation,
+  not an HLS component change (no new `pcam_NN` component).
 - ~~**05 `partition_fm`** — *stale (predates runs 02-03; re-plan after run
   04).* Partition feature maps cyclic 4 on the channel dimension.~~
   *Superseded by run 05 `unroll_ic4`*, whose channel-dim partitions are a
@@ -2493,7 +2657,8 @@ Each is one logical change in the next clone's `hls_config.cfg`.
   iteration; the non-convergence risk applies to conv2-5 at 144-576 MACs.
 
 The architect's arithmetic projects a ceiling of ~90 MAC/cycle for this
-ladder (arithmetic, not a synthesis result). Load (27,725 cycles), pools
-(66,854 cycles in run 03) and conv1 are post-06 targets.
+ladder (arithmetic, not a synthesis result). ~~Load (27,725 cycles), pools
+(66,854 cycles in run 03) and conv1 are post-06 targets.~~
 *After run 05:* conv1 is no longer a target (173,825 cycles; see run 05
-notes).
+notes). *Superseded 2026-11-29:* the forward plan is the 08-12 sequence
+above; load and pools are not on it.
