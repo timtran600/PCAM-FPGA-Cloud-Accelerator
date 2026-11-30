@@ -204,6 +204,25 @@ copied. As a result:
 - **Structural source changes** (line buffers, DATAFLOW restructuring) need care:
   commit the source first, and record the commit hash in each DSE_LOG row.
   To reproduce an old row, check out that commit and rebuild the component.
+- **Per-run source snapshots (read-only, for diffing).** Each run component
+  folder holds `pcam_infer.cpp` / `pcam_infer.hpp` extracted byte-for-byte
+  (`git show <commit>:phase2_hls/src/...`) from the source commit that run
+  was synthesized with. They are **not compiled**: every cfg still points at
+  `../../src/pcam_infer.cpp`, so editing a snapshot changes nothing. Compare
+  runs with e.g. `git diff --no-index pcam_07_unroll_ic32/pcam_infer.cpp
+  pcam_09_icperlayer/pcam_infer.cpp` (from `workspace/`).
+
+  | Components | Source commit | cpp SHA-256 (prefix) |
+  |---|---|---|
+  | `pcam_base` (00) | `4cacb5c` | `3fc919bc5c9c` |
+  | `pcam_01` .. `pcam_07` | `1ee636a` | `5a9dffe7cb43` |
+  | `pcam_09`, `pcam_10` | `8557d67` | `82d1babd36ba` |
+  | `pcam_11`, `pcam_11b` | `e4dcf72` | `8f8f67f1cac6` (= 11b `.xo` embedded source) |
+
+  `pcam_infer.hpp` is identical in all of them (unchanged since `7b6f826`).
+  `pcam_conv_col_pipeline` is not a ladder run and has no snapshot. Run 08
+  was export-only (run 06's component). A future run that edits `src/` must
+  add its own snapshot in the same commit.
 
 ## Classic flow (deprecated)
 
