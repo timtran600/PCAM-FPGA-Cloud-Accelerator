@@ -182,3 +182,10 @@ what broke.)
 - Gate: **PASS 1,024/1,024** (src `815E1DF5…`, g++ 6.2.0, 80 s).
 - Nothing broke. The (H+1) x (W+1) loop with the window reset at xx = 0
   was right the first time, both in scratch and here.
+
+### Step 2 — conv2 streamed (line buffer), adapters both sides
+
+- `conv3x3_stream` replaces conv2's array call; same template arguments
+  (IC_UNROLL / OC_UNROLL) as run 12's call site. Input via
+  `padded_to_stream` from its padded buffer, output via `stream_to_array`.
+- Gate: **PASS 1,024/1,024** (src `6C4B6E30…`, g++ 6.2.0).
