@@ -248,3 +248,19 @@ what broke.)
   `padded_to_stream` from `p4p` are replaced by one
   `maxpool2x2_stream` from `s_c4` to `s_x5`.
 - Gate: **PASS 1,024/1,024** (src `10F5A7E5…`, g++ 6.2.0).
+
+### Step 7a — tile load and head as stream stages; arrays gone
+
+- `load_tile_stream`: reads the 27,648 CHW bytes of a tile in address
+  order into a local `[3][9216]` buffer, then emits 9,216 HWC pixels
+  (24-bit). The memory layout stays CHW (hard rule); the transpose is
+  internal.
+- `head_stream`: per tile, sums the 36 conv5 pixels per channel from
+  `gpb` (bias), requantizes (GAP m0 includes the 1/36), runs the FC and
+  writes both raw logits. Same operations as `global_sum_requant` +
+  `dense` + `STORE_SCORES`.
+- `x0p`, `a1..a5`, `p1p..p4p`, `g`, `logits` and `ZERO_BORDERS` removed.
+  The zero padding is now only the conditional zero taps in
+  `conv3x3_stream`. So the zero-border `.dat` init hazard of runs 01-12
+  no longer exists in this design.
+- Gate: **PASS 1,024/1,024** (src `0032DC1C…`).

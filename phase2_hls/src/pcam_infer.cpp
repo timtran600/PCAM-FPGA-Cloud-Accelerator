@@ -413,6 +413,60 @@ FC_OC:
     }
 }
 
+// ---------------------------------------------------------------------
+// Tile load: CHW bytes from memory -> HWC pixel stream (3 channels).
+// ---------------------------------------------------------------------
+// The tile layout in memory is CHW and stays CHW (the host and golden.py
+// read the same bytes). The whole tile is read in address order into a
+// local buffer, then emitted pixel by pixel.
+static void load_tile_stream(const px_t *tiles,
+                             hls::stream<ap_uint<TILE_C * 8> > &out,
+                             int n_tiles) {
+    px_t buf[TILE_C][TILE_H * TILE_W];
+LS_TILE:
+    for (int t = 0; t < n_tiles; t++) {
+    LS_READ:
+        for (int c = 0; c < TILE_C; c++)
+            for (int p = 0; p < TILE_H * TILE_W; p++)
+                buf[c][p] = tiles[(long)t * TILE_BYTES + c * TILE_H * TILE_W + p];
+    LS_EMIT:
+        for (int p = 0; p < TILE_H * TILE_W; p++) {
+            ap_uint<TILE_C * 8> v = 0;
+            for (int c = 0; c < TILE_C; c++) v.range(c * 8 + 7, c * 8) = buf[c][p];
+            out.write(v);
+        }
+    }
+}
+
+// ---------------------------------------------------------------------
+// Head: global sum + requantization, FC, score store. Same arithmetic as
+// global_sum_requant + dense + STORE_SCORES.
+// ---------------------------------------------------------------------
+static void head_stream(hls::stream<ap_uint<GAP_CH * 8> > &in,
+                        const acc_t gpb[GAP_CH], const acc_t gpm[GAP_CH],
+                        const acc_t gps[GAP_CH],
+                        const wt_t  fcw[FC_OUT][FC_IN], const acc_t fcb[FC_OUT],
+                        score_t *scores, int n_tiles) {
+HS_TILE:
+    for (int t = 0; t < n_tiles; t++) {
+        acc_t acc[GAP_CH];
+        for (int c = 0; c < GAP_CH; c++) acc[c] = gpb[c];
+    HS_SUM:
+        for (int p = 0; p < H5 * H5; p++) {
+            const ap_uint<GAP_CH * 8> v = in.read();
+            for (int c = 0; c < GAP_CH; c++) acc[c] += (acc_t)chan<GAP_CH>(v, c);
+        }
+        px_t g[GAP_CH];
+        for (int c = 0; c < GAP_CH; c++) g[c] = requantize(acc[c], gpm[c], gps[c]);
+    HS_FC:
+        for (int oc = 0; oc < FC_OUT; oc++) {
+            acc_t a = fcb[oc];
+            for (int ic = 0; ic < FC_IN; ic++) a += (acc_t)fcw[oc][ic] * (acc_t)g[ic];
+            scores[(long)t * FC_OUT + oc] = (score_t)a;
+        }
+    }
+}
+
 // =====================================================================
 // Top level
 // =====================================================================
@@ -447,17 +501,9 @@ extern "C" void pcam_infer(const wt_t  *w_blob,
     static acc_t gpb[GAP_CH],    gpm[GAP_CH],    gps[GAP_CH];
     static acc_t fcb[FC_OUT];
 
-    // ---- feature maps ----------------------------------------------
-    // Conv inputs (x0p, p1p..p4p) carry a one-pixel zero border; conv
-    // outputs (a1..a5) are unpadded.
-    static px_t  x0p[TILE_C][H1 + 2][H1 + 2];
-    static px_t  a1[CONV1_OUT][H1][H1], p1p[CONV1_OUT][H2 + 2][H2 + 2];
-    static px_t  a2[CONV2_OUT][H2][H2], p2p[CONV2_OUT][H3 + 2][H3 + 2];
-    static px_t  a3[CONV3_OUT][H3][H3], p3p[CONV3_OUT][H4 + 2][H4 + 2];
-    static px_t  a4[CONV4_OUT][H4][H4], p4p[CONV4_OUT][H5 + 2][H5 + 2];
-    static px_t  a5[CONV5_OUT][H5][H5];
-    static px_t  g[GAP_CH];
-    static score_t logits[FC_OUT];
+    // Feature maps are no longer arrays: every stage is a stream
+    // (run 13 branch, step 7a). The line buffers and the pool row buffers
+    // are local to their stage functions.
 
     // -----------------------------------------------------------------
     // Load weights. Index arithmetic must match export.py's layer order
@@ -502,39 +548,13 @@ LOAD_WEIGHTS:
     }
 
     // -----------------------------------------------------------------
-    // Zero the padding borders once per invocation. Nothing else writes
-    // a border cell (LOAD_TILE and maxpool2x2 write interiors only), so
-    // they stay zero across every tile.
-    // -----------------------------------------------------------------
-ZERO_BORDERS:
-    {
-        zero_border<TILE_C,    H1, H1>(x0p);
-        zero_border<CONV1_OUT, H2, H2>(p1p);
-        zero_border<CONV2_OUT, H3, H3>(p2p);
-        zero_border<CONV3_OUT, H4, H4>(p3p);
-        zero_border<CONV4_OUT, H5, H5>(p4p);
-    }
-
-    // -----------------------------------------------------------------
-    // One tile at a time. Pipelining this outer loop is the first thing
-    // DSE will look at, but not yet.
+    // One tile at a time (step 7a): every stage is a stream function
+    // called with n_tiles = 1. Step 7b moves the tile loop into the
+    // stages and makes this region a DATAFLOW region.
     // -----------------------------------------------------------------
 TILE_LOOP:
     for (int t = 0; t < n_tiles; t++) {
-
-        // Unpack the tile into the interior of x0p. Source layout is
-        // CHW, contiguous, 27,648 bytes.
-    LOAD_TILE:
-        for (int c = 0; c < TILE_C; c++)
-            for (int y = 0; y < TILE_H; y++)
-                for (int x = 0; x < TILE_W; x++)
-                    x0p[c][y + 1][x + 1] = tiles[(long)t * TILE_BYTES +
-                                                 ((c * TILE_H + y) * TILE_W + x)];
-
-        // Streamed layers (run 13 branch). Each conv is a line-buffer
-        // stream; pools converted so far: pool1, pool2, pool3, pool4. Array adapters remain only
-        // where a neighbour is still an array stage.
-        hls::stream<ap_uint<TILE_C * 8> > s_x1("s_x1");
+        hls::stream<ap_uint<TILE_C * 8> >    s_x1("s_x1");
         hls::stream<ap_uint<CONV1_OUT * 8> > s_x2("s_x2");
         hls::stream<ap_uint<CONV2_OUT * 8> > s_x3("s_x3");
         hls::stream<ap_uint<CONV3_OUT * 8> > s_x4("s_x4");
@@ -545,7 +565,7 @@ TILE_LOOP:
         hls::stream<ap_uint<CONV4_OUT * 8> > s_c4("s_c4");
         hls::stream<ap_uint<CONV5_OUT * 8> > s_c5("s_c5");
 
-        padded_to_stream<TILE_C, H1, H1>(x0p, s_x1);
+        load_tile_stream(tiles + (long)t * TILE_BYTES, s_x1, 1);
         conv3x3_stream<TILE_C, CONV1_OUT, H1, H1, 32, 4>(s_x1, c1w, c1b, c1m, c1s, s_c1, 1);
         maxpool2x2_stream<CONV1_OUT, H1, H1>(s_c1, s_x2, 1);
         conv3x3_stream<CONV1_OUT, CONV2_OUT, H2, H2, 32, 4>(s_x2, c2w, c2b, c2m, c2s, s_c2, 1);
@@ -555,14 +575,6 @@ TILE_LOOP:
         conv3x3_stream<CONV3_OUT, CONV4_OUT, H4, H4, 16, 1>(s_x4, c4w, c4b, c4m, c4s, s_c4, 1);
         maxpool2x2_stream<CONV4_OUT, H4, H4>(s_c4, s_x5, 1);
         conv3x3_stream<CONV4_OUT, CONV5_OUT, H5, H5, 16, 1>(s_x5, c5w, c5b, c5m, c5s, s_c5, 1);
-        stream_to_array<CONV5_OUT, H5, H5>(s_c5, a5);
-
-
-        global_sum_requant<GAP_CH, H5, H5>(a5, gpb, gpm, gps, g);
-        dense<FC_IN, FC_OUT>(g, fcw, fcb, logits);
-
-    STORE_SCORES:
-        for (int i = 0; i < FC_OUT; i++)
-            scores[t * FC_OUT + i] = logits[i];
+        head_stream(s_c5, gpb, gpm, gps, fcw, fcb, scores + (long)t * FC_OUT, 1);
     }
 }
