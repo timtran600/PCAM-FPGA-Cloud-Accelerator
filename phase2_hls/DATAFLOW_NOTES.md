@@ -234,3 +234,10 @@ what broke.)
   `padded_to_stream` from `p2p` are replaced by one
   `maxpool2x2_stream` from `s_c2` to `s_x3`.
 - Gate: **PASS 1,024/1,024** (src `4CA895BC…`, g++ 6.2.0).
+
+### Step 6d — pool3 streamed (conv3 -> pool3 -> conv4 direct)
+
+- `stream_to_array` into `a3`, `maxpool2x2` into `p3p` and
+  `padded_to_stream` from `p3p` are replaced by one
+  `maxpool2x2_stream` from `s_c3` to `s_x4`.
+- Gate: **PASS 1,024/1,024** (src `85CE7405…`, g++ 6.2.0).

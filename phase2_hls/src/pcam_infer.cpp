@@ -532,7 +532,7 @@ TILE_LOOP:
                                                  ((c * TILE_H + y) * TILE_W + x)];
 
         // Streamed layers (run 13 branch). Each conv is a line-buffer
-        // stream; pools converted so far: pool1, pool2. Array adapters remain only
+        // stream; pools converted so far: pool1, pool2, pool3. Array adapters remain only
         // where a neighbour is still an array stage.
         hls::stream<ap_uint<TILE_C * 8> > s_x1("s_x1");
         hls::stream<ap_uint<CONV1_OUT * 8> > s_x2("s_x2");
@@ -551,9 +551,7 @@ TILE_LOOP:
         conv3x3_stream<CONV1_OUT, CONV2_OUT, H2, H2, 32, 4>(s_x2, c2w, c2b, c2m, c2s, s_c2, 1);
         maxpool2x2_stream<CONV2_OUT, H2, H2>(s_c2, s_x3, 1);
         conv3x3_stream<CONV2_OUT, CONV3_OUT, H3, H3, 32, 1>(s_x3, c3w, c3b, c3m, c3s, s_c3, 1);
-        stream_to_array<CONV3_OUT, H3, H3>(s_c3, a3);
-        maxpool2x2     <CONV3_OUT, H3, H3>(a3, p3p);
-        padded_to_stream<CONV3_OUT, H4, H4>(p3p, s_x4);
+        maxpool2x2_stream<CONV3_OUT, H3, H3>(s_c3, s_x4, 1);
         conv3x3_stream<CONV3_OUT, CONV4_OUT, H4, H4, 16, 1>(s_x4, c4w, c4b, c4m, c4s, s_c4, 1);
         stream_to_array<CONV4_OUT, H4, H4>(s_c4, a4);
         maxpool2x2     <CONV4_OUT, H4, H4>(a4, p4p);
