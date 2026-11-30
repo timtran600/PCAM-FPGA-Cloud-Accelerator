@@ -1,0 +1,12 @@
+{
+  "name": "pcam_12_oc_conv2_part",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "hls_config.cfg"
+    ],
+    "work_dir": "pcam_12_oc_conv2_part"
+  },
+  "previousBuildStatusMap": {}
+}

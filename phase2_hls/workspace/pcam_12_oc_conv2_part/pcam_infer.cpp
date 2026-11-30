@@ -1,0 +1,369 @@
+// pcam_infer.cpp — PCam INT8 CNN inference kernel, bring-up version.
+//
+// A deliberately literal transcription of phase1_software/golden.py. No
+// dataflow, no streaming, full feature maps held in on-chip arrays. It
+// will synthesize badly and that is fine — the only thing this version
+// has to do is produce the same int32 scores as the golden model on all
+// 32,768 test tiles in C simulation.
+//
+// Read before optimizing: every loop here carries a label. Those labels
+// are the handles for the directives added during design space
+// exploration, and each DSE run changes exactly one of them. The pragmas
+// in this file are the CONV_IC unroll, whose factor is a per-layer
+// template argument of conv3x3_requant since DSE run 09 (IC_UNROLL), and,
+// since DSE run 11, the output-channel copy unrolls and accumulator
+// partition driven by the per-layer OC_UNROLL template argument. Both are
+// set at the call sites. All other directives live in each component's
+// hls_config.cfg.
+//
+// Correctness rules this file must not break:
+//   1. Rounding is round-half-up: (acc * M0 + (1 << (shift-1))) >> shift.
+//      Half-even rounding mismatches golden.py on a handful of tiles out
+//      of 32,768, which is painful to find.
+//   2. The requantization product uses mul_t (64 bits). A 32-bit
+//      intermediate wraps silently.
+//   3. Zero padding is a literal zero, stored in a one-pixel border
+//      around every conv input buffer (zeroed once per invocation by
+//      ZERO_BORDERS). Valid only because the activation zero-point is 0.
+//   4. ReLU is the lower clamp of the requantization, not a separate
+//      stage.
+//   5. The FC output is NOT requantized. Two raw int32 accumulators leave
+//      the kernel.
+
+#include "pcam_infer.hpp"
+
+// ---------------------------------------------------------------------
+// Requantize one accumulator to a uint8 activation.
+// ---------------------------------------------------------------------
+static px_t requantize(acc_t acc, acc_t m0, acc_t shift) {
+    const mul_t prod  = (mul_t)acc * (mul_t)m0;
+    const mul_t round = ((mul_t)1) << (shift - 1);
+    const mul_t val   = (prod + round) >> shift;
+
+    // Clamp to [0, 255]. The lower bound is the ReLU.
+    if (val < (mul_t)ACT_MIN) return (px_t)ACT_MIN;
+    if (val > (mul_t)ACT_MAX) return (px_t)ACT_MAX;
+    return (px_t)val;
+}
+
+// ---------------------------------------------------------------------
+// 3x3 stride-1 pad-1 convolution, fused with requantization.
+// ---------------------------------------------------------------------
+// Templated on dimensions so every array bound is a compile-time
+// constant, which synthesis requires. The same body serves all five
+// convolutions — one piece of hardware to optimize rather than five.
+//
+// in   [CIN][H+2][W+2] uint8 activations, zero border of width 1 already
+//                      in place, so the window never leaves the array and
+//                      the inner loop has no padding branch
+// w    [COUT][CIN][3][3] int8
+// out  [COUT][H][W]    uint8 activations (unpadded)
+//
+// IC_UNROLL is the CONV_IC unroll factor, a per-layer template argument
+// since DSE run 09 (a cfg directive on conv3x3_requant/CONV_IC applies one
+// factor to all five instances). A factor >= CIN unrolls CONV_IC fully.
+//
+// OC_UNROLL is the number of output channels computed together, a
+// per-layer template argument since DSE run 11. CONV_OC steps over groups
+// of OC_UNROLL channels; inside CONV_KW each input pixel is read once and
+// fed to OC_UNROLL unrolled MAC copies (CONV_U), so the copies share one
+// input-window read. acc[] is partitioned completely so each copy has its
+// own register. OC_UNROLL = 1 is the pre-run-11 loop nest. The int32
+// accumulation order changes with OC_UNROLL only across channels, never
+// within one channel's sum, so results are bit-identical.
+// All other directives live in the component's hls_config.cfg.
+template <int CIN, int COUT, int H, int W, int IC_UNROLL, int OC_UNROLL>
+static void conv3x3_requant(const px_t  in[CIN][H + 2][W + 2],
+                            const wt_t  w[COUT][CIN][3][3],
+                            const acc_t bias[COUT],
+                            const acc_t m0[COUT],
+                            const acc_t shift[COUT],
+                            px_t        out[COUT][H][W]) {
+    static_assert(IC_UNROLL >= 1 && (IC_UNROLL >= CIN || CIN % IC_UNROLL == 0), "IC_UNROLL must be >= CIN or divide CIN");
+    static_assert(OC_UNROLL >= 1 && COUT % OC_UNROLL == 0, "OC_UNROLL must divide COUT");
+CONV_OC:
+    for (int oc0 = 0; oc0 < COUT / OC_UNROLL; oc0++) {
+    CONV_ROW:
+        for (int y = 0; y < H; y++) {
+        CONV_COL:
+            for (int x = 0; x < W; x++) {
+                acc_t acc[OC_UNROLL];
+#pragma HLS ARRAY_PARTITION variable=acc complete
+            CONV_BIAS:
+                for (int u = 0; u < OC_UNROLL; u++) {
+#pragma HLS UNROLL
+                    acc[u] = bias[oc0 * OC_UNROLL + u];
+                }
+
+            CONV_IC:
+                for (int ic = 0; ic < CIN; ic++) {
+#pragma HLS UNROLL factor=IC_UNROLL
+                CONV_KH:
+                    for (int kh = 0; kh < 3; kh++) {
+                    CONV_KW:
+                        for (int kw = 0; kw < 3; kw++) {
+                            // Padded coordinates: output (y, x) centres
+                            // on in[ic][y+1][x+1]. Border taps read the
+                            // stored zero, which is exact (see
+                            // zero_border). One read serves all
+                            // OC_UNROLL copies.
+                            const px_t xv = in[ic][y + kh][x + kw];
+                        CONV_U:
+                            for (int u = 0; u < OC_UNROLL; u++) {
+#pragma HLS UNROLL
+                                acc[u] += (acc_t)w[oc0 * OC_UNROLL + u][ic][kh][kw] *
+                                          (acc_t)xv;
+                            }
+                        }
+                    }
+                }
+
+            CONV_REQ:
+                for (int u = 0; u < OC_UNROLL; u++) {
+#pragma HLS UNROLL
+                    const int oc = oc0 * OC_UNROLL + u;
+                    out[oc][y][x] = requantize(acc[u], m0[oc], shift[oc]);
+                }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------
+// 2x2 stride-2 max pool. A comparator tree, no arithmetic.
+// ---------------------------------------------------------------------
+// out is the next conv's padded input buffer: results go to the interior
+// out[c][1..H/2][1..W/2]; the zero border is left untouched.
+template <int C, int H, int W>
+static void maxpool2x2(const px_t in[C][H][W],
+                       px_t       out[C][H / 2 + 2][W / 2 + 2]) {
+POOL_C:
+    for (int c = 0; c < C; c++) {
+    POOL_ROW:
+        for (int y = 0; y < H / 2; y++) {
+        POOL_COL:
+            for (int x = 0; x < W / 2; x++) {
+                px_t a = in[c][2 * y][2 * x];
+                px_t b = in[c][2 * y][2 * x + 1];
+                px_t d = in[c][2 * y + 1][2 * x];
+                px_t e = in[c][2 * y + 1][2 * x + 1];
+                px_t m = a > b ? a : b;
+                px_t n = d > e ? d : e;
+                out[c][y + 1][x + 1] = m > n ? m : n;
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------
+// Zero the one-pixel border of a padded [C][H+2][W+2] buffer.
+// ---------------------------------------------------------------------
+// Padding with 0 is exact: the activation zero-point is 0 (post-ReLU
+// uint8 with ACT_MIN 0; conv1's input is the raw uint8 tile at scale
+// 2^-8, also zero-point 0), so a border tap adds w * 0 = 0 to the integer
+// accumulator. This matches golden.py's np.zeros padding bit for bit.
+// Only border cells are written; the interior is overwritten every tile.
+static_assert(ACT_MIN == 0, "zero padding assumes activation zero-point 0");
+static_assert(H1 == TILE_H && H1 == TILE_W, "x0p is sized by H1 but filled by TILE_H/TILE_W");
+template <int C, int H, int W>
+static void zero_border(px_t buf[C][H + 2][W + 2]) {
+ZB_C:
+    for (int c = 0; c < C; c++) {
+    ZB_ROW:
+        for (int x = 0; x < W + 2; x++) {
+            buf[c][0][x]     = 0;
+            buf[c][H + 1][x] = 0;
+        }
+    ZB_COL:
+        for (int y = 1; y < H + 1; y++) {
+            buf[c][y][0]     = 0;
+            buf[c][y][W + 1] = 0;
+        }
+    }
+}
+
+// ---------------------------------------------------------------------
+// Global average pool: sum only, then requantize.
+// ---------------------------------------------------------------------
+// There is no division here. export.py folded the 1/GAP_DIVISOR into
+// m0[] for this stage, so hardware sums and shifts. Bound: 36 * 255 =
+// 9,180 per channel, nowhere near int32.
+template <int C, int H, int W>
+static void global_sum_requant(const px_t  in[C][H][W],
+                               const acc_t bias[C],
+                               const acc_t m0[C],
+                               const acc_t shift[C],
+                               px_t        out[C]) {
+GAP_C:
+    for (int c = 0; c < C; c++) {
+        acc_t acc = bias[c];
+    GAP_ROW:
+        for (int y = 0; y < H; y++) {
+        GAP_COL:
+            for (int x = 0; x < W; x++) {
+                acc += (acc_t)in[c][y][x];
+            }
+        }
+        out[c] = requantize(acc, m0[c], shift[c]);
+    }
+}
+
+// ---------------------------------------------------------------------
+// Fully connected. Raw int32 out, no requantization.
+// ---------------------------------------------------------------------
+template <int IN, int OUT>
+static void dense(const px_t  in[IN],
+                  const wt_t  w[OUT][IN],
+                  const acc_t bias[OUT],
+                  score_t     out[OUT]) {
+FC_OC:
+    for (int oc = 0; oc < OUT; oc++) {
+        acc_t acc = bias[oc];
+    FC_IC:
+        for (int ic = 0; ic < IN; ic++) {
+            acc += (acc_t)w[oc][ic] * (acc_t)in[ic];
+        }
+        out[oc] = (score_t)acc;
+    }
+}
+
+// =====================================================================
+// Top level
+// =====================================================================
+//
+// Weights are copied from the blobs into on-chip arrays once, before any
+// tile is processed. The full int8 weight set is 131.2 KB, which fits in
+// BRAM/URAM on a U280, so the kernel never re-reads weights from memory
+// no matter how many tiles it runs.
+//
+// Feature maps are declared static to keep them off the stack — csim
+// segfaults otherwise, since conv1's output alone is 147 KB.
+
+extern "C" void pcam_infer(const wt_t  *w_blob,
+                           const acc_t *p_blob,
+                           const px_t  *tiles,
+                           score_t     *scores,
+                           int          n_tiles) {
+
+    // ---- on-chip weights -------------------------------------------
+    static wt_t  c1w[CONV1_OUT][CONV1_IN][3][3];
+    static wt_t  c2w[CONV2_OUT][CONV2_IN][3][3];
+    static wt_t  c3w[CONV3_OUT][CONV3_IN][3][3];
+    static wt_t  c4w[CONV4_OUT][CONV4_IN][3][3];
+    static wt_t  c5w[CONV5_OUT][CONV5_IN][3][3];
+    static wt_t  fcw[FC_OUT][FC_IN];
+
+    static acc_t c1b[CONV1_OUT], c1m[CONV1_OUT], c1s[CONV1_OUT];
+    static acc_t c2b[CONV2_OUT], c2m[CONV2_OUT], c2s[CONV2_OUT];
+    static acc_t c3b[CONV3_OUT], c3m[CONV3_OUT], c3s[CONV3_OUT];
+    static acc_t c4b[CONV4_OUT], c4m[CONV4_OUT], c4s[CONV4_OUT];
+    static acc_t c5b[CONV5_OUT], c5m[CONV5_OUT], c5s[CONV5_OUT];
+    static acc_t gpb[GAP_CH],    gpm[GAP_CH],    gps[GAP_CH];
+    static acc_t fcb[FC_OUT];
+
+    // ---- feature maps ----------------------------------------------
+    // Conv inputs (x0p, p1p..p4p) carry a one-pixel zero border; conv
+    // outputs (a1..a5) are unpadded.
+    static px_t  x0p[TILE_C][H1 + 2][H1 + 2];
+    static px_t  a1[CONV1_OUT][H1][H1], p1p[CONV1_OUT][H2 + 2][H2 + 2];
+    static px_t  a2[CONV2_OUT][H2][H2], p2p[CONV2_OUT][H3 + 2][H3 + 2];
+    static px_t  a3[CONV3_OUT][H3][H3], p3p[CONV3_OUT][H4 + 2][H4 + 2];
+    static px_t  a4[CONV4_OUT][H4][H4], p4p[CONV4_OUT][H5 + 2][H5 + 2];
+    static px_t  a5[CONV5_OUT][H5][H5];
+    static px_t  g[GAP_CH];
+    static score_t logits[FC_OUT];
+
+    // -----------------------------------------------------------------
+    // Load weights. Index arithmetic must match export.py's layer order
+    // exactly: conv1..conv5, gap, fc; within a layer, bias then m0 then
+    // shift.
+    // -----------------------------------------------------------------
+#define LOAD_CONV_W(DST, OFF, COUT, CIN)                                   \
+    for (int oc = 0; oc < COUT; oc++)                                      \
+        for (int ic = 0; ic < CIN; ic++)                                   \
+            for (int kh = 0; kh < 3; kh++)                                 \
+                for (int kw = 0; kw < 3; kw++)                             \
+                    DST[oc][ic][kh][kw] =                                  \
+                        w_blob[(OFF) + ((oc * (CIN) + ic) * 9) + kh * 3 + kw];
+
+#define LOAD_PARAMS(B, M, S, OFF, N)                                       \
+    for (int i = 0; i < N; i++) {                                          \
+        B[i] = p_blob[PB(OFF, N) + i];                                     \
+        M[i] = p_blob[PM(OFF, N) + i];                                     \
+        S[i] = p_blob[PS(OFF, N) + i];                                     \
+    }
+
+LOAD_WEIGHTS:
+    {
+        LOAD_CONV_W(c1w, WOFF_CONV1, CONV1_OUT, CONV1_IN)
+        LOAD_CONV_W(c2w, WOFF_CONV2, CONV2_OUT, CONV2_IN)
+        LOAD_CONV_W(c3w, WOFF_CONV3, CONV3_OUT, CONV3_IN)
+        LOAD_CONV_W(c4w, WOFF_CONV4, CONV4_OUT, CONV4_IN)
+        LOAD_CONV_W(c5w, WOFF_CONV5, CONV5_OUT, CONV5_IN)
+
+        for (int oc = 0; oc < FC_OUT; oc++)
+            for (int ic = 0; ic < FC_IN; ic++)
+                fcw[oc][ic] = w_blob[WOFF_FC + oc * FC_IN + ic];
+
+        LOAD_PARAMS(c1b, c1m, c1s, POFF_CONV1, CONV1_OUT)
+        LOAD_PARAMS(c2b, c2m, c2s, POFF_CONV2, CONV2_OUT)
+        LOAD_PARAMS(c3b, c3m, c3s, POFF_CONV3, CONV3_OUT)
+        LOAD_PARAMS(c4b, c4m, c4s, POFF_CONV4, CONV4_OUT)
+        LOAD_PARAMS(c5b, c5m, c5s, POFF_CONV5, CONV5_OUT)
+        LOAD_PARAMS(gpb, gpm, gps, POFF_GAP,   GAP_CH)
+
+        for (int i = 0; i < FC_OUT; i++) fcb[i] = p_blob[POFF_FC + i];
+    }
+
+    // -----------------------------------------------------------------
+    // Zero the padding borders once per invocation. Nothing else writes
+    // a border cell (LOAD_TILE and maxpool2x2 write interiors only), so
+    // they stay zero across every tile.
+    // -----------------------------------------------------------------
+ZERO_BORDERS:
+    {
+        zero_border<TILE_C,    H1, H1>(x0p);
+        zero_border<CONV1_OUT, H2, H2>(p1p);
+        zero_border<CONV2_OUT, H3, H3>(p2p);
+        zero_border<CONV3_OUT, H4, H4>(p3p);
+        zero_border<CONV4_OUT, H5, H5>(p4p);
+    }
+
+    // -----------------------------------------------------------------
+    // One tile at a time. Pipelining this outer loop is the first thing
+    // DSE will look at, but not yet.
+    // -----------------------------------------------------------------
+TILE_LOOP:
+    for (int t = 0; t < n_tiles; t++) {
+
+        // Unpack the tile into the interior of x0p. Source layout is
+        // CHW, contiguous, 27,648 bytes.
+    LOAD_TILE:
+        for (int c = 0; c < TILE_C; c++)
+            for (int y = 0; y < TILE_H; y++)
+                for (int x = 0; x < TILE_W; x++)
+                    x0p[c][y + 1][x + 1] = tiles[(long)t * TILE_BYTES +
+                                                 ((c * TILE_H + y) * TILE_W + x)];
+
+        conv3x3_requant<TILE_C,    CONV1_OUT, H1, H1, 32, 4>(x0p, c1w, c1b, c1m, c1s, a1);
+        maxpool2x2     <CONV1_OUT, H1, H1>            (a1, p1p);
+
+        conv3x3_requant<CONV1_OUT, CONV2_OUT, H2, H2, 32, 4>(p1p, c2w, c2b, c2m, c2s, a2);
+        maxpool2x2     <CONV2_OUT, H2, H2>            (a2, p2p);
+
+        conv3x3_requant<CONV2_OUT, CONV3_OUT, H3, H3, 32, 1>(p2p, c3w, c3b, c3m, c3s, a3);
+        maxpool2x2     <CONV3_OUT, H3, H3>            (a3, p3p);
+
+        conv3x3_requant<CONV3_OUT, CONV4_OUT, H4, H4, 16, 1>(p3p, c4w, c4b, c4m, c4s, a4);
+        maxpool2x2     <CONV4_OUT, H4, H4>            (a4, p4p);
+
+        conv3x3_requant<CONV4_OUT, CONV5_OUT, H5, H5, 16, 1>(p4p, c5w, c5b, c5m, c5s, a5);
+
+        global_sum_requant<GAP_CH, H5, H5>(a5, gpb, gpm, gps, g);
+        dense<FC_IN, FC_OUT>(g, fcw, fcb, logits);
+
+    STORE_SCORES:
+        for (int i = 0; i < FC_OUT; i++)
+            scores[t * FC_OUT + i] = logits[i];
+    }
+}

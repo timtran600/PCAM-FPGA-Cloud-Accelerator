@@ -178,7 +178,8 @@ copied. As a result:
   `syn.directive.unroll` on `CONV_IC`.
 - **Exception (since DSE run 11): the output-channel unroll `OC_UNROLL`** is
   a second per-layer template argument of `conv3x3_requant` (set at the five
-  call sites; run 11: conv1 = 4, conv2-5 = 1). `CONV_OC` steps over groups
+  call sites; run 11: conv1 = 4, conv2-5 = 1; run 12: conv1 = conv2 = 4,
+  conv3-5 = 1). `CONV_OC` steps over groups
   of `OC_UNROLL` channels, and the in-source `#pragma HLS UNROLL` on
   `CONV_BIAS`, `CONV_U` and `CONV_REQ` plus `#pragma HLS ARRAY_PARTITION
   variable=acc complete` build the copies, which share one input-window
@@ -218,6 +219,7 @@ copied. As a result:
   | `pcam_01` .. `pcam_07` | `1ee636a` | `5a9dffe7cb43` |
   | `pcam_09`, `pcam_10` | `8557d67` | `82d1babd36ba` |
   | `pcam_11`, `pcam_11b` | `e4dcf72` | `8f8f67f1cac6` (= 11b `.xo` embedded source) |
+  | `pcam_12_oc_conv2_part` | run 12 source commit (conv2 `OC_UNROLL=4`) | see DSE_LOG run 12 |
 
   `pcam_infer.hpp` is identical in all of them (unchanged since `7b6f826`).
   `pcam_conv_col_pipeline` is not a ladder run and has no snapshot. Run 08
