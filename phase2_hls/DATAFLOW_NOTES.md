@@ -189,3 +189,10 @@ what broke.)
   (IC_UNROLL / OC_UNROLL) as run 12's call site. Input via
   `padded_to_stream` from its padded buffer, output via `stream_to_array`.
 - Gate: **PASS 1,024/1,024** (src `6C4B6E30…`, g++ 6.2.0).
+
+### Step 3 — conv3 streamed (line buffer), adapters both sides
+
+- `conv3x3_stream` replaces conv3's array call; same template arguments
+  (IC_UNROLL / OC_UNROLL) as run 12's call site. Input via
+  `padded_to_stream` from its padded buffer, output via `stream_to_array`.
+- Gate: **PASS 1,024/1,024** (src `0351A31E…`, g++ 6.2.0).
