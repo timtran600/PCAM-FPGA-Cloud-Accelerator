@@ -191,7 +191,7 @@
 | 09 | `pcam_09_icperlayer` | Source change (8557d67): the `CONV_IC` unroll moved from the cfg directive (`factor=32`, line deleted) to a per-layer template argument `IC_UNROLL` of `conv3x3_requant` (`#pragma HLS UNROLL factor=IC_UNROLL`), call-site factors 32/32/32/16/16. Specified as one run in the user's run 09 brief (mechanism move + per-layer values; operator-reported); affects all later runs. Every conv module came in at an existing measurement, as predicted: conv1-3 = run 07, conv4/conv5 = run 06 (see run 09 notes). **csynth only; `export_design` skipped by policy (standing rule 1), no .xo** | 752,946 | not pipelined (= latency) | 44.06 | 212,057 (16.3%) | 321,720 (12.3%) | 493 (12.2%) | 423 (4.7%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2) |
 | 10 | `pcam_10_uram` | `pcam_09_icperlayer` + `bind_storage ... type=ram_2p impl=uram` on `a1`, `a2`, `a3`, `a4`, `c2w`, `c3w`: one change (D1), the URAM binding of the non-padded large arrays, written as six cfg lines (selection: every non-padded array with per-bank depth >= 4,096 words; padded buffers `x0p`, `p1p`..`p4p` excluded). Source unchanged (8557d67). **Slower: +3,296 cycles/tile (+0.44%)**; URAM 126 vs predicted 75. **Valid design point; three stop-and-report thresholds tripped (cycles, URAM, new HLS 200-871 modules); not carried forward** (run 11 parent is run 09). **csynth only; `export_design` skipped by policy (standing rule 1), no .xo** | 756,242 | not pipelined (= latency) | 43.87 | 212,528 (16.3%) | 324,225 (12.4%) | 346 (8.6%) | 423 (4.7%) | 126 (13.1%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | = run 09 C model; csim does not exercise bind_storage; RTL cosim deferred |
 | 11 | `pcam_11_oc_conv1` | **INVALID (stop rule: conv1 CONV_COL Final II = 14 ≠ 1)** — not a design point; rerun as 11b. Source change (e4dcf72): per-layer `OC_UNROLL` template argument of `conv3x3_requant` (output-channel copy loop `CONV_U` inside `CONV_KW`, one input read shared by the copies), call sites conv1 = 4, conv2-5 = 1; cfg identical to run 09. Parent run 09. The `x0p` partition that run 09 inferred (complete d1, cyclic 3 d2/d3) was not inferred: `x0p` is 1 bank with 2 read ports for 27 loads per `CONV_COL` iteration (HLS 200-885 x6 on `x0p`), so conv1 went 173,825 -> 524,385 (see run 11 notes). **csynth only; `export_design` skipped by policy (standing rule 1), no .xo** | 1,103,506 | not pipelined (= latency) | 30.07 (invalid run, not a design point) | 216,855 (16.6%) | 325,816 (12.5%) | 480 (11.9%) | 481 (5.3%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2; C model e4dcf72; RTL cosim deferred) |
-| 11b | `pcam_11b_oc_conv1_part` | **Design point (one change under D1; agent's reading per user A2, 2026-11-30)**: conv1 output-channel parallelism `OC_UNROLL=4`. New best design; parent for any later run. (Provisional until user decisions A2/A3 of 2026-11-30; see Flow.) Rerun of invalid run 11, parent run 09. Source e4dcf72 (unchanged from run 11); cfg = run 11 cfg + 5 `array_partition` lines (`x0p` complete d1 + cyclic 3 d2 + cyclic 3 d3 = run 09's inferred layout, measured 27 banks x 1,089 as in run 09; `a1` cyclic 4 d1 + cyclic 2 d2, 8 banks x 18,432, run 09 2 x 73,728). conv1 `CONV_COL` Final II 1, Depth 14; conv1 173,825 -> 43,617; everything else = run 09 (see run 11b notes). ~~**csynth only; `export_design` skipped by policy (standing rule 1), no .xo**~~ *Update 2026-11-30: `.xo` exported afterwards (package step only, no re-synthesis); now the Phase 3 shipping candidate. See Hardware handoff, "Run 11b `.xo` provenance".* | 622,738 | not pipelined (= latency) | 53.28 | 220,454 (16.9%) | 326,610 (12.5%) | 493 (12.2%) | 480 (5.3%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2; C model e4dcf72; RTL cosim deferred) |
+| 11b | `pcam_11b_oc_conv1_part` | **Design point (one change under D1; agent's reading per user A2, 2026-11-30)**: conv1 output-channel parallelism `OC_UNROLL=4`. New best design; parent for any later run. (Provisional until user decisions A2/A3 of 2026-11-30; see Flow.) Rerun of invalid run 11, parent run 09. Source e4dcf72 (unchanged from run 11); cfg = run 11 cfg + 5 `array_partition` lines (`x0p` complete d1 + cyclic 3 d2 + cyclic 3 d3 = run 09's inferred layout, measured 27 banks x 1,089 as in run 09; `a1` cyclic 4 d1 + cyclic 2 d2, 8 banks x 18,432, run 09 2 x 73,728). conv1 `CONV_COL` Final II 1, Depth 14; conv1 173,825 -> 43,617; everything else = run 09 (see run 11b notes). ~~**csynth only; `export_design` skipped by policy (standing rule 1), no .xo**~~ *Update 2026-11-30: `.xo` exported afterwards (package step only, no re-synthesis); now the Phase 3 shipping candidate. See Hardware handoff, "Run 11b `.xo` provenance".* | 622,738 | not pipelined (= latency) | 53.28 | 220,454 (16.9%) | 326,610 (12.5%) | 493 (12.2%) | 480 (5.3%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | **yes — full test split, 32,768/32,768 tiles** (C model e4dcf72, native g++ 8.3.0 -O2 = csim compiler, 256 shards; run 11b notes; 1,024-tile csim gate passed before synthesis; RTL cosim deferred) |
 
 | Run | Speedup vs 00 | Tiles/s @300 MHz | Source commit | Directives (verbatim) | Report note |
 |---|---|---|---|---|---|
@@ -3335,11 +3335,36 @@ Run 1 notes:
   - conv1: `CONV_IC` unrolled completely (HLS 214-359/214-186, log
     224-226), its pipeline directive removed (HLS 214-189, log 228),
     `CONV_COL` auto-pipelined (HLS 214-376, log 264), as in runs 09 and 11.
-- **Bit-exact (C-level):** csim in release mode (csim log 126-127) printed
-  `PASS: 1024/1024 tiles bit-exact against the golden model` and `CSim done
-  with 0 errors` (csim log 199, 201); csim_design 1058.55 s (log 205),
-  vitis-run total 0h 17m 46s (log 213). Same C model as run 11 (csim does
-  not exercise directives). RTL generated, not co-simulated (D3).
+- **Bit-exact (C-level): 32,768/32,768 test tiles — the full test split
+  (overnight Task A, 2026-11-30 04:39-05:11).** Every tile's kernel score
+  equals `test_golden_scores.i32` exactly; 32,768 tiles actually compared
+  (counted from 256 shard logs, each with `compared : 128 tiles` and
+  `PASS: 128/128`; recounted independently; 0 FAIL/ERROR lines). Archives:
+  `run11b_full32768_summary.txt` (`RESULT : PASS: 32768/32768 tiles
+  bit-exact against the golden model`), `run11b_full32768_shards.log`.
+  - *What was run:* the 11b C source (`pcam_infer.cpp` SHA-256
+    8F8F67F1…297E = e4dcf72 = the 11b `.xo` embedded source) with
+    `tb_top.cpp` at 390715a (SHA-256 9458A231…5B30), compiled natively by
+    `build_native.bat` — MinGW g++ 8.3.0 shipped with Vitis HLS 2023.2 (the
+    csim compiler), `g++ -O2 -std=c++14 -static -I<Vitis_HLS>/include
+    -Isrc -I../artifacts/weights src/pcam_infer.cpp tb/tb_top.cpp`
+    (exe SHA-256 1D444997…AE6E) — run by `scripts/run_full_split.ps1` as
+    256 independent shards of 128 tiles (`tb_native.exe 128 <art>
+    <first>`), 22 in parallel. Each shard is one `pcam_infer(..., 128)`
+    call; the kernel has no cross-call state in C (weights reloaded and
+    borders zeroed per call), so the shard boundary hides nothing a single
+    32,768-tile call would test.
+  - *Why native, not vitis-run csim:* the native build runs at csim speed
+    (~0.92 s/tile), so the 7.5 h single-process estimate stood. Diagnosis
+    (390715a): `ap_int` arithmetic in the 2023.2 csim headers costs ~27 ns
+    per MAC under g++ 8.3.0 -O2 vs ~0.3 ns for native `int` (microbench:
+    33.5M MACs 0.914 s vs 0.010 s); `-O3 -march=native` and `-DNDEBUG`
+    change nothing; the process is compute-bound (user CPU 3.22 s of
+    3.69 s wall). Not fixable by flags without changing the code under
+    test, so the fix was parallelism, not a different build.
+  - *Scope:* C-level only. RTL not co-simulated (D3: cosim once on the
+    final design); hardware not run. Pre-synthesis gate (rule): csim
+    1024/1024 via vitis-run (csim log 199, 201; csim_design 1058.55 s).
 - **Run status: csynth converged; export skipped by policy.**
   `Finished Command csynth_design CPU user time: 568 seconds. CPU system
   time: 42 seconds. Elapsed time: 693.177 seconds` (log 1803), after HLS
