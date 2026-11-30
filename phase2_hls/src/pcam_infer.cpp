@@ -487,55 +487,40 @@ TILE_LOOP:
                     x0p[c][y + 1][x + 1] = tiles[(long)t * TILE_BYTES +
                                                  ((c * TILE_H + y) * TILE_W + x)];
 
-        // conv1: streamed line-buffer convolution (run 13 branch, step 1).
-        // The adapters on either side go away as neighbours are converted.
-        {
-            hls::stream<ap_uint<TILE_C * 8> >    s_in("s_in");
-            hls::stream<ap_uint<CONV1_OUT * 8> > s_c1("s_c1");
-            padded_to_stream<TILE_C, H1, H1>(x0p, s_in);
-            conv3x3_stream<TILE_C, CONV1_OUT, H1, H1, 32, 4>(s_in, c1w, c1b, c1m, c1s, s_c1, 1);
-            stream_to_array<CONV1_OUT, H1, H1>(s_c1, a1);
-        }
-        maxpool2x2     <CONV1_OUT, H1, H1>            (a1, p1p);
+        // Streamed layers (run 13 branch). Each conv is a line-buffer
+        // stream; pools converted so far: none. Array adapters remain only
+        // where a neighbour is still an array stage.
+        hls::stream<ap_uint<TILE_C * 8> > s_x1("s_x1");
+        hls::stream<ap_uint<CONV1_OUT * 8> > s_x2("s_x2");
+        hls::stream<ap_uint<CONV2_OUT * 8> > s_x3("s_x3");
+        hls::stream<ap_uint<CONV3_OUT * 8> > s_x4("s_x4");
+        hls::stream<ap_uint<CONV4_OUT * 8> > s_x5("s_x5");
+        hls::stream<ap_uint<CONV1_OUT * 8> > s_c1("s_c1");
+        hls::stream<ap_uint<CONV2_OUT * 8> > s_c2("s_c2");
+        hls::stream<ap_uint<CONV3_OUT * 8> > s_c3("s_c3");
+        hls::stream<ap_uint<CONV4_OUT * 8> > s_c4("s_c4");
+        hls::stream<ap_uint<CONV5_OUT * 8> > s_c5("s_c5");
 
-        // conv2: streamed line-buffer convolution (run 13 branch, step 2).
-        {
-            hls::stream<ap_uint<CONV1_OUT * 8> > s_x2("s_x2");
-            hls::stream<ap_uint<CONV2_OUT * 8> > s_c2("s_c2");
-            padded_to_stream<CONV1_OUT, H2, H2>(p1p, s_x2);
-            conv3x3_stream<CONV1_OUT, CONV2_OUT, H2, H2, 32, 4>(s_x2, c2w, c2b, c2m, c2s, s_c2, 1);
-            stream_to_array<CONV2_OUT, H2, H2>(s_c2, a2);
-        }
-        maxpool2x2     <CONV2_OUT, H2, H2>            (a2, p2p);
+        padded_to_stream<TILE_C, H1, H1>(x0p, s_x1);
+        conv3x3_stream<TILE_C, CONV1_OUT, H1, H1, 32, 4>(s_x1, c1w, c1b, c1m, c1s, s_c1, 1);
+        stream_to_array<CONV1_OUT, H1, H1>(s_c1, a1);
+        maxpool2x2     <CONV1_OUT, H1, H1>(a1, p1p);
+        padded_to_stream<CONV1_OUT, H2, H2>(p1p, s_x2);
+        conv3x3_stream<CONV1_OUT, CONV2_OUT, H2, H2, 32, 4>(s_x2, c2w, c2b, c2m, c2s, s_c2, 1);
+        stream_to_array<CONV2_OUT, H2, H2>(s_c2, a2);
+        maxpool2x2     <CONV2_OUT, H2, H2>(a2, p2p);
+        padded_to_stream<CONV2_OUT, H3, H3>(p2p, s_x3);
+        conv3x3_stream<CONV2_OUT, CONV3_OUT, H3, H3, 32, 1>(s_x3, c3w, c3b, c3m, c3s, s_c3, 1);
+        stream_to_array<CONV3_OUT, H3, H3>(s_c3, a3);
+        maxpool2x2     <CONV3_OUT, H3, H3>(a3, p3p);
+        padded_to_stream<CONV3_OUT, H4, H4>(p3p, s_x4);
+        conv3x3_stream<CONV3_OUT, CONV4_OUT, H4, H4, 16, 1>(s_x4, c4w, c4b, c4m, c4s, s_c4, 1);
+        stream_to_array<CONV4_OUT, H4, H4>(s_c4, a4);
+        maxpool2x2     <CONV4_OUT, H4, H4>(a4, p4p);
+        padded_to_stream<CONV4_OUT, H5, H5>(p4p, s_x5);
+        conv3x3_stream<CONV4_OUT, CONV5_OUT, H5, H5, 16, 1>(s_x5, c5w, c5b, c5m, c5s, s_c5, 1);
+        stream_to_array<CONV5_OUT, H5, H5>(s_c5, a5);
 
-        // conv3: streamed line-buffer convolution (run 13 branch, step 3).
-        {
-            hls::stream<ap_uint<CONV2_OUT * 8> > s_x3("s_x3");
-            hls::stream<ap_uint<CONV3_OUT * 8> > s_c3("s_c3");
-            padded_to_stream<CONV2_OUT, H3, H3>(p2p, s_x3);
-            conv3x3_stream<CONV2_OUT, CONV3_OUT, H3, H3, 32, 1>(s_x3, c3w, c3b, c3m, c3s, s_c3, 1);
-            stream_to_array<CONV3_OUT, H3, H3>(s_c3, a3);
-        }
-        maxpool2x2     <CONV3_OUT, H3, H3>            (a3, p3p);
-
-        // conv4: streamed line-buffer convolution (run 13 branch, step 4).
-        {
-            hls::stream<ap_uint<CONV3_OUT * 8> > s_x4("s_x4");
-            hls::stream<ap_uint<CONV4_OUT * 8> > s_c4("s_c4");
-            padded_to_stream<CONV3_OUT, H4, H4>(p3p, s_x4);
-            conv3x3_stream<CONV3_OUT, CONV4_OUT, H4, H4, 16, 1>(s_x4, c4w, c4b, c4m, c4s, s_c4, 1);
-            stream_to_array<CONV4_OUT, H4, H4>(s_c4, a4);
-        }
-        maxpool2x2     <CONV4_OUT, H4, H4>            (a4, p4p);
-
-        // conv5: streamed line-buffer convolution (run 13 branch, step 5).
-        {
-            hls::stream<ap_uint<CONV4_OUT * 8> > s_x5("s_x5");
-            hls::stream<ap_uint<CONV5_OUT * 8> > s_c5("s_c5");
-            padded_to_stream<CONV4_OUT, H5, H5>(p4p, s_x5);
-            conv3x3_stream<CONV4_OUT, CONV5_OUT, H5, H5, 16, 1>(s_x5, c5w, c5b, c5m, c5s, s_c5, 1);
-            stream_to_array<CONV5_OUT, H5, H5>(s_c5, a5);
-        }
 
         global_sum_requant<GAP_CH, H5, H5>(a5, gpb, gpm, gps, g);
         dense<FC_IN, FC_OUT>(g, fcw, fcb, logits);

@@ -210,3 +210,10 @@ what broke.)
   (IC_UNROLL / OC_UNROLL) as run 12's call site. Input via
   `padded_to_stream` from its padded buffer, output via `stream_to_array`.
 - Gate: **PASS 1,024/1,024** (src `CD5C019F…`, g++ 6.2.0).
+
+### Step 6a — streams flattened to one scope (no behaviour change)
+
+- The five per-conv `{ }` blocks become one list of stream declarations
+  plus calls, generated from the set of converted pools (none yet), so
+  each pool step changes only its own lines. Gate: **PASS 1,024/1,024**
+  (src `8BECD497…`).
