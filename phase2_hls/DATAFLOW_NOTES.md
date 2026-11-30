@@ -217,3 +217,13 @@ what broke.)
   plus calls, generated from the set of converted pools (none yet), so
   each pool step changes only its own lines. Gate: **PASS 1,024/1,024**
   (src `8BECD497…`).
+
+### Step step6b — pool1 streamed (conv1 -> pool1 -> conv2 direct)
+
+- `stream_to_array` into `a1`, `maxpool2x2` into `p1p` and
+  `padded_to_stream` from `p1p` are replaced by one
+  `maxpool2x2_stream` from `s_c1` to `s_x2`.
+- `maxpool2x2_stream` + `bytewise_max` added: even rows keep max(a,b)
+  per output column in a W/2 row buffer; odd rows emit
+  max(rowbuf, max(d,e)), the same comparisons as `maxpool2x2`.
+- Gate: **PASS 1,024/1,024** (src `A5E8F113…`, g++ 6.2.0).

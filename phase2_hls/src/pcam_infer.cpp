@@ -298,6 +298,50 @@ POOL_C:
 }
 
 // ---------------------------------------------------------------------
+// 2x2 stride-2 max pool, stream to stream. Same comparisons as
+// maxpool2x2: max(max(a, b), max(d, e)) per channel.
+// ---------------------------------------------------------------------
+// Even input row: the pair max of (a, b) for output column x/2 goes into
+// a W/2-entry row buffer. Odd input row: max(rowbuf, max(d, e)) is
+// emitted. One row of pair maxima is all that has to be held.
+template <int C>
+static ap_uint<C * 8> bytewise_max(const ap_uint<C * 8> &p, const ap_uint<C * 8> &q) {
+    ap_uint<C * 8> r = 0;
+    for (int c = 0; c < C; c++) {
+        const px_t a = chan<C>(p, c);
+        const px_t b = chan<C>(q, c);
+        r.range(c * 8 + 7, c * 8) = a > b ? a : b;
+    }
+    return r;
+}
+
+template <int C, int H, int W>
+static void maxpool2x2_stream(hls::stream<ap_uint<C * 8> > &in,
+                              hls::stream<ap_uint<C * 8> > &out,
+                              int n_tiles) {
+    typedef ap_uint<C * 8> pix_t;
+    pix_t rowbuf[W / 2];
+    pix_t left = 0;
+SP_TILE:
+    for (int t = 0; t < n_tiles; t++) {
+    SP_ROW:
+        for (int y = 0; y < H; y++) {
+        SP_COL:
+            for (int x = 0; x < W; x++) {
+                const pix_t v = in.read();
+                if ((x & 1) == 0) {
+                    left = v;                          // a (even row) or d (odd row)
+                } else {
+                    const pix_t pair = bytewise_max<C>(left, v);   // max(a,b) or max(d,e)
+                    if ((y & 1) == 0) rowbuf[x / 2] = pair;
+                    else              out.write(bytewise_max<C>(rowbuf[x / 2], pair));
+                }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------
 // Zero the one-pixel border of a padded [C][H+2][W+2] buffer.
 // ---------------------------------------------------------------------
 // Padding with 0 is exact: the activation zero-point is 0 (post-ReLU
@@ -488,7 +532,7 @@ TILE_LOOP:
                                                  ((c * TILE_H + y) * TILE_W + x)];
 
         // Streamed layers (run 13 branch). Each conv is a line-buffer
-        // stream; pools converted so far: none. Array adapters remain only
+        // stream; pools converted so far: pool1. Array adapters remain only
         // where a neighbour is still an array stage.
         hls::stream<ap_uint<TILE_C * 8> > s_x1("s_x1");
         hls::stream<ap_uint<CONV1_OUT * 8> > s_x2("s_x2");
@@ -503,9 +547,7 @@ TILE_LOOP:
 
         padded_to_stream<TILE_C, H1, H1>(x0p, s_x1);
         conv3x3_stream<TILE_C, CONV1_OUT, H1, H1, 32, 4>(s_x1, c1w, c1b, c1m, c1s, s_c1, 1);
-        stream_to_array<CONV1_OUT, H1, H1>(s_c1, a1);
-        maxpool2x2     <CONV1_OUT, H1, H1>(a1, p1p);
-        padded_to_stream<CONV1_OUT, H2, H2>(p1p, s_x2);
+        maxpool2x2_stream<CONV1_OUT, H1, H1>(s_c1, s_x2, 1);
         conv3x3_stream<CONV1_OUT, CONV2_OUT, H2, H2, 32, 4>(s_x2, c2w, c2b, c2m, c2s, s_c2, 1);
         stream_to_array<CONV2_OUT, H2, H2>(s_c2, a2);
         maxpool2x2     <CONV2_OUT, H2, H2>(a2, p2p);
