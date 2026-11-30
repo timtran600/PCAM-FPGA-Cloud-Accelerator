@@ -4099,6 +4099,89 @@ component change.
   banks, the host splitting tiles across them) and multi-card are v++ link
   and host changes, i.e. Phase 3 work; no `pcam_NN` component, no entry
   in the comparison tables.
+  *[Annotation 2026-11-30, overnight instruction O1: the number 12 is
+  reused below for an HLS run. This multi-instance item stays Phase 3 work
+  and is renamed "P3 multi-instance"; it is not a `pcam_NN` run.]*
+
+**Reopened (user overnight instruction O1, 2026-11-30, operator-reported):**
+Task B of the overnight instruction reopens the ladder for a short
+OC_UNROLL series cloned from 11b, numbered 12-14: "Run 12 — OC_UNROLL=4
+on conv2 as well, conv3-5 still 1. Run 13 — extend to conv3, if run 12's
+exchange rate justifies it. Run 14 — extend to conv4 and conv5, or raise
+conv1/conv2's factor, whichever the data points at." Series stop rule
+(user): stop when the exchange rate against the last positive-cost run
+gets worse, or when LUT approaches a level that makes v++ linking risky
+(run 07 at 97% of one SLR could not export: cautionary boundary). Under
+A1 the bar for run 12 is 11b vs 09: **18.9% LUT / 64.4% DSP per 1x**
+(the "currently 06 -> 07, 85.8%" sentence in the Flow section predates
+11b and is stale; both bars are reported). Run 12 is run as instructed
+even though the prediction below trips the bar; the measured rate decides
+whether 13 runs.
+
+- **12 `oc_conv2_part`** — `pcam_12_oc_conv2_part`, parent 11b. Source:
+  conv2 call site `<CONV1_OUT, CONV2_OUT, H2, H2, 32, 1>` ->
+  `<..., 32, 4>` (static_asserts: 32 % 4 = 0; IC_UNROLL 32 >= CIN 16).
+  cfg = 11b cfg + 5 lines:
+  ```
+  syn.directive.array_partition=location=pcam_infer variable=p1p type=complete dim=1
+  syn.directive.array_partition=location=pcam_infer variable=p1p type=cyclic factor=3 dim=2
+  syn.directive.array_partition=location=pcam_infer variable=p1p type=cyclic factor=3 dim=3
+  syn.directive.array_partition=location=pcam_infer variable=a2 type=cyclic factor=4 dim=1
+  syn.directive.array_partition=location=pcam_infer variable=a2 type=cyclic factor=2 dim=2
+  ```
+  **D1:** one semantic change — conv2 output-channel parallelism
+  (`OC_UNROLL=4`) together with the five partition lines that exist only to
+  serve it: `p1p` restates the layout inferred today (11b synth log
+  171-173, 186: complete d1 + cyclic 3 d2 + cyclic 3 d3, 144 banks of 289
+  words), pinned because run 11 lost exactly this inference on `x0p`; `a2`
+  cyclic 4 d1 gives each copy its own write bank, cyclic 2 d2 restates the
+  pool-driven split (11b log 160, 192). `c2w` is not partitioned: with
+  CONV_IC fully unrolled its reads are hoisted out of the pipeline (conv2
+  per-group overhead 74 = 144/2 + 2); losing the hoist is an invalid-run
+  condition, not a pre-added line.
+  - **Prediction (INFERENCE, from 11b/09 measurements; architect).**
+    Cycle model groups x (rows x row_cost + weights/2 + 2) + 1 (fits conv1
+    09/11b and conv3): conv2 8 x (48 x 66 + 288 + 2) + 1 = **27,665**
+    (28,049 if CONV_COL Depth 15 -> 16). All other modules = 11b (conv1
+    43,617; pool1 36,875; pool2 18,442; conv3 72,321; pool3 9,225; conv4
+    204,545; pool4 2,312; conv5 103,425; GAP 136; FC 133; LOAD_TILE
+    27,725). **TILE_LOOP 546,658 (546,658-547,100)**; 57.71x vs 00;
+    1.139x vs 11b; 60.69 MAC/cycle; 548.8 tiles/s at 300 MHz (not
+    timing-closed).
+    LUT ~260k (252-271k, ~60% of one SLR); FF ~354k (345-363k); DSP ~755
+    (720-796); BRAM_18K ~497 (495-501; a2 2x18 -> 8x5); URAM 0;
+    Performance (3) ~400-700k instructions. pool2 LUT +100-250, cycles
+    unchanged. Timing: same four HLS 200-871 modules expected.
+  - **Predicted exchange rate vs 11b:** **~130% LUT per 1x (104-163%)**,
+    ~412% DSP per 1x, ~5.8 BRAM_18K per 1x — i.e. predicted to be worse
+    than 11b's 18.9% (and than 06 -> 07's 85.8%). Reason: conv2 is 16.7% of
+    the 11b tile, so 432 extra MACs buy 76,080 cycles (~176 cycles per
+    extra MAC vs ~1,607 for conv1 in 11b). Consistent with the run 11
+    alternatives line (conv2 k=2 ~140%). If measured as predicted, the
+    series stop rule ends the series after run 12.
+  - **Invalid run (fix under A3, not a design point):** any of the 5 lines
+    lacks HLS 200-1465; `p1p` 214-248 not complete d1 + cyclic 3 d2 +
+    cyclic 3 d3; `a2` 214-248 not cyclic 4 d1 + cyclic 2 d2; conv2
+    `CONV_COL` Final II != 1; any HLS 200-885 on `p1p`/`a2`/`c2w`.
+  - **Stop and report:** TILE_LOOP outside 545,500-550,000 (> 690,000 =
+    mechanism failed); conv2 `_s` outside 27,000-29,000; any other module
+    differs from 11b by > 1%; pool2 > 18,500; LUT < 245k or > 285k; DSP
+    outside 690-830; FF outside 335-375k; BRAM_18K outside 490-505; URAM >
+    0; top-level estimate != 2.808 ns, a new HLS 200-871 module, or conv2
+    estimate > 2.808 ns; Performance (3) > 700k; `p1p` not 144 banks x 289
+    words or `a2` not 8 banks x 9,216 words; zero-border re-check on `p1p`
+    fails; csim != 1024/1024.
+  - **Kill:** Performance (3) > 1M; conv2 scheduling > 900 s elapsed
+    (record CPU time); 60-min cap.
+  - **Synthesis-time risk (INFERENCE):** conv2's pipelined body becomes 576
+    MACs, the size run 02 never scheduled; run 09's 288-MAC conv3 took
+    1,292 s elapsed. A cap hit is a plausible outcome and is logged as such.
+  - **Forward look (INFERENCE):** run 13 (conv3 k=4) ~288% LUT per 1x,
+    1,152-MAC body (convergence doubtful), LUT ~331k (~76% SLR, above the
+    assumed 304k placement ceiling). Run 14 (conv4+conv5) needs c4w/c5w
+    cyclic 4 d1 (576 weight banks, the run 07 LUTRAM pattern), LUT ~407-507k
+    = at or over the 97% boundary. conv1 k=8 instead: ~135% LUT per 1x.
+  - **Bit-exact:** 1,024-tile csim before synthesis (new source).
 - ~~**05 `partition_fm`** — *stale (predates runs 02-03; re-plan after run
   04).* Partition feature maps cyclic 4 on the channel dimension.~~
   *Superseded by run 05 `unroll_ic4`*, whose channel-dim partitions are a
