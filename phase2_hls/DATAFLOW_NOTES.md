@@ -264,3 +264,16 @@ what broke.)
   `conv3x3_stream`. So the zero-border `.dat` init hazard of runs 01-12
   no longer exists in this design.
 - Gate: **PASS 1,024/1,024** (src `0032DC1C…`).
+
+### Step 7a2 — source cleaned; in-source pragmas for the stream functions
+
+- Dead array code removed: `conv3x3_requant`, `maxpool2x2`,
+  `zero_border`, `global_sum_requant`, `dense` and the adapters. All of
+  it is in git history (2a96804 and earlier). The file header is
+  rewritten for the streamed design, and correctness rule 3 now
+  describes the conditional zero taps.
+- Pragmas (no effect on csim): `IC_UNROLL` / `OC_UNROLL` unrolls and the
+  `acc` partition as in run 12, plus `lb` complete dim 1 (three row
+  banks), `win` complete, `bytewise_max` unrolled, `load` buffer
+  complete dim 1, `head` accumulators complete.
+- Gate: **PASS 1,024/1,024** (src `B48A3453…`).

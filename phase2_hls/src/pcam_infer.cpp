@@ -1,20 +1,18 @@
-// pcam_infer.cpp — PCam INT8 CNN inference kernel, bring-up version.
+// pcam_infer.cpp — PCam INT8 CNN inference kernel, streamed version
+// (DSE run 13 branch `dataflow13`).
 //
-// A deliberately literal transcription of phase1_software/golden.py. No
-// dataflow, no streaming, full feature maps held in on-chip arrays. It
-// will synthesize badly and that is fine — the only thing this version
-// has to do is produce the same int32 scores as the golden model on all
-// 32,768 test tiles in C simulation.
+// Every layer is a function that reads and writes hls::stream channels of
+// packed pixels; there are no feature-map arrays. The arithmetic is the
+// one of phase1_software/golden.py, unchanged from the array version that
+// runs 00-12 used: the same int32 accumulation, the same round-half-up
+// requantization, the same clamp, the same max. Only how data moves
+// changed. golden.py is the authority on every result.
 //
-// Read before optimizing: every loop here carries a label. Those labels
-// are the handles for the directives added during design space
-// exploration, and each DSE run changes exactly one of them. The pragmas
-// in this file are the CONV_IC unroll, whose factor is a per-layer
-// template argument of conv3x3_requant since DSE run 09 (IC_UNROLL), and,
-// since DSE run 11, the output-channel copy unrolls and accumulator
-// partition driven by the per-layer OC_UNROLL template argument. Both are
-// set at the call sites. All other directives live in each component's
-// hls_config.cfg.
+// Every loop carries a label; the labels are the handles for the
+// directives in each component's hls_config.cfg. The pragmas in this file
+// are the ones whose factor is a per-layer template argument (IC_UNROLL,
+// OC_UNROLL, set at the call sites, as since DSE runs 09 / 11) and the
+// partitions of the per-function line buffer, window and accumulators.
 //
 // Correctness rules this file must not break:
 //   1. Rounding is round-half-up: (acc * M0 + (1 << (shift-1))) >> shift.
@@ -22,16 +20,22 @@
 //      of 32,768, which is painful to find.
 //   2. The requantization product uses mul_t (64 bits). A 32-bit
 //      intermediate wraps silently.
-//   3. Zero padding is a literal zero, stored in a one-pixel border
-//      around every conv input buffer (zeroed once per invocation by
-//      ZERO_BORDERS). Valid only because the activation zero-point is 0.
+//   3. Zero padding is a literal integer zero, supplied by the window
+//      logic of conv3x3_stream for every tap outside the image. Valid only
+//      because the activation zero-point is 0.
 //   4. ReLU is the lower clamp of the requantization, not a separate
 //      stage.
 //   5. The FC output is NOT requantized. Two raw int32 accumulators leave
 //      the kernel.
+//   6. The tile layout in memory is CHW (27,648 B per tile). It is the
+//      host's and golden.py's layout and is not changed; load_tile_stream
+//      transposes to pixel order internally.
 
 #include "pcam_infer.hpp"
 #include <hls_stream.h>
+
+static_assert(ACT_MIN == 0, "zero padding assumes activation zero-point 0");
+static_assert(H1 == TILE_H && H1 == TILE_W, "conv1 is sized by H1 but fed TILE_H x TILE_W pixels");
 
 // ---------------------------------------------------------------------
 // Requantize one accumulator to a uint8 activation.
@@ -48,96 +52,10 @@ static px_t requantize(acc_t acc, acc_t m0, acc_t shift) {
 }
 
 // ---------------------------------------------------------------------
-// 3x3 stride-1 pad-1 convolution, fused with requantization.
+// Stream element: one pixel, all C channels, packed in ap_uint<C*8>.
+// Channel c occupies bits [8c+7 : 8c]. Pixels in raster order (y outer,
+// x inner) within a tile; tiles back to back.
 // ---------------------------------------------------------------------
-// Templated on dimensions so every array bound is a compile-time
-// constant, which synthesis requires. The same body serves all five
-// convolutions — one piece of hardware to optimize rather than five.
-//
-// in   [CIN][H+2][W+2] uint8 activations, zero border of width 1 already
-//                      in place, so the window never leaves the array and
-//                      the inner loop has no padding branch
-// w    [COUT][CIN][3][3] int8
-// out  [COUT][H][W]    uint8 activations (unpadded)
-//
-// IC_UNROLL is the CONV_IC unroll factor, a per-layer template argument
-// since DSE run 09 (a cfg directive on conv3x3_requant/CONV_IC applies one
-// factor to all five instances). A factor >= CIN unrolls CONV_IC fully.
-//
-// OC_UNROLL is the number of output channels computed together, a
-// per-layer template argument since DSE run 11. CONV_OC steps over groups
-// of OC_UNROLL channels; inside CONV_KW each input pixel is read once and
-// fed to OC_UNROLL unrolled MAC copies (CONV_U), so the copies share one
-// input-window read. acc[] is partitioned completely so each copy has its
-// own register. OC_UNROLL = 1 is the pre-run-11 loop nest. The int32
-// accumulation order changes with OC_UNROLL only across channels, never
-// within one channel's sum, so results are bit-identical.
-// All other directives live in the component's hls_config.cfg.
-template <int CIN, int COUT, int H, int W, int IC_UNROLL, int OC_UNROLL>
-static void conv3x3_requant(const px_t  in[CIN][H + 2][W + 2],
-                            const wt_t  w[COUT][CIN][3][3],
-                            const acc_t bias[COUT],
-                            const acc_t m0[COUT],
-                            const acc_t shift[COUT],
-                            px_t        out[COUT][H][W]) {
-    static_assert(IC_UNROLL >= 1 && (IC_UNROLL >= CIN || CIN % IC_UNROLL == 0), "IC_UNROLL must be >= CIN or divide CIN");
-    static_assert(OC_UNROLL >= 1 && COUT % OC_UNROLL == 0, "OC_UNROLL must divide COUT");
-CONV_OC:
-    for (int oc0 = 0; oc0 < COUT / OC_UNROLL; oc0++) {
-    CONV_ROW:
-        for (int y = 0; y < H; y++) {
-        CONV_COL:
-            for (int x = 0; x < W; x++) {
-                acc_t acc[OC_UNROLL];
-#pragma HLS ARRAY_PARTITION variable=acc complete
-            CONV_BIAS:
-                for (int u = 0; u < OC_UNROLL; u++) {
-#pragma HLS UNROLL
-                    acc[u] = bias[oc0 * OC_UNROLL + u];
-                }
-
-            CONV_IC:
-                for (int ic = 0; ic < CIN; ic++) {
-#pragma HLS UNROLL factor=IC_UNROLL
-                CONV_KH:
-                    for (int kh = 0; kh < 3; kh++) {
-                    CONV_KW:
-                        for (int kw = 0; kw < 3; kw++) {
-                            // Padded coordinates: output (y, x) centres
-                            // on in[ic][y+1][x+1]. Border taps read the
-                            // stored zero, which is exact (see
-                            // zero_border). One read serves all
-                            // OC_UNROLL copies.
-                            const px_t xv = in[ic][y + kh][x + kw];
-                        CONV_U:
-                            for (int u = 0; u < OC_UNROLL; u++) {
-#pragma HLS UNROLL
-                                acc[u] += (acc_t)w[oc0 * OC_UNROLL + u][ic][kh][kw] *
-                                          (acc_t)xv;
-                            }
-                        }
-                    }
-                }
-
-            CONV_REQ:
-                for (int u = 0; u < OC_UNROLL; u++) {
-#pragma HLS UNROLL
-                    const int oc = oc0 * OC_UNROLL + u;
-                    out[oc][y][x] = requantize(acc[u], m0[oc], shift[oc]);
-                }
-            }
-        }
-    }
-}
-
-// ---------------------------------------------------------------------
-// Streamed data movement (DSE run 13 branch). Arithmetic is unchanged:
-// the same requantize(), the same int32 accumulator, the same max.
-// ---------------------------------------------------------------------
-// Stream element: one pixel, all C channels, packed. Channel c occupies
-// bits [8c+7 : 8c]. Pixels in raster order (y outer, x inner) per tile.
-
-// Byte c of a packed pixel word.
 template <int C>
 static px_t chan(const ap_uint<C * 8> &v, int c) {
     return (px_t)v.range(c * 8 + 7, c * 8);
@@ -145,19 +63,28 @@ static px_t chan(const ap_uint<C * 8> &v, int c) {
 
 // ---------------------------------------------------------------------
 // 3x3 stride-1 pad-1 convolution on a pixel stream, line buffer of three
-// rows, fused requantization. Same MACs and requantization as
-// conv3x3_requant; only the loop order (pixel-major) and the source of
-// the zero taps (a condition instead of a stored border) differ.
+// rows, fused requantization.
 // ---------------------------------------------------------------------
+// w    [COUT][CIN][3][3] int8, as in the array version.
+//
 // The window lags the input by one row and one column, so the loop runs
 // (H+1) x (W+1): output (yy-1, xx-1) is emitted at iteration (yy, xx),
 // when its bottom-right input (yy, xx) has just arrived. Row yy = H and
 // column xx = W read nothing (they are the zero padding below and to the
 // right); row 0 and column 0 emit nothing.
 //
-// Zero taps: a tap outside the image is a literal integer 0, the same
-// value the run 01 padded buffer stored. Valid only because the
-// activation zero-point is 0 (static_assert(ACT_MIN == 0) above).
+// Zero taps: a tap outside the image is a literal integer 0, the value
+// the padded buffers of runs 01-12 stored. Valid only because the
+// activation zero-point is 0 (static_assert above).
+//
+// Loop order is pixel-major (every output channel of one pixel before the
+// next pixel), because a stream delivers each pixel once. The int32 sum
+// of one channel is still taken over ic, kh, kw in the same order, and
+// acc_t wraps modulo 2^32 in any case, so the result is order-independent.
+//
+// IC_UNROLL: CONV_IC unroll factor (>= CIN unrolls fully), as since run 09.
+// OC_UNROLL: output channels computed together, sharing one window read,
+// as since run 11.
 template <int CIN, int COUT, int H, int W, int IC_UNROLL, int OC_UNROLL>
 static void conv3x3_stream(hls::stream<ap_uint<CIN * 8> >  &in,
                            const wt_t  w[COUT][CIN][3][3],
@@ -172,7 +99,9 @@ static void conv3x3_stream(hls::stream<ap_uint<CIN * 8> >  &in,
     typedef ap_uint<COUT * 8> out_t;
 
     in_t lb[3][W];      // rows yy%3: the last three input rows
+#pragma HLS ARRAY_PARTITION variable=lb complete dim=1
     in_t win[3][3];     // win[kh][kw], kh = row oy-1+kh, kw = col ox-1+kw
+#pragma HLS ARRAY_PARTITION variable=win complete dim=0
 
 SC_TILE:
     for (int t = 0; t < n_tiles; t++) {
@@ -198,9 +127,11 @@ SC_TILE:
 
                 // Column -1 is padding: start every row from a zero window.
                 if (xx == 0) {
+                SC_WZ:
                     for (int r = 0; r < 3; r++)
                         for (int c = 0; c < 3; c++) win[r][c] = 0;
                 }
+            SC_WS:
                 for (int r = 0; r < 3; r++) {
                     win[r][0] = win[r][1];
                     win[r][1] = win[r][2];
@@ -214,25 +145,34 @@ SC_TILE:
                 SC_OC:
                     for (int oc0 = 0; oc0 < COUT / OC_UNROLL; oc0++) {
                         acc_t acc[OC_UNROLL];
+#pragma HLS ARRAY_PARTITION variable=acc complete
                     SC_BIAS:
-                        for (int u = 0; u < OC_UNROLL; u++)
+                        for (int u = 0; u < OC_UNROLL; u++) {
+#pragma HLS UNROLL
                             acc[u] = bias[oc0 * OC_UNROLL + u];
+                        }
                     SC_IC:
                         for (int ic = 0; ic < CIN; ic++) {
+#pragma HLS UNROLL factor=IC_UNROLL
                         SC_KH:
                             for (int kh = 0; kh < 3; kh++) {
                             SC_KW:
                                 for (int kw = 0; kw < 3; kw++) {
+                                    // One window read serves all
+                                    // OC_UNROLL copies.
                                     const px_t xv = chan<CIN>(win[kh][kw], ic);
                                 SC_U:
-                                    for (int u = 0; u < OC_UNROLL; u++)
+                                    for (int u = 0; u < OC_UNROLL; u++) {
+#pragma HLS UNROLL
                                         acc[u] += (acc_t)w[oc0 * OC_UNROLL + u][ic][kh][kw] *
                                                   (acc_t)xv;
+                                    }
                                 }
                             }
                         }
                     SC_REQ:
                         for (int u = 0; u < OC_UNROLL; u++) {
+#pragma HLS UNROLL
                             const int oc = oc0 * OC_UNROLL + u;
                             o.range(oc * 8 + 7, oc * 8) = requantize(acc[u], m0[oc], shift[oc]);
                         }
@@ -245,61 +185,8 @@ SC_TILE:
 }
 
 // ---------------------------------------------------------------------
-// Adapters between array stages and stream stages (temporary: each goes
-// away when its neighbour is converted).
-// ---------------------------------------------------------------------
-// Interior of a padded [C][H+2][W+2] buffer -> pixel stream.
-template <int C, int H, int W>
-static void padded_to_stream(const px_t in[C][H + 2][W + 2],
-                             hls::stream<ap_uint<C * 8> > &s) {
-    for (int y = 0; y < H; y++)
-        for (int x = 0; x < W; x++) {
-            ap_uint<C * 8> v = 0;
-            for (int c = 0; c < C; c++) v.range(c * 8 + 7, c * 8) = in[c][y + 1][x + 1];
-            s.write(v);
-        }
-}
-
-// Pixel stream -> unpadded [C][H][W] array.
-template <int C, int H, int W>
-static void stream_to_array(hls::stream<ap_uint<C * 8> > &s,
-                            px_t out[C][H][W]) {
-    for (int y = 0; y < H; y++)
-        for (int x = 0; x < W; x++) {
-            const ap_uint<C * 8> v = s.read();
-            for (int c = 0; c < C; c++) out[c][y][x] = chan<C>(v, c);
-        }
-}
-
-// ---------------------------------------------------------------------
-// 2x2 stride-2 max pool. A comparator tree, no arithmetic.
-// ---------------------------------------------------------------------
-// out is the next conv's padded input buffer: results go to the interior
-// out[c][1..H/2][1..W/2]; the zero border is left untouched.
-template <int C, int H, int W>
-static void maxpool2x2(const px_t in[C][H][W],
-                       px_t       out[C][H / 2 + 2][W / 2 + 2]) {
-POOL_C:
-    for (int c = 0; c < C; c++) {
-    POOL_ROW:
-        for (int y = 0; y < H / 2; y++) {
-        POOL_COL:
-            for (int x = 0; x < W / 2; x++) {
-                px_t a = in[c][2 * y][2 * x];
-                px_t b = in[c][2 * y][2 * x + 1];
-                px_t d = in[c][2 * y + 1][2 * x];
-                px_t e = in[c][2 * y + 1][2 * x + 1];
-                px_t m = a > b ? a : b;
-                px_t n = d > e ? d : e;
-                out[c][y + 1][x + 1] = m > n ? m : n;
-            }
-        }
-    }
-}
-
-// ---------------------------------------------------------------------
-// 2x2 stride-2 max pool, stream to stream. Same comparisons as
-// maxpool2x2: max(max(a, b), max(d, e)) per channel.
+// 2x2 stride-2 max pool, stream to stream. A comparator tree, no
+// arithmetic: max(max(a, b), max(d, e)) per channel, as golden.py.
 // ---------------------------------------------------------------------
 // Even input row: the pair max of (a, b) for output column x/2 goes into
 // a W/2-entry row buffer. Odd input row: max(rowbuf, max(d, e)) is
@@ -307,7 +194,9 @@ POOL_C:
 template <int C>
 static ap_uint<C * 8> bytewise_max(const ap_uint<C * 8> &p, const ap_uint<C * 8> &q) {
     ap_uint<C * 8> r = 0;
+BM_C:
     for (int c = 0; c < C; c++) {
+#pragma HLS UNROLL
         const px_t a = chan<C>(p, c);
         const px_t b = chan<C>(q, c);
         r.range(c * 8 + 7, c * 8) = a > b ? a : b;
@@ -342,87 +231,15 @@ SP_TILE:
 }
 
 // ---------------------------------------------------------------------
-// Zero the one-pixel border of a padded [C][H+2][W+2] buffer.
-// ---------------------------------------------------------------------
-// Padding with 0 is exact: the activation zero-point is 0 (post-ReLU
-// uint8 with ACT_MIN 0; conv1's input is the raw uint8 tile at scale
-// 2^-8, also zero-point 0), so a border tap adds w * 0 = 0 to the integer
-// accumulator. This matches golden.py's np.zeros padding bit for bit.
-// Only border cells are written; the interior is overwritten every tile.
-static_assert(ACT_MIN == 0, "zero padding assumes activation zero-point 0");
-static_assert(H1 == TILE_H && H1 == TILE_W, "x0p is sized by H1 but filled by TILE_H/TILE_W");
-template <int C, int H, int W>
-static void zero_border(px_t buf[C][H + 2][W + 2]) {
-ZB_C:
-    for (int c = 0; c < C; c++) {
-    ZB_ROW:
-        for (int x = 0; x < W + 2; x++) {
-            buf[c][0][x]     = 0;
-            buf[c][H + 1][x] = 0;
-        }
-    ZB_COL:
-        for (int y = 1; y < H + 1; y++) {
-            buf[c][y][0]     = 0;
-            buf[c][y][W + 1] = 0;
-        }
-    }
-}
-
-// ---------------------------------------------------------------------
-// Global average pool: sum only, then requantize.
-// ---------------------------------------------------------------------
-// There is no division here. export.py folded the 1/GAP_DIVISOR into
-// m0[] for this stage, so hardware sums and shifts. Bound: 36 * 255 =
-// 9,180 per channel, nowhere near int32.
-template <int C, int H, int W>
-static void global_sum_requant(const px_t  in[C][H][W],
-                               const acc_t bias[C],
-                               const acc_t m0[C],
-                               const acc_t shift[C],
-                               px_t        out[C]) {
-GAP_C:
-    for (int c = 0; c < C; c++) {
-        acc_t acc = bias[c];
-    GAP_ROW:
-        for (int y = 0; y < H; y++) {
-        GAP_COL:
-            for (int x = 0; x < W; x++) {
-                acc += (acc_t)in[c][y][x];
-            }
-        }
-        out[c] = requantize(acc, m0[c], shift[c]);
-    }
-}
-
-// ---------------------------------------------------------------------
-// Fully connected. Raw int32 out, no requantization.
-// ---------------------------------------------------------------------
-template <int IN, int OUT>
-static void dense(const px_t  in[IN],
-                  const wt_t  w[OUT][IN],
-                  const acc_t bias[OUT],
-                  score_t     out[OUT]) {
-FC_OC:
-    for (int oc = 0; oc < OUT; oc++) {
-        acc_t acc = bias[oc];
-    FC_IC:
-        for (int ic = 0; ic < IN; ic++) {
-            acc += (acc_t)w[oc][ic] * (acc_t)in[ic];
-        }
-        out[oc] = (score_t)acc;
-    }
-}
-
-// ---------------------------------------------------------------------
 // Tile load: CHW bytes from memory -> HWC pixel stream (3 channels).
 // ---------------------------------------------------------------------
-// The tile layout in memory is CHW and stays CHW (the host and golden.py
-// read the same bytes). The whole tile is read in address order into a
-// local buffer, then emitted pixel by pixel.
+// The whole tile is read in address order into a local buffer, then
+// emitted pixel by pixel.
 static void load_tile_stream(const px_t *tiles,
                              hls::stream<ap_uint<TILE_C * 8> > &out,
                              int n_tiles) {
     px_t buf[TILE_C][TILE_H * TILE_W];
+#pragma HLS ARRAY_PARTITION variable=buf complete dim=1
 LS_TILE:
     for (int t = 0; t < n_tiles; t++) {
     LS_READ:
@@ -439,9 +256,12 @@ LS_TILE:
 }
 
 // ---------------------------------------------------------------------
-// Head: global sum + requantization, FC, score store. Same arithmetic as
-// global_sum_requant + dense + STORE_SCORES.
+// Head: global sum + requantization, FC, score store.
 // ---------------------------------------------------------------------
+// There is no division in the global average pool: export.py folded the
+// 1/GAP_DIVISOR into m0[] for this stage, so hardware sums and shifts.
+// Bound: 36 * 255 = 9,180 per channel, nowhere near int32. The FC output
+// is two raw int32 logits, not requantized.
 static void head_stream(hls::stream<ap_uint<GAP_CH * 8> > &in,
                         const acc_t gpb[GAP_CH], const acc_t gpm[GAP_CH],
                         const acc_t gps[GAP_CH],
@@ -450,17 +270,25 @@ static void head_stream(hls::stream<ap_uint<GAP_CH * 8> > &in,
 HS_TILE:
     for (int t = 0; t < n_tiles; t++) {
         acc_t acc[GAP_CH];
+#pragma HLS ARRAY_PARTITION variable=acc complete
+    HS_INIT:
         for (int c = 0; c < GAP_CH; c++) acc[c] = gpb[c];
     HS_SUM:
         for (int p = 0; p < H5 * H5; p++) {
             const ap_uint<GAP_CH * 8> v = in.read();
-            for (int c = 0; c < GAP_CH; c++) acc[c] += (acc_t)chan<GAP_CH>(v, c);
+        HS_SUM_C:
+            for (int c = 0; c < GAP_CH; c++) {
+#pragma HLS UNROLL
+                acc[c] += (acc_t)chan<GAP_CH>(v, c);
+            }
         }
         px_t g[GAP_CH];
+    HS_REQ:
         for (int c = 0; c < GAP_CH; c++) g[c] = requantize(acc[c], gpm[c], gps[c]);
     HS_FC:
         for (int oc = 0; oc < FC_OUT; oc++) {
             acc_t a = fcb[oc];
+        HS_FC_IC:
             for (int ic = 0; ic < FC_IN; ic++) a += (acc_t)fcw[oc][ic] * (acc_t)g[ic];
             scores[(long)t * FC_OUT + oc] = (score_t)a;
         }
@@ -471,13 +299,9 @@ HS_TILE:
 // Top level
 // =====================================================================
 //
-// Weights are copied from the blobs into on-chip arrays once, before any
-// tile is processed. The full int8 weight set is 131.2 KB, which fits in
-// BRAM/URAM on a U280, so the kernel never re-reads weights from memory
-// no matter how many tiles it runs.
-//
-// Feature maps are declared static to keep them off the stack — csim
-// segfaults otherwise, since conv1's output alone is 147 KB.
+// Weights are copied from the blobs into on-chip arrays once per
+// invocation, before any tile is processed (131.2 KB of int8 weights fits
+// on chip), so the kernel never re-reads weights per tile.
 
 extern "C" void pcam_infer(const wt_t  *w_blob,
                            const acc_t *p_blob,
@@ -500,10 +324,6 @@ extern "C" void pcam_infer(const wt_t  *w_blob,
     static acc_t c5b[CONV5_OUT], c5m[CONV5_OUT], c5s[CONV5_OUT];
     static acc_t gpb[GAP_CH],    gpm[GAP_CH],    gps[GAP_CH];
     static acc_t fcb[FC_OUT];
-
-    // Feature maps are no longer arrays: every stage is a stream
-    // (run 13 branch, step 7a). The line buffers and the pool row buffers
-    // are local to their stage functions.
 
     // -----------------------------------------------------------------
     // Load weights. Index arithmetic must match export.py's layer order
@@ -548,7 +368,7 @@ LOAD_WEIGHTS:
     }
 
     // -----------------------------------------------------------------
-    // One tile at a time (step 7a): every stage is a stream function
+    // One tile at a time (step 7a2): every stage is a stream function
     // called with n_tiles = 1. Step 7b moves the tile loop into the
     // stages and makes this region a DATAFLOW region.
     // -----------------------------------------------------------------
