@@ -171,3 +171,14 @@ what broke.)
   the first attempt. A fully streamed network (all ten stages, called in
   sequence) matched every dumped layer on tiles 0-7 and 64/64 scores.
   The step-by-step conversion below still gates each stage on 1,024 tiles.
+
+### Step 1 — conv1 streamed (line buffer), adapters on both sides
+
+- `conv3x3_stream<3,16,96,96,32,4>` replaces conv1's array call, fed by
+  `padded_to_stream` (interior of `x0p`) and drained by `stream_to_array`
+  into `a1`. conv2-5, the pools, GAP and FC are unchanged. Called with
+  `n_tiles = 1` inside `TILE_LOOP` for now.
+- `#include <hls_stream.h>` added to `pcam_infer.cpp`.
+- Gate: **PASS 1,024/1,024** (src `815E1DF5…`, g++ 6.2.0, 80 s).
+- Nothing broke. The (H+1) x (W+1) loop with the window reset at xx = 0
+  was right the first time, both in scratch and here.

@@ -31,6 +31,7 @@
 //      the kernel.
 
 #include "pcam_infer.hpp"
+#include <hls_stream.h>
 
 // ---------------------------------------------------------------------
 // Requantize one accumulator to a uint8 activation.
@@ -127,6 +128,147 @@ CONV_OC:
             }
         }
     }
+}
+
+// ---------------------------------------------------------------------
+// Streamed data movement (DSE run 13 branch). Arithmetic is unchanged:
+// the same requantize(), the same int32 accumulator, the same max.
+// ---------------------------------------------------------------------
+// Stream element: one pixel, all C channels, packed. Channel c occupies
+// bits [8c+7 : 8c]. Pixels in raster order (y outer, x inner) per tile.
+
+// Byte c of a packed pixel word.
+template <int C>
+static px_t chan(const ap_uint<C * 8> &v, int c) {
+    return (px_t)v.range(c * 8 + 7, c * 8);
+}
+
+// ---------------------------------------------------------------------
+// 3x3 stride-1 pad-1 convolution on a pixel stream, line buffer of three
+// rows, fused requantization. Same MACs and requantization as
+// conv3x3_requant; only the loop order (pixel-major) and the source of
+// the zero taps (a condition instead of a stored border) differ.
+// ---------------------------------------------------------------------
+// The window lags the input by one row and one column, so the loop runs
+// (H+1) x (W+1): output (yy-1, xx-1) is emitted at iteration (yy, xx),
+// when its bottom-right input (yy, xx) has just arrived. Row yy = H and
+// column xx = W read nothing (they are the zero padding below and to the
+// right); row 0 and column 0 emit nothing.
+//
+// Zero taps: a tap outside the image is a literal integer 0, the same
+// value the run 01 padded buffer stored. Valid only because the
+// activation zero-point is 0 (static_assert(ACT_MIN == 0) above).
+template <int CIN, int COUT, int H, int W, int IC_UNROLL, int OC_UNROLL>
+static void conv3x3_stream(hls::stream<ap_uint<CIN * 8> >  &in,
+                           const wt_t  w[COUT][CIN][3][3],
+                           const acc_t bias[COUT],
+                           const acc_t m0[COUT],
+                           const acc_t shift[COUT],
+                           hls::stream<ap_uint<COUT * 8> > &out,
+                           int n_tiles) {
+    static_assert(IC_UNROLL >= 1 && (IC_UNROLL >= CIN || CIN % IC_UNROLL == 0), "IC_UNROLL must be >= CIN or divide CIN");
+    static_assert(OC_UNROLL >= 1 && COUT % OC_UNROLL == 0, "OC_UNROLL must divide COUT");
+    typedef ap_uint<CIN * 8>  in_t;
+    typedef ap_uint<COUT * 8> out_t;
+
+    in_t lb[3][W];      // rows yy%3: the last three input rows
+    in_t win[3][3];     // win[kh][kw], kh = row oy-1+kh, kw = col ox-1+kw
+
+SC_TILE:
+    for (int t = 0; t < n_tiles; t++) {
+    SC_ROW:
+        for (int yy = 0; yy <= H; yy++) {
+        SC_COL:
+            for (int xx = 0; xx <= W; xx++) {
+                const bool in_row = yy < H;
+                const bool in_col = xx < W;
+
+                in_t pix = 0;
+                if (in_row && in_col) pix = in.read();
+
+                // New right-hand column of the window: input column xx,
+                // rows yy-2, yy-1, yy. Out-of-image rows/cols are 0.
+                in_t top = 0, mid = 0, bot = 0;
+                if (in_col) {
+                    if (yy >= 2) top = lb[(yy - 2) % 3][xx];
+                    if (yy >= 1) mid = lb[(yy - 1) % 3][xx];
+                    bot = pix;                       // 0 when yy == H
+                }
+                if (in_row && in_col) lb[yy % 3][xx] = pix;
+
+                // Column -1 is padding: start every row from a zero window.
+                if (xx == 0) {
+                    for (int r = 0; r < 3; r++)
+                        for (int c = 0; c < 3; c++) win[r][c] = 0;
+                }
+                for (int r = 0; r < 3; r++) {
+                    win[r][0] = win[r][1];
+                    win[r][1] = win[r][2];
+                }
+                win[0][2] = top;
+                win[1][2] = mid;
+                win[2][2] = bot;
+
+                if (yy >= 1 && xx >= 1) {
+                    out_t o = 0;
+                SC_OC:
+                    for (int oc0 = 0; oc0 < COUT / OC_UNROLL; oc0++) {
+                        acc_t acc[OC_UNROLL];
+                    SC_BIAS:
+                        for (int u = 0; u < OC_UNROLL; u++)
+                            acc[u] = bias[oc0 * OC_UNROLL + u];
+                    SC_IC:
+                        for (int ic = 0; ic < CIN; ic++) {
+                        SC_KH:
+                            for (int kh = 0; kh < 3; kh++) {
+                            SC_KW:
+                                for (int kw = 0; kw < 3; kw++) {
+                                    const px_t xv = chan<CIN>(win[kh][kw], ic);
+                                SC_U:
+                                    for (int u = 0; u < OC_UNROLL; u++)
+                                        acc[u] += (acc_t)w[oc0 * OC_UNROLL + u][ic][kh][kw] *
+                                                  (acc_t)xv;
+                                }
+                            }
+                        }
+                    SC_REQ:
+                        for (int u = 0; u < OC_UNROLL; u++) {
+                            const int oc = oc0 * OC_UNROLL + u;
+                            o.range(oc * 8 + 7, oc * 8) = requantize(acc[u], m0[oc], shift[oc]);
+                        }
+                    }
+                    out.write(o);
+                }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------
+// Adapters between array stages and stream stages (temporary: each goes
+// away when its neighbour is converted).
+// ---------------------------------------------------------------------
+// Interior of a padded [C][H+2][W+2] buffer -> pixel stream.
+template <int C, int H, int W>
+static void padded_to_stream(const px_t in[C][H + 2][W + 2],
+                             hls::stream<ap_uint<C * 8> > &s) {
+    for (int y = 0; y < H; y++)
+        for (int x = 0; x < W; x++) {
+            ap_uint<C * 8> v = 0;
+            for (int c = 0; c < C; c++) v.range(c * 8 + 7, c * 8) = in[c][y + 1][x + 1];
+            s.write(v);
+        }
+}
+
+// Pixel stream -> unpadded [C][H][W] array.
+template <int C, int H, int W>
+static void stream_to_array(hls::stream<ap_uint<C * 8> > &s,
+                            px_t out[C][H][W]) {
+    for (int y = 0; y < H; y++)
+        for (int x = 0; x < W; x++) {
+            const ap_uint<C * 8> v = s.read();
+            for (int c = 0; c < C; c++) out[c][y][x] = chan<C>(v, c);
+        }
 }
 
 // ---------------------------------------------------------------------
@@ -345,7 +487,15 @@ TILE_LOOP:
                     x0p[c][y + 1][x + 1] = tiles[(long)t * TILE_BYTES +
                                                  ((c * TILE_H + y) * TILE_W + x)];
 
-        conv3x3_requant<TILE_C,    CONV1_OUT, H1, H1, 32, 4>(x0p, c1w, c1b, c1m, c1s, a1);
+        // conv1: streamed line-buffer convolution (run 13 branch, step 1).
+        // The adapters on either side go away as neighbours are converted.
+        {
+            hls::stream<ap_uint<TILE_C * 8> >    s_in("s_in");
+            hls::stream<ap_uint<CONV1_OUT * 8> > s_c1("s_c1");
+            padded_to_stream<TILE_C, H1, H1>(x0p, s_in);
+            conv3x3_stream<TILE_C, CONV1_OUT, H1, H1, 32, 4>(s_in, c1w, c1b, c1m, c1s, s_c1, 1);
+            stream_to_array<CONV1_OUT, H1, H1>(s_c1, a1);
+        }
         maxpool2x2     <CONV1_OUT, H1, H1>            (a1, p1p);
 
         conv3x3_requant<CONV1_OUT, CONV2_OUT, H2, H2, 32, 4>(p1p, c2w, c2b, c2m, c2s, a2);
