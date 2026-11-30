@@ -149,6 +149,7 @@
 | 08 | `pcam_06_unroll_ic16` | **Export-only, not a new design point.** Archive run 06's `.xo` for Phase 3. No source, directive or synthesis change; no re-export was run, because run 06's own synthesis already produced the `.xo` (see run 08 notes) | = run 06 | = run 06 | = run 06 | = run 06 | = run 06 | = run 06 | = run 06 | = run 06 | = run 06 — **not timing-closed** (HLS 200-871) | = run 06 |
 | 09 | `pcam_09_icperlayer` | Source change (8557d67): the `CONV_IC` unroll moved from the cfg directive (`factor=32`, line deleted) to a per-layer template argument `IC_UNROLL` of `conv3x3_requant` (`#pragma HLS UNROLL factor=IC_UNROLL`), call-site factors 32/32/32/16/16. Specified as one run in the user's run 09 brief (mechanism move + per-layer values; operator-reported); affects all later runs. Every conv module came in at an existing measurement, as predicted: conv1-3 = run 07, conv4/conv5 = run 06 (see run 09 notes). **csynth only; `export_design` skipped by policy (standing rule 1), no .xo** | 752,946 | not pipelined (= latency) | 44.06 | 212,057 (16.3%) | 321,720 (12.3%) | 493 (12.2%) | 423 (4.7%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2) |
 | 10 | `pcam_10_uram` | `pcam_09_icperlayer` + `bind_storage ... type=ram_2p impl=uram` on `a1`, `a2`, `a3`, `a4`, `c2w`, `c3w`: one change (D1), the URAM binding of the non-padded large arrays, written as six cfg lines (selection: every non-padded array with per-bank depth >= 4,096 words; padded buffers `x0p`, `p1p`..`p4p` excluded). Source unchanged (8557d67). **Slower: +3,296 cycles/tile (+0.44%)**; URAM 126 vs predicted 75. **Valid design point; three stop-and-report thresholds tripped (cycles, URAM, new HLS 200-871 modules); not carried forward** (run 11 parent is run 09). **csynth only; `export_design` skipped by policy (standing rule 1), no .xo** | 756,242 | not pipelined (= latency) | 43.87 | 212,528 (16.3%) | 324,225 (12.4%) | 346 (8.6%) | 423 (4.7%) | 126 (13.1%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | = run 09 C model; csim does not exercise bind_storage; RTL cosim deferred |
+| 11 | `pcam_11_oc_conv1` | **INVALID (stop rule: conv1 CONV_COL Final II = 14 ≠ 1)** — not a design point; rerun as 11b. Source change (e4dcf72): per-layer `OC_UNROLL` template argument of `conv3x3_requant` (output-channel copy loop `CONV_U` inside `CONV_KW`, one input read shared by the copies), call sites conv1 = 4, conv2-5 = 1; cfg identical to run 09. Parent run 09. The `x0p` partition that run 09 inferred (complete d1, cyclic 3 d2/d3) was not inferred: `x0p` is 1 bank with 2 read ports for 27 loads per `CONV_COL` iteration (HLS 200-885 x6 on `x0p`), so conv1 went 173,825 -> 524,385 (see run 11 notes). **csynth only; `export_design` skipped by policy (standing rule 1), no .xo** | 1,103,506 | not pipelined (= latency) | 30.07 | 216,855 (16.6%) | 325,816 (12.5%) | 480 (11.9%) | 481 (5.3%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2; C model e4dcf72; RTL cosim deferred) |
 
 | Run | Speedup vs 00 | Tiles/s @300 MHz | Source commit | Directives (verbatim) | Report note |
 |---|---|---|---|---|---|
@@ -163,6 +164,7 @@
 | 08 | = run 06 | = run 06 — **not timing-closed** | 1ee636a (source) and run 06 config, both unchanged since acce6b6 | = run 06 (no change) | **Export-only; nothing newly measured.** `.xo` from run 06's own synthesis (`export_design` 591.745 s), archived at `phase3_cloud/xo/pcam_06_unroll_ic16/pcam_infer.xo` (9,305,981 B, not committed). No v++ link run; post-link Fmax unknown. Exchange rate n/a (not a design point). See run 08 notes. |
 | 09 | 41.90x | 398.43 — **not timing-closed** | 8557d67 (source and `pcam_09_icperlayer` config) | `syn.directive.unroll=location=conv3x3_requant/CONV_KH`<br>`syn.directive.unroll=location=conv3x3_requant/CONV_KW`<br>`syn.directive.pipeline=location=conv3x3_requant/CONV_IC II=1`<br>`syn.directive.loop_flatten=location=conv3x3_requant/CONV_COL off`<br>(`syn.directive.unroll=location=conv3x3_requant/CONV_IC factor=32` deleted in this run; replaced by `#pragma HLS UNROLL factor=IC_UNROLL` in the source, call sites 32/32/32/16/16) | **Faster: -9,984 cycles/tile vs run 07 (-1.31%, 1.013x), 41.90x vs 00; vs run 06 (the exported design) -780,416 (-50.90%, 2.04x).** `TILE_LOOP` 752,946, equal to the architect's prediction (made before synthesis but not committed to the repo before the run; see run 09 notes). **Every conv module equals an existing measurement:** conv1-3 173,825 / 103,745 / 72,321 = run 07, conv4/conv5 204,545 / 103,425 = run 06; the latency, loop, timing and utilisation tables of all ten conv rpts match those runs apart from names. The run 07 conv4 regression (+9,984) is gone. **csynth_design completed (log 1721): 1905.5 s elapsed vs 853 + 47 s CPU; conv3 scheduling 1292.49 s elapsed vs 364 s CPU; csim 1594 s elapsed (run 07 860 s). Cause not recorded; INFERENCE: competing load on the build machine. CPU time itself also rose (conv3 scheduling 364 s vs 200 s in run 07). The watchdog killed the process tree after `export_design` had started (log 1722-1723), before any .xo was written (policy).** **Dominates run 07 on cycles, LUT (-210,174, -49.8%), DSP (-160), FF (-97,400), at BRAM_18K +144** (`c5w` back on 144 BRAM banks); the rule 3 exchange rate is negative (no cost; see notes). Vs run 06: LUT -14,157 (-6.3%), DSP +81, BRAM_18K +9, FF -16,427. **LUT 48% of one SLR** (run 07 97%). LUT came in below the predicted ~222-234k: `c3w` left its 288 LUTRAM banks (Multiplexer -10,610, Memory -2,592 vs run 06). Partitions: `c4w`/`c5w`/`p3p`/`p4p` cyclic 16 (= run 06), `c3w` unpartitioned (= run 07). **HLS 200-1995 WARNING: Performance (3) 234,099 instructions** (run 07 855,507; run 06 234,888). Warnings: HLS 214-189 x3, 200-871 x4 (`POOL_COL3` no longer flagged), 200-1016 x4, 200-885 x10 (LOAD_PARAMS only), 200-960 x1 (`FC_OC`), 200-1995 x1, SYN 201-103 x12, RTGEN 206-101 x5; no duplicate-pragma warning. Zero-border re-check: same as run 06. Archived as `run09_icperlayer_*`. See run 09 notes. |
 | 10 | 41.72x | 396.70 — **not timing-closed** | 8557d67 (source, unchanged); `pcam_10_uram` config committed in c0aa913 | `syn.directive.unroll=location=conv3x3_requant/CONV_KH`<br>`syn.directive.unroll=location=conv3x3_requant/CONV_KW`<br>`syn.directive.pipeline=location=conv3x3_requant/CONV_IC II=1`<br>`syn.directive.loop_flatten=location=conv3x3_requant/CONV_COL off`<br>`syn.directive.bind_storage=location=pcam_infer variable=a1 type=ram_2p impl=uram`<br>`syn.directive.bind_storage=location=pcam_infer variable=a2 type=ram_2p impl=uram`<br>`syn.directive.bind_storage=location=pcam_infer variable=a3 type=ram_2p impl=uram`<br>`syn.directive.bind_storage=location=pcam_infer variable=a4 type=ram_2p impl=uram`<br>`syn.directive.bind_storage=location=pcam_infer variable=c2w type=ram_2p impl=uram`<br>`syn.directive.bind_storage=location=pcam_infer variable=c3w type=ram_2p impl=uram` (the six `bind_storage` lines new in this run; cfg lines 20-25) | **Slower: +3,296 cycles/tile vs run 09 (+0.44%, 0.9956x), 41.72x vs 00.** All six `bind_storage` lines applied (HLS 200-1465, synth log 96-106, cfg 20-25); URAM 0 -> 126, so the run is valid (Flow, D3). **BRAM_18K 493 -> 346 (-147), exactly as predicted; URAM 126 vs predicted 75 (miss):** the tool partitioned `a1`..`a4` cyclic 2 on dim 3 as well as dim 2 (HLS 214-270/214-248, log 278-292, 356-362; run 09 dim 2 only), so each became 4 banks (`a1` 4 x 36,864 words x 16 URAM, `a2` 4 x 18,432 x 8, both `RAM_2P_URAM_3R2W`; `a3` 4 x 9,216 x 4, `a4` 4 x 2,304 x 1, `1R1W`), plus `c2w` 2 (`1R1W`) and `c3w` 8 (`3R2W`). **Cycles:** II unchanged (1 everywhere), depth grew: conv1 `CONV_COL` Depth 14 -> 15 (log 811), 173,825 -> 175,361 (+1,536 = +1 per row); conv2 `CONV_COL` Depth 15 -> 16 (log 954) and +1 per OC, 103,745 -> 105,313 (+1,568); conv3 `CONV_COL` Depth 14 unchanged (log 1323), +3 per OC, 72,321 -> 72,513 (+192). conv4/conv5, load, pools (36,875 / 18,442 / 9,225 / 2,312), GAP, FC unchanged. **HLS 200-871: eight modules (run 09 four); four are new:** parameter load `VITIS_LOOP_270_9..` 2.550 ns (log 586, `c3w` store), pool1 `POOL_COL` 2.668 ns (log 849, `a1` bank load), pool2 `POOL_COL1` 2.550 ns (log 1138, `a2` bank load), conv3 `_s` 2.550 ns (log 1635, `c3w` load); conv1 `CONV_COL` estimate 2.553 -> 2.668 ns (log 812, `a1` bank store). Top-level estimate unchanged at 2.808 ns. **WARNING HLS 200-2042** ("Usage of URAM can potentially cause worse II ...", first at log 568) x466. LUT +471 (+0.22%), FF +2,505 (+0.78%), DSP unchanged. HLS 200-1995 WARNING: Performance (3) 234,381 instructions (log 154; run 09 234,099). csynth 665.8 s elapsed vs 516 + 46 s CPU (log 2235). Exchange rate: no speedup; 147 BRAM_18K freed for 126 URAM = 1.17 per URAM (predicted ~1.96). Zero-border re-check: same as run 09. Archived as `run10_uram_*`. See run 10 notes. |
+| 11 | n/a (invalid run) | n/a (invalid run) — **not timing-closed** | e4dcf72 (source, run 11 prediction and `pcam_11_oc_conv1` config) | `syn.directive.unroll=location=conv3x3_requant/CONV_KH`<br>`syn.directive.unroll=location=conv3x3_requant/CONV_KW`<br>`syn.directive.pipeline=location=conv3x3_requant/CONV_IC II=1`<br>`syn.directive.loop_flatten=location=conv3x3_requant/CONV_COL off`<br>(cfg identical to run 09; the change is in the source: `OC_UNROLL` template argument, call sites 4/1/1/1/1) | **INVALID (stop rule: conv1 CONV_COL Final II = 14 ≠ 1).** Not a design point; speedup and exchange rate n/a (invalid run). `TILE_LOOP` 1,103,506 (+350,560 vs run 09, +46.56%); the whole delta is conv1, 173,825 -> 524,385 (`CONV_OC` trip 4 x 131,096 + 1); conv2-5 103,745 / 72,321 / 204,545 / 103,425 = run 09; load, pools, GAP, FC = run 09. **Cause (measured):** HLS 200-885 `Unable to schedule 'load' operation 8 bit ('xv', pcam_infer.cpp:110) on array 'x0p' due to limited memory ports` at II = 1, 2, 3, 4, 11, 13 (synth log 856-866), then `Final II = 14, Depth = 30` on conv1 `CONV_COL` (log 868). The HLS 214-270/214-248 list (log 296-364) has no `x0p` entry; run 09 inferred complete d1 + cyclic 3 d2 + cyclic 3 d3 (run 09 log 314-320). `x0p` is now `x0p_U`, 1 bank x 28,812 words, 14 BRAM_18K (rpt line 1226; run 09 27 banks x 1,089 words); the pipeline module has only `x0p_address0`/`address1`, so 27 loads / 2 ports = II 14. Why the inference was lost is not reported by the tool (INFERENCE: the added `CONV_U` nest). The committed fallback (explicit `a1` partition) does not address this; `a1` would cap II at >= 4 anyway (INFERENCE). DSP 481 (conv1 `Pipeline_CONV_COL` 72 vs 15) shows the 4 MAC copies were built; c1w/c1b/c1m/c1s hoisted into 108 + 4 + 4 + 4 `_s` registers (per-OC overhead 56). Vs run 09: LUT +4,798 (+2.26%), FF +4,096, BRAM_18K -13 (`x0p` 27 -> 14), DSP +58 (conv1 +57, `LOAD_TILE` +1). Other committed stop thresholds also tripped (`TILE_LOOP`, conv1 `_s`, BRAM_18K, new HLS 200-871 module `LOAD_TILE` 2.692 ns; conv1 `CONV_COL` left the 200-871 list at 2.410 ns). HLS 200-1995 WARNING: Performance (3) 234,013 instructions. csynth 683.6 s elapsed vs 552 + 45 s CPU (log 1801); conv1 scheduling 5.838 s. Warnings: HLS 200-885 x16 (10 LOAD_PARAMS + 6 `x0p`), 200-871 x4, 200-1016 x4, 214-189 x3, 200-960 x1, 200-1995 x1, SYN 201-103 x12, RTGEN 206-101 x5. Zero-border re-check: pass (`x0p` 1 instance, `.dat` 28,812 all-zero entries). Archived as `run11_oc_conv1_*`. See run 11 notes. |
 
 ## Run 00 notes (2026-11-24, baseline — `pcam_base`, classic `sol1`)
 
@@ -2982,6 +2984,236 @@ Run 1 notes:
 - **Status:** valid design point, slower than run 09 (+0.44%), BRAM_18K
   -147 for URAM +126, four new HLS 200-871 modules. Not carried forward.
 
+## Run 11 notes (`pcam_11_oc_conv1`, 2026-11-30)
+
+- **INVALID run, not a design point** (stop rule committed in ladder item
+  11: "conv1 `CONV_COL` Final II != 1 (an invalid run ...)"). Measured
+  Final II = 14. The row is kept as a record; it has no speedup or
+  exchange rate (n/a, invalid run). The rerun is run 11b (ladder item
+  11b). **Not timing-closed** (HLS 200-871 present; standing rule 2).
+  **No .xo** (export skipped by policy; standing rule 1).
+- **Sources:** `run11_oc_conv1_synth.log` (v++ console capture, 1,803
+  lines, ends at log 1803 `Exporting RTL as a Vivado IP`),
+  `run11_oc_conv1_csim.log` (vitis-run console capture, 203 lines),
+  `run11_oc_conv1_watchdog.txt`, `run11_oc_conv1_pcam_infer_csynth.rpt`,
+  `run11_oc_conv1_csynth.rpt`, `run11_oc_conv1_csynth_design_size.rpt`,
+  and the conv1 `_s` and `Pipeline_CONV_COL` rpts
+  (`run11_oc_conv1_conv3x3_requant_3_16_96_96_32_4_{s,Pipeline_CONV_COL}_csynth.rpt`;
+  conv1 is the only module whose latency changed). **No verbose schedule
+  is archived;** these notes cite none. Log line numbers follow Python
+  `splitlines()`, as before. Baseline: run 09 (`run09_icperlayer_*`).
+- **Change (one change under D1):** source e4dcf72. `conv3x3_requant`
+  gains the template argument `OC_UNROLL`; `CONV_OC` steps over groups of
+  `OC_UNROLL` channels, and inside `CONV_KW` one input read
+  (`const px_t xv = in[ic][y + kh][x + kw];`, pcam_infer.cpp:110) feeds
+  `OC_UNROLL` unrolled MAC copies (`CONV_U`); `acc[]` is partitioned
+  completely; `CONV_BIAS`/`CONV_REQ` are unrolled. Call sites conv1 = 4,
+  conv2-5 = 1. The cfg is identical to run 09 (`diff` of the two
+  `hls_config.cfg` files is empty).
+  - Evidence that csynth read e4dcf72: the 200-885 text cites
+    `pcam_infer.cpp:110` (`xv`, which exists only in e4dcf72); the 214-270
+    lines cite `pcam_infer.cpp:268` for `a1` (the `a1` declaration in
+    e4dcf72; line 238 in 8557d67); HLS 214-186 unrolls `CONV_U`,
+    `CONV_BIAS` and `CONV_REQ` with factor 4 in
+    `conv3x3_requant<3, 16, 96, 96, 32, 4>` (log 212, 224, 226) and factor
+    1 in conv2-5 (log 156-210).
+  - **Prediction provenance:** the ladder 11 prediction was committed in
+    e4dcf72 (2026-11-29 23:50:08), before the csim session (23:50:41,
+    csim log 8) and csynth (vitis_hls started 2026-11-30 00:09:15, synth
+    log 30), so it is verifiable from the repo.
+- **Directives applied:** HLS 200-1465 lists the four run 09 cfg
+  directives at synth log 96-102 (cfg 19, 18, 16, 17); the csim log has
+  the same lines (96-102). No error or critical warning. conv1:
+  `CONV_IC` unrolled completely (HLS 214-359/214-186, log 214-216), its
+  pipeline directive removed (HLS 214-189, log 218), `CONV_COL`
+  auto-pipelined (HLS 214-376, log 250), as in run 09.
+- **Bit-exact (C-level):** csim in release mode (csim log 116-117)
+  printed `PASS: 1024/1024 tiles bit-exact against the golden model` and
+  `CSim done with 0 errors` (csim log 189, 191); csim 1105.26 s (log
+  195), vitis-run total 0h 18m 31s (log 203). This covers the e4dcf72 C
+  model. RTL generated, not co-simulated (D3).
+- **Run status: csynth converged; export skipped by policy.**
+  `Finished Command csynth_design CPU user time: 552 seconds. CPU system
+  time: 45 seconds. Elapsed time: 683.609 seconds` (log 1801), after HLS
+  200-790 / 200-789 (log 1799-1800). `export_design -flow none -format xo`
+  started (log 1802-1803); the watchdog then killed the tree:
+  `WATCHDOG: csynth_design finished at 2026-11-30T00:21:05 (11.7 min);
+  export skipped by policy, killing PID 8420 tree`
+  (`run11_oc_conv1_watchdog.txt`). No .xo. `pcam_infer_csynth.rpt`
+  header: `Date: Mon Nov 30 00:20:29 2026`.
+- **Cycles/tile:** `TILE_LOOP` iteration latency 1,103,506
+  (`run11_oc_conv1_pcam_infer_csynth.rpt` line 74; `Pipelined no`).
+  - Vs run 09 (752,946): +350,560 (+46.56%); 0.682x. Arithmetic only,
+    not a design-point figure: 30.07 MAC/cycle, 28.59x vs 00, 271.86
+    tiles/s at 300 MHz. Speedup: **n/a (invalid run).**
+- **Per-layer results** (module latency
+  `run11_oc_conv1_pcam_infer_csynth.rpt` instance table; conv1 loop nest
+  from its `_s` rpt lines 49-50 and `Pipeline_CONV_COL` rpt line 44):
+
+  | Module | Run 09 | Run 11 | Δ | Where (measured) |
+  |---|---|---|---|---|
+  | conv1 `_s` | 173,825 | 524,385 | +350,560 | `CONV_OC` trip 16 -> 4, iteration 10,864 -> 131,096; `CONV_ROW` 113 -> 1,365 (pipeline instance 1,361 + 4); `CONV_COL` II 1 -> **14**, Depth 14 -> **30** (log 868; run 09 log 778); per-OC overhead 16 -> 56 |
+  | conv2 / conv3 `_s` | 103,745 / 72,321 | same | 0 | `CONV_COL` II 1, Depth 15 / 14 (log 989, 1199), as run 09 |
+  | conv4 / conv5 `_s` | 204,545 / 103,425 | same | 0 | `CONV_IC` Depth 10 / 11 (log 1330, 1450), as run 09 |
+  | load, pools 1-4, GAP, FC | 27,725; 36,875 / 18,442 / 9,225 / 2,312; 136; 133 | same | 0 | pools Depth 12 / 10 / 9 / 8 (log 894, 1024, 1236, 1356) |
+
+  - Non-conv1 total 579,121 = run 09 (752,946 - 173,825 = 1,103,506 -
+    524,385). conv1 is 47.52% of the tile at 7.59 MAC/cycle (run 09
+    22.90).
+  - conv1 `_s` = 4 x 131,096 + 1; 131,096 = 96 x 1,365 + 56.
+- **Why it is invalid: the `x0p` partition was not inferred (measured).**
+  - HLS 200-885 in `conv3x3_requant_3_16_96_96_32_4_Pipeline_CONV_COL`:
+    `Unable to schedule 'load' operation 8 bit ('xv', pcam_infer.cpp:110)
+    on array 'x0p' due to limited memory ports` at II = 1, 2, 3, 4, 11 and
+    13 (synth log 856, 858, 860, 862, 864, 866), then HLS 200-1470
+    `Target II = NA, Final II = 14, Depth = 30, loop 'CONV_COL'` (log
+    868).
+  - The HLS 214-270 / 214-248 list (log 296-364) contains no `x0p` entry.
+    It does contain `a1`..`a4` (cyclic 2 d2), `a5`, `c4w`/`c5w`, `p1p`..
+    `p4p`, all as in run 09. Run 09 inferred, for `x0p`, complete d1
+    (run 09 log 314), cyclic 3 d3 (316), cyclic 3 d2 (318), applied at
+    log 320.
+  - Memory section (`run11_oc_conv1_pcam_infer_csynth.rpt` line 1226):
+    `x0p_U` (`x0p_RAM_AUTO_1R1W`), **1 bank x 28,812 words** (= 3 x 98 x
+    98), 8 bits, 14 BRAM_18K. Run 09: 27 banks
+    (`p_ZZ10pcam_inferE3x0p_*_U`) x 1,089 words, 1 BRAM_18K each (run 09
+    rpt lines 1226-1252). The RTL RAM (`pcam_infer_x0p_RAM_AUTO_1R1W.v`)
+    has port 0 read/write and port 1 read-only.
+  - The conv1 `Pipeline_CONV_COL` interface has only `x0p_address0` and
+    `x0p_address1` (rpt lines 801, 804); run 09's had 27 `address0` ports,
+    one per bank. One `CONV_COL` iteration reads the full 3 x 3 x 3 window
+    = 27 `x0p` loads, so 27 loads / 2 ports = 13.5 -> **II 14**.
+  - **Why the inference was lost is not reported by the tool.**
+    INFERENCE: the added `CONV_U` nest (the `xv` load now feeds an inner
+    unrolled loop instead of a single MAC) changed what the automatic
+    partitioner saw; this is not demonstrated.
+  - **The committed fallback did not name the actual cause.** Ladder 11's
+    fallback for a Final II != 1 was "an explicit `a1` partition". The
+    measured limit is `x0p`; no 200-885 names `a1`.
+  - **Latent `a1` write-port limit (INFERENCE, masked by II 14).** The four
+    copies write `out[oc0 * 4 + u][y][x]` for u = 0..3 in the same
+    iteration. `a1` is cyclic 2 on dim 2 (the row, log 296 / 364), so all
+    four writes go to the same row-parity bank; each bank (`a1_U`,
+    `a1_82_U`, 2 x 73,728 words, rpt lines 151-152) has one write port
+    (`a1_we0`, `a1_82_we0` only, Pipeline rpt interface). Four writes per
+    iteration to one write port would force II >= 4 even with `x0p`
+    partitioned. The tool reports no 200-885 on `a1`, because II was
+    already 14 by then.
+- **Weights hoisted (measured).** The conv1 `_s` rpt has 108 `c1w_load_*`
+  registers (line 300 on) plus 4 each of `c1b_load*`, `c1m_load*`,
+  `c1s_load*` (lines 288-299); the `Pipeline_CONV_COL` module takes them
+  as `ap_none` scalars. 108 = 4 OC x 27 weights. Per-OC overhead outside
+  the row loop is 56 cycles (131,096 - 96 x 1,365) vs 16 in run 09; 56 =
+  108 / 2 + 2 is consistent with loading 108 weights over the 2 ports of
+  `c1w` (INFERENCE on the +2).
+- **The four MAC copies were built (measured).** conv1
+  `Pipeline_CONV_COL` DSP 72 (rpt line 64; 60 DSP + 12 in instances) vs
+  15 in run 09 (`run09_icperlayer_..._Pipeline_CONV_COL_csynth.rpt` line
+  64). conv1 `_s` total DSP 72 vs 15.
+- **Memory binding** (Memory section, Total line 1228): BRAM_18K in
+  memories 463 -> 450 (-13, all `x0p`: 27 -> 14); banks 1,102 -> 1,076;
+  words 521,547 -> 520,956 (-591 = 27 x 1,089 - 28,812). `a1` unchanged
+  (2 banks x 73,728 words, 36 BRAM_18K each). URAM 0.
+- **Resources** (`run11_oc_conv1_pcam_infer_csynth.rpt` line 95):
+
+  | Resource | Run 09 | Run 11 | Δ |
+  |---|---|---|---|
+  | DSP | 423 | 481 | +58 (+13.71%) |
+  | BRAM_18K | 493 | 480 | -13 |
+  | LUT | 212,057 | 216,855 | +4,798 (+2.26%) |
+  | FF | 321,720 | 325,816 | +4,096 (+1.27%) |
+  | URAM | 0 | 0 | 0 |
+
+  - Utilisation: LUT 16.6%, FF 12.5%, BRAM_18K 11.9%, DSP 5.3%, URAM 0.0%
+    of the device. `Utilization SLR (%)` (line 99): BRAM 35, DSP 15, FF
+    37, LUT 49, URAM 0 (run 09: 36 / 14 / 37 / 48 / 0).
+  - By instance (instance resource table): conv1 `_s` DSP 15 -> 72, FF
+    2,761 -> 7,373, LUT 6,082 -> 12,222; `LOAD_TILE` DSP 0 -> 1, FF 21,498
+    -> 20,982, LUT 3,591 -> 3,175; every other instance unchanged.
+    Multiplexer LUT 42,744 -> 41,818 (-926). LUT +4,798 = +6,140 - 416 -
+    926; FF +4,096 = +4,612 - 516. DSP +58 = conv1 +57, `LOAD_TILE` +1.
+- **Predictions vs actual** (ladder item 11, committed in e4dcf72):
+
+  | Quantity | Predicted | Actual | Result |
+  |---|---|---|---|
+  | conv1 `CONV_COL` II / Depth | 1 / ~14-16 | 14 / 30 | **miss; invalid-run rule** |
+  | conv1 `_s` | 43,617 (43,457-44,001); stop outside 43,400-44,600 | 524,385 | **miss; stop threshold tripped** |
+  | `TILE_LOOP` | 622,738 (622,578-623,122); stop outside 622,000-624,000, > 690,000 = mechanism failed | 1,103,506 | **miss; stop threshold tripped (> 690,000)** |
+  | conv2-5 | unchanged (stop if > 1%) | unchanged | **hit** |
+  | LUT | ~221.5k (219-225k); stop < 215k or > 235k | 216,855 | below range; inside stop band |
+  | FF | ~328k | 325,816 | about as predicted |
+  | DSP | ~480 (468-484); stop outside 460-495 | 481 | **hit** |
+  | BRAM_18K | 493-497; stop outside 490-500 | 480 | **miss; stop threshold tripped** (`x0p` 27 -> 14) |
+  | Multiplexer LUT | +0.3-1.0k | -926 | miss |
+  | `a1` banks | 8 if inferred | 2 | not inferred |
+  | Performance (3) | ~237-245k; stop > 300k | 234,013 | below range; inside stop band |
+  | Top-level Fmax estimate | 2.808 ns | 2.808 ns | **hit** |
+  | New HLS 200-871 module | none (stop if any) | `LOAD_TILE` (new) | **miss; stop threshold tripped** |
+  | csim | 1024/1024 | 1024/1024 | **hit** |
+  | Kill: Performance (3) > 1M; conv1 scheduling > 900 s; 60 min | not triggered | 234,013; 5.838 s elapsed / 1 s CPU (log 870); 11.7 min | not triggered |
+  | Exchange rate vs run 09 | LUT ~21% per 1x, DSP 51-64% per 1x | n/a (invalid run) | n/a |
+
+  - The invalid-run rule governs; the other trips follow from it (cycles,
+    conv1 `_s`, BRAM_18K) or from the same unpartitioned `x0p` (new
+    `LOAD_TILE` 200-871, below).
+- **Exchange rate (standing rule 3): n/a (invalid run).**
+- **Timing:** top-level estimate 2.808 ns (rpt line 23), Fmax 356.13 MHz
+  (HLS 200-789, log 1800). **Not timing-closed.** HLS 200-790 `All loop
+  constraints were NOT satisfied` (log 1799). HLS 200-871 lists four
+  modules (run 09: four), but the set changed:
+  - Unchanged from run 09: FC weight load `VITIS_LOOP_304_21_..` 2.808 ns
+    (log 632), conv2 `Pipeline_CONV_COL` 2.643 ns (log 990), conv3
+    `Pipeline_CONV_COL` 2.466 ns (log 1200).
+  - **New:** `LOAD_TILE_VITIS_LOOP_343_30_VITIS_LOOP_344_31` 2.692 ns (log
+    776); HLS 200-1016 path `add_ln345_3` -> `mul_ln344` on a DSP (log
+    778-780), the `x0p` store address. INFERENCE: with `x0p` one flat bank
+    the store needs a full address multiply (the +1 DSP), where run 09's
+    27-bank layout did not.
+  - **Gone:** conv1 `Pipeline_CONV_COL` (run 09 2.553 ns); now 2.410 ns
+    (its rpt line 23), under the 2.431 ns budget.
+- **Synthesis cost:** csynth_design 683.609 s elapsed vs 552 s user + 45 s
+  system CPU (log 1801); run 09 1905.5 s / 853 + 47 s; run 10 665.8 s.
+  Peak `current allocated memory` 1.907 GB (log 1796). Scheduling,
+  elapsed / CPU user: conv1 `CONV_COL` 5.838 s / 1 s (log 870), conv2
+  `CONV_COL` 43.234 s / 36 s (log 1000), conv3 `CONV_COL` 241.019 s /
+  222 s (log 1212), conv4 `CONV_IC` 87.302 s / 79 s (log 1332), conv5
+  `CONV_IC` 62.155 s / 56 s (log 1452).
+- **Warnings (from `run11_oc_conv1_synth.log`):** 0 critical warnings, 46
+  warnings (run 09: 40).
+
+  | ID | Run 09 | Run 11 | Kind |
+  |---|---|---|---|
+  | HLS 200-885 | 10 | **16** | 10 gmem (LOAD_PARAMS, log 670-744) + **6 `x0p` memory ports in conv1 `CONV_COL`** (log 856-866) |
+  | HLS 200-871 | 4 | 4 | clock estimate over budget; set changed (see Timing) |
+  | HLS 200-1016 | 4 | 4 | critical-path report, one per 200-871 |
+  | HLS 214-189 | 3 | 3 | pipeline directive on `CONV_IC` removed (conv1-3) |
+  | HLS 200-960 | 1 | 1 | cannot flatten `FC_OC` (log 512) |
+  | HLS 200-1995 (WARNING) | 1 | 1 | Performance (3) 234,013 instructions (log 142; design-size rpt line 27) |
+  | SYN 201-103 | 12 | 12 | name legalization |
+  | RTGEN 206-101 | 5 | 5 | AXI reset and power-on register init |
+
+- **Zero-border re-check** (done on the run 11 RTL anyway). Checked in
+  the workspace (`hls/syn/verilog/`, 90 files; not archived,
+  gitignored).
+  - (a) `run11_oc_conv1_csynth_design_size.rpt` lines 41-45: all five
+    `zero_border<...>` instances (`pcam_infer.cpp:169`) have 148
+    instructions at Compile/Link and nothing later. No RTL file mentions
+    `zero_border`, `ZB_` or `ZERO_BORDER`.
+  - (b) In `pcam_infer.v`, the `.we0` of every padded-buffer RAM instance
+    is driven only by: `x0p` (**1 instance**)
+    `LOAD_TILE_VITIS_LOOP_343_30_..` or `1'b0`; `p1p` (144) `POOL_COL` or
+    `1'b0`; `p2p` (288) `POOL_COL1` or `1'b0`; `p3p` (144) `POOL_COL2` or
+    `1'b0`; `p4p` (144) `POOL_COL3` or `1'b0`. No `we1`.
+  - (c) `pcam_infer_x0p_RAM_AUTO_1R1W.v` loads via `$readmemh` from an
+    all-zero `.dat` with **28,812 entries** (= `AddressRange`);
+    `pcam_infer_p_ZZ10pcam_inferE3{p1p,p2p,p3p,p4p}_0_0_0_RAM_AUTO_1R1W.v`
+    from all-zero `.dat` files with 289 / 81 / 100 / 36 entries.
+  - **Pass.** Same mechanism as run 09; only the `x0p` layout differs (1
+    bank instead of 27 x 1,089). The run 08 hardware caveat still applies.
+- **Status:** invalid run, not a design point; not carried forward. Rerun
+  as 11b (`pcam_11b_oc_conv1_part`): same source, run 11 cfg plus explicit
+  `x0p` and `a1` `array_partition` lines (ladder item 11b).
+
 ## Hardware handoff (Phase 3, user decision D2, 2026-11-29, operator-reported)
 
 - **Phase 3 starts in parallel with the ladder.**
@@ -3126,10 +3358,11 @@ report. C-level bit-exact only. See run 02 notes; replacement is run 03
 
 ### (next dead end goes here)
 
-## Run ladder (02-10 run; 11 running; 12 planned)
+## Run ladder (02-11 run; 11b next; 12 planned)
 
-Runs 02, 03, 04, 05, 06, 07, 09 and 10 have been run; run 08 is the
-export-only archive of run 06; run 11 is running. The forward plan is the
+Runs 02, 03, 04, 05, 06, 07, 09, 10 and 11 have been run (run 11 is an
+invalid run, not a design point); run 08 is the export-only archive of
+run 06; run 11b, the rerun of run 11, is next. The forward plan is the
 2026-11-29 sequence 08-12 below, which supersedes earlier forward items
 (struck through where they appear). Each design-point run is one semantic
 change (D1, Flow section): only one thing about the design differs from
@@ -3472,6 +3705,16 @@ component change.
     - csim != 1024/1024.
   - **Bit-exact:** csim on 1,024 tiles (RTL not co-simulated; cosim is
     deferred to the final design).
+  - **Run 2026-11-30 (`pcam_11_oc_conv1`, source e4dcf72): INVALID (stop
+    rule: conv1 `CONV_COL` Final II = 14 ≠ 1), not a design point; see
+    run 11 notes.**
+- **11b `oc_conv1_part`** — `pcam_11b_oc_conv1_part`, parent run 09 (`pcam_09_icperlayer`); source e4dcf72 (identical to run 11); cfg = run 11 cfg + 5 `array_partition` lines (x0p: complete dim 1, cyclic 3 dim 2, cyclic 3 dim 3; a1: cyclic 4 dim 1, cyclic 2 dim 2). One semantic change under D1: conv1 `OC_UNROLL=4` (the x0p lines restore run 09's inferred layout, so there is no net x0p change vs run 09; the a1 dim-1 split is required by OC parallelism — 4 writes/iteration to one bank would otherwise force II >= 4, INFERENCE). This D1 reading is the agent's, applied under the ratified D1 wording.
+  - **Prediction (INFERENCE; arithmetic from run 09 and run 11 values).** conv1 `CONV_COL` II=1, Depth 14-16; conv1 `_s` 43,617-44,769 (43,617 / 44,001 / 44,385 for Depth 14 / 15 / 16; up to ~44,769 if CONV_ROW overhead is 4 as in run 11); conv2-5 = run 09; non-conv1 579,121 exactly; `TILE_LOOP` 622,738-623,890 (to ~624,660 if pool1 gains 1 depth); ~50.5-50.7x vs 00, ~53.2 MAC/cycle. BRAM_18K 493 (491-497); LUT ~217-223k; FF ~322-332k; DSP 481-493; banks x0p 27, a1 8; Performance (3) 234-245k; LOAD_TILE cycles = run 09.
+  - **Invalid run (rerun, not a design point):** any of the 5 lines lacks an HLS 200-1465; `x0p` 214-248 is not complete d1 + cyclic 3 d2 + cyclic 3 d3; conv1 `CONV_COL` Final II != 1; any HLS 200-885 on `x0p`/`a1`.
+  - **Stop and report:** `TILE_LOOP` outside 622,000-625,000; conv1 `_s` outside 43,400-44,800; any conv2-5 differs from run 09 by > 1%; LUT < 215k or > 235k; DSP outside 460-495; BRAM_18K outside 490-500; Fmax est != 2.808 ns; new HLS 200-871 module; Performance (3) > 300k; zero-border re-check fails (x0p `we0` only LOAD_TILE/1'b0, `ZERO_BORDERS` status, all-zero .dat 1,089 entries/bank); LOAD_TILE cycles != run 09.
+  - **Kill:** Performance (3) > 1M; conv1 scheduling > 900 s elapsed (record CPU too); 60-min cap. A second failure stops and goes to the user — no third attempt without approval.
+  - **Bit-exact:** 1,024-tile csim re-run (same source as run 11; csim does not exercise directives); cosim deferred (D3).
+  - **Exchange rate vs run 09:** report LUT %, DSP %, BRAM per 1x.
 - **12 multi-instance** — one kernel per SLR, each with its own HBM banks,
   the host splitting tiles across them. A Phase 3 v++ / host investigation,
   not an HLS component change (no new `pcam_NN` component).
