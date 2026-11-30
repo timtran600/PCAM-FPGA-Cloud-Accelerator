@@ -191,8 +191,8 @@
 | 09 | `pcam_09_icperlayer` | Source change (8557d67): the `CONV_IC` unroll moved from the cfg directive (`factor=32`, line deleted) to a per-layer template argument `IC_UNROLL` of `conv3x3_requant` (`#pragma HLS UNROLL factor=IC_UNROLL`), call-site factors 32/32/32/16/16. Specified as one run in the user's run 09 brief (mechanism move + per-layer values; operator-reported); affects all later runs. Every conv module came in at an existing measurement, as predicted: conv1-3 = run 07, conv4/conv5 = run 06 (see run 09 notes). **csynth only; `export_design` skipped by policy (standing rule 1), no .xo** | 752,946 | not pipelined (= latency) | 44.06 | 212,057 (16.3%) | 321,720 (12.3%) | 493 (12.2%) | 423 (4.7%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2) |
 | 10 | `pcam_10_uram` | `pcam_09_icperlayer` + `bind_storage ... type=ram_2p impl=uram` on `a1`, `a2`, `a3`, `a4`, `c2w`, `c3w`: one change (D1), the URAM binding of the non-padded large arrays, written as six cfg lines (selection: every non-padded array with per-bank depth >= 4,096 words; padded buffers `x0p`, `p1p`..`p4p` excluded). Source unchanged (8557d67). **Slower: +3,296 cycles/tile (+0.44%)**; URAM 126 vs predicted 75. **Valid design point; three stop-and-report thresholds tripped (cycles, URAM, new HLS 200-871 modules); not carried forward** (run 11 parent is run 09). **csynth only; `export_design` skipped by policy (standing rule 1), no .xo** | 756,242 | not pipelined (= latency) | 43.87 | 212,528 (16.3%) | 324,225 (12.4%) | 346 (8.6%) | 423 (4.7%) | 126 (13.1%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | = run 09 C model; csim does not exercise bind_storage; RTL cosim deferred |
 | 11 | `pcam_11_oc_conv1` | **INVALID (stop rule: conv1 CONV_COL Final II = 14 ≠ 1)** — not a design point; rerun as 11b. Source change (e4dcf72): per-layer `OC_UNROLL` template argument of `conv3x3_requant` (output-channel copy loop `CONV_U` inside `CONV_KW`, one input read shared by the copies), call sites conv1 = 4, conv2-5 = 1; cfg identical to run 09. Parent run 09. The `x0p` partition that run 09 inferred (complete d1, cyclic 3 d2/d3) was not inferred: `x0p` is 1 bank with 2 read ports for 27 loads per `CONV_COL` iteration (HLS 200-885 x6 on `x0p`), so conv1 went 173,825 -> 524,385 (see run 11 notes). **csynth only; `export_design` skipped by policy (standing rule 1), no .xo** | 1,103,506 | not pipelined (= latency) | 30.07 (invalid run, not a design point) | 216,855 (16.6%) | 325,816 (12.5%) | 480 (11.9%) | 481 (5.3%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2; C model e4dcf72; RTL cosim deferred) |
-| 11b | `pcam_11b_oc_conv1_part` | **Design point (one change under D1; agent's reading per user A2, 2026-11-30)**: conv1 output-channel parallelism `OC_UNROLL=4`. New best design; parent for any later run. (Provisional until user decisions A2/A3 of 2026-11-30; see Flow.) Rerun of invalid run 11, parent run 09. Source e4dcf72 (unchanged from run 11); cfg = run 11 cfg + 5 `array_partition` lines (`x0p` complete d1 + cyclic 3 d2 + cyclic 3 d3 = run 09's inferred layout, measured 27 banks x 1,089 as in run 09; `a1` cyclic 4 d1 + cyclic 2 d2, 8 banks x 18,432, run 09 2 x 73,728). conv1 `CONV_COL` Final II 1, Depth 14; conv1 173,825 -> 43,617; everything else = run 09 (see run 11b notes). ~~**csynth only; `export_design` skipped by policy (standing rule 1), no .xo**~~ *Update 2026-11-30: `.xo` exported afterwards (package step only, no re-synthesis); now the Phase 3 shipping candidate. See Hardware handoff, "Run 11b `.xo` provenance".* | 622,738 | not pipelined (= latency) | 53.28 | 220,454 (16.9%) | 326,610 (12.5%) | 493 (12.2%) | 480 (5.3%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | **yes — full test split, 32,768/32,768 tiles** (C model e4dcf72, native g++ 8.3.0 -O2 = csim compiler, 256 shards; run 11b notes; 1,024-tile csim gate passed before synthesis; RTL cosim deferred) |
-| 12 | `pcam_12_oc_conv2_part` | **Design point (one change under D1, overnight instruction O1)**: conv2 output-channel parallelism `OC_UNROLL=4` (call sites 4/4/1/1/1) + 5 `array_partition` lines serving it (`p1p` complete d1 + cyclic 3 d2 + cyclic 3 d3, restating 11b's inferred layout; `a2` cyclic 4 d1 + cyclic 2 d2). Parent 11b. **Fastest design point; not adopted as shipping candidate** (exchange rate worse than 11b; series stopped — see run 12 notes). | 546,658 | `TILE_LOOP` not pipelined (= latency) | 60.69 | 250,070 (19%) | 340,897 (13%) | 497 (12%) | 723 (8%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871, same four modules as 11b) | yes (1,024 tiles, csim -O2; C model 5b5ab64; RTL cosim deferred) |
+| 11b | `pcam_11b_oc_conv1_part` | **Design point (one change under D1; agent's reading per user A2, 2026-11-30)**: conv1 output-channel parallelism `OC_UNROLL=4`. New best design; parent for any later run. (Provisional until user decisions A2/A3 of 2026-11-30; see Flow.) Rerun of invalid run 11, parent run 09. Source e4dcf72 (unchanged from run 11); cfg = run 11 cfg + 5 `array_partition` lines (`x0p` complete d1 + cyclic 3 d2 + cyclic 3 d3 = run 09's inferred layout, measured 27 banks x 1,089 as in run 09; `a1` cyclic 4 d1 + cyclic 2 d2, 8 banks x 18,432, run 09 2 x 73,728). conv1 `CONV_COL` Final II 1, Depth 14; conv1 173,825 -> 43,617; everything else = run 09 (see run 11b notes). ~~**csynth only; `export_design` skipped by policy (standing rule 1), no .xo**~~ *Update 2026-11-30: `.xo` exported afterwards (package step only, no re-synthesis); now the Phase 3 shipping candidate. See Hardware handoff, "Run 11b `.xo` provenance".* | 622,738 | not pipelined (= latency) | 53.28 | 220,454 (16.9%) | 326,610 (12.5%) | 493 (12.2%) | 480 (5.3%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | **yes — full test split, 32,768/32,768 tiles** (C model e4dcf72, native g++ 8.3.0 -O2 ~~= csim compiler~~ — *correction: csim uses MSYS2 g++ 6.2.0, see run 12 notes* — 256 shards; run 11b notes; 1,024-tile csim gate passed before synthesis; RTL cosim deferred) |
+| 12 | `pcam_12_oc_conv2_part` | **Design point (one change under D1, overnight instruction O1)**: conv2 output-channel parallelism `OC_UNROLL=4` (call sites 4/4/1/1/1) + 5 `array_partition` lines serving it (`p1p` complete d1 + cyclic 3 d2 + cyclic 3 d3, restating 11b's inferred layout; `a2` cyclic 4 d1 + cyclic 2 d2). Parent 11b. **Fastest design point.** ~~Not adopted as shipping candidate (exchange rate worse than 11b; series stopped — see run 12 notes).~~ *Update 2026-11-30 (user decision): run 12 is the shipping design; `.xo` exported (package step only, no re-synthesis) and full split bit-exact. See Hardware handoff, "Run 12 `.xo` provenance".* | 546,658 | `TILE_LOOP` not pipelined (= latency) | 60.69 | 250,070 (19%) | 340,897 (13%) | 497 (12%) | 723 (8%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871, same four modules as 11b) | **yes — full test split, 32,768/32,768 tiles** (C model 5b5ab64, native MinGW g++ 8.3.0 -O2, 256 shards; run 12 notes; 1,024-tile csim gate passed before synthesis; RTL cosim deferred) |
 
 | Run | Speedup vs 00 | Tiles/s @300 MHz | Source commit | Directives (verbatim) | Report note |
 |---|---|---|---|---|---|
@@ -3347,8 +3347,9 @@ Run 1 notes:
   - *What was run:* the 11b C source (`pcam_infer.cpp` SHA-256
     8F8F67F1…297E = e4dcf72 = the 11b `.xo` embedded source) with
     `tb_top.cpp` at 390715a (SHA-256 9458A231…5B30), compiled natively by
-    `build_native.bat` — MinGW g++ 8.3.0 shipped with Vitis HLS 2023.2 (the
-    csim compiler), `g++ -O2 -std=c++14 -static -I<Vitis_HLS>/include
+    `build_native.bat` — MinGW g++ 8.3.0 shipped with Vitis HLS 2023.2 ~~(the
+    csim compiler)~~ *(correction 2026-11-30: not the csim compiler; csim
+    uses MSYS2 g++ 6.2.0 — run 12 notes, Bit-exact)*, `g++ -O2 -std=c++14 -static -I<Vitis_HLS>/include
     -Isrc -I../artifacts/weights src/pcam_infer.cpp tb/tb_top.cpp`
     (exe SHA-256 1D444997…AE6E) — run by `scripts/run_full_split.ps1` as
     256 independent shards of 128 tiles (`tb_native.exe 128 <art>
@@ -3631,12 +3632,41 @@ Run 1 notes:
   and Task A) is the user's decision: it buys 1.139x per CU for +29.6k
   LUT and +243 DSP per CU, which also reduces how many CUs fit per SLR
   for multi-instance.
+  - *Update 2026-11-30 (user decision):* the user made run 12 the
+    shipping design ("Run 12 is now the shipping design"). Its `.xo` is
+    exported and its full split is bit-exact (above); 11b becomes the
+    first fallback. See Hardware handoff.
 - **Zero-border RTL re-check:** pass. `x0p` 27, `p1p` 144, `p2p` 288,
   `p3p` 144, `p4p` 144 instances; every `we0` driven only by its producer
   (LOAD_TILE / POOL1-4) or 1'b0; no `we1`; `.dat` init all zero
   (`p1p` 289 entries per bank).
-- **Bit-exact:** csim 1,024/1,024 (C model 5b5ab64); RTL not
-  co-simulated (D3).
+- **Bit-exact (C-level): 32,768/32,768 test tiles — the full test split
+  (user instruction, 2026-11-30 16:34-17:06).** This replaces the earlier
+  claim here, "csim 1,024/1,024", which was the pre-synthesis gate only.
+  Every tile's kernel score equals `test_golden_scores.i32` exactly;
+  32,768 tiles actually compared (256 shard logs, each with `compared :
+  128 tiles` and `PASS: 128/128`; recounted independently from the shard
+  logs: 32,768 compared, 256 passing shards, 0 FAIL/ERROR lines).
+  Archives: `run12_full32768_summary.txt` (`RESULT : PASS: 32768/32768
+  tiles bit-exact against the golden model`), `run12_full32768_shards.log`.
+  11b's full-split result does not transfer to run 12 (different source);
+  this is run 12's own.
+  - *What was run:* the run 12 C source (`pcam_infer.cpp` SHA-256
+    C4FD4BD3…8FB = 5b5ab64 = the run 12 `.xo` embedded source) with
+    `tb_top.cpp` SHA-256 DFB7478A…A82B (1744321: shared
+    `tb/weights_split.hpp`, SHA-256 946C96DD…34DA), compiled by
+    `build_native.bat` with the same MinGW g++ 8.3.0 command line as the
+    11b check (exe SHA-256 9C5D4EF7…2503); `scripts/run_full_split.ps1
+    -Workers 22 -Shard 128 -Total 32768`, the same 256 x 128-tile shards
+    as 11b. 32 min 08 s wall.
+  - *Compiler (correction, applies to the 11b check too):* g++ 8.3.0 is
+    **not** the csim compiler. `vitis-run` csim in 2023.2 builds with the
+    MSYS2 g++ 6.2.0 at `<Vitis_HLS>/tps/win64/msys64/mingw64/bin`
+    (component `csim/build/csim.mk`, `AP_GCC_PATH`; csim log "CSIM will
+    launch GCC as the compiler"). Both compile the same deterministic
+    integer C++; the 1,024-tile csim gate (g++ 6.2.0) and the full split
+    (g++ 8.3.0) are therefore two compilers agreeing, not one.
+  - *Scope:* C-level only. RTL not co-simulated (D3); hardware not run.
 
 ## Hardware handoff (Phase 3, user decision D2, 2026-11-29, operator-reported)
 
@@ -3670,8 +3700,14 @@ Run 1 notes:
     `.xo` is exported. ~~11b has no `.xo` yet (csynth only, standing rule
     1); run 09's `.xo` remains the shipping candidate until then.~~
   - **Update 2026-11-30 (11b exported):** run 11b's `.xo` now exists
-    (provenance below). **Shipping candidate: run 11b.** Fallback: run
-    09's `.xo`. Second fallback: run 06's `.xo`.
+    (provenance below). ~~**Shipping candidate: run 11b.** Fallback: run
+    09's `.xo`. Second fallback: run 06's `.xo`.~~
+  - **Update 2026-11-30 (user decision, run 12):** "Run 12 is now the
+    shipping design." **Shipping design: run 12**
+    (`pcam_12_oc_conv2_part`; provenance below). Fallbacks in order:
+    run 11b, run 09, run 06. All four `.xo` files have the same kernel
+    interface. The self-contained OCT handoff (files, checksums, link,
+    host build, run sequence) is `phase3_cloud/README.md`.
 - **Link / implementation status (2026-11-30):**
   - No v++ link has been attempted anywhere, for any run.
   - No place-and-route data exists; every Fmax in this log is an HLS
@@ -3679,6 +3715,40 @@ Run 1 notes:
   - This machine has no U280 platform installed:
     `C:\Xilinx\Vitis\2023.2\base_platforms` has only vck190 / vek280 /
     vmk180 / zcu102 / zcu104. The link must run on the OCT build machine.
+- **Run 12 `.xo` provenance:**
+  - Exported with
+    `vitis-run --mode hls --package --config hls_config.cfg --work_dir pcam_12_oc_conv2_part`
+    from the run 12 component directory: the package step only, on the
+    existing run 12 synthesis (05:30-05:42); no re-synthesis, no time cap.
+    `phase2_hls/src/pcam_infer.cpp` and the run 12 cfg unchanged since
+    5b5ab64 (`git diff 5b5ab64 HEAD` empty for both; source SHA-256 equal
+    to the 5b5ab64 snapshot). 2026-11-30 16:24:04 -> 16:32, 8 min 23 s.
+    Archived log `phase2_hls/reports/run12_oc_conv2_part_export.log`
+    (92 lines): `Generated output file pcam_12_oc_conv2_part/pcam_infer.xo`
+    (line 87), `Finished Command export_design ... Elapsed time: 493.984
+    seconds` (line 88), `Total elapsed time: 0h 8m 23s` (line 92); exit
+    code 0. No ERROR or CRITICAL WARNING lines.
+  - Archived at `phase3_cloud/xo/pcam_12_oc_conv2_part/pcam_infer.xo`,
+    9,589,303 B, SHA-256
+    `C7C07D85B5BB03C5B25B43A834145C8F79E84DA5A48BCC847A604B5111975393`
+    (equal to the component's own copy). Gitignored (`*.xo`); not
+    committed.
+  - Embedded `cpu_sources/pcam_infer.cpp` SHA-256
+    `C4FD4BD3B108480407F79C29C302CC0CD2D675EF5D778F5670FB94252E5DD8FB`
+    = 5b5ab64 = the source the full split verified.
+  - `kernel.xml` ports and args identical to run 11b (diffed with
+    compileOptions excluded): one `M_AXI_GMEM`, 512-bit, `w_blob` /
+    `p_blob` / `tiles` / `scores` at 0x10 / 0x1C / 0x28 / 0x34;
+    `S_AXI_CONTROL` range 0x48, `n_tiles` at 0x40. `link.cfg` and the
+    host apply unchanged.
+  - Not timing-closed (row 12; same four HLS 200-871 modules as 11b,
+    2.808 ns worst estimate). No v++ link has been run; post-link Fmax
+    unknown.
+  - Bit-exact on the full test split, C-level (run 12 notes). RTL not
+    co-simulated (D3).
+  - **Zero-border hardware caveat:** same as 11b (run 12 notes,
+    zero-border RTL re-check: pass). The fresh-load hardware test applies
+    (`phase3_cloud/README.md` section 5).
 - **Run 11b `.xo` provenance:**
   - Exported with
     `vitis-run --mode hls --package --config hls_config.cfg --work_dir pcam_11b_oc_conv1_part`
@@ -4292,8 +4362,9 @@ whether 13 runs.
     design point; `TILE_LOOP` 546,658 = prediction; no invalid-run or stop
     condition; exchange rate vs 11b 96.5% LUT / 363.8% DSP per 1x, worse
     than 11b's 18.9% / 64.4%. **Series stop rule fires: runs 13 and 14 are
-    not run; the O1 series is closed after run 12.** 11b stays the
-    shipping candidate (see run 12 notes).
+    not run; the O1 series is closed after run 12.** ~~11b stays the
+    shipping candidate (see run 12 notes).~~ *Update 2026-11-30 (user
+    decision): run 12 is the shipping design (Hardware handoff).*
 - ~~**05 `partition_fm`** — *stale (predates runs 02-03; re-plan after run
   04).* Partition feature maps cyclic 4 on the channel dimension.~~
   *Superseded by run 05 `unroll_ic4`*, whose channel-dim partitions are a

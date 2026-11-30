@@ -11,15 +11,20 @@ has been measured yet.
 
 ## Inputs
 
-- `pcam_infer.xo`. **The link target is run 11b:**
-  `phase3_cloud/xo/pcam_11b_oc_conv1_part/pcam_infer.xo`, 8,587,376 B,
-  SHA-256 `2EB9B15FC3BB88114C2827BE2011B822C4C21EBDDD2F5DEAA4901B4277F719B3`.
-  It is the shipping candidate in DSE_LOG.md "Hardware handoff".
-  - Fallback: run 09, `phase3_cloud/xo/pcam_09_icperlayer/pcam_infer.xo`.
-  - Second fallback: run 06, `phase3_cloud/xo/pcam_06_unroll_ic16/pcam_infer.xo`.
-  - All three have the same kernel interface, so `link.cfg` applies
+- `pcam_infer.xo`. **The link target is run 12:**
+  `phase3_cloud/xo/pcam_12_oc_conv2_part/pcam_infer.xo`, 9,589,303 B,
+  SHA-256 `C7C07D85B5BB03C5B25B43A834145C8F79E84DA5A48BCC847A604B5111975393`.
+  It is the shipping design (user decision, 2026-11-30; DSE_LOG.md
+  "Hardware handoff").
+  - Fallback: run 11b, `phase3_cloud/xo/pcam_11b_oc_conv1_part/pcam_infer.xo`
+    (SHA-256 `2EB9B15FC3BB88114C2827BE2011B822C4C21EBDDD2F5DEAA4901B4277F719B3`).
+  - Further fallbacks: run 09, `phase3_cloud/xo/pcam_09_icperlayer/pcam_infer.xo`;
+    run 06, `phase3_cloud/xo/pcam_06_unroll_ic16/pcam_infer.xo`.
+  - All four have the same kernel interface, so `link.cfg` applies
     unchanged.
   - Record the SHA-256 of the `.xo` actually linked next to the results.
+  - The self-contained handoff, with every file and command, is
+    `phase3_cloud/README.md`.
 - `link.cfg` — connectivity (one CU, all four pointers on HBM[0], SLR0).
   Its comments list what is still TBC.
 

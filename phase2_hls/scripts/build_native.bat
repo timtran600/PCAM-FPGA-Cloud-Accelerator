@@ -10,8 +10,10 @@ rem Works from any working directory: every path is resolved from this
 rem script's location (%~dp0).
 rem
 rem Compiler: cl if it is already on PATH (Developer prompt), otherwise
-rem the MinGW g++ 8.3.0 that ships with Vitis HLS 2023.2 - the same
-rem compiler csim uses. Output goes to scripts\build\tb_native.exe.
+rem the MinGW g++ 8.3.0 that ships with Vitis HLS 2023.2. NOTE: this is
+rem not the csim compiler; vitis-run csim uses the MSYS2 g++ 6.2.0 in
+rem <Vitis_HLS>\tps\win64\msys64\mingw64\bin (DSE_LOG run 12 notes).
+rem Output goes to scripts\build\tb_native.exe.
 
 setlocal
 
