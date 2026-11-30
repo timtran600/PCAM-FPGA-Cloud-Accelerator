@@ -1,14 +1,17 @@
 // pcam_infer.cpp — PCam INT8 CNN inference kernel, bring-up version.
 //
 // A deliberately literal transcription of phase1_software/golden.py. No
-// pragmas, no dataflow, no streaming, full feature maps held in on-chip
-// arrays. It will synthesize badly and that is fine — the only thing this
-// version has to do is produce the same int32 scores as the golden model
-// on all 32,768 test tiles in C simulation.
+// dataflow, no streaming, full feature maps held in on-chip arrays. It
+// will synthesize badly and that is fine — the only thing this version
+// has to do is produce the same int32 scores as the golden model on all
+// 32,768 test tiles in C simulation.
 //
 // Read before optimizing: every loop here carries a label. Those labels
-// are the handles for the pragmas added during design space exploration,
-// and each DSE run changes exactly one of them.
+// are the handles for the directives added during design space
+// exploration, and each DSE run changes exactly one of them. Since DSE
+// run 09 the one pragma in this file is the CONV_IC unroll, whose factor
+// is a per-layer template argument of conv3x3_requant (set at the call
+// sites). All other directives live in each component's hls_config.cfg.
 //
 // Correctness rules this file must not break:
 //   1. Rounding is round-half-up: (acc * M0 + (1 << (shift-1))) >> shift.
@@ -52,13 +55,19 @@ static px_t requantize(acc_t acc, acc_t m0, acc_t shift) {
 //                      the inner loop has no padding branch
 // w    [COUT][CIN][3][3] int8
 // out  [COUT][H][W]    uint8 activations (unpadded)
-template <int CIN, int COUT, int H, int W>
+//
+// IC_UNROLL is the CONV_IC unroll factor, a per-layer template argument
+// since DSE run 09 (a cfg directive on conv3x3_requant/CONV_IC applies one
+// factor to all five instances). A factor >= CIN unrolls CONV_IC fully.
+// All other directives live in the component's hls_config.cfg.
+template <int CIN, int COUT, int H, int W, int IC_UNROLL>
 static void conv3x3_requant(const px_t  in[CIN][H + 2][W + 2],
                             const wt_t  w[COUT][CIN][3][3],
                             const acc_t bias[COUT],
                             const acc_t m0[COUT],
                             const acc_t shift[COUT],
                             px_t        out[COUT][H][W]) {
+    static_assert(IC_UNROLL >= 1 && (IC_UNROLL >= CIN || CIN % IC_UNROLL == 0), "IC_UNROLL must be >= CIN or divide CIN");
 CONV_OC:
     for (int oc = 0; oc < COUT; oc++) {
     CONV_ROW:
@@ -69,6 +78,7 @@ CONV_OC:
 
             CONV_IC:
                 for (int ic = 0; ic < CIN; ic++) {
+#pragma HLS UNROLL factor=IC_UNROLL
                 CONV_KH:
                     for (int kh = 0; kh < 3; kh++) {
                     CONV_KW:
@@ -305,19 +315,19 @@ TILE_LOOP:
                     x0p[c][y + 1][x + 1] = tiles[(long)t * TILE_BYTES +
                                                  ((c * TILE_H + y) * TILE_W + x)];
 
-        conv3x3_requant<TILE_C,    CONV1_OUT, H1, H1>(x0p, c1w, c1b, c1m, c1s, a1);
+        conv3x3_requant<TILE_C,    CONV1_OUT, H1, H1, 32>(x0p, c1w, c1b, c1m, c1s, a1);
         maxpool2x2     <CONV1_OUT, H1, H1>            (a1, p1p);
 
-        conv3x3_requant<CONV1_OUT, CONV2_OUT, H2, H2>(p1p, c2w, c2b, c2m, c2s, a2);
+        conv3x3_requant<CONV1_OUT, CONV2_OUT, H2, H2, 32>(p1p, c2w, c2b, c2m, c2s, a2);
         maxpool2x2     <CONV2_OUT, H2, H2>            (a2, p2p);
 
-        conv3x3_requant<CONV2_OUT, CONV3_OUT, H3, H3>(p2p, c3w, c3b, c3m, c3s, a3);
+        conv3x3_requant<CONV2_OUT, CONV3_OUT, H3, H3, 32>(p2p, c3w, c3b, c3m, c3s, a3);
         maxpool2x2     <CONV3_OUT, H3, H3>            (a3, p3p);
 
-        conv3x3_requant<CONV3_OUT, CONV4_OUT, H4, H4>(p3p, c4w, c4b, c4m, c4s, a4);
+        conv3x3_requant<CONV3_OUT, CONV4_OUT, H4, H4, 16>(p3p, c4w, c4b, c4m, c4s, a4);
         maxpool2x2     <CONV4_OUT, H4, H4>            (a4, p4p);
 
-        conv3x3_requant<CONV4_OUT, CONV5_OUT, H5, H5>(p4p, c5w, c5b, c5m, c5s, a5);
+        conv3x3_requant<CONV4_OUT, CONV5_OUT, H5, H5, 16>(p4p, c5w, c5b, c5m, c5s, a5);
 
         global_sum_requant<GAP_CH, H5, H5>(a5, gpb, gpm, gps, g);
         dense<FC_IN, FC_OUT>(g, fcw, fcb, logits);

@@ -1,6 +1,8 @@
 # phase2_hls — HLS kernel, unified Vitis 2023.2 component flow
 
-The kernel source is `src/pcam_infer.{cpp,hpp}`, which has no pragmas. The
+The kernel source is `src/pcam_infer.{cpp,hpp}`. Its only pragma is the
+`CONV_IC` unroll, whose factor is a per-layer template argument of
+`conv3x3_requant` since DSE run 09 (see "What is shared" below). The
 whole-network C simulation testbench is `tb/tb_top.cpp`, and it compares
 every tile bit-exactly against `artifacts/vectors/test_golden_scores.i32`.
 
@@ -163,8 +165,18 @@ Add the row to `reports/DSE_LOG.md`:
 All components read the **same** `src/` and `tb/` at build time. Nothing is
 copied. As a result:
 
-- **A directive change is private to one variant.** That is why every DSE knob
-  goes in `syn.directive.*`, never as a `#pragma` in the shared source.
+- **A directive change is private to one variant.** That is why DSE knobs go
+  in `syn.directive.*` rather than as a `#pragma` in the shared source, with
+  one exception.
+- **Exception (since DSE run 09): the `CONV_IC` unroll factor** is a
+  per-layer template argument of `conv3x3_requant` in `src/pcam_infer.cpp`
+  (`#pragma HLS UNROLL factor=IC_UNROLL`, set at the five call sites),
+  because a cfg directive on `conv3x3_requant/CONV_IC` applies one factor to
+  all five conv instances. Components from run 09 on must not also carry a
+  `syn.directive.unroll` on `CONV_IC`. Rebuilding `pcam_05_unroll_ic4`,
+  `pcam_06_unroll_ic16` or `pcam_07_unroll_ic32` from the current source
+  would stack the source UNROLL on their cfg unroll and not reproduce their
+  DSE_LOG rows; reproduce them from commit `1ee636a`.
 - **A source edit changes every component the next time it is built**, past
   variants included. Re-synthesizing an old variant after the source has
   changed does **not** reproduce its DSE_LOG row.

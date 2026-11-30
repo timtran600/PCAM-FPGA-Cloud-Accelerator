@@ -1,0 +1,12 @@
+{
+  "name": "pcam_09_icperlayer",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "hls_config.cfg"
+    ],
+    "work_dir": "pcam_09_icperlayer"
+  },
+  "previousBuildStatusMap": {}
+}
