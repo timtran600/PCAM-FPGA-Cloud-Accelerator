@@ -191,7 +191,7 @@
 | 09 | `pcam_09_icperlayer` | Source change (8557d67): the `CONV_IC` unroll moved from the cfg directive (`factor=32`, line deleted) to a per-layer template argument `IC_UNROLL` of `conv3x3_requant` (`#pragma HLS UNROLL factor=IC_UNROLL`), call-site factors 32/32/32/16/16. Specified as one run in the user's run 09 brief (mechanism move + per-layer values; operator-reported); affects all later runs. Every conv module came in at an existing measurement, as predicted: conv1-3 = run 07, conv4/conv5 = run 06 (see run 09 notes). **csynth only; `export_design` skipped by policy (standing rule 1), no .xo** | 752,946 | not pipelined (= latency) | 44.06 | 212,057 (16.3%) | 321,720 (12.3%) | 493 (12.2%) | 423 (4.7%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2) |
 | 10 | `pcam_10_uram` | `pcam_09_icperlayer` + `bind_storage ... type=ram_2p impl=uram` on `a1`, `a2`, `a3`, `a4`, `c2w`, `c3w`: one change (D1), the URAM binding of the non-padded large arrays, written as six cfg lines (selection: every non-padded array with per-bank depth >= 4,096 words; padded buffers `x0p`, `p1p`..`p4p` excluded). Source unchanged (8557d67). **Slower: +3,296 cycles/tile (+0.44%)**; URAM 126 vs predicted 75. **Valid design point; three stop-and-report thresholds tripped (cycles, URAM, new HLS 200-871 modules); not carried forward** (run 11 parent is run 09). **csynth only; `export_design` skipped by policy (standing rule 1), no .xo** | 756,242 | not pipelined (= latency) | 43.87 | 212,528 (16.3%) | 324,225 (12.4%) | 346 (8.6%) | 423 (4.7%) | 126 (13.1%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | = run 09 C model; csim does not exercise bind_storage; RTL cosim deferred |
 | 11 | `pcam_11_oc_conv1` | **INVALID (stop rule: conv1 CONV_COL Final II = 14 ≠ 1)** — not a design point; rerun as 11b. Source change (e4dcf72): per-layer `OC_UNROLL` template argument of `conv3x3_requant` (output-channel copy loop `CONV_U` inside `CONV_KW`, one input read shared by the copies), call sites conv1 = 4, conv2-5 = 1; cfg identical to run 09. Parent run 09. The `x0p` partition that run 09 inferred (complete d1, cyclic 3 d2/d3) was not inferred: `x0p` is 1 bank with 2 read ports for 27 loads per `CONV_COL` iteration (HLS 200-885 x6 on `x0p`), so conv1 went 173,825 -> 524,385 (see run 11 notes). **csynth only; `export_design` skipped by policy (standing rule 1), no .xo** | 1,103,506 | not pipelined (= latency) | 30.07 (invalid run, not a design point) | 216,855 (16.6%) | 325,816 (12.5%) | 480 (11.9%) | 481 (5.3%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2; C model e4dcf72; RTL cosim deferred) |
-| 11b | `pcam_11b_oc_conv1_part` | **Design point (one change under D1; agent's reading per user A2, 2026-11-30)**: conv1 output-channel parallelism `OC_UNROLL=4`. New best design; parent for any later run. (Provisional until user decisions A2/A3 of 2026-11-30; see Flow.) Rerun of invalid run 11, parent run 09. Source e4dcf72 (unchanged from run 11); cfg = run 11 cfg + 5 `array_partition` lines (`x0p` complete d1 + cyclic 3 d2 + cyclic 3 d3 = run 09's inferred layout, measured 27 banks x 1,089 as in run 09; `a1` cyclic 4 d1 + cyclic 2 d2, 8 banks x 18,432, run 09 2 x 73,728). conv1 `CONV_COL` Final II 1, Depth 14; conv1 173,825 -> 43,617; everything else = run 09 (see run 11b notes). **csynth only; `export_design` skipped by policy (standing rule 1), no .xo** | 622,738 | not pipelined (= latency) | 53.28 | 220,454 (16.9%) | 326,610 (12.5%) | 493 (12.2%) | 480 (5.3%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2; C model e4dcf72; RTL cosim deferred) |
+| 11b | `pcam_11b_oc_conv1_part` | **Design point (one change under D1; agent's reading per user A2, 2026-11-30)**: conv1 output-channel parallelism `OC_UNROLL=4`. New best design; parent for any later run. (Provisional until user decisions A2/A3 of 2026-11-30; see Flow.) Rerun of invalid run 11, parent run 09. Source e4dcf72 (unchanged from run 11); cfg = run 11 cfg + 5 `array_partition` lines (`x0p` complete d1 + cyclic 3 d2 + cyclic 3 d3 = run 09's inferred layout, measured 27 banks x 1,089 as in run 09; `a1` cyclic 4 d1 + cyclic 2 d2, 8 banks x 18,432, run 09 2 x 73,728). conv1 `CONV_COL` Final II 1, Depth 14; conv1 173,825 -> 43,617; everything else = run 09 (see run 11b notes). ~~**csynth only; `export_design` skipped by policy (standing rule 1), no .xo**~~ *Update 2026-11-30: `.xo` exported afterwards (package step only, no re-synthesis); now the Phase 3 shipping candidate. See Hardware handoff, "Run 11b `.xo` provenance".* | 622,738 | not pipelined (= latency) | 53.28 | 220,454 (16.9%) | 326,610 (12.5%) | 493 (12.2%) | 480 (5.3%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2; C model e4dcf72; RTL cosim deferred) |
 
 | Run | Speedup vs 00 | Tiles/s @300 MHz | Source commit | Directives (verbatim) | Report note |
 |---|---|---|---|---|---|
@@ -3287,7 +3287,10 @@ Run 1 notes:
   lines have an HLS 200-1465; `x0p` 214-248 is complete d1 + cyclic 3 d2 +
   cyclic 3 d3; conv1 `CONV_COL` Final II = 1; no HLS 200-885 on `x0p` or
   `a1`. **Not timing-closed** (HLS 200-871 present; standing rule 2).
-  **No .xo** (export skipped by policy; standing rule 1).
+  ~~**No .xo** (export skipped by policy; standing rule 1).~~
+  *Update 2026-11-30:* the `.xo` was exported afterwards by the package
+  step alone (no re-synthesis); see Hardware handoff, "Run 11b `.xo`
+  provenance".
 - **Sources:** `run11b_oc_conv1_part_synth.log` (v++ console capture,
   1,805 lines, ends at log 1805 `Exporting RTL as a Vivado IP`),
   `run11b_oc_conv1_part_csim.log` (vitis-run console capture, 213 lines),
@@ -3345,6 +3348,9 @@ Run 1 notes:
   `WATCHDOG: csynth_design finished at 2026-11-30T01:05:07 (12.0 min);
   export skipped by policy, killing PID 51144 tree`
   (`run11b_oc_conv1_part_watchdog.txt`). No .xo in the component.
+  *(Update 2026-11-30: true at the time of this run; the `.xo` was
+  exported later from this synthesis by the package step — Hardware
+  handoff, "Run 11b `.xo` provenance".)*
   `pcam_infer_csynth.rpt` header: `Date: Mon Nov 30 01:04:22 2026`.
 - **Cycles/tile:** `TILE_LOOP` iteration latency 622,738
   (`run11b_oc_conv1_part_pcam_infer_csynth.rpt` line 74; `Pipelined no`).
@@ -3555,8 +3561,11 @@ Run 1 notes:
   08 notes) is kept as the fallback.
   - **Update 2026-11-30 (A2, P1):** the shipping candidate becomes **run
     11b** (`pcam_11b_oc_conv1_part`, the new best design point) once its
-    `.xo` is exported. 11b has no `.xo` yet (csynth only, standing rule
-    1); run 09's `.xo` remains the shipping candidate until then.
+    `.xo` is exported. ~~11b has no `.xo` yet (csynth only, standing rule
+    1); run 09's `.xo` remains the shipping candidate until then.~~
+  - **Update 2026-11-30 (11b exported):** run 11b's `.xo` now exists
+    (provenance below). **Shipping candidate: run 11b.** Fallback: run
+    09's `.xo`. Second fallback: run 06's `.xo`.
 - **Link / implementation status (2026-11-30):**
   - No v++ link has been attempted anywhere, for any run.
   - No place-and-route data exists; every Fmax in this log is an HLS
@@ -3564,6 +3573,38 @@ Run 1 notes:
   - This machine has no U280 platform installed:
     `C:\Xilinx\Vitis\2023.2\base_platforms` has only vck190 / vek280 /
     vmk180 / zcu102 / zcu104. The link must run on the OCT build machine.
+- **Run 11b `.xo` provenance:**
+  - Exported with
+    `vitis-run --mode hls --package --config hls_config.cfg --work_dir pcam_11b_oc_conv1_part`
+    from the 11b component directory
+    (`phase2_hls/workspace/pcam_11b_oc_conv1_part`): the package step
+    only, on the existing run 11b synthesis; no re-synthesis. 2026-11-30
+    01:20:46 -> 01:27:44, 7 min 0 s. Archived log
+    `phase2_hls/reports/run11b_oc_conv1_part_export.log`. Physical line
+    numbers (86 physical lines, 177 under Python `splitlines()`, as with
+    the run 09 export log): build summary session created 01:20:46
+    (line 8), `Generated output file pcam_11b_oc_conv1_part/pcam_infer.xo`
+    (line 81), `Finished Command export_design ... Elapsed time: 412.731
+    seconds` (line 82), vitis_hls exit 01:27:44 (line 85), `Total elapsed
+    time: 0h 7m 0s` (line 86).
+  - Archived at `phase3_cloud/xo/pcam_11b_oc_conv1_part/pcam_infer.xo`,
+    8,587,376 B, SHA-256
+    `2EB9B15FC3BB88114C2827BE2011B822C4C21EBDDD2F5DEAA4901B4277F719B3`.
+    Gitignored (`*.xo`); not committed.
+  - Embedded `cpu_sources/pcam_infer.cpp` SHA-256
+    `8F8F67F1CAC6FE356E0B675E0471775617AE8CC7754BB35939D360A6DC8E297E`,
+    equal to the working-tree `phase2_hls/src/pcam_infer.cpp`;
+    `git diff e4dcf72 -- phase2_hls/src` is empty.
+  - `kernel.xml` interface identical to run 09 (ports and args compared
+    with compileOptions excluded): one `M_AXI_GMEM`, 512-bit, carrying
+    `w_blob` / `p_blob` / `tiles` / `scores` at 0x10 / 0x1C / 0x28 /
+    0x34; `S_AXI_CONTROL` range 0x48, `n_tiles` at 0x40 (`unsigned int`
+    in kernel.xml; the C signature is `int`); `ap_ctrl_chain`.
+  - Not timing-closed (row 11b; 2.808 ns estimate). No v++ link has been
+    run; post-link Fmax unknown.
+  - **Zero-border hardware caveat:** same as run 09 (run 11b notes,
+    zero-border re-check: pass). The Phase 3 hardware test in the run 08
+    notes applies.
 - **Run 09 `.xo` provenance:**
   - Exported with
     `vitis-run --mode hls --package --config hls_config.cfg --work_dir pcam_09_icperlayer`:

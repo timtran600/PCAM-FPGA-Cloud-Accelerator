@@ -4,7 +4,10 @@ data/*.gz
 models/*
 !models/*.md
 artifacts/
-phase3_cloud/xclbin/
+phase3_cloud/xclbin/*
+!phase3_cloud/xclbin/link.cfg
+!phase3_cloud/xclbin/README.md
+phase3_cloud/host/build/
 *.xclbin
 *.xo
 _x/
@@ -12,6 +15,8 @@ _x/
 *.log
 # archived DSE evidence (synthesis/csim logs cited by DSE_LOG.md rows)
 !phase2_hls/reports/*.log
+# Phase 3 hardware run logs (measured numbers cited by the report)
+!phase3_cloud/results/*.log
 *.jou
 
 # python
