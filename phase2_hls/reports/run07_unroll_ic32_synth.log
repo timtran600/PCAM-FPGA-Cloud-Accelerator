@@ -1,0 +1,1640 @@
+
+****** v++ v2023.2 (64-bit)
+  **** SW Build 4026344 on 2023-10-11-15:42:11
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+Running Dispatch Server on port: 50114
+INFO: [v++ 60-1548] Creating build summary session with primary output C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32\pcam_07_unroll_ic32.hlscompile_summary, at 11/29/26 19:42:40
+INFO: [v++ 82-31] Launching vitis_hls: vitis_hls -nolog -run csynth -work_dir C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32 -config C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg -cmdlineconfig C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/config.cmdline
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2023.2 (64-bit)
+  **** SW Build 4023990 on Oct 11 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source C:/Xilinx/Vitis_HLS/2023.2/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] Running 'C:/Xilinx/Vitis_HLS/2023.2/bin/unwrapped/win64.o/vitis_hls.exe'
+INFO: [HLS 200-10] For user 'theec' on host 'icarus' (Windows NT_amd64 version 6.2) on Sun Nov 29 19:42:42 -0500 2026
+INFO: [HLS 200-10] In directory 'C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32'
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/config.cmdline
+INFO: [HLS 200-2005] Using work_dir C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32 
+INFO: [HLS 200-1510] Running: open_project C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32 -diskless 
+INFO: [HLS 200-1510] Running: open_solution hls 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1510] Running: apply_ini C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg 
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg
+INFO: [HLS 200-1465] Applying ini 'syn.file=../../src/pcam_infer.cpp' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg(9)
+INFO: [HLS 200-10] Adding design file 'C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file_cflags=../../src/pcam_infer.cpp,-IC:/GitRepos/PCAMCNN/phase2_hls/src -IC:/GitRepos/PCAMCNN/artifacts/weights -std=c++14' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg(10)
+INFO: [HLS 200-1465] Applying ini 'syn.file_csimflags=../../src/pcam_infer.cpp,-O2' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg(11)
+INFO: [HLS 200-1465] Applying ini 'tb.file=../../tb/tb_top.cpp' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg(12)
+INFO: [HLS 200-10] Adding test bench file 'C:/GitRepos/PCAMCNN/phase2_hls/tb/tb_top.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file_cflags=../../tb/tb_top.cpp,-IC:/GitRepos/PCAMCNN/phase2_hls/src -IC:/GitRepos/PCAMCNN/artifacts/weights -std=c++14 -O2' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg(13)
+INFO: [HLS 200-1465] Applying ini 'syn.top=pcam_infer' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg(8)
+INFO: [HLS 200-1465] Applying ini 'flow_target=vitis' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg(4)
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_latency=64
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
+INFO: [HLS 200-1465] Applying ini 'part=xcu280-fsvh2892-2L-e' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xcu280-fsvh2892-2L-e'
+INFO: [HLS 200-1465] Applying ini 'clock=3.33ns' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg(7)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 3.33ns.
+INFO: [HLS 200-1465] Applying ini 'csim.O=true' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg(14)
+INFO: [HLS 200-1465] Applying ini 'csim.argv=1024 C:/GitRepos/PCAMCNN/artifacts' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg(15)
+INFO: [HLS 200-1465] Applying ini 'package.output.format=xo' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg(5)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.loop_flatten=location=conv3x3_requant/CONV_COL off' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg(19)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.pipeline=location=conv3x3_requant/CONV_IC II=1' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg(18)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.unroll=location=conv3x3_requant/CONV_KH' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg(16)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.unroll=location=conv3x3_requant/CONV_KW' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg(17)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.unroll=location=conv3x3_requant/CONV_IC factor=32' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/hls_config.cfg(20)
+INFO: [HLS 200-1510] Running: apply_ini C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/config.cmdline 
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/config.cmdline
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 167.543 MB.
+INFO: [HLS 200-10] Analyzing design file 'C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp' ... 
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 2.738 seconds; current allocated memory: 170.727 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vitis' flow target.
+INFO: [HLS 200-1995] There were 10,249 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 15,950 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 12,871 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 12,817 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 12,565 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 12,384 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 12,384 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 12,384 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 12,384 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 12,534 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 12,562 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 12,689 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/syn/report/csynth_design_size.rpt
+WARNING: [HLS 200-1995] There were 855,507 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 72,683 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 72,733 instructions in the design after the 'HW Transforms' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 72,948 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_07_unroll_ic32/pcam_07_unroll_ic32/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 214-291] Loop 'CONV_KH' is marked as complete unroll implied by the pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21)
+INFO: [HLS 214-291] Loop 'CONV_KW' is marked as complete unroll implied by the pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:75:25)
+INFO: [HLS 214-188] Unrolling loop 'CONV_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) in function 'conv3x3_requant<64, 128, 6, 6>' partially with a factor of 32 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-186] Unrolling loop 'CONV_KH' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21) in function 'conv3x3_requant<64, 128, 6, 6>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-186] Unrolling loop 'CONV_KW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:75:25) in function 'conv3x3_requant<64, 128, 6, 6>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-188] Unrolling loop 'CONV_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) in function 'conv3x3_requant<64, 64, 12, 12>' partially with a factor of 32 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-186] Unrolling loop 'CONV_KH' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21) in function 'conv3x3_requant<64, 64, 12, 12>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-186] Unrolling loop 'CONV_KW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:75:25) in function 'conv3x3_requant<64, 64, 12, 12>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-359] Unrolling loop 'CONV_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) in function 'conv3x3_requant<32, 64, 24, 24>': changing partial unrolling into complete unrolling since the unrolling factor (=32) is no less than the loop trip count (=32). (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-186] Unrolling loop 'CONV_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) in function 'conv3x3_requant<32, 64, 24, 24>' completely with a factor of 32 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+WARNING: [HLS 214-189] Pipeline directive for loop 'CONV_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) in function 'conv3x3_requant<32, 64, 24, 24>' has been removed because the loop is unrolled completely (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-186] Unrolling loop 'CONV_KH' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21) in function 'conv3x3_requant<32, 64, 24, 24>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-186] Unrolling loop 'CONV_KW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:75:25) in function 'conv3x3_requant<32, 64, 24, 24>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-359] Unrolling loop 'CONV_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) in function 'conv3x3_requant<16, 32, 48, 48>': changing partial unrolling into complete unrolling since the unrolling factor (=16) is no less than the loop trip count (=16). (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-186] Unrolling loop 'CONV_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) in function 'conv3x3_requant<16, 32, 48, 48>' completely with a factor of 16 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+WARNING: [HLS 214-189] Pipeline directive for loop 'CONV_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) in function 'conv3x3_requant<16, 32, 48, 48>' has been removed because the loop is unrolled completely (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-186] Unrolling loop 'CONV_KH' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21) in function 'conv3x3_requant<16, 32, 48, 48>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-186] Unrolling loop 'CONV_KW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:75:25) in function 'conv3x3_requant<16, 32, 48, 48>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-359] Unrolling loop 'CONV_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) in function 'conv3x3_requant<3, 16, 96, 96>': changing partial unrolling into complete unrolling since the unrolling factor (=3) is no less than the loop trip count (=3). (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-186] Unrolling loop 'CONV_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) in function 'conv3x3_requant<3, 16, 96, 96>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+WARNING: [HLS 214-189] Pipeline directive for loop 'CONV_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:71:17) in function 'conv3x3_requant<3, 16, 96, 96>' has been removed because the loop is unrolled completely (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-186] Unrolling loop 'CONV_KH' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:73:21) in function 'conv3x3_requant<3, 16, 96, 96>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-186] Unrolling loop 'CONV_KW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:75:25) in function 'conv3x3_requant<3, 16, 96, 96>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-178] Inlining function 'requantize(ap_int<32>, ap_int<32>, ap_int<32>)' into 'void conv3x3_requant<3, 16, 96, 96>(ap_uint<8> const (*) [(96) + (2)][(96) + (2)], ap_int<8> const (*) [3][3][3], ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, ap_uint<8> (*) [96][96])' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-178] Inlining function 'requantize(ap_int<32>, ap_int<32>, ap_int<32>)' into 'void conv3x3_requant<16, 32, 48, 48>(ap_uint<8> const (*) [(48) + (2)][(48) + (2)], ap_int<8> const (*) [16][3][3], ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, ap_uint<8> (*) [48][48])' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-178] Inlining function 'requantize(ap_int<32>, ap_int<32>, ap_int<32>)' into 'void conv3x3_requant<32, 64, 24, 24>(ap_uint<8> const (*) [(24) + (2)][(24) + (2)], ap_int<8> const (*) [32][3][3], ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, ap_uint<8> (*) [24][24])' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-178] Inlining function 'requantize(ap_int<32>, ap_int<32>, ap_int<32>)' into 'void conv3x3_requant<64, 64, 12, 12>(ap_uint<8> const (*) [(12) + (2)][(12) + (2)], ap_int<8> const (*) [64][3][3], ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, ap_uint<8> (*) [12][12])' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-178] Inlining function 'requantize(ap_int<32>, ap_int<32>, ap_int<32>)' into 'void conv3x3_requant<64, 128, 6, 6>(ap_uint<8> const (*) [(6) + (2)][(6) + (2)], ap_int<8> const (*) [64][3][3], ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, ap_uint<8> (*) [6][6])' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:61:0)
+INFO: [HLS 214-178] Inlining function 'requantize(ap_int<32>, ap_int<32>, ap_int<32>)' into 'void global_sum_requant<128, 6, 6>(ap_uint<8> const (*) [6][6], ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, ap_uint<8>*)' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:156:0)
+INFO: [HLS 214-178] Inlining function 'void maxpool2x2<16, 96, 96>(ap_uint<8> const (*) [96][96], ap_uint<8> (*) [((96) / (2)) + (2)][((96) / (2)) + (2)])' into 'pcam_infer' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:206:0)
+INFO: [HLS 214-178] Inlining function 'void maxpool2x2<32, 48, 48>(ap_uint<8> const (*) [48][48], ap_uint<8> (*) [((48) / (2)) + (2)][((48) / (2)) + (2)])' into 'pcam_infer' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:206:0)
+INFO: [HLS 214-178] Inlining function 'void maxpool2x2<64, 24, 24>(ap_uint<8> const (*) [24][24], ap_uint<8> (*) [((24) / (2)) + (2)][((24) / (2)) + (2)])' into 'pcam_infer' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:206:0)
+INFO: [HLS 214-178] Inlining function 'void maxpool2x2<64, 12, 12>(ap_uint<8> const (*) [12][12], ap_uint<8> (*) [((12) / (2)) + (2)][((12) / (2)) + (2)])' into 'pcam_infer' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:206:0)
+INFO: [HLS 214-178] Inlining function 'void global_sum_requant<128, 6, 6>(ap_uint<8> const (*) [6][6], ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, ap_uint<8>*)' into 'pcam_infer' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:206:0)
+INFO: [HLS 214-178] Inlining function 'void dense<128, 2>(ap_uint<8> const*, ap_int<8> const (*) [128], ap_int<32> const*, ap_int<32>*)' into 'pcam_infer' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:206:0)
+INFO: [HLS 214-376] automatically set the pipeline for Loop< CONV_COL> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67:13 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_258_4> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:175 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_259_8> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:176 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_260_12> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:179 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_261_16> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:180 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_262_20> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:181 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_265_22> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:265:32 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_268_23> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:268:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_269_24> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:269:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_270_25> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:270:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_271_26> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:271:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_272_27> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:272:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_273_28> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:273:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_275_29> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:275:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< STORE_SCORES> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:326:9 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< FC_IC> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:183:9 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< GAP_C> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:158:5 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< POOL_COL> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:105:13 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_304_31> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:304:36 
+INFO: [HLS 214-291] Loop 'GAP_ROW' is marked as complete unroll implied by the pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:161:9)
+INFO: [HLS 214-291] Loop 'GAP_COL' is marked as complete unroll implied by the pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:163:13)
+INFO: [HLS 214-186] Unrolling loop 'GAP_ROW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:161:9) in function 'pcam_infer' completely with a factor of 6 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:206:0)
+INFO: [HLS 214-186] Unrolling loop 'GAP_COL' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:163:13) in function 'pcam_infer' completely with a factor of 6 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:206:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=2 dim=2' for array 'pcam_infer::a1' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:228:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=2 dim=2' for array 'pcam_infer::a2' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:229:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=2 dim=2' for array 'pcam_infer::a3' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:230:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=2 dim=2' for array 'pcam_infer::a4' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:231:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=3' for array 'pcam_infer::a5' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:232:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=2' for array 'pcam_infer::a5' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:232:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=3' for array 'pcam_infer::c4w' due to pipeline pragma (directive:2:9)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=2' for array 'pcam_infer::c4w' due to pipeline pragma (directive:2:9)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=4' for array 'pcam_infer::c4w' due to pipeline pragma (directive:2:9)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=3' for array 'pcam_infer::c5w' due to pipeline pragma (directive:2:9)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=2' for array 'pcam_infer::c5w' due to pipeline pragma (directive:2:9)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=4' for array 'pcam_infer::c5w' due to pipeline pragma (directive:2:9)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=1' for array 'pcam_infer::p1p' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:228:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=3' for array 'pcam_infer::p1p' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:228:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=2' for array 'pcam_infer::p1p' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:228:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=1' for array 'pcam_infer::p2p' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:229:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=3' for array 'pcam_infer::p2p' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:229:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=2' for array 'pcam_infer::p2p' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:229:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=1' for array 'pcam_infer::p3p' due to pipeline pragma (directive:2:9)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=3' for array 'pcam_infer::p3p' due to pipeline pragma (directive:2:9)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=2' for array 'pcam_infer::p3p' due to pipeline pragma (directive:2:9)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=1' for array 'pcam_infer::p4p' due to pipeline pragma (directive:2:9)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=3' for array 'pcam_infer::p4p' due to pipeline pragma (directive:2:9)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=2' for array 'pcam_infer::p4p' due to pipeline pragma (directive:2:9)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=1' for array 'pcam_infer::x0p' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:227:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=3' for array 'pcam_infer::x0p' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:227:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=2' for array 'pcam_infer::x0p' due to pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:227:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE3x0p': Complete partitioning on dimension 1. Cyclic partitioning with factor 3 on dimension 2. Cyclic partitioning with factor 3 on dimension 3. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:227:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE3p4p': Complete partitioning on dimension 1. Cyclic partitioning with factor 3 on dimension 2. Cyclic partitioning with factor 3 on dimension 3. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:231:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE3p3p': Complete partitioning on dimension 1. Cyclic partitioning with factor 3 on dimension 2. Cyclic partitioning with factor 3 on dimension 3. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:230:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE3p2p': Complete partitioning on dimension 1. Cyclic partitioning with factor 3 on dimension 2. Cyclic partitioning with factor 3 on dimension 3. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:229:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE3p1p': Complete partitioning on dimension 1. Cyclic partitioning with factor 3 on dimension 2. Cyclic partitioning with factor 3 on dimension 3. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:228:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE3c5w': Complete partitioning on dimension 2. Complete partitioning on dimension 3. Complete partitioning on dimension 4. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:213:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE3c4w': Complete partitioning on dimension 2. Complete partitioning on dimension 3. Complete partitioning on dimension 4. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:212:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE2a5': Complete partitioning on dimension 2. Complete partitioning on dimension 3. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:232:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE2a4': Cyclic partitioning with factor 2 on dimension 2. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:231:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE2a3': Cyclic partitioning with factor 2 on dimension 2. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:230:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE2a2': Cyclic partitioning with factor 2 on dimension 2. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:229:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE2a1': Cyclic partitioning with factor 2 on dimension 2. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:228:0)
+INFO: [HLS 214-115] Multiple burst reads of length 3 and bit width 512 has been inferred on bundle 'gmem'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:268:28)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 2 seconds. CPU system time: 0 seconds. Elapsed time: 47.427 seconds; current allocated memory: 181.574 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.002 seconds; current allocated memory: 181.758 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 20 seconds. CPU system time: 1 seconds. Elapsed time: 21.374 seconds; current allocated memory: 271.848 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 21 seconds. CPU system time: 0 seconds. Elapsed time: 22.123 seconds; current allocated memory: 332.969 MB.
+INFO: [XFORM 203-102] Automatically partitioning small array 'logits' completely based on array size.
+INFO: [XFORM 203-102] Automatically partitioning small array 'fcb' completely based on array size.
+INFO: [XFORM 203-101] Partitioning array 'logits' in dimension 1 completely.
+INFO: [XFORM 203-101] Partitioning array 'fcb' in dimension 1 completely.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:158:14) to (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:158:5) in function 'pcam_infer'... converting 7 basic blocks.
+INFO: [XFORM 203-11] Balancing expressions in function 'pcam_infer' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:202:232)...100 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'conv3x3_requant<64, 64, 12, 12>' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:1:13)...288 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'conv3x3_requant<64, 128, 6, 6>' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:1:13)...288 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'conv3x3_requant<32, 64, 24, 24>' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:1:13)...288 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'conv3x3_requant<3, 16, 96, 96>' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:1:13)...27 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'conv3x3_requant<16, 32, 48, 48>' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:1:13)...144 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 121 seconds. CPU system time: 2 seconds. Elapsed time: 127.919 seconds; current allocated memory: 445.637 MB.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_258_3'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:126) and 'VITIS_LOOP_258_4'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:175) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_258_2'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:77) and 'VITIS_LOOP_258_3'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:126) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_258_1'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:27) and 'VITIS_LOOP_258_2'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:77) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_259_7'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:127) and 'VITIS_LOOP_259_8'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:176) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_259_6'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:77) and 'VITIS_LOOP_259_7'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:127) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_259_5'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:27) and 'VITIS_LOOP_259_6'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:77) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_260_11'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:129) and 'VITIS_LOOP_260_12'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:179) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_260_10'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:78) and 'VITIS_LOOP_260_11'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:129) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_260_9'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:27) and 'VITIS_LOOP_260_10'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:78) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_261_15'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:130) and 'VITIS_LOOP_261_16'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:180) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_261_14'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:79) and 'VITIS_LOOP_261_15'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:130) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_261_13'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:28) and 'VITIS_LOOP_261_14'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:79) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_262_19'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:131) and 'VITIS_LOOP_262_20'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:181) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_262_18'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:80) and 'VITIS_LOOP_262_19'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:131) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_262_17'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:28) and 'VITIS_LOOP_262_18'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:80) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_264_21'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:264:28) and 'VITIS_LOOP_265_22'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:265:32) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_303_30'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:303:32) and 'VITIS_LOOP_304_31'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:304:36) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'LOAD_TILE'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:302:9) and 'VITIS_LOOP_303_30'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:303:32) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'POOL_ROW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) and 'POOL_COL'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:105:13) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'POOL_C'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101:5) and 'POOL_ROW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'POOL_ROW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) and 'POOL_COL'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:105:13) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'POOL_C'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101:5) and 'POOL_ROW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'POOL_ROW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) and 'POOL_COL'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:105:13) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'POOL_C'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101:5) and 'POOL_ROW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'POOL_ROW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) and 'POOL_COL'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:105:13) in function 'pcam_infer' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'POOL_C'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101:5) and 'POOL_ROW'(C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) in function 'pcam_infer' into perfectly nested loops.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_258_3' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:126) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_258_2' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:77) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_258_1' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:258:27) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_259_7' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:127) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_259_6' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:77) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_259_5' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:259:27) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_260_11' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:129) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_260_10' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:78) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_260_9' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:260:27) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_261_15' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:130) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_261_14' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:79) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_261_13' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:261:28) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_262_19' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:131) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_262_18' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:80) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_262_17' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:262:28) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_264_21' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:264:28) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_303_30' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:303:32) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'LOAD_TILE' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:302:9) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'POOL_ROW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'POOL_C' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101:5) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'POOL_ROW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'POOL_C' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101:5) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'POOL_ROW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'POOL_C' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101:5) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'POOL_ROW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:9) in function 'pcam_infer'.
+INFO: [XFORM 203-541] Flattening a loop nest 'POOL_C' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101:5) in function 'pcam_infer'.
+WARNING: [HLS 200-960] Cannot flatten loop 'FC_OC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:180:5) in function 'pcam_infer' the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop.
+Resolution: For help on HLS 200-960 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-960.html
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 56 seconds. CPU system time: 1 seconds. Elapsed time: 64.026 seconds; current allocated memory: 1.044 GB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'pcam_infer' ...
+WARNING: [SYN 201-103] Legalizing function name 'pcam_infer_Pipeline_VITIS_LOOP_261_13_VITIS_LOOP_261_14_VITIS_LOOP_261_15_VITIS_' to 'pcam_infer_Pipeline_VITIS_LOOP_261_13_VITIS_LOOP_261_14_VITIS_LOOP_261_15_VITIS_s'.
+WARNING: [SYN 201-103] Legalizing function name 'pcam_infer_Pipeline_VITIS_LOOP_262_17_VITIS_LOOP_262_18_VITIS_LOOP_262_19_VITIS_' to 'pcam_infer_Pipeline_VITIS_LOOP_262_17_VITIS_LOOP_262_18_VITIS_LOOP_262_19_VITIS_s'.
+WARNING: [SYN 201-103] Legalizing function name 'conv3x3_requant<3, 16, 96, 96>_Pipeline_CONV_COL' to 'conv3x3_requant_3_16_96_96_Pipeline_CONV_COL'.
+WARNING: [SYN 201-103] Legalizing function name 'conv3x3_requant<3, 16, 96, 96>' to 'conv3x3_requant_3_16_96_96_s'.
+WARNING: [SYN 201-103] Legalizing function name 'conv3x3_requant<16, 32, 48, 48>_Pipeline_CONV_COL' to 'conv3x3_requant_16_32_48_48_Pipeline_CONV_COL'.
+WARNING: [SYN 201-103] Legalizing function name 'conv3x3_requant<16, 32, 48, 48>' to 'conv3x3_requant_16_32_48_48_s'.
+WARNING: [SYN 201-103] Legalizing function name 'conv3x3_requant<32, 64, 24, 24>_Pipeline_CONV_COL' to 'conv3x3_requant_32_64_24_24_Pipeline_CONV_COL'.
+WARNING: [SYN 201-103] Legalizing function name 'conv3x3_requant<32, 64, 24, 24>' to 'conv3x3_requant_32_64_24_24_s'.
+WARNING: [SYN 201-103] Legalizing function name 'conv3x3_requant<64, 64, 12, 12>_Pipeline_CONV_IC' to 'conv3x3_requant_64_64_12_12_Pipeline_CONV_IC'.
+WARNING: [SYN 201-103] Legalizing function name 'conv3x3_requant<64, 64, 12, 12>' to 'conv3x3_requant_64_64_12_12_s'.
+WARNING: [SYN 201-103] Legalizing function name 'conv3x3_requant<64, 128, 6, 6>_Pipeline_CONV_IC' to 'conv3x3_requant_64_128_6_6_Pipeline_CONV_IC'.
+WARNING: [SYN 201-103] Legalizing function name 'conv3x3_requant<64, 128, 6, 6>' to 'conv3x3_requant_64_128_6_6_s'.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_258_1_VITIS_LOOP_258_2_VITIS_LOOP_258_3_VITIS_LOO' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln258_7) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_258_1_VITIS_LOOP_258_2_VITIS_LOOP_258_3_VITIS_LOOP_258_4'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 78, loop 'VITIS_LOOP_258_1_VITIS_LOOP_258_2_VITIS_LOOP_258_3_VITIS_LOOP_258_4'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 10 seconds. CPU system time: 0 seconds. Elapsed time: 10.955 seconds; current allocated memory: 1.071 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.103 seconds; current allocated memory: 1.072 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_259_5_VITIS_LOOP_259_6_VITIS_LOOP_259_7_VITIS_LOO' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_259_5_VITIS_LOOP_259_6_VITIS_LOOP_259_7_VITIS_LOOP_259_8'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 77, loop 'VITIS_LOOP_259_5_VITIS_LOOP_259_6_VITIS_LOOP_259_7_VITIS_LOOP_259_8'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.194 seconds; current allocated memory: 1.072 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.111 seconds; current allocated memory: 1.072 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_260_9_VITIS_LOOP_260_10_VITIS_LOOP_260_11_VITIS_L' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_260_9_VITIS_LOOP_260_10_VITIS_LOOP_260_11_VITIS_LOOP_260_12'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 77, loop 'VITIS_LOOP_260_9_VITIS_LOOP_260_10_VITIS_LOOP_260_11_VITIS_LOOP_260_12'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.19 seconds; current allocated memory: 1.073 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.104 seconds; current allocated memory: 1.073 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_261_13_VITIS_LOOP_261_14_VITIS_LOOP_261_15_VITIS_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_261_13_VITIS_LOOP_261_14_VITIS_LOOP_261_15_VITIS_LOOP_261_16'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 76, loop 'VITIS_LOOP_261_13_VITIS_LOOP_261_14_VITIS_LOOP_261_15_VITIS_LOOP_261_16'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 2 seconds. CPU system time: 0 seconds. Elapsed time: 2.385 seconds; current allocated memory: 1.128 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.394 seconds; current allocated memory: 1.128 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_262_17_VITIS_LOOP_262_18_VITIS_LOOP_262_19_VITIS_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_262_17_VITIS_LOOP_262_18_VITIS_LOOP_262_19_VITIS_LOOP_262_20'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 76, loop 'VITIS_LOOP_262_17_VITIS_LOOP_262_18_VITIS_LOOP_262_19_VITIS_LOOP_262_20'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 2 seconds. CPU system time: 1 seconds. Elapsed time: 2.656 seconds; current allocated memory: 1.143 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.371 seconds; current allocated memory: 1.143 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_264_21_VITIS_LOOP_265_22' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_264_21_VITIS_LOOP_265_22'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 76, loop 'VITIS_LOOP_264_21_VITIS_LOOP_265_22'
+WARNING: [HLS 200-871] Estimated clock period (2.808 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 0.899 ns, effective delay budget: 2.431 ns).
+Resolution: For help on HLS 200-871 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'pcam_infer_Pipeline_VITIS_LOOP_264_21_VITIS_LOOP_265_22' consists of the following:
+	'store' operation 0 bit ('ic_write_ln265', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:265) of constant 0 on local variable 'ic', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:265 [12]  (0.387 ns)
+	'load' operation 8 bit ('ic_load', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:265) on local variable 'ic', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:265 [23]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln265', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:265) [28]  (0.705 ns)
+	'select' operation 8 bit ('select_ln264', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:264) [29]  (0.303 ns)
+	'add' operation 8 bit ('add_ln266', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:266) [35]  (0.705 ns)
+	'icmp' operation 1 bit ('icmp_ln266', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:266) [41]  (0.708 ns)
+
+Resolution: For help on HLS 200-1016 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.429 seconds; current allocated memory: 1.143 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.091 seconds; current allocated memory: 1.143 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_268_23' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_268_23'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_268_23'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.129 seconds; current allocated memory: 1.143 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.064 seconds; current allocated memory: 1.143 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_269_24' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_269_24'.
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_269_24' (loop 'VITIS_LOOP_269_24'): Unable to schedule bus request operation ('gmem_load_7_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:269) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:269) due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_269_24' (loop 'VITIS_LOOP_269_24'): Unable to schedule bus request operation ('gmem_load_8_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:269) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:269) due to limited memory ports (II = 2). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 3, Depth = 76, loop 'VITIS_LOOP_269_24'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 1.143 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.092 seconds; current allocated memory: 1.143 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_270_25' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_270_25'.
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_270_25' (loop 'VITIS_LOOP_270_25'): Unable to schedule bus request operation ('gmem_load_10_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:270) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:270) due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_270_25' (loop 'VITIS_LOOP_270_25'): Unable to schedule bus request operation ('gmem_load_11_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:270) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:270) due to limited memory ports (II = 2). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 3, Depth = 76, loop 'VITIS_LOOP_270_25'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.178 seconds; current allocated memory: 1.143 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.643 seconds; current allocated memory: 1.143 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_271_26' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_271_26'.
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_271_26' (loop 'VITIS_LOOP_271_26'): Unable to schedule bus request operation ('gmem_load_13_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:271) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:271) due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_271_26' (loop 'VITIS_LOOP_271_26'): Unable to schedule bus request operation ('gmem_load_14_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:271) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:271) due to limited memory ports (II = 2). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 3, Depth = 76, loop 'VITIS_LOOP_271_26'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.111 seconds; current allocated memory: 1.143 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.092 seconds; current allocated memory: 1.143 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_272_27' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_272_27'.
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_272_27' (loop 'VITIS_LOOP_272_27'): Unable to schedule bus request operation ('gmem_load_16_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:272) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:272) due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_272_27' (loop 'VITIS_LOOP_272_27'): Unable to schedule bus request operation ('gmem_load_17_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:272) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:272) due to limited memory ports (II = 2). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 3, Depth = 76, loop 'VITIS_LOOP_272_27'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.785 seconds; current allocated memory: 1.143 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.088 seconds; current allocated memory: 1.143 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_273_28' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_273_28'.
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_273_28' (loop 'VITIS_LOOP_273_28'): Unable to schedule bus request operation ('gmem_load_20_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:273) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:273) due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+WARNING: [HLS 200-885] The II Violation in module 'pcam_infer_Pipeline_VITIS_LOOP_273_28' (loop 'VITIS_LOOP_273_28'): Unable to schedule bus request operation ('gmem_load_21_req', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:273) on port 'gmem' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:273) due to limited memory ports (II = 2). Please consider using a memory core with more ports or partitioning the array.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 3, Depth = 76, loop 'VITIS_LOOP_273_28'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.119 seconds; current allocated memory: 1.143 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.089 seconds; current allocated memory: 1.143 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_VITIS_LOOP_275_29' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_275_29'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_275_29'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.098 seconds; current allocated memory: 1.143 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.055 seconds; current allocated memory: 1.143 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_LOAD_TILE_VITIS_LOOP_303_30_VITIS_LOOP_304_31' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'LOAD_TILE_VITIS_LOOP_303_30_VITIS_LOOP_304_31'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 77, loop 'LOAD_TILE_VITIS_LOOP_303_30_VITIS_LOOP_304_31'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.646 seconds; current allocated memory: 1.143 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.088 seconds; current allocated memory: 1.143 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3x3_requant_3_16_96_96_Pipeline_CONV_COL' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_883) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_882) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_881) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_880) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_877) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_876) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_875) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_874) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_870) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_869) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_868) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_867) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_864) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_863) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'CONV_COL'.
+INFO: [SCHED 204-61] Discarding stage scheduling solution.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 14, loop 'CONV_COL'
+WARNING: [HLS 200-871] Estimated clock period (2.553 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 0.899 ns, effective delay budget: 2.431 ns).
+Resolution: For help on HLS 200-871 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'conv3x3_requant_3_16_96_96_Pipeline_CONV_COL' consists of the following:
+	'store' operation 0 bit ('x_write_ln67', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67) of constant 0 on local variable 'x', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67 [142]  (0.387 ns)
+	'load' operation 7 bit ('x', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:68) on local variable 'x', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67 [147]  (0.000 ns)
+	'add' operation 7 bit ('add_ln68_4', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:68) [149]  (0.706 ns)
+	'mul' operation 15 bit ('mul_ln81', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:81) [271]  (1.460 ns)
+
+Resolution: For help on HLS 200-1016 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.762 seconds; current allocated memory: 1.143 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.254 seconds; current allocated memory: 1.143 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3x3_requant_3_16_96_96_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.211 seconds; current allocated memory: 1.143 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.091 seconds; current allocated memory: 1.143 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'POOL_C_POOL_ROW_POOL_COL'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 12, loop 'POOL_C_POOL_ROW_POOL_COL'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.489 seconds; current allocated memory: 1.143 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.142 seconds; current allocated memory: 1.143 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3x3_requant_16_32_48_48_Pipeline_CONV_COL' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_1024) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_1023) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_1022) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_1020) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_1019) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_1018) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_1015) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_1014) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_1013) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_1011) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_1010) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_1006) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_1005) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_1004) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_1002) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_1001) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_998) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_997) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_996) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_994) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_993) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_988) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_987) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_986) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_984) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_983) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_980) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_979) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_978) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_976) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_975) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_971) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_970) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_969) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_967) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_966) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_963) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_962) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_961) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_959) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_958) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_952) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_951) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_950) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_948) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_947) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_944) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_943) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_942) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_940) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_939) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_935) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_934) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_933) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_931) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_930) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_927) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_926) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_925) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_923) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_922) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_917) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_916) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_915) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_913) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_912) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_909) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_908) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_907) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_905) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_904) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_900) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_899) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_898) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_896) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_895) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_892) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_891) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_890) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_888) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'CONV_COL'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 15, loop 'CONV_COL'
+WARNING: [HLS 200-871] Estimated clock period (2.643 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 0.899 ns, effective delay budget: 2.431 ns).
+Resolution: For help on HLS 200-871 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'conv3x3_requant_16_32_48_48_Pipeline_CONV_COL' consists of the following:
+	'store' operation 0 bit ('x_write_ln67', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67) of constant 0 on local variable 'x', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67 [610]  (0.387 ns)
+	'load' operation 6 bit ('x', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:68) on local variable 'x', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67 [615]  (0.000 ns)
+	'add' operation 6 bit ('add_ln68_5', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:68) [617]  (0.706 ns)
+	'mul' operation 13 bit ('mul_ln81', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:81) [1090]  (1.550 ns)
+
+Resolution: For help on HLS 200-1016 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 37 seconds. CPU system time: 1 seconds. Elapsed time: 40.913 seconds; current allocated memory: 1.169 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 3 seconds. CPU system time: 0 seconds. Elapsed time: 3.565 seconds; current allocated memory: 1.169 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3x3_requant_16_32_48_48_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.818 seconds; current allocated memory: 1.169 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.172 seconds; current allocated memory: 1.169 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'POOL_C_POOL_ROW_POOL_COL'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 10, loop 'POOL_C_POOL_ROW_POOL_COL'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.017 seconds; current allocated memory: 1.187 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.233 seconds; current allocated memory: 1.187 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3x3_requant_32_64_24_24_Pipeline_CONV_COL' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_854) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_853) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_852) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_850) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_849) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_848) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_845) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_844) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_843) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_841) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_840) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_836) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_835) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_834) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_832) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_831) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_828) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_827) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_826) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_824) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_823) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_818) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_817) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_816) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_814) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_813) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_810) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_809) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_808) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_806) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_805) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_801) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_800) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_799) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_797) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_796) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_793) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_792) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_791) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_789) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_788) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_782) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_781) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_780) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_778) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_777) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_774) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_773) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_772) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_770) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_769) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_765) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_764) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_763) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_761) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_760) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_757) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_756) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_755) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_753) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_752) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_747) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_746) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_745) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_743) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_742) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_739) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_738) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_737) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_735) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_734) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_730) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_729) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_728) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_726) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_725) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_722) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_721) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_720) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_718) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_717) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_710) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_709) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_708) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_706) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_705) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_702) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_701) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_700) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_698) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_697) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_693) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_692) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_691) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_689) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_688) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_685) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_684) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_683) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_681) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_680) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_675) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_674) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_673) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_671) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_670) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_667) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_666) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_665) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_663) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_662) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_658) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_657) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_656) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_654) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_653) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_650) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_649) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_648) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_646) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_645) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_639) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_638) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_637) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_635) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_634) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_631) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_630) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_629) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_627) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_626) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_622) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_621) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_620) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_618) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_617) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_614) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_613) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_612) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_610) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_609) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_604) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_603) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_602) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_600) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_599) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_596) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_595) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_594) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_592) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_591) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_587) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_586) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_585) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_583) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_582) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_579) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_578) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_577) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_575) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'CONV_COL'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 14, loop 'CONV_COL'
+WARNING: [HLS 200-871] Estimated clock period (2.466 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 0.899 ns, effective delay budget: 2.431 ns).
+Resolution: For help on HLS 200-871 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'conv3x3_requant_32_64_24_24_Pipeline_CONV_COL' consists of the following:
+	'store' operation 0 bit ('phi_urem_write_ln0') of constant 0 on local variable 'phi_urem' [1188]  (0.387 ns)
+	'load' operation 5 bit ('phi_urem_load_1', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67) on local variable 'phi_urem' [9028]  (0.000 ns)
+	'add' operation 5 bit ('add_ln67', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67) [9029]  (0.707 ns)
+	'icmp' operation 1 bit ('icmp_ln67_2', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67) [9030]  (0.707 ns)
+	'select' operation 5 bit ('select_ln67', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67) [9031]  (0.278 ns)
+	'store' operation 0 bit ('phi_urem_write_ln67', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67) of variable 'select_ln67', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67 on local variable 'phi_urem' [9034]  (0.387 ns)
+
+Resolution: For help on HLS 200-1016 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 200 seconds. CPU system time: 5 seconds. Elapsed time: 216.658 seconds; current allocated memory: 1.254 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 13 seconds. CPU system time: 0 seconds. Elapsed time: 13.439 seconds; current allocated memory: 1.254 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3x3_requant_32_64_24_24_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 1.597 seconds; current allocated memory: 1.254 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.303 seconds; current allocated memory: 1.254 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'POOL_C_POOL_ROW_POOL_COL'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 9, loop 'POOL_C_POOL_ROW_POOL_COL'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 2 seconds. CPU system time: 0 seconds. Elapsed time: 2.227 seconds; current allocated memory: 1.294 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.37 seconds; current allocated memory: 1.294 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3x3_requant_64_64_12_12_Pipeline_CONV_IC' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_279) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_278) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_277) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_275) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_274) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_271) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_270) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_269) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_267) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_266) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_262) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_261) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_260) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_258) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_257) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_254) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_253) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_252) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_250) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_249) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_244) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_243) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_242) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_240) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_239) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_236) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_235) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_234) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_232) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_231) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_227) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_226) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_225) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_223) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_222) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_219) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_218) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_217) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_215) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_214) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_208) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_207) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_206) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_204) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_203) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_200) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_199) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_198) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_196) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_195) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_191) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_190) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_189) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_187) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_186) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_183) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_182) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_181) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_179) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_178) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_173) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_172) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_171) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_169) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_168) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_165) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_164) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_163) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_161) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_160) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_156) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_155) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_154) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_152) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_151) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_148) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_147) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_146) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_144) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_143) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_136) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_135) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_134) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_132) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_131) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_128) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_127) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_126) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_124) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_123) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_119) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_118) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_117) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_115) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_114) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_111) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_110) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_109) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_107) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_106) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_101) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_100) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_99) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_97) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_96) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_93) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_92) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_91) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_89) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_88) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_84) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_83) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_82) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_80) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_79) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_76) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_75) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_74) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_72) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_71) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_65) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_64) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_63) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_61) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_60) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_57) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_56) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_55) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_53) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_52) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_48) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_47) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_46) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_44) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_43) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_40) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_39) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_38) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_36) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_35) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_30) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_29) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_28) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_26) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_25) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_22) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_21) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_20) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_18) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_17) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_13) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_12) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_11) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_9) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_8) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_5) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_4) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_3) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_1) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'CONV_IC'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 8, loop 'CONV_IC'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 102 seconds. CPU system time: 2 seconds. Elapsed time: 116.754 seconds; current allocated memory: 1.348 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 3 seconds. CPU system time: 0 seconds. Elapsed time: 4.357 seconds; current allocated memory: 1.349 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3x3_requant_64_64_12_12_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 12 seconds. CPU system time: 1 seconds. Elapsed time: 15.007 seconds; current allocated memory: 1.458 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 6 seconds. CPU system time: 0 seconds. Elapsed time: 8.595 seconds; current allocated memory: 1.458 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'POOL_C_POOL_ROW_POOL_COL'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 8, loop 'POOL_C_POOL_ROW_POOL_COL'
+WARNING: [HLS 200-871] Estimated clock period (2.608 ns) exceeds the target (target clock period: 3.330 ns, clock uncertainty: 0.899 ns, effective delay budget: 2.431 ns).
+Resolution: For help on HLS 200-871 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL3' consists of the following:
+	'store' operation 0 bit ('indvar_flatten328_write_ln0') of constant 0 on local variable 'indvar_flatten328' [586]  (0.387 ns)
+	'load' operation 6 bit ('indvar_flatten328_load', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:318) on local variable 'indvar_flatten328' [591]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln103', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:318) [603]  (0.706 ns)
+	'select' operation 3 bit ('select_ln101', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:318) [604]  (0.278 ns)
+	'add' operation 3 bit ('add_ln103_1', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:318) [611]  (0.572 ns)
+	'select' operation 3 bit ('select_ln103_2', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:318) [616]  (0.278 ns)
+	'store' operation 0 bit ('y_write_ln103', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:318) of variable 'select_ln103_2', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:318 on local variable 'y', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103->C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:318 [4004]  (0.387 ns)
+
+Resolution: For help on HLS 200-1016 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 3 seconds. CPU system time: 0 seconds. Elapsed time: 3.707 seconds; current allocated memory: 1.498 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.402 seconds; current allocated memory: 1.498 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3x3_requant_64_128_6_6_Pipeline_CONV_IC' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_566) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_565) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_564) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_562) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_561) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_558) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_557) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_556) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_554) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_553) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_549) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_548) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_547) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_545) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_544) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_541) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_540) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_539) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_537) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_536) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_531) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_530) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_529) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_527) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_526) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_523) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_522) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_521) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_519) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_518) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_514) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_513) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_512) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_510) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_509) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_506) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_505) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_504) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_502) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_501) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_495) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_494) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_493) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_491) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_490) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_487) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_486) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_485) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_483) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_482) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_478) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_477) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_476) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_474) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_473) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_470) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_469) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_468) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_466) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_465) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_460) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_459) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_458) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_456) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_455) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_452) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_451) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_450) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_448) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_447) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_443) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_442) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_441) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_439) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_438) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_435) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_434) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_433) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_431) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_430) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_423) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_422) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_421) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_419) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_418) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_415) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_414) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_413) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_411) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_410) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_406) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_405) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_404) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_402) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_401) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_398) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_397) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_396) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_394) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_393) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_388) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_387) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_386) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_384) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_383) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_380) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_379) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_378) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_376) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_375) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_371) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_370) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_369) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_367) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_366) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_363) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_362) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_361) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_359) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_358) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_352) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_351) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_350) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_348) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_347) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_344) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_343) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_342) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_340) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_339) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_335) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_334) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_333) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_331) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_330) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_327) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_326) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_325) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_323) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_322) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_317) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_316) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_315) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_313) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_312) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_309) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_308) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_307) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_305) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_304) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_300) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_299) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_298) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_296) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_295) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_292) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_291) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_290) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80_288) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln80) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'CONV_IC'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 8, loop 'CONV_IC'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 109 seconds. CPU system time: 2 seconds. Elapsed time: 121.131 seconds; current allocated memory: 1.548 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 4 seconds. CPU system time: 1 seconds. Elapsed time: 4.583 seconds; current allocated memory: 1.549 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3x3_requant_64_128_6_6_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 16 seconds. CPU system time: 0 seconds. Elapsed time: 16.829 seconds; current allocated memory: 1.660 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 9 seconds. CPU system time: 0 seconds. Elapsed time: 9.284 seconds; current allocated memory: 1.660 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_GAP_C' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'GAP_C'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 8, loop 'GAP_C'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 2.23 seconds; current allocated memory: 1.660 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.13 seconds; current allocated memory: 1.660 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_FC_IC' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=acc_3) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'FC_IC'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 5, loop 'FC_IC'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.169 seconds; current allocated memory: 1.660 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.118 seconds; current allocated memory: 1.660 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer_Pipeline_STORE_SCORES' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'STORE_SCORES'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'STORE_SCORES'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.148 seconds; current allocated memory: 1.660 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.111 seconds; current allocated memory: 1.660 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'pcam_infer' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.161 seconds; current allocated memory: 1.660 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 2 seconds. CPU system time: 0 seconds. Elapsed time: 2.082 seconds; current allocated memory: 1.667 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_258_1_VITIS_LOOP_258_2_VITIS_LOOP_258_3_VITIS_LOO' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_258_1_VITIS_LOOP_258_2_VITIS_LOOP_258_3_VITIS_LOO' pipeline 'VITIS_LOOP_258_1_VITIS_LOOP_258_2_VITIS_LOOP_258_3_VITIS_LOOP_258_4' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_5ns_5ns_2ns_9_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_258_1_VITIS_LOOP_258_2_VITIS_LOOP_258_3_VITIS_LOO'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.264 seconds; current allocated memory: 1.674 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_259_5_VITIS_LOOP_259_6_VITIS_LOOP_259_7_VITIS_LOO' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_259_5_VITIS_LOOP_259_6_VITIS_LOOP_259_7_VITIS_LOO' pipeline 'VITIS_LOOP_259_5_VITIS_LOOP_259_6_VITIS_LOOP_259_7_VITIS_LOOP_259_8' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_259_5_VITIS_LOOP_259_6_VITIS_LOOP_259_7_VITIS_LOO'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.33 seconds; current allocated memory: 1.675 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_260_9_VITIS_LOOP_260_10_VITIS_LOOP_260_11_VITIS_L' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_260_9_VITIS_LOOP_260_10_VITIS_LOOP_260_11_VITIS_L' pipeline 'VITIS_LOOP_260_9_VITIS_LOOP_260_10_VITIS_LOOP_260_11_VITIS_LOOP_260_12' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_260_9_VITIS_LOOP_260_10_VITIS_LOOP_260_11_VITIS_L'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.381 seconds; current allocated memory: 1.677 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_261_13_VITIS_LOOP_261_14_VITIS_LOOP_261_15_VITIS_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_261_13_VITIS_LOOP_261_14_VITIS_LOOP_261_15_VITIS_s' pipeline 'VITIS_LOOP_261_13_VITIS_LOOP_261_14_VITIS_LOOP_261_15_VITIS_LOOP_261_16' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-104] Estimated max fanout for 'pcam_infer_Pipeline_VITIS_LOOP_261_13_VITIS_LOOP_261_14_VITIS_LOOP_261_15_VITIS_s' is 8064 from HDL expression: ((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter75 == 1'b1))
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_261_13_VITIS_LOOP_261_14_VITIS_LOOP_261_15_VITIS_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.511 seconds; current allocated memory: 1.696 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_262_17_VITIS_LOOP_262_18_VITIS_LOOP_262_19_VITIS_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_262_17_VITIS_LOOP_262_18_VITIS_LOOP_262_19_VITIS_s' pipeline 'VITIS_LOOP_262_17_VITIS_LOOP_262_18_VITIS_LOOP_262_19_VITIS_LOOP_262_20' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-104] Estimated max fanout for 'pcam_infer_Pipeline_VITIS_LOOP_262_17_VITIS_LOOP_262_18_VITIS_LOOP_262_19_VITIS_s' is 8640 from HDL expression: ((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter75 == 1'b1))
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_262_17_VITIS_LOOP_262_18_VITIS_LOOP_262_19_VITIS_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 2 seconds. Elapsed time: 3.553 seconds; current allocated memory: 1.748 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_264_21_VITIS_LOOP_265_22' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_264_21_VITIS_LOOP_265_22' pipeline 'VITIS_LOOP_264_21_VITIS_LOOP_265_22' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_264_21_VITIS_LOOP_265_22'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 3 seconds. Elapsed time: 3.635 seconds; current allocated memory: 1.796 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_268_23' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_268_23' pipeline 'VITIS_LOOP_268_23' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_268_23'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.294 seconds; current allocated memory: 1.796 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_269_24' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_269_24' pipeline 'VITIS_LOOP_269_24' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_269_24'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.224 seconds; current allocated memory: 1.796 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_270_25' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_270_25' pipeline 'VITIS_LOOP_270_25' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_270_25'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.274 seconds; current allocated memory: 1.796 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_271_26' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_271_26' pipeline 'VITIS_LOOP_271_26' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_271_26'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.269 seconds; current allocated memory: 1.798 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_272_27' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_272_27' pipeline 'VITIS_LOOP_272_27' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_272_27'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.293 seconds; current allocated memory: 1.801 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_273_28' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_273_28' pipeline 'VITIS_LOOP_273_28' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_273_28'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.608 seconds; current allocated memory: 1.804 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_VITIS_LOOP_275_29' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_VITIS_LOOP_275_29' pipeline 'VITIS_LOOP_275_29' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_VITIS_LOOP_275_29'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.294 seconds; current allocated memory: 1.806 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_LOAD_TILE_VITIS_LOOP_303_30_VITIS_LOOP_304_31' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_LOAD_TILE_VITIS_LOOP_303_30_VITIS_LOOP_304_31' pipeline 'LOAD_TILE_VITIS_LOOP_303_30_VITIS_LOOP_304_31' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mul_7ns_9ns_15_1_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'urem_7ns_3ns_2_11_1': 2 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_LOAD_TILE_VITIS_LOOP_303_30_VITIS_LOOP_304_31'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.325 seconds; current allocated memory: 1.811 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3x3_requant_3_16_96_96_Pipeline_CONV_COL' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv3x3_requant_3_16_96_96_Pipeline_CONV_COL' pipeline 'CONV_COL' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_16s_17_4_1': 12 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_17s_18_4_1': 3 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_64_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_7ns_9ns_15_1_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_8ns_8s_16_1_1': 12 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_7_2_8_1_1': 54 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3x3_requant_3_16_96_96_Pipeline_CONV_COL'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.683 seconds; current allocated memory: 1.821 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3x3_requant_3_16_96_96_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_64_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_7ns_9ns_15_1_1': 2 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3x3_requant_3_16_96_96_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 1.135 seconds; current allocated memory: 1.835 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL' pipeline 'POOL_C_POOL_ROW_POOL_COL' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mul_6ns_8ns_13_1_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'urem_6ns_3ns_2_10_1': 2 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.364 seconds; current allocated memory: 1.841 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3x3_requant_16_32_48_48_Pipeline_CONV_COL' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv3x3_requant_16_32_48_48_Pipeline_CONV_COL' pipeline 'CONV_COL' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_16s_17_4_1': 63 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_17s_18_4_1': 17 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_32s_32_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_64_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_6ns_8ns_13_1_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_8ns_8s_16_1_1': 63 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_7_2_8_1_1': 288 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3x3_requant_16_32_48_48_Pipeline_CONV_COL'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 1.802 seconds; current allocated memory: 1.884 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3x3_requant_16_32_48_48_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_64_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_6ns_8ns_13_1_1': 2 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3x3_requant_16_32_48_48_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 3 seconds. Elapsed time: 5.213 seconds; current allocated memory: 1.955 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL1' pipeline 'POOL_C_POOL_ROW_POOL_COL' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mul_5ns_7ns_11_1_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'urem_5ns_3ns_2_9_1': 2 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 1.362 seconds; current allocated memory: 1.965 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3x3_requant_32_64_24_24_Pipeline_CONV_COL' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv3x3_requant_32_64_24_24_Pipeline_CONV_COL' pipeline 'CONV_COL' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_16s_17_4_1': 127 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_17s_18_4_1': 33 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_32s_32_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_64_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_5ns_7ns_11_1_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_8ns_8s_16_1_1': 127 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_7_2_8_1_1': 576 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3x3_requant_32_64_24_24_Pipeline_CONV_COL'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 2 seconds. CPU system time: 1 seconds. Elapsed time: 3.911 seconds; current allocated memory: 2.046 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3x3_requant_32_64_24_24_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_64_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_5ns_7ns_11_1_1': 2 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3x3_requant_32_64_24_24_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 4 seconds. CPU system time: 8 seconds. Elapsed time: 10.813 seconds; current allocated memory: 2.192 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL2' pipeline 'POOL_C_POOL_ROW_POOL_COL' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-104] Estimated max fanout for 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL2' is 7488 from HDL expression: ((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter8 == 1'b1))
+INFO: [RTGEN 206-100] Generating core module 'mul_4ns_6ns_9_1_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'urem_4ns_3ns_2_8_1': 2 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 2.684 seconds; current allocated memory: 2.212 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3x3_requant_64_64_12_12_Pipeline_CONV_IC' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv3x3_requant_64_64_12_12_Pipeline_CONV_IC' pipeline 'CONV_IC' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-104] Estimated max fanout for 'conv3x3_requant_64_64_12_12_Pipeline_CONV_IC' is 19456 from HDL expression: ((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_16s_17_4_1': 128 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_17s_18_4_1': 32 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_8ns_8s_16_1_1': 128 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_7_2_8_1_1': 2304 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3x3_requant_64_64_12_12_Pipeline_CONV_IC'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 76 seconds. CPU system time: 3 seconds. Elapsed time: 81.736 seconds; current allocated memory: 2.398 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3x3_requant_64_64_12_12_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-104] Estimated max fanout for 'conv3x3_requant_64_64_12_12_s' is 14996 from HDL expression: (1'b1 == ap_CS_fsm_state9)
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_64_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_4ns_6ns_9_1_1': 4 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3x3_requant_64_64_12_12_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 7 seconds. CPU system time: 5 seconds. Elapsed time: 12.088 seconds; current allocated memory: 2.627 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL3' pipeline 'POOL_C_POOL_ROW_POOL_COL' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-104] Estimated max fanout for 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL3' is 6912 from HDL expression: ((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter7 == 1'b1))
+INFO: [RTGEN 206-100] Generating core module 'mul_3ns_5ns_7_1_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'urem_3ns_3ns_2_7_1': 2 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_POOL_C_POOL_ROW_POOL_COL3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 4 seconds. CPU system time: 9 seconds. Elapsed time: 14.55 seconds; current allocated memory: 2.868 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3x3_requant_64_128_6_6_Pipeline_CONV_IC' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv3x3_requant_64_128_6_6_Pipeline_CONV_IC' pipeline 'CONV_IC' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-104] Estimated max fanout for 'conv3x3_requant_64_128_6_6_Pipeline_CONV_IC' is 19456 from HDL expression: ((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_16s_17_4_1': 128 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_17s_18_4_1': 32 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_8ns_8s_16_1_1': 128 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_7_2_8_1_1': 2304 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3x3_requant_64_128_6_6_Pipeline_CONV_IC'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 59 seconds. CPU system time: 5 seconds. Elapsed time: 64.529 seconds; current allocated memory: 2.996 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3x3_requant_64_128_6_6_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-104] Estimated max fanout for 'conv3x3_requant_64_128_6_6_s' is 13840 from HDL expression: (1'b1 == ap_CS_fsm_state8)
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_64_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_3ns_5ns_7_1_1': 4 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3x3_requant_64_128_6_6_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 7 seconds. CPU system time: 4 seconds. Elapsed time: 12.141 seconds; current allocated memory: 3.237 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_GAP_C' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_GAP_C' pipeline 'GAP_C' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_64_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_GAP_C'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 4 seconds. CPU system time: 10 seconds. Elapsed time: 14.48 seconds; current allocated memory: 3.494 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_FC_IC' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_FC_IC' pipeline 'FC_IC' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_32s_32_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_FC_IC'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.606 seconds; current allocated memory: 3.494 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer_Pipeline_STORE_SCORES' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pcam_infer_Pipeline_STORE_SCORES' pipeline 'STORE_SCORES' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer_Pipeline_STORE_SCORES'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.371 seconds; current allocated memory: 3.494 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'pcam_infer' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pcam_infer/gmem' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pcam_infer/w_blob' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pcam_infer/p_blob' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pcam_infer/tiles' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pcam_infer/scores' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'pcam_infer/n_tiles' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'pcam_infer' to 's_axilite & ap_ctrl_chain'.
+WARNING: [RTGEN 206-101] Register 'fcb_0' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'fcb_1' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'logits_0' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'logits_1' is power-on initialization.
+INFO: [RTGEN 206-100] Bundling port 'w_blob', 'p_blob', 'tiles', 'scores', 'n_tiles' and 'return' to AXI-Lite port control.
+INFO: [RTGEN 206-104] Estimated max fanout for 'pcam_infer' is 8477 from HDL expression: (1'b1 == ap_CS_fsm_state190)
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_64_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'pcam_infer'.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_c1w_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_c2w_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_c3w_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_p_ZZ10pcam_inferE3c4w_0_0_0_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_p_ZZ10pcam_inferE3c5w_0_0_0_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_fcw_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_c1b_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_c2s_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_c3s_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_c5s_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_p_ZZ10pcam_inferE3x0p_0_0_0_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_a1_1_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_p_ZZ10pcam_inferE3p1p_0_0_0_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_a2_1_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_p_ZZ10pcam_inferE3p2p_0_0_0_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_p_ZZ10pcam_inferE3p3p_0_0_0_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'pcam_infer_p_ZZ10pcam_inferE3p4p_0_0_0_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 2.242 seconds; current allocated memory: 3.597 GB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 7 seconds. CPU system time: 1 seconds. Elapsed time: 7.965 seconds; current allocated memory: 3.801 GB.
+INFO: [HLS 200-1603] Design has inferred MAXI bursts and missed bursts, see Vitis HLS GUI synthesis summary report for detailed information.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 13 seconds. CPU system time: 1 seconds. Elapsed time: 16.28 seconds; current allocated memory: 3.910 GB.
+INFO: [VHDL 208-304] Generating VHDL RTL for pcam_infer.
+INFO: [VLOG 209-307] Generating Verilog RTL for pcam_infer.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were NOT satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 356.13 MHz
+INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 961 seconds. CPU system time: 79 seconds. Elapsed time: 1169.58 seconds; current allocated memory: 3.747 GB.
+INFO: [HLS 200-1510] Running: export_design -flow none -format xo 
+INFO: [IMPL 213-8] Exporting RTL as a Vivado IP.
