@@ -1,8 +1,10 @@
 # phase2_hls — HLS kernel, unified Vitis 2023.2 component flow
 
-The kernel source is `src/pcam_infer.{cpp,hpp}`. Its only pragma is the
+The kernel source is `src/pcam_infer.{cpp,hpp}`. Its pragmas are the
 `CONV_IC` unroll, whose factor is a per-layer template argument of
-`conv3x3_requant` since DSE run 09 (see "What is shared" below). The
+`conv3x3_requant` since DSE run 09, and the output-channel copy unrolls and
+accumulator partition driven by the per-layer `OC_UNROLL` template argument
+since DSE run 11 (see "What is shared" below). The
 whole-network C simulation testbench is `tb/tb_top.cpp`, and it compares
 every tile bit-exactly against `artifacts/vectors/test_golden_scores.i32`.
 
@@ -174,9 +176,21 @@ copied. As a result:
   because a cfg directive on `conv3x3_requant/CONV_IC` applies one factor to
   all five conv instances. Components from run 09 on must not also carry a
   `syn.directive.unroll` on `CONV_IC`.
-- **Reproducing rows 00-08:** every row before 09 used source without the
-  in-source UNROLL, so rebuilding any of them from the current source does
-  not reproduce its DSE_LOG row. Rows 05-07 would stack the source UNROLL on
+- **Exception (since DSE run 11): the output-channel unroll `OC_UNROLL`** is
+  a second per-layer template argument of `conv3x3_requant` (set at the five
+  call sites; run 11: conv1 = 4, conv2-5 = 1). `CONV_OC` steps over groups
+  of `OC_UNROLL` channels, and the in-source `#pragma HLS UNROLL` on
+  `CONV_BIAS`, `CONV_U` and `CONV_REQ` plus `#pragma HLS ARRAY_PARTITION
+  variable=acc complete` build the copies, which share one input-window
+  read inside `CONV_KW`. It is in source for the same reason as
+  `IC_UNROLL`: the copy loop is a code-structure change and its factor is
+  per layer. Components from run 11 on must not carry cfg directives on
+  `CONV_OC`, `CONV_BIAS`, `CONV_U` or `CONV_REQ`.
+- **Reproducing rows 00-10:** every row before 09 used source without the
+  in-source UNROLL, and rows 00-10 used source without `OC_UNROLL`, so
+  rebuilding any of them from the current source does not reproduce its
+  DSE_LOG row (rows 09-10: rebuild from `8557d67`, which has `IC_UNROLL`
+  but not `OC_UNROLL`). Rows 05-07 would stack the source UNROLL on
   their cfg unroll, and rows 00-04 would pick up the source UNROLL too.
   - To rebuild a row, check out that row's own commit: row 00 from
     `4cacb5c` (source); the components were added in their run commits,

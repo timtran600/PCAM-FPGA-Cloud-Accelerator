@@ -8,10 +8,13 @@
 //
 // Read before optimizing: every loop here carries a label. Those labels
 // are the handles for the directives added during design space
-// exploration, and each DSE run changes exactly one of them. Since DSE
-// run 09 the one pragma in this file is the CONV_IC unroll, whose factor
-// is a per-layer template argument of conv3x3_requant (set at the call
-// sites). All other directives live in each component's hls_config.cfg.
+// exploration, and each DSE run changes exactly one of them. The pragmas
+// in this file are the CONV_IC unroll, whose factor is a per-layer
+// template argument of conv3x3_requant since DSE run 09 (IC_UNROLL), and,
+// since DSE run 11, the output-channel copy unrolls and accumulator
+// partition driven by the per-layer OC_UNROLL template argument. Both are
+// set at the call sites. All other directives live in each component's
+// hls_config.cfg.
 //
 // Correctness rules this file must not break:
 //   1. Rounding is round-half-up: (acc * M0 + (1 << (shift-1))) >> shift.
@@ -59,8 +62,17 @@ static px_t requantize(acc_t acc, acc_t m0, acc_t shift) {
 // IC_UNROLL is the CONV_IC unroll factor, a per-layer template argument
 // since DSE run 09 (a cfg directive on conv3x3_requant/CONV_IC applies one
 // factor to all five instances). A factor >= CIN unrolls CONV_IC fully.
+//
+// OC_UNROLL is the number of output channels computed together, a
+// per-layer template argument since DSE run 11. CONV_OC steps over groups
+// of OC_UNROLL channels; inside CONV_KW each input pixel is read once and
+// fed to OC_UNROLL unrolled MAC copies (CONV_U), so the copies share one
+// input-window read. acc[] is partitioned completely so each copy has its
+// own register. OC_UNROLL = 1 is the pre-run-11 loop nest. The int32
+// accumulation order changes with OC_UNROLL only across channels, never
+// within one channel's sum, so results are bit-identical.
 // All other directives live in the component's hls_config.cfg.
-template <int CIN, int COUT, int H, int W, int IC_UNROLL>
+template <int CIN, int COUT, int H, int W, int IC_UNROLL, int OC_UNROLL>
 static void conv3x3_requant(const px_t  in[CIN][H + 2][W + 2],
                             const wt_t  w[COUT][CIN][3][3],
                             const acc_t bias[COUT],
@@ -68,13 +80,20 @@ static void conv3x3_requant(const px_t  in[CIN][H + 2][W + 2],
                             const acc_t shift[COUT],
                             px_t        out[COUT][H][W]) {
     static_assert(IC_UNROLL >= 1 && (IC_UNROLL >= CIN || CIN % IC_UNROLL == 0), "IC_UNROLL must be >= CIN or divide CIN");
+    static_assert(OC_UNROLL >= 1 && COUT % OC_UNROLL == 0, "OC_UNROLL must divide COUT");
 CONV_OC:
-    for (int oc = 0; oc < COUT; oc++) {
+    for (int oc0 = 0; oc0 < COUT / OC_UNROLL; oc0++) {
     CONV_ROW:
         for (int y = 0; y < H; y++) {
         CONV_COL:
             for (int x = 0; x < W; x++) {
-                acc_t acc = bias[oc];
+                acc_t acc[OC_UNROLL];
+#pragma HLS ARRAY_PARTITION variable=acc complete
+            CONV_BIAS:
+                for (int u = 0; u < OC_UNROLL; u++) {
+#pragma HLS UNROLL
+                    acc[u] = bias[oc0 * OC_UNROLL + u];
+                }
 
             CONV_IC:
                 for (int ic = 0; ic < CIN; ic++) {
@@ -86,14 +105,25 @@ CONV_OC:
                             // Padded coordinates: output (y, x) centres
                             // on in[ic][y+1][x+1]. Border taps read the
                             // stored zero, which is exact (see
-                            // zero_border).
-                            acc += (acc_t)w[oc][ic][kh][kw] *
-                                   (acc_t)in[ic][y + kh][x + kw];
+                            // zero_border). One read serves all
+                            // OC_UNROLL copies.
+                            const px_t xv = in[ic][y + kh][x + kw];
+                        CONV_U:
+                            for (int u = 0; u < OC_UNROLL; u++) {
+#pragma HLS UNROLL
+                                acc[u] += (acc_t)w[oc0 * OC_UNROLL + u][ic][kh][kw] *
+                                          (acc_t)xv;
+                            }
                         }
                     }
                 }
 
-                out[oc][y][x] = requantize(acc, m0[oc], shift[oc]);
+            CONV_REQ:
+                for (int u = 0; u < OC_UNROLL; u++) {
+#pragma HLS UNROLL
+                    const int oc = oc0 * OC_UNROLL + u;
+                    out[oc][y][x] = requantize(acc[u], m0[oc], shift[oc]);
+                }
             }
         }
     }
@@ -315,19 +345,19 @@ TILE_LOOP:
                     x0p[c][y + 1][x + 1] = tiles[(long)t * TILE_BYTES +
                                                  ((c * TILE_H + y) * TILE_W + x)];
 
-        conv3x3_requant<TILE_C,    CONV1_OUT, H1, H1, 32>(x0p, c1w, c1b, c1m, c1s, a1);
+        conv3x3_requant<TILE_C,    CONV1_OUT, H1, H1, 32, 4>(x0p, c1w, c1b, c1m, c1s, a1);
         maxpool2x2     <CONV1_OUT, H1, H1>            (a1, p1p);
 
-        conv3x3_requant<CONV1_OUT, CONV2_OUT, H2, H2, 32>(p1p, c2w, c2b, c2m, c2s, a2);
+        conv3x3_requant<CONV1_OUT, CONV2_OUT, H2, H2, 32, 1>(p1p, c2w, c2b, c2m, c2s, a2);
         maxpool2x2     <CONV2_OUT, H2, H2>            (a2, p2p);
 
-        conv3x3_requant<CONV2_OUT, CONV3_OUT, H3, H3, 32>(p2p, c3w, c3b, c3m, c3s, a3);
+        conv3x3_requant<CONV2_OUT, CONV3_OUT, H3, H3, 32, 1>(p2p, c3w, c3b, c3m, c3s, a3);
         maxpool2x2     <CONV3_OUT, H3, H3>            (a3, p3p);
 
-        conv3x3_requant<CONV3_OUT, CONV4_OUT, H4, H4, 16>(p3p, c4w, c4b, c4m, c4s, a4);
+        conv3x3_requant<CONV3_OUT, CONV4_OUT, H4, H4, 16, 1>(p3p, c4w, c4b, c4m, c4s, a4);
         maxpool2x2     <CONV4_OUT, H4, H4>            (a4, p4p);
 
-        conv3x3_requant<CONV4_OUT, CONV5_OUT, H5, H5, 16>(p4p, c5w, c5b, c5m, c5s, a5);
+        conv3x3_requant<CONV4_OUT, CONV5_OUT, H5, H5, 16, 1>(p4p, c5w, c5b, c5m, c5s, a5);
 
         global_sum_requant<GAP_CH, H5, H5>(a5, gpb, gpm, gps, g);
         dense<FC_IN, FC_OUT>(g, fcw, fcb, logits);

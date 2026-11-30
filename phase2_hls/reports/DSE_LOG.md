@@ -3085,8 +3085,52 @@ component change.
       - the zero-border re-check fails
     - *Exchange rate:* "no speedup"; report BRAM_18K freed per URAM used
       (~1.96).
-- **11 partial `CONV_OC` unroll** — small factor first, measure the slope
-  (cycles and exchange rate) before going further.
+- **11 partial `CONV_OC` unroll (conv1 only, `OC_UNROLL=4`)** —
+  `pcam_11_oc_conv1`, parent `pcam_09_icperlayer` (8557d67). Source change,
+  one semantic change: per-layer `OC_UNROLL` template argument with the
+  OC-copy loop inside `CONV_COL`/`CONV_KW`, so the copies share one window
+  read. Call sites conv1 = 4, conv2-5 = 1. cfg identical to run 09. Run 10
+  is not a prerequisite (user decision 2026-11-29).
+  - **Prediction (architect plan, committed before run 11 synthesis;
+    INFERENCE).**
+    - *Cycles:* conv1 173,825 -> 43,617 (43,457-44,001), `CONV_OC` trip 4,
+      `CONV_COL` II=1, Depth ~14-16. `TILE_LOOP` 752,946 -> 622,738
+      (622,578-623,122); 50.66x vs 00; 53.28 MAC/cycle. conv2-5 unchanged
+      (103,745 / 72,321 / 204,545 / 103,425).
+    - *Resources:* LUT ~221.5k (219-225k) = 51% of one SLR; FF ~328k; DSP
+      ~480 (468-484); BRAM_18K 493-497; Multiplexer LUT +0.3-1.0k; `a1` = 8
+      banks if inferred.
+    - *Performance (3):* ~237-245k instructions.
+    - *Exchange rate vs run 09:* LUT ~21% per 1x (16-30%), DSP 51-64% per
+      1x.
+    - *Alternatives:* k=2 would give 666,138 cycles; k=8 rejected (~164%
+      LUT per 1x). Other layers at k=2: conv4 ~84% LUT per 1x (a later run;
+      needs a weight re-partition), conv2 ~140%, conv5 ~160%, conv3 ~460%
+      (rejected).
+  - **Assumed placement ceiling:** 70% of one SLR's LUT = 304k (an
+    assumption; there is no post-route data in the repo).
+  - **Kill:**
+    - Performance (3) > 1M instructions.
+    - Scheduling of a module changed by this run (conv1) > 900 s elapsed.
+      Record CPU time too. The rule no longer applies to unchanged modules,
+      because run 09's unchanged conv3 took 1,292 s elapsed / 364 s CPU
+      under machine load.
+    - 60-min cap.
+  - **Stop and report** if any of these happen:
+    - `TILE_LOOP` outside 622,000-624,000 (> 690,000 = the mechanism
+      failed).
+    - conv1 `CONV_COL` Final II != 1 (an invalid run; fallback: an explicit
+      `a1` partition).
+    - conv1 `_s` outside 43,400-44,600.
+    - any of conv2-5 differs from run 09 by > 1%.
+    - LUT > 235k or < 215k.
+    - DSP outside 460-495.
+    - BRAM_18K outside 490-500.
+    - top-level Fmax estimate != 2.808 ns, or a new HLS 200-871 module.
+    - Performance (3) > 300k.
+    - csim != 1024/1024.
+  - **Bit-exact:** csim on 1,024 tiles (RTL not co-simulated; cosim is
+    deferred to the final design).
 - **12 multi-instance** — one kernel per SLR, each with its own HBM banks,
   the host splitting tiles across them. A Phase 3 v++ / host investigation,
   not an HLS component change (no new `pcam_NN` component).
