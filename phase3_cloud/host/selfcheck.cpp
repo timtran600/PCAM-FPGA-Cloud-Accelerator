@@ -122,7 +122,7 @@ static std::vector<unsigned char> make_syn_bin() {
     return b;
 }
 
-int main(int argc, char **argv) {
+static int selfcheck_main(int argc, char **argv) {
     std::string art = "../../artifacts";
     std::string dump_dir;
 
@@ -356,4 +356,12 @@ int main(int argc, char **argv) {
     std::printf("\nSELFCHECK OK: sizes, split vs kernel offsets, slicing, compare()"
                 " and run_pass() verified\n");
     return 0;
+}
+
+int main(int argc, char **argv) {
+    try {
+        return selfcheck_main(argc, argv);
+    } catch (const pcam::IoError &) {
+        return 2;                   // the helper already printed the ERROR line
+    }
 }

@@ -41,7 +41,8 @@ struct BackendOpts {
     int ncu = 1;                 // XRT: compute units; a call is split over
                                  //      them with cu_slice() (pcam_blobs.hpp)
     long long max_tiles = 1;     // largest n_tiles any run_kernel() call uses
-    int timeout_s = 600;         // XRT: bound on each run.wait()
+    int timeout_s = 600;         // XRT: deadline for each run_kernel() call
+                                 //      (all CUs together)
 };
 
 // What backend_open() reports, so host.cpp can print it without knowing

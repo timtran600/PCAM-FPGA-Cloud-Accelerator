@@ -130,7 +130,8 @@ On Linux the equivalent is `make selfcheck host_cpu HLS_INC=<Vitis_HLS 2023.2>/i
 `artifacts/` is the only directory that crosses to the OCT VM. User
 decision D2 (DSE_LOG.md "Hardware handoff") adds the `.xo` as a handoff
 and says `test_tiles.bin` is regenerated on the OCT side, not copied. D2
-leaves open how the host source, `artifacts/weights/` and the golden
+leaves open how the host source (`phase3_cloud/host/` plus
+`phase2_hls/tb/weights_split.hpp`), `artifacts/weights/` and the golden
 scores get there. The user decides this. The list below is what the run
 needs, whatever route it takes.
 
@@ -143,10 +144,15 @@ needs, whatever route it takes.
 | `phase3_cloud/xo/pcam_11b_oc_conv1_part/pcam_infer.xo` (**link target**) | 8,587,376 | `2EB9B15FC3BB88114C2827BE2011B822C4C21EBDDD2F5DEAA4901B4277F719B3` |
 | `phase3_cloud/xo/pcam_09_icperlayer/pcam_infer.xo` (fallback) | 8,323,690 | `349F740F83F7A6EF1A1344BA030782D53B50723A01327DE0B304C56C99357CC8` |
 | `phase3_cloud/xo/pcam_06_unroll_ic16/pcam_infer.xo` (second fallback) | 9,305,981 | `527E55A6114D49FD9E0AE94BDC2C02F915C9360DCCBEC21CCA277578AF2210BC` |
-| `phase3_cloud/host/` (`host.cpp`, `run_kernel.hpp`, `run_kernel_cpu.cpp`, `run_kernel_xrt.cpp`, `pcam_blobs.hpp`, `selfcheck.cpp`, `Makefile`, `build_local.bat`) | small | — |
-| `phase2_hls/tb/weights_split.hpp` (shared split; `make TB_DIR=`) | small | — |
-| `phase2_hls/src/pcam_infer.hpp` (`selfcheck`, `host_cpu`; `make HLS_SRC=`) | small | — |
+| `phase3_cloud/host/` (`host.cpp`, `run_kernel.hpp`, `run_kernel_cpu.cpp`, `run_kernel_xrt.cpp`, `pcam_blobs.hpp`, `selfcheck.cpp`, `Makefile`, `build_local.bat`) (**XRT build**) | small | — |
+| `phase2_hls/tb/weights_split.hpp` (the shared split) (**XRT build**; `make TB_DIR=`) | small | — |
+| `phase2_hls/src/pcam_infer.hpp` (only for `selfcheck` / `host_cpu`, not for the XRT build; `make HLS_SRC=`) | small | — |
 | `phase2_hls/src/pcam_infer.cpp` (only for `host_cpu` on the VM) | small | — |
+
+The XRT build (`make host`) needs only `phase3_cloud/host/`,
+`phase2_hls/tb/weights_split.hpp` and `artifacts/weights/params.h`.
+`selfcheck` and `host_cpu` also need `phase2_hls/src/pcam_infer.hpp`
+and Vitis HLS `ap_int.h`, and `host_cpu` needs `pcam_infer.cpp` as well.
 
 Link **run 11b's `.xo`**: it is the shipping candidate in DSE_LOG.md
 "Hardware handoff" (run 11b `.xo` provenance). If 11b fails the link or
@@ -244,7 +250,9 @@ holds the tiles: contiguous, 27,648 B each, CHW. For each block, the
 host fills the scores buffer with the sentinel, calls `run_kernel()`,
 then scores and compares the tiles exactly. Warm-up passes are untimed
 but still compared. Every timed pass is compared, and the median over
-the timed passes is reported.
+the timed passes is reported. Use `--reps 3` or more for any figure
+that will be quoted. With fewer passes the host prints a warning that
+the "median" is a single sample (or the mean of two).
 
 **Timed region (printed by the host on every run):**
 
@@ -253,6 +261,10 @@ the timed passes is reported.
     This includes XRT launch and completion latency. It is not a device
     cycle count.
   - CPU: the `pcam_infer()` call alone.
+  - GPU pairing: device-resident timing, with the data already on the
+    device. It excludes H2D and D2H. It includes the per-call XRT
+    launch/completion latency and the kernel's per-call reload of all
+    weights from device memory.
 - **Inside `run_kernel total`**: each whole `run_kernel()` call, which is
   `prep + h2d + exec + d2h + post`.
   - XRT: `prep` is the memcpy of w, p, tiles and the sentinel into the
@@ -261,16 +273,28 @@ the timed passes is reported.
     `bo.sync(FROM_DEVICE)`. `post` is the memcpy of the scores out.
   - CPU: `prep` and `post` are the raw-to-`ap_int` copies; `h2d` and
     `d2h` are 0.
-- **Outside both, and timed separately**: reading `test_tiles.bin`, the
-  sentinel fill, `score = logit[1] - logit[0]`, the exact compare,
-  reading and splitting weights.bin, reading golden, host buffer
-  allocation, and `backend_open`/`backend_close` (device open, xclbin
-  load and BO allocation on XRT).
+  - GPU pairing: the GPU figure that includes host-to-device and
+    device-to-host copies. This figure is pessimistic for the FPGA. It
+    includes an extra host memcpy into the mapped BOs (`prep`), and the
+    host does not overlap transfers with compute: blocks run one at a
+    time.
+- **Outside both, timed separately**: reading `test_tiles.bin` blocks
+  (`file read`). The following are timed under `setup`: reading and
+  splitting weights.bin, opening the tiles file and reading golden,
+  host buffer allocation, and `backend_open` (device open, xclbin load
+  and BO allocation on XRT).
+- **Outside both, not timed on their own**: the sentinel fill,
+  `score = logit[1] - logit[0]` and the exact compare. They are counted
+  only in `pass wall`. `backend_close` is not timed.
 
 A GPU comparison must say which of the two figures it is compared
-against. `run_kernel total` is the closest match to a GPU timing that
-includes host-to-device copies. `kernel exec` is the closest match to a
-GPU timing that includes only the kernel.
+against.
+
+**Timer resolution.** On the Windows MinGW build (g++ 8.3.0),
+`std::chrono::steady_clock` resolves only about 1 ms. Short intervals
+such as prep, post and setup then read as 0 or 0.001 s. Windows CPU
+timings are therefore for sanity only and must not be quoted. The OCT
+Linux build has a nanosecond-resolution clock and is not affected.
 
 Other options:
 
@@ -283,8 +307,9 @@ Other options:
 - `--ncu K`: each call is split into one contiguous slice per CU
   (`cu_slice`) inside the XRT backend, then stitched by tile index. This
   needs a link with K CUs (`nk=pcam_infer:K:...`), which is not set up.
-- `--timeout-s S` (default 600): the maximum wait for each kernel run.
-  If the run is not COMPLETED by then, the host exits 3.
+- `--timeout-s S` (default 600): one deadline for each `run_kernel()`
+  call, covering all CUs together, not S per CU. If any run is not
+  COMPLETED by then, the host releases the backend and exits 3.
 
 Exit codes:
 
@@ -293,6 +318,24 @@ Exit codes:
   and the first divergent tile as global index, got and golden.
 - 2: I/O or size error, bad argument, or the host is out of memory.
 - 3: XRT/backend runtime error, or the kernel timed out.
+
+On every exit path after `backend_open`, the host releases the device,
+kernel and buffers (`backend_close`) before it returns. Nothing after
+that point calls `exit()`, because XRT objects that are left to static
+destruction can hang or crash.
+
+**After exit 3**, the kernel may still be running, or it may have hung.
+The handles were released while it was still in flight. Before you run
+anything else on the card:
+
+1. Run `xbutil examine --device <bdf>` (add `-r all` if needed). Check
+   the device status and the loaded xclbin, and look in `dmesg` for
+   XRT, ERT or CU errors.
+2. Run `xbutil reset --device <bdf>`.
+3. Run the fresh-load procedure again (section 5, steps 1-4), and do
+   not trust any other run until it passes.
+4. Keep the exit-3 log in `results/`, together with the `ert_cmd_state`
+   the host printed.
 
 If a hardware run is not bit-exact, stop. Report the first divergent
 tile. Do not adjust anything to make it pass.

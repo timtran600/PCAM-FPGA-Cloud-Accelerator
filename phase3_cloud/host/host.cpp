@@ -26,7 +26,8 @@
 //      test_golden_scores.i32 by exact int32 equality; count compared and
 //      first divergence (global tile index, got, golden) reported
 //   5. run_kernel() timed; file reads and buffer setup timed separately
-//      and printed as outside the timed region
+//      and printed as outside the timed region (sentinel fill and compare
+//      are outside it too, but not timed on their own)
 //
 // Usage:
 //   host[_cpu] --artifacts DIR [--xclbin F] [--tiles-file F] [--golden F]
@@ -40,7 +41,8 @@
 //                     of tile buffer; must fit the HBM bank, see link.cfg)
 //   --warmup          untimed passes before the timed ones (default 0;
 //                     still compared exactly)
-//   --reps            timed passes (default 1; median reported)
+//   --reps            timed passes (default 1; median reported, with a
+//                     warning below 3 that the figure is not stable)
 //   --sweep           per-call time for n_tiles in {1, 64, 1024, 8192}
 //                     (each <= --block and the slice), every call compared
 //   --fresh-load-test exactly one checked pass, no warm-up, no sweep: the
@@ -87,6 +89,28 @@ double median(std::vector<double> v) {
 }
 
 double rate(long long n, double s) { return s > 0 ? (double)n / s : 0.0; }
+
+// Backend lifetime. After backend_open() succeeds, EVERY way out of the
+// program goes through close_backend(): normal PASS, FAIL (exit 1), an
+// I/O error (pcam::IoError, exit 2), out of memory (exit 2) and a backend
+// / XRT error or kernel timeout (exit 3). Nothing after backend_open()
+// calls std::exit: leaving the XRT device, kernel and BOs to static
+// destruction can hang or crash in XRT. After a timeout the kernel may
+// still be running when close_backend() releases the handles; README
+// section 6 says what to do with the card after exit 3.
+bool g_backend_open = false;
+
+void close_backend() {
+    if (!g_backend_open) return;
+    g_backend_open = false;
+    try {
+        pcam::backend_close();
+    } catch (const std::exception &e) {
+        std::printf("ERROR: backend_close failed: %s\n", e.what());
+    } catch (...) {
+        std::printf("ERROR: backend_close failed\n");
+    }
+}
 
 struct Args {
     std::string artifacts, xclbin, tiles_file, golden;
@@ -276,10 +300,17 @@ int run_main(int argc, char **argv) {
     const double s_golden = since(t_g);
 
     const long long first = a.first;
+    // Checked without forming first + n, which could overflow for a huge
+    // --first / --n-tiles: first < file and n <= file - first.
+    if (first >= tf.n_tiles()) {
+        std::printf("ERROR: --first %lld, only %lld tiles in %s\n",
+                    first, tf.n_tiles(), a.tiles_file.c_str());
+        return 2;
+    }
     const long long n = (a.n_tiles < 0) ? tf.n_tiles() - first : a.n_tiles;
-    if (first >= tf.n_tiles() || n < 1 || first + n > tf.n_tiles()) {
-        std::printf("ERROR: tiles %lld..%lld requested, %lld in %s\n",
-                    first, first + n - 1, tf.n_tiles(), a.tiles_file.c_str());
+    if (n < 1 || n > tf.n_tiles() - first) {
+        std::printf("ERROR: --n-tiles %lld from tile %lld exceeds the %lld tiles in %s\n",
+                    n, first, tf.n_tiles(), a.tiles_file.c_str());
         return 2;
     }
     const long long block = std::min(a.block, n);   // also the buffer capacity
@@ -324,6 +355,7 @@ int run_main(int argc, char **argv) {
     bo.timeout_s = a.timeout_s;
     const auto t_o = clk::now();
     const pcam::BackendInfo bi = pcam::backend_open(bo);
+    g_backend_open = true;
     const double s_open = since(t_o);
     std::printf("backend     : %s\n", bi.name.c_str());
 
@@ -341,7 +373,7 @@ int run_main(int argc, char **argv) {
         std::printf("\nwarm-up pass %d:\n", i + 1);
         PassTimes pt;
         const pcam::CompareResult r = h.pass(first, n, block, pt, true);
-        if (!r.ok) { pcam::backend_close(); return report_fail(r, first, n, "warm-up"); }
+        if (!r.ok) { close_backend(); return report_fail(r, first, n, "warm-up"); }
         std::printf("  PASS: %lld/%lld tiles bit-exact\n", n, n);
     }
 
@@ -352,7 +384,7 @@ int run_main(int argc, char **argv) {
         std::printf("\ntimed pass %d:\n", i + 1);
         PassTimes pt;
         last = h.pass(first, n, block, pt, true);
-        if (!last.ok) { pcam::backend_close(); return report_fail(last, first, n, "timed pass"); }
+        if (!last.ok) { close_backend(); return report_fail(last, first, n, "timed pass"); }
         std::printf("  PASS: %lld/%lld tiles bit-exact; run_kernel %.6f s, "
                     "exec %.6f s, file read %.6f s, pass wall %.6f s\n",
                     n, n, pt.call, pt.k.exec_s, pt.file_read, pt.wall);
@@ -368,17 +400,34 @@ int run_main(int argc, char **argv) {
         v_read.push_back(pt.file_read); v_wall.push_back(pt.wall);
     }
     std::printf("\ntimed region definition:\n");
-    std::printf("  INSIDE  'kernel exec'      : exec part of each run_kernel() call\n");
+    std::printf("  INSIDE  'kernel exec'      : exec part of each run_kernel() call.\n"
+                "                               GPU pairing: device-resident timing (data\n"
+                "                               already on the device). Excludes H2D/D2H;\n"
+                "                               includes per-call launch/completion latency\n"
+                "                               (XRT) and the kernel's per-call reload of\n"
+                "                               all weights from device memory.\n");
     std::printf("  INSIDE  'run_kernel total' : each whole run_kernel() call =\n"
-                "                               prep + h2d + exec + d2h + post\n");
+                "                               prep + h2d + exec + d2h + post.\n"
+                "                               GPU pairing: the GPU figure that includes\n"
+                "                               host<->device copies. Pessimistic for the\n"
+                "                               FPGA: includes an extra host memcpy into the\n"
+                "                               mapped BOs (prep), and transfers and compute\n"
+                "                               are not overlapped (one block at a time).\n");
     std::printf("  backend parts              : %s\n", bi.timing_note.c_str());
-    std::printf("  OUTSIDE both               : reading test_tiles.bin blocks, sentinel\n"
-                "                               fill, score = logit[1]-logit[0], exact\n"
-                "                               compare, weights.bin read + split, golden\n"
-                "                               read, host buffer allocation,\n"
-                "                               backend_open / backend_close\n");
+    std::printf("  OUTSIDE both, timed apart  : reading test_tiles.bin blocks ('file read'),\n"
+                "                               weights.bin read + split, tiles file open +\n"
+                "                               golden read, host buffer allocation,\n"
+                "                               backend_open (each under 'setup')\n");
+    std::printf("  OUTSIDE both, not timed    : sentinel fill, score = logit[1]-logit[0]\n"
+                "                               and exact compare (counted only in 'pass\n"
+                "                               wall'), backend_close\n");
     std::printf("\ntiming (median of %d timed pass%s, %lld tiles, block %lld):\n",
                 a.reps, a.reps == 1 ? "" : "es", n, block);
+    if (a.reps < 3)
+        std::printf("  WARNING: %d timed pass%s: the 'median' below is %s, not a\n"
+                    "           stable figure. Use --reps 3 or more for quoted numbers.\n",
+                    a.reps, a.reps == 1 ? "" : "es",
+                    a.reps == 1 ? "a single sample" : "the mean of two samples");
     std::printf("  run_kernel parts           prep %.6f s, h2d %.6f s, exec %.6f s,"
                 " d2h %.6f s, post %.6f s\n",
                 median(v_prep), median(v_h2d), median(v_exec), median(v_d2h),
@@ -405,7 +454,7 @@ int run_main(int argc, char **argv) {
             for (int r = 0; r < a.reps + 1; r++) {
                 PassTimes pt;
                 const pcam::CompareResult rr = h.pass(first, m, m, pt, false);
-                if (!rr.ok) { pcam::backend_close(); return report_fail(rr, first, m, "sweep"); }
+                if (!rr.ok) { close_backend(); return report_fail(rr, first, m, "sweep"); }
                 if (r > 0) { tc.push_back(pt.call); te.push_back(pt.k.exec_s); }
             }
             const double mc = median(tc), me = median(te);
@@ -415,7 +464,7 @@ int run_main(int argc, char **argv) {
         }
     }
 
-    pcam::backend_close();
+    close_backend();
 
     std::printf("\ncompared    : %lld tiles (global %lld..%lld)\n",
                 last.compared, first, first + n - 1);
@@ -426,14 +475,25 @@ int run_main(int argc, char **argv) {
 }  // namespace
 
 int main(int argc, char **argv) {
+    // Every handler releases the backend before returning (close_backend
+    // is a no-op if it was never opened or is already closed).
     try {
         return run_main(argc, argv);
+    } catch (const pcam::IoError &) {
+        close_backend();            // the helper already printed the ERROR line
+        return 2;
     } catch (const std::bad_alloc &) {
         std::printf("ERROR: host out of memory (a block needs --block x 27,648 B\n"
                     "       of tile buffer); use a smaller --block\n");
+        close_backend();
         return 2;
     } catch (const std::exception &e) {
         std::printf("ERROR (backend/XRT runtime): %s\n", e.what());
+        close_backend();
+        return 3;
+    } catch (...) {
+        std::printf("ERROR (backend/XRT runtime): unknown exception\n");
+        close_backend();
         return 3;
     }
 }

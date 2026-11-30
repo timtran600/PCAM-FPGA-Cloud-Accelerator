@@ -24,6 +24,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <fstream>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -48,6 +49,20 @@ static_assert(TILE_BYTES == (int)kTileBytes, "params.h TILE_BYTES changed");
 static_assert(kTestTilesBytes == 905969664ULL, "test_tiles.bin size");
 
 // ---------------------------------------------------------------------
+// I/O errors
+// ---------------------------------------------------------------------
+// Every helper below prints its ERROR line and then throws IoError; none
+// of them calls std::exit. host.cpp catches IoError, releases the backend
+// (backend_close) if it is open, and returns exit code 2. That matters
+// because TileFile::read runs after backend_open: exiting from inside it
+// would leave the XRT device, kernel and BOs to static destruction, which
+// can hang or crash in XRT. (weights_split.hpp still exits 2 directly, but
+// split_weights() only runs before backend_open.)
+struct IoError : std::runtime_error {
+    explicit IoError(const std::string &what) : std::runtime_error(what) {}
+};
+
+// ---------------------------------------------------------------------
 // File helpers. 64-bit offsets throughout (std::streamoff), so nothing
 // depends on long being 64-bit (it is 32-bit on Windows).
 // ---------------------------------------------------------------------
@@ -65,13 +80,13 @@ inline std::vector<unsigned char> read_file(const std::string &path) {
     const long long n = file_size(path);
     if (n < 0) {
         std::printf("ERROR: cannot open %s\n", path.c_str());
-        std::exit(2);
+        throw IoError(path);
     }
     std::vector<unsigned char> buf((std::size_t)n);
     std::ifstream f(path, std::ios::binary);
     if (n > 0 && !f.read(reinterpret_cast<char *>(buf.data()), (std::streamsize)n)) {
         std::printf("ERROR: short read on %s\n", path.c_str());
-        std::exit(2);
+        throw IoError(path);
     }
     return buf;
 }
@@ -81,12 +96,12 @@ inline void require_size(const std::string &path, unsigned long long expected) {
     const long long n = file_size(path);
     if (n < 0) {
         std::printf("ERROR: cannot open %s\n", path.c_str());
-        std::exit(2);
+        throw IoError(path);
     }
     if ((unsigned long long)n != expected) {
         std::printf("ERROR: %s is %lld B, expected %llu B\n",
                     path.c_str(), n, expected);
-        std::exit(2);
+        throw IoError(path);
     }
 }
 
@@ -100,18 +115,18 @@ public:
         const long long n = file_size(path);
         if (n < 0) {
             std::printf("ERROR: cannot open %s\n", path.c_str());
-            std::exit(2);
+            throw IoError(path);
         }
         if ((unsigned long long)n % kTileBytes != 0) {
             std::printf("ERROR: %s is %lld B, not a multiple of %zu B/tile\n",
                         path.c_str(), n, kTileBytes);
-            std::exit(2);
+            throw IoError(path);
         }
         n_tiles_ = (long long)((unsigned long long)n / kTileBytes);
         f_.open(path, std::ios::binary);
         if (!f_) {
             std::printf("ERROR: cannot open %s\n", path.c_str());
-            std::exit(2);
+            throw IoError(path);
         }
     }
 
@@ -119,10 +134,10 @@ public:
 
     // Copy tiles [first, first+count) into dst (count * 27648 bytes).
     void read(long long first, long long count, unsigned char *dst) {
-        if (first < 0 || count < 0 || first + count > n_tiles_) {
+        if (first < 0 || count < 0 || first > n_tiles_ || count > n_tiles_ - first) {
             std::printf("ERROR: tile range [%lld, %lld) outside %s (%lld tiles)\n",
                         first, first + count, path_.c_str(), n_tiles_);
-            std::exit(2);
+            throw IoError(path_);
         }
         const std::streamoff off = (std::streamoff)first * (std::streamoff)kTileBytes;
         const std::streamsize len = (std::streamsize)count * (std::streamsize)kTileBytes;
@@ -130,7 +145,7 @@ public:
         f_.seekg(off, std::ios::beg);
         if (!f_ || !f_.read(reinterpret_cast<char *>(dst), len)) {
             std::printf("ERROR: short read on %s at tile %lld\n", path_.c_str(), first);
-            std::exit(2);
+            throw IoError(path_);
         }
     }
 
@@ -151,7 +166,7 @@ inline std::vector<std::int32_t> read_golden(const std::string &path,
                     "       files are out of sync; regenerate both from one export.\n",
                     path.c_str(), raw.size(),
                     4ULL * (unsigned long long)tiles_in_file, tiles_in_file);
-        std::exit(2);
+        throw IoError(path);
     }
     std::vector<std::int32_t> g(raw.size() / 4);
     for (std::size_t i = 0; i < g.size(); i++)

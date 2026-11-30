@@ -22,8 +22,9 @@
 //          (w and p are uploaded on every call — 139,512 B — so the
 //          kernel never runs on stale weights; the kernel itself reloads
 //          them from memory on every call anyway)
-//   exec : start one run per CU, then run.wait(timeout) on each; anything
-//          other than ERT_CMD_STATE_COMPLETED throws (host exits 3)
+//   exec : start one run per CU, then wait on each against ONE deadline
+//          (--timeout-s for the whole call); anything other than
+//          ERT_CMD_STATE_COMPLETED throws (host closes the backend, exits 3)
 //   d2h  : scores.sync(XCL_BO_SYNC_BO_FROM_DEVICE)
 //   post : memcpy scores out, stitched by tile index
 //
@@ -75,6 +76,9 @@ struct Backend {
     std::chrono::milliseconds timeout{0};
 };
 
+// Owned here, released by backend_close(). host.cpp calls backend_close()
+// on every exit path after backend_open(), so this is empty before static
+// destruction runs (XRT objects destroyed there can hang or crash).
 std::unique_ptr<Backend> g_be;
 
 }  // namespace
@@ -184,14 +188,26 @@ KernelTiming run_kernel(const std::int8_t *w, const std::int32_t *p,
         Cu &c = be.cus[k];
         runs.push_back(c.krn(c.w, c.p, c.tiles, c.scores, (int)len));
     }
-    for (auto &r : runs) {
-        const ert_cmd_state st = r.wait(be.timeout);
+    // ONE deadline for the whole call, not --timeout-s per CU: the waits
+    // are sequential, so a per-wait timeout would allow K x timeout.
+    // Each wait gets what is left of the deadline, clamped to >= 1 ms
+    // because a zero timeout means "wait forever" in XRT.
+    const auto deadline = t0 + be.timeout;
+    for (std::size_t i = 0; i < runs.size(); i++) {
+        auto left = std::chrono::duration_cast<std::chrono::milliseconds>(
+            deadline - clk::now());
+        if (left < std::chrono::milliseconds(1)) left = std::chrono::milliseconds(1);
+        const ert_cmd_state st = runs[i].wait(left);
         if (st != ERT_CMD_STATE_COMPLETED)
+            // The run may still be executing. host.cpp catches this,
+            // calls backend_close() and exits 3; README section 6 says
+            // what to do with the card.
             throw std::runtime_error(
-                "kernel run not COMPLETED within " +
+                "kernel run " + std::to_string(i + 1) + " of " +
+                std::to_string(runs.size()) + " not COMPLETED within the " +
                 std::to_string((long long)(be.timeout.count() / 1000)) +
-                " s (ert_cmd_state " + std::to_string((int)st) +
-                ": timeout or error)");
+                " s deadline for this call (ert_cmd_state " +
+                std::to_string((int)st) + ": timeout or error)");
     }
     t.exec_s = since(t0);
 
