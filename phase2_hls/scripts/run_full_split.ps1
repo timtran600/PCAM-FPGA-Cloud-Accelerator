@@ -6,7 +6,8 @@
 #
 # Each shard is `tb_native.exe <n> <artifacts> <first>`: the same
 # tb_top.cpp / pcam_infer.cpp, compiled by build_native.bat with the MinGW
-# g++ 8.3.0 that csim uses. A shard passes only if its log has both
+# g++ 8.3.0 (not the csim compiler; -Exe build\tb_native_csim.exe selects
+# the build_native_csim.bat build with csim's g++ 6.2.0). A shard passes only if its log has both
 # "compared    : <n> tiles" and "PASS: <n>/<n>". The summary counts tiles
 # from those lines - it never infers a tile was checked from a shard that
 # did not report it. Any FAIL stops new shards from starting.
@@ -16,11 +17,12 @@ param(
     [int]$Shard = 128,
     [int]$Total = 32768,
     [int]$Start = 0,         # first tile; only for testing the launcher
-    [string]$OutDir = "$PSScriptRoot\build\full_split"
+    [string]$OutDir = "$PSScriptRoot\build\full_split",
+    [string]$Exe = "$PSScriptRoot\build\tb_native.exe"   # or build\tb_native_csim.exe (build_native_csim.bat)
 )
 
 $ErrorActionPreference = 'Stop'
-$exe = "$PSScriptRoot\build\tb_native.exe"
+$exe = $Exe
 $art = (Resolve-Path "$PSScriptRoot\..\..\artifacts").Path -replace '\\', '/'
 if (-not (Test-Path $exe)) { throw "missing $exe - run build_native.bat" }
 New-Item -ItemType Directory -Force $OutDir | Out-Null

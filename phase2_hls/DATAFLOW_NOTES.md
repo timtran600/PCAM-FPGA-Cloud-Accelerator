@@ -1,0 +1,173 @@
+# Run 13 — DATAFLOW / streamed line buffers: running notes
+
+Branch `dataflow13`, forked from `projectupdate2` at 2a96804 (run 12
+logged, `.xo` exported, full-split bit-exact). Run 12 on `projectupdate2`
+is the fallback; nothing on this branch is merged back without the
+user's say. (The instruction said "run 12 on `main`"; `main` holds only
+the two Phase 1 commits, so the run 12 branch is `projectupdate2`.)
+
+This file is the running record: what was tried, what broke, why. Dead
+ends stay in, with the step and commit they belong to.
+
+## 0. Stream element format (settled before any code)
+
+### Element = one pixel, all channels, packed
+
+A stream carries one element per transfer. Every convolution consumes
+all input channels of a pixel (its window spans 3x3xCIN), so the element
+is the whole channel vector of one pixel, packed little-end-first:
+
+    element = ap_uint<C*8>;  channel c occupies bits [8c+7 : 8c]
+
+`ap_uint<C*8>` rather than a struct of `ap_uint<8>[C]`: the bit layout
+is explicit and identical in csim and RTL, and HLS needs no
+`aggregate`/`disaggregate` pragma for it. Pixels are sent in raster
+order (y outer, x inner) within a tile; tiles back to back.
+
+| Stream | Producer -> consumer | C | Width (bits) | Elements / tile |
+|---|---|---:|---:|---:|
+| `s_in`  | load -> conv1  |   3 |    24 | 9,216 |
+| `s_c1`  | conv1 -> pool1 |  16 |   128 | 9,216 |
+| `s_p1`  | pool1 -> conv2 |  16 |   128 | 2,304 |
+| `s_c2`  | conv2 -> pool2 |  32 |   256 | 2,304 |
+| `s_p2`  | pool2 -> conv3 |  32 |   256 |   576 |
+| `s_c3`  | conv3 -> pool3 |  64 |   512 |   576 |
+| `s_p3`  | pool3 -> conv4 |  64 |   512 |   144 |
+| `s_c4`  | conv4 -> pool4 |  64 |   512 |   144 |
+| `s_p4`  | pool4 -> conv5 |  64 |   512 |    36 |
+| `s_c5`  | conv5 -> head  | 128 | 1,024 |    36 |
+| total   |                |     | 3,864 |       |
+
+(The 1,024-bit stream is conv5's *output*; conv5's input is 512 bits.)
+
+### Is that affordable? Yes, by a wide margin.
+
+Device (xcu280): LUT 1,303,680, FF 2,607,360, BRAM_18K 4,032, URAM 960,
+DSP 9,024. Run 12 (csynth): LUT 250,070 (19%), FF 340,897 (13%),
+BRAM_18K 497 (12%), DSP 723 (8%).
+
+FIFO cost, three cases (INFERENCE from the primitive sizes, to be
+replaced by the csynth numbers):
+
+- **Default depth 2.** HLS maps shallow FIFOs to shift registers
+  (SRL/LUTRAM, about 1 LUT per bit for depth <= 32) or registers
+  (2 FF per bit). All ten: about 3.9k LUT or 7.7k FF. That is 1.5% of
+  run 12's LUT, 0.3% of the device.
+- **Depth up to 32:** still SRL, about the same 3.9k LUT.
+- **Deep FIFOs in BRAM** (depth 33-512, 512x36 per BRAM_18K): ceil(width
+  / 36) per FIFO = 1 + 4 + 4 + 8 + 8 + 15 + 15 + 15 + 15 + 29 = **114
+  BRAM_18K** if every one of the ten went to BRAM. Run 12 + 114 = 611 of
+  4,032 (15%).
+
+No FIFO here needs more than one tile of elements, and the largest
+one-tile FIFO (`s_c1`, 9,216 x 128 bit = 1.18 Mbit) is 64 BRAM_18K. So
+even a whole-tile FIFO between every pair of stages would cost under
+~200 BRAM_18K.
+
+Line buffers (3 rows x (W+2) x C bytes): conv1 882 B, conv2 2,400 B,
+conv3 2,496 B, conv4 2,688 B, conv5 1,536 B: about 10 KB in total,
+against the roughly 379 KB of padded and unpadded feature maps that
+run 12 holds (`x0p`, `a1`..`a5`, `p1p`..`p4p`). They replace those
+arrays, so on-chip feature-map storage goes **down**.
+
+**Verdict: the stream widths and FIFOs fit, and they are not the
+resource risk.** The risk is elsewhere:
+
+1. **Compute for rebalancing.** Under dataflow, the tile interval is the
+   slowest stage. Run 12's per-stage cycles (csynth.rpt) are: load
+   27,725; conv1 43,617; pool1 36,875; conv2 27,665; pool2 18,442; conv3
+   72,321; pool3 9,225; **conv4 204,545**; pool4 2,312; conv5 103,425;
+   GAP+FC+store ~412. With run 12's factors unchanged, the best a perfect
+   overlap can give is about 204,545 cycles, 2.67x run 12. To balance
+   every conv at conv1's 43.6k cycles needs about 91 / 243 / 243 / 122 /
+   61 MAC/cycle for conv1..conv5 (MACs per tile / 43.6k): roughly 760 MAC
+   per cycle sustained across the network, against run 12's DSP 723.
+   That is where resources go, and it is step 6.
+2. **The m_axi port.** `tiles` (read by the load process) and `scores`
+   (written by the head process) share bundle `gmem`. Two dataflow
+   processes on one m_axi bundle may be rejected or serialized by HLS.
+   If it must be split into two bundles, `kernel.xml` changes (two
+   masters), so `link.cfg` and the handoff README change too. The host
+   is unaffected: it allocates by `kernel.group_id(arg)`.
+
+### Loop order forced by streaming
+
+Today's conv loops `CONV_OC` outermost: each output-channel group
+re-reads the whole input map. A stream delivers each pixel once, so the
+loop becomes pixel-major: for each output pixel, every output channel.
+The weights stay fully on chip, unchanged. This changes nothing
+numerically. `acc_t` is `ap_int<32>`, so the sum wraps modulo 2^32 and
+any summation order gives the same bits. In practice there is no wrap
+anyway (|acc| < 2^26). The per-channel requantization (`requantize`,
+round-half-up, clamp [0,255]) is called unchanged, on the same int32.
+
+### Line-buffer conv (the template for all five)
+
+For output (oy, ox) the window needs input rows oy-1..oy+1 and columns
+ox-1..ox+1. The input arrives in raster order, so output (oy, ox) is
+complete when input (oy+1, ox+1) arrives: the window lags the input by
+one row **and one column**. The loop is therefore (H+1) x (W+1):
+
+    for yy in 0..H:          // H+1 iterations
+      for xx in 0..W:        // W+1 iterations
+        if (yy < H && xx < W) pix = in.read(); lb[yy % 3][xx] = pix
+        shift the 3x3 window left by one column; the new right column is
+          top    = (yy >= 2 && xx < W) ? lb[(yy-2) % 3][xx] : 0
+          mid    = (yy >= 1 && xx < W) ? lb[(yy-1) % 3][xx] : 0
+          bottom = (yy <  H && xx < W) ? pix               : 0
+        (the window is reset to zero at xx == 0, so column -1 is zero)
+        if (yy >= 1 && xx >= 1) emit output (yy-1, xx-1)
+
+- The first row (yy = 0) and the first column (xx = 0) emit nothing.
+- The last row (yy = H) and the last column (xx = W) read nothing.
+- A tap outside the image contributes a literal integer 0 to the
+  accumulator, exactly as the run 01 padded buffer did. This is valid
+  only because the activation zero-point is 0 (`static_assert(ACT_MIN ==
+  0)` is kept).
+- Row yy writes slot yy%3, which held row yy-3. No window at this yy
+  needs row yy-3, and the reads come from slots (yy-1)%3 and (yy-2)%3,
+  so the write and the reads never touch the same slot.
+
+### Pool
+
+Stream to stream. Even rows store `max(a, b)` per pair in a W/2-entry
+row buffer. Odd rows emit `max(rowbuf, max(d, e))`. This is per channel
+(bytewise over the packed word) and order-independent, so it is
+bit-identical to `maxpool2x2`.
+
+### Verification method per step
+
+- **Step gate:** 1,024 tiles, bit-exact, in the native build of the
+  same source and testbench (`build_native.bat`; MinGW g++ 8.3.0, the
+  compiler csim uses), run as 8 shards x 128 tiles via
+  `run_full_split.ps1 -Total 1024`. Faster than the ~16 min vitis-run
+  csim, with the same C++ and the same `hls_stream.h`.
+- **Before any synthesis:** the standing 1,024-tile `vitis-run` csim.
+- **On a failure:** first divergent tile from the testbench, then the
+  first divergent layer, from `artifacts/layer_dumps/` (tiles 0-7) or,
+  for a tile past 7, from golden.py's own stage functions run in a
+  scratch script. Nothing is written under `artifacts/`.
+
+## Step log
+
+(One entry per conversion step: what changed, gate result, commit, and
+what broke.)
+
+### Step 0 — gate tooling and baseline (no source change)
+
+- `scripts/build_native_csim.bat`: native build with csim's own compiler,
+  MSYS2 g++ 6.2.0 (`-O2 -std=c++14 -DNDEBUG`). **Found while setting
+  this up:** `hls_stream.h` does not compile with the MinGW g++ 8.3.0
+  that `build_native.bat` uses (win32 threads, no `std::mutex` /
+  `std::this_thread`; `-DHLS_STREAM_THREAD_UNSAFE` removes the mutex but
+  not the `this_thread` use). That led to the finding that 8.3.0 was
+  never the csim compiler. The earlier claim to the contrary is corrected
+  in DSE_LOG (run 12 notes, 2a96804).
+- `run_full_split.ps1 -Exe` picks the executable.
+- Baseline gate, run 12 source unchanged (`C4FD4BD3…`), g++ 6.2.0:
+  **PASS 1,024/1,024**, 32 shards x 32 tiles, 80 s wall.
+- Scratch pre-checks (not gates; scratch files, nothing committed):
+  the line-buffer conv1 matched `layer_dumps/conv1.bin` on tiles 0-7 on
+  the first attempt. A fully streamed network (all ten stages, called in
+  sequence) matched every dumped layer on tiles 0-7 and 64/64 scores.
+  The step-by-step conversion below still gates each stage on 1,024 tiles.
