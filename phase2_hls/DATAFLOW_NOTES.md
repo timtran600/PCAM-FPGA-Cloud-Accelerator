@@ -227,3 +227,10 @@ what broke.)
   per output column in a W/2 row buffer; odd rows emit
   max(rowbuf, max(d,e)), the same comparisons as `maxpool2x2`.
 - Gate: **PASS 1,024/1,024** (src `A5E8F113…`, g++ 6.2.0).
+
+### Step 6c — pool2 streamed (conv2 -> pool2 -> conv3 direct)
+
+- `stream_to_array` into `a2`, `maxpool2x2` into `p2p` and
+  `padded_to_stream` from `p2p` are replaced by one
+  `maxpool2x2_stream` from `s_c2` to `s_x3`.
+- Gate: **PASS 1,024/1,024** (src `4CA895BC…`, g++ 6.2.0).
