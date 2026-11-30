@@ -1,0 +1,12 @@
+{
+  "name": "pcam_13_dataflow",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "hls_config.cfg"
+    ],
+    "work_dir": "pcam_13_dataflow"
+  },
+  "previousBuildStatusMap": {}
+}

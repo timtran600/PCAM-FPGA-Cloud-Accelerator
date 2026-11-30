@@ -292,3 +292,56 @@ what broke.)
   finite FIFO depths only show in RTL co-simulation. The chain is linear
   (no fork or join), so with any depth >= 1 it cannot deadlock in
   principle, only stall. Cosim has to confirm that.
+
+## Run 13 (`pcam_13_dataflow`) — prediction, committed before csim and csynth
+
+**What is synthesized:** the step 7b source (fa6ddc4). Component cloned
+from run 12. The cfg carries run 12's four conv directives, renamed to
+the new labels (`conv3x3_stream/SC_KH`, `SC_KW` unroll, `SC_IC` pipeline
+II=1, `SC_COL` loop_flatten off). The ten `array_partition` lines on
+`x0p`/`a1`/`p1p`/`a2` are dropped because those arrays no longer exist.
+Unroll factors are run 12's (IC 32/32/32/16/16, OC 4/4/1/1/1); no
+rebalancing yet.
+
+**Expected per-stage cycles per tile** (HLS estimates; INFERENCE from
+run 12's measured pipelines):
+
+| Stage | Prediction | Reasoning |
+|---|---:|---|
+| load | ~37k (37-40k) | 27,648 one-byte reads + 9,216 emits, sequential in the process |
+| conv1 | ~186k (150-230k) | `SC_IC` fully unrolled, so the auto-pipeline lands on `SC_OC` (4 iterations) and **restarts for every pixel**: ~20 cycles/pixel x 9,216. Worse than run 12's 43,617, where the pipeline ran along a row. |
+| pool1 | ~9.2k | one input pixel per cycle |
+| conv2 | ~58k (45-75k) | `SC_OC` 8 iterations + ~15 depth per pixel x 2,304 |
+| pool2 | ~2.3k | |
+| conv3 | ~46k (40-55k) | `SC_OC` 64 iterations + ~16 per pixel x 576 |
+| pool3 | ~0.6k | |
+| conv4 | **~203k (150-210k)** | `SC_IC` (4 chunks) pipelined per (pixel, oc), ~22 cycles x 64 x 144: the same loop shape as run 12's 204,545 |
+| pool4 | ~0.15k | |
+| conv5 | ~101k (75-105k) | same shape as run 12's 103,425 |
+| head | <1k | |
+
+- **Dataflow interval** = slowest stage ≈ conv4, **~203k cycles/tile
+  (150-210k)**, i.e. **~2.7x run 12** (2.6-3.6x). The sum of the stages
+  (~640k) will be about the single-tile latency, not the interval.
+- **What would show the overlap failed:** a reported interval near the
+  sum of the stages (> 500k), or DATAFLOW not applied (the processes
+  inlined, or HLS 200-xxx "cannot apply dataflow").
+- **Resources:** BRAM_18K **down** (the feature-map arrays are gone;
+  weights remain): 200-450 vs 497. LUT 180-300k (the same MAC copies, plus
+  FIFOs ~4k and window muxes). DSP 650-800 (the same copies). FF within
+  ±20% of 340,897.
+- **Known risk:** `tiles` (load process) and `scores` (head process)
+  share the `gmem` m_axi bundle, from two dataflow processes. If HLS
+  rejects it, that is the first failure to report, not to work around.
+
+**Invalid-run / stop conditions:** csim not 1,024/1,024; synthesis over
+the 60-min cap; DATAFLOW not applied; any m_axi or dataflow error. A
+stall is a result and gets logged as one.
+
+**Next steps after run 13** (planned, each its own run):
+- **Run 14:** restructure the conv compute loop so one pipelined loop
+  covers (pixel, oc-group, ic-chunk). This removes the per-pixel and
+  per-(pixel, oc) pipeline restart that dominates conv1 and conv4. Same
+  MAC copies; predicted stages
+  ~(H+1)(W+1) x COUT/OCU x CIN/ICU = 37.6k / 19.2k / 40k / 43.3k / 25k.
+- **Then:** cosim with FIFO depths, and rebalancing.
