@@ -1,0 +1,506 @@
+
+
+================================================================
+== Vitis HLS Report for 'conv3x3_requant_3_16_96_96_s'
+================================================================
+* Date:           Sun Nov 29 18:52:03 2026
+
+* Version:        2023.2 (Build 4023990 on Oct 11 2023)
+* Project:        pcam_06_unroll_ic16
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: virtexuplusHBM
+* Target device:  xcu280-fsvh2892-2L-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  2.553 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+--------+--------+---------+
+    |  Latency (cycles) |  Latency (absolute) |     Interval    | Pipeline|
+    |   min   |   max   |    min   |    max   |   min  |   max  |   Type  |
+    +---------+---------+----------+----------+--------+--------+---------+
+    |   173825|   173825|  0.579 ms|  0.579 ms|  173825|  173825|       no|
+    +---------+---------+----------+----------+--------+--------+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------+---------+---------+----------+-----------+-----------+------+----------+
+        |             |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |  Loop Name  |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- CONV_OC    |   173824|   173824|     10864|          -|          -|    16|        no|
+        | + CONV_ROW  |    10848|    10848|       113|          -|          -|    96|        no|
+        +-------------+---------+---------+----------+-----------+-----------+------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 0
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 19
+* Pipeline : 0
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 5 
+5 --> 6 
+6 --> 7 
+7 --> 8 
+8 --> 9 
+9 --> 10 
+10 --> 11 
+11 --> 12 
+12 --> 13 
+13 --> 14 
+14 --> 15 
+15 --> 16 
+16 --> 17 
+17 --> 18 2 
+18 --> 19 
+19 --> 17 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 0.38>
+ST_1 : Operation 20 [1/1] (0.00ns)   --->   "%phi_mul26 = alloca i32 1"   --->   Operation 20 'alloca' 'phi_mul26' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 21 [1/1] (0.00ns)   --->   "%oc = alloca i32 1" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 21 'alloca' 'oc' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 22 [1/1] (0.38ns)   --->   "%store_ln63 = store i5 0, i5 %oc" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 22 'store' 'store_ln63' <Predicate = true> <Delay = 0.38>
+ST_1 : Operation 23 [1/1] (0.38ns)   --->   "%store_ln0 = store i9 0, i9 %phi_mul26"   --->   Operation 23 'store' 'store_ln0' <Predicate = true> <Delay = 0.38>
+ST_1 : Operation 24 [1/1] (0.00ns)   --->   "%br_ln63 = br void %CONV_ROW" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 24 'br' 'br_ln63' <Predicate = true> <Delay = 0.00>
+
+State 2 <SV = 1> <Delay = 1.17>
+ST_2 : Operation 25 [1/1] (0.00ns)   --->   "%phi_mul26_load = load i9 %phi_mul26"   --->   Operation 25 'load' 'phi_mul26_load' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 26 [1/1] (0.00ns)   --->   "%oc_4 = load i5 %oc" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 26 'load' 'oc_4' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 27 [1/1] (0.00ns)   --->   "%zext_ln63_1 = zext i9 %phi_mul26_load" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 27 'zext' 'zext_ln63_1' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 28 [1/1] (0.71ns)   --->   "%add_ln63_1 = add i9 %phi_mul26_load, i9 27" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 28 'add' 'add_ln63_1' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 29 [1/1] (0.70ns)   --->   "%icmp_ln63 = icmp_eq  i5 %oc_4, i5 16" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 29 'icmp' 'icmp_ln63' <Predicate = true> <Delay = 0.70> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'icmp'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 30 [1/1] (0.70ns)   --->   "%add_ln63 = add i5 %oc_4, i5 1" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 30 'add' 'add_ln63' <Predicate = true> <Delay = 0.70> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 31 [1/1] (0.00ns)   --->   "%br_ln63 = br i1 %icmp_ln63, void %CONV_ROW.split, void %for.end65" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 31 'br' 'br_ln63' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 32 [1/1] (0.00ns)   --->   "%c1w_addr_1 = getelementptr i8 %c1w, i64 0, i64 %zext_ln63_1" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 32 'getelementptr' 'c1w_addr_1' <Predicate = (!icmp_ln63)> <Delay = 0.00>
+ST_2 : Operation 33 [2/2] (1.17ns)   --->   "%c1w_load = load i9 %c1w_addr_1" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 33 'load' 'c1w_load' <Predicate = (!icmp_ln63)> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_2 : Operation 34 [1/1] (0.00ns)   --->   "%ret_ln90 = ret" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:90]   --->   Operation 34 'ret' 'ret_ln90' <Predicate = (icmp_ln63)> <Delay = 0.00>
+
+State 3 <SV = 2> <Delay = 1.88>
+ST_3 : Operation 35 [1/1] (0.71ns)   --->   "%empty_2154 = add i9 %phi_mul26_load, i9 1"   --->   Operation 35 'add' 'empty_2154' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_3 : Operation 36 [1/1] (0.00ns)   --->   "%p_cast36 = zext i9 %empty_2154"   --->   Operation 36 'zext' 'p_cast36' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 37 [1/1] (0.00ns)   --->   "%c1w_addr_2 = getelementptr i8 %c1w, i64 0, i64 %p_cast36"   --->   Operation 37 'getelementptr' 'c1w_addr_2' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 38 [1/1] (0.71ns)   --->   "%empty_2155 = add i9 %phi_mul26_load, i9 2"   --->   Operation 38 'add' 'empty_2155' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_3 : Operation 39 [1/1] (0.00ns)   --->   "%p_cast37 = zext i9 %empty_2155"   --->   Operation 39 'zext' 'p_cast37' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 40 [1/1] (0.00ns)   --->   "%c1w_addr_3 = getelementptr i8 %c1w, i64 0, i64 %p_cast37"   --->   Operation 40 'getelementptr' 'c1w_addr_3' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 41 [1/2] (1.17ns)   --->   "%c1w_load = load i9 %c1w_addr_1" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 41 'load' 'c1w_load' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_3 : Operation 42 [2/2] (1.17ns)   --->   "%c1w_load_1 = load i9 %c1w_addr_2"   --->   Operation 42 'load' 'c1w_load_1' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_3 : Operation 43 [2/2] (1.17ns)   --->   "%c1w_load_2 = load i9 %c1w_addr_3"   --->   Operation 43 'load' 'c1w_load_2' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+
+State 4 <SV = 3> <Delay = 1.88>
+ST_4 : Operation 44 [1/1] (0.71ns)   --->   "%empty_2156 = add i9 %phi_mul26_load, i9 3"   --->   Operation 44 'add' 'empty_2156' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_4 : Operation 45 [1/1] (0.00ns)   --->   "%p_cast38 = zext i9 %empty_2156"   --->   Operation 45 'zext' 'p_cast38' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 46 [1/1] (0.00ns)   --->   "%c1w_addr_4 = getelementptr i8 %c1w, i64 0, i64 %p_cast38"   --->   Operation 46 'getelementptr' 'c1w_addr_4' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 47 [1/1] (0.71ns)   --->   "%empty_2157 = add i9 %phi_mul26_load, i9 4"   --->   Operation 47 'add' 'empty_2157' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_4 : Operation 48 [1/1] (0.00ns)   --->   "%p_cast39 = zext i9 %empty_2157"   --->   Operation 48 'zext' 'p_cast39' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 49 [1/1] (0.00ns)   --->   "%c1w_addr_5 = getelementptr i8 %c1w, i64 0, i64 %p_cast39"   --->   Operation 49 'getelementptr' 'c1w_addr_5' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 50 [1/2] (1.17ns)   --->   "%c1w_load_1 = load i9 %c1w_addr_2"   --->   Operation 50 'load' 'c1w_load_1' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_4 : Operation 51 [1/2] (1.17ns)   --->   "%c1w_load_2 = load i9 %c1w_addr_3"   --->   Operation 51 'load' 'c1w_load_2' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_4 : Operation 52 [2/2] (1.17ns)   --->   "%c1w_load_3 = load i9 %c1w_addr_4"   --->   Operation 52 'load' 'c1w_load_3' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_4 : Operation 53 [2/2] (1.17ns)   --->   "%c1w_load_4 = load i9 %c1w_addr_5"   --->   Operation 53 'load' 'c1w_load_4' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+
+State 5 <SV = 4> <Delay = 1.88>
+ST_5 : Operation 54 [1/1] (0.71ns)   --->   "%empty_2158 = add i9 %phi_mul26_load, i9 5"   --->   Operation 54 'add' 'empty_2158' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_5 : Operation 55 [1/1] (0.00ns)   --->   "%p_cast40 = zext i9 %empty_2158"   --->   Operation 55 'zext' 'p_cast40' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 56 [1/1] (0.00ns)   --->   "%c1w_addr_6 = getelementptr i8 %c1w, i64 0, i64 %p_cast40"   --->   Operation 56 'getelementptr' 'c1w_addr_6' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 57 [1/1] (0.71ns)   --->   "%empty_2159 = add i9 %phi_mul26_load, i9 6"   --->   Operation 57 'add' 'empty_2159' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_5 : Operation 58 [1/1] (0.00ns)   --->   "%p_cast41 = zext i9 %empty_2159"   --->   Operation 58 'zext' 'p_cast41' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 59 [1/1] (0.00ns)   --->   "%c1w_addr_7 = getelementptr i8 %c1w, i64 0, i64 %p_cast41"   --->   Operation 59 'getelementptr' 'c1w_addr_7' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 60 [1/2] (1.17ns)   --->   "%c1w_load_3 = load i9 %c1w_addr_4"   --->   Operation 60 'load' 'c1w_load_3' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_5 : Operation 61 [1/2] (1.17ns)   --->   "%c1w_load_4 = load i9 %c1w_addr_5"   --->   Operation 61 'load' 'c1w_load_4' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_5 : Operation 62 [2/2] (1.17ns)   --->   "%c1w_load_5 = load i9 %c1w_addr_6"   --->   Operation 62 'load' 'c1w_load_5' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_5 : Operation 63 [2/2] (1.17ns)   --->   "%c1w_load_6 = load i9 %c1w_addr_7"   --->   Operation 63 'load' 'c1w_load_6' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+
+State 6 <SV = 5> <Delay = 1.88>
+ST_6 : Operation 64 [1/1] (0.71ns)   --->   "%empty_2160 = add i9 %phi_mul26_load, i9 7"   --->   Operation 64 'add' 'empty_2160' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_6 : Operation 65 [1/1] (0.00ns)   --->   "%p_cast42 = zext i9 %empty_2160"   --->   Operation 65 'zext' 'p_cast42' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 66 [1/1] (0.00ns)   --->   "%c1w_addr_8 = getelementptr i8 %c1w, i64 0, i64 %p_cast42"   --->   Operation 66 'getelementptr' 'c1w_addr_8' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 67 [1/1] (0.71ns)   --->   "%empty_2161 = add i9 %phi_mul26_load, i9 8"   --->   Operation 67 'add' 'empty_2161' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_6 : Operation 68 [1/1] (0.00ns)   --->   "%p_cast43 = zext i9 %empty_2161"   --->   Operation 68 'zext' 'p_cast43' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 69 [1/1] (0.00ns)   --->   "%c1w_addr_9 = getelementptr i8 %c1w, i64 0, i64 %p_cast43"   --->   Operation 69 'getelementptr' 'c1w_addr_9' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 70 [1/2] (1.17ns)   --->   "%c1w_load_5 = load i9 %c1w_addr_6"   --->   Operation 70 'load' 'c1w_load_5' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_6 : Operation 71 [1/2] (1.17ns)   --->   "%c1w_load_6 = load i9 %c1w_addr_7"   --->   Operation 71 'load' 'c1w_load_6' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_6 : Operation 72 [2/2] (1.17ns)   --->   "%c1w_load_7 = load i9 %c1w_addr_8"   --->   Operation 72 'load' 'c1w_load_7' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_6 : Operation 73 [2/2] (1.17ns)   --->   "%c1w_load_8 = load i9 %c1w_addr_9"   --->   Operation 73 'load' 'c1w_load_8' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+
+State 7 <SV = 6> <Delay = 1.88>
+ST_7 : Operation 74 [1/1] (0.71ns)   --->   "%empty_2162 = add i9 %phi_mul26_load, i9 9"   --->   Operation 74 'add' 'empty_2162' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_7 : Operation 75 [1/1] (0.00ns)   --->   "%p_cast44 = zext i9 %empty_2162"   --->   Operation 75 'zext' 'p_cast44' <Predicate = true> <Delay = 0.00>
+ST_7 : Operation 76 [1/1] (0.00ns)   --->   "%c1w_addr_10 = getelementptr i8 %c1w, i64 0, i64 %p_cast44"   --->   Operation 76 'getelementptr' 'c1w_addr_10' <Predicate = true> <Delay = 0.00>
+ST_7 : Operation 77 [1/1] (0.71ns)   --->   "%empty_2163 = add i9 %phi_mul26_load, i9 10"   --->   Operation 77 'add' 'empty_2163' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_7 : Operation 78 [1/1] (0.00ns)   --->   "%p_cast45 = zext i9 %empty_2163"   --->   Operation 78 'zext' 'p_cast45' <Predicate = true> <Delay = 0.00>
+ST_7 : Operation 79 [1/1] (0.00ns)   --->   "%c1w_addr_11 = getelementptr i8 %c1w, i64 0, i64 %p_cast45"   --->   Operation 79 'getelementptr' 'c1w_addr_11' <Predicate = true> <Delay = 0.00>
+ST_7 : Operation 80 [1/2] (1.17ns)   --->   "%c1w_load_7 = load i9 %c1w_addr_8"   --->   Operation 80 'load' 'c1w_load_7' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_7 : Operation 81 [1/2] (1.17ns)   --->   "%c1w_load_8 = load i9 %c1w_addr_9"   --->   Operation 81 'load' 'c1w_load_8' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_7 : Operation 82 [2/2] (1.17ns)   --->   "%c1w_load_9 = load i9 %c1w_addr_10"   --->   Operation 82 'load' 'c1w_load_9' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_7 : Operation 83 [2/2] (1.17ns)   --->   "%c1w_load_10 = load i9 %c1w_addr_11"   --->   Operation 83 'load' 'c1w_load_10' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+
+State 8 <SV = 7> <Delay = 1.88>
+ST_8 : Operation 84 [1/1] (0.71ns)   --->   "%empty_2164 = add i9 %phi_mul26_load, i9 11"   --->   Operation 84 'add' 'empty_2164' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_8 : Operation 85 [1/1] (0.00ns)   --->   "%p_cast46 = zext i9 %empty_2164"   --->   Operation 85 'zext' 'p_cast46' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 86 [1/1] (0.00ns)   --->   "%c1w_addr_12 = getelementptr i8 %c1w, i64 0, i64 %p_cast46"   --->   Operation 86 'getelementptr' 'c1w_addr_12' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 87 [1/1] (0.71ns)   --->   "%empty_2165 = add i9 %phi_mul26_load, i9 12"   --->   Operation 87 'add' 'empty_2165' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_8 : Operation 88 [1/1] (0.00ns)   --->   "%p_cast47 = zext i9 %empty_2165"   --->   Operation 88 'zext' 'p_cast47' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 89 [1/1] (0.00ns)   --->   "%c1w_addr_13 = getelementptr i8 %c1w, i64 0, i64 %p_cast47"   --->   Operation 89 'getelementptr' 'c1w_addr_13' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 90 [1/2] (1.17ns)   --->   "%c1w_load_9 = load i9 %c1w_addr_10"   --->   Operation 90 'load' 'c1w_load_9' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_8 : Operation 91 [1/2] (1.17ns)   --->   "%c1w_load_10 = load i9 %c1w_addr_11"   --->   Operation 91 'load' 'c1w_load_10' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_8 : Operation 92 [2/2] (1.17ns)   --->   "%c1w_load_11 = load i9 %c1w_addr_12"   --->   Operation 92 'load' 'c1w_load_11' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_8 : Operation 93 [2/2] (1.17ns)   --->   "%c1w_load_12 = load i9 %c1w_addr_13"   --->   Operation 93 'load' 'c1w_load_12' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+
+State 9 <SV = 8> <Delay = 1.88>
+ST_9 : Operation 94 [1/1] (0.71ns)   --->   "%empty_2166 = add i9 %phi_mul26_load, i9 13"   --->   Operation 94 'add' 'empty_2166' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_9 : Operation 95 [1/1] (0.00ns)   --->   "%p_cast48 = zext i9 %empty_2166"   --->   Operation 95 'zext' 'p_cast48' <Predicate = true> <Delay = 0.00>
+ST_9 : Operation 96 [1/1] (0.00ns)   --->   "%c1w_addr_14 = getelementptr i8 %c1w, i64 0, i64 %p_cast48"   --->   Operation 96 'getelementptr' 'c1w_addr_14' <Predicate = true> <Delay = 0.00>
+ST_9 : Operation 97 [1/1] (0.71ns)   --->   "%empty_2167 = add i9 %phi_mul26_load, i9 14"   --->   Operation 97 'add' 'empty_2167' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_9 : Operation 98 [1/1] (0.00ns)   --->   "%p_cast49 = zext i9 %empty_2167"   --->   Operation 98 'zext' 'p_cast49' <Predicate = true> <Delay = 0.00>
+ST_9 : Operation 99 [1/1] (0.00ns)   --->   "%c1w_addr_15 = getelementptr i8 %c1w, i64 0, i64 %p_cast49"   --->   Operation 99 'getelementptr' 'c1w_addr_15' <Predicate = true> <Delay = 0.00>
+ST_9 : Operation 100 [1/2] (1.17ns)   --->   "%c1w_load_11 = load i9 %c1w_addr_12"   --->   Operation 100 'load' 'c1w_load_11' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_9 : Operation 101 [1/2] (1.17ns)   --->   "%c1w_load_12 = load i9 %c1w_addr_13"   --->   Operation 101 'load' 'c1w_load_12' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_9 : Operation 102 [2/2] (1.17ns)   --->   "%c1w_load_13 = load i9 %c1w_addr_14"   --->   Operation 102 'load' 'c1w_load_13' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_9 : Operation 103 [2/2] (1.17ns)   --->   "%c1w_load_14 = load i9 %c1w_addr_15"   --->   Operation 103 'load' 'c1w_load_14' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+
+State 10 <SV = 9> <Delay = 1.88>
+ST_10 : Operation 104 [1/1] (0.71ns)   --->   "%empty_2168 = add i9 %phi_mul26_load, i9 15"   --->   Operation 104 'add' 'empty_2168' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_10 : Operation 105 [1/1] (0.00ns)   --->   "%p_cast50 = zext i9 %empty_2168"   --->   Operation 105 'zext' 'p_cast50' <Predicate = true> <Delay = 0.00>
+ST_10 : Operation 106 [1/1] (0.00ns)   --->   "%c1w_addr_16 = getelementptr i8 %c1w, i64 0, i64 %p_cast50"   --->   Operation 106 'getelementptr' 'c1w_addr_16' <Predicate = true> <Delay = 0.00>
+ST_10 : Operation 107 [1/1] (0.71ns)   --->   "%empty_2169 = add i9 %phi_mul26_load, i9 16"   --->   Operation 107 'add' 'empty_2169' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_10 : Operation 108 [1/1] (0.00ns)   --->   "%p_cast51 = zext i9 %empty_2169"   --->   Operation 108 'zext' 'p_cast51' <Predicate = true> <Delay = 0.00>
+ST_10 : Operation 109 [1/1] (0.00ns)   --->   "%c1w_addr_17 = getelementptr i8 %c1w, i64 0, i64 %p_cast51"   --->   Operation 109 'getelementptr' 'c1w_addr_17' <Predicate = true> <Delay = 0.00>
+ST_10 : Operation 110 [1/2] (1.17ns)   --->   "%c1w_load_13 = load i9 %c1w_addr_14"   --->   Operation 110 'load' 'c1w_load_13' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_10 : Operation 111 [1/2] (1.17ns)   --->   "%c1w_load_14 = load i9 %c1w_addr_15"   --->   Operation 111 'load' 'c1w_load_14' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_10 : Operation 112 [2/2] (1.17ns)   --->   "%c1w_load_15 = load i9 %c1w_addr_16"   --->   Operation 112 'load' 'c1w_load_15' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_10 : Operation 113 [2/2] (1.17ns)   --->   "%c1w_load_16 = load i9 %c1w_addr_17"   --->   Operation 113 'load' 'c1w_load_16' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+
+State 11 <SV = 10> <Delay = 1.88>
+ST_11 : Operation 114 [1/1] (0.71ns)   --->   "%empty_2170 = add i9 %phi_mul26_load, i9 17"   --->   Operation 114 'add' 'empty_2170' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_11 : Operation 115 [1/1] (0.00ns)   --->   "%p_cast52 = zext i9 %empty_2170"   --->   Operation 115 'zext' 'p_cast52' <Predicate = true> <Delay = 0.00>
+ST_11 : Operation 116 [1/1] (0.00ns)   --->   "%c1w_addr_18 = getelementptr i8 %c1w, i64 0, i64 %p_cast52"   --->   Operation 116 'getelementptr' 'c1w_addr_18' <Predicate = true> <Delay = 0.00>
+ST_11 : Operation 117 [1/1] (0.71ns)   --->   "%empty_2171 = add i9 %phi_mul26_load, i9 18"   --->   Operation 117 'add' 'empty_2171' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_11 : Operation 118 [1/1] (0.00ns)   --->   "%p_cast53 = zext i9 %empty_2171"   --->   Operation 118 'zext' 'p_cast53' <Predicate = true> <Delay = 0.00>
+ST_11 : Operation 119 [1/1] (0.00ns)   --->   "%c1w_addr_19 = getelementptr i8 %c1w, i64 0, i64 %p_cast53"   --->   Operation 119 'getelementptr' 'c1w_addr_19' <Predicate = true> <Delay = 0.00>
+ST_11 : Operation 120 [1/2] (1.17ns)   --->   "%c1w_load_15 = load i9 %c1w_addr_16"   --->   Operation 120 'load' 'c1w_load_15' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_11 : Operation 121 [1/2] (1.17ns)   --->   "%c1w_load_16 = load i9 %c1w_addr_17"   --->   Operation 121 'load' 'c1w_load_16' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_11 : Operation 122 [2/2] (1.17ns)   --->   "%c1w_load_17 = load i9 %c1w_addr_18"   --->   Operation 122 'load' 'c1w_load_17' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_11 : Operation 123 [2/2] (1.17ns)   --->   "%c1w_load_18 = load i9 %c1w_addr_19"   --->   Operation 123 'load' 'c1w_load_18' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+
+State 12 <SV = 11> <Delay = 1.88>
+ST_12 : Operation 124 [1/1] (0.71ns)   --->   "%empty_2172 = add i9 %phi_mul26_load, i9 19"   --->   Operation 124 'add' 'empty_2172' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_12 : Operation 125 [1/1] (0.00ns)   --->   "%p_cast54 = zext i9 %empty_2172"   --->   Operation 125 'zext' 'p_cast54' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 126 [1/1] (0.00ns)   --->   "%c1w_addr_20 = getelementptr i8 %c1w, i64 0, i64 %p_cast54"   --->   Operation 126 'getelementptr' 'c1w_addr_20' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 127 [1/1] (0.71ns)   --->   "%empty_2173 = add i9 %phi_mul26_load, i9 20"   --->   Operation 127 'add' 'empty_2173' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_12 : Operation 128 [1/1] (0.00ns)   --->   "%p_cast55 = zext i9 %empty_2173"   --->   Operation 128 'zext' 'p_cast55' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 129 [1/1] (0.00ns)   --->   "%c1w_addr_21 = getelementptr i8 %c1w, i64 0, i64 %p_cast55"   --->   Operation 129 'getelementptr' 'c1w_addr_21' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 130 [1/2] (1.17ns)   --->   "%c1w_load_17 = load i9 %c1w_addr_18"   --->   Operation 130 'load' 'c1w_load_17' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_12 : Operation 131 [1/2] (1.17ns)   --->   "%c1w_load_18 = load i9 %c1w_addr_19"   --->   Operation 131 'load' 'c1w_load_18' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_12 : Operation 132 [2/2] (1.17ns)   --->   "%c1w_load_19 = load i9 %c1w_addr_20"   --->   Operation 132 'load' 'c1w_load_19' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_12 : Operation 133 [2/2] (1.17ns)   --->   "%c1w_load_20 = load i9 %c1w_addr_21"   --->   Operation 133 'load' 'c1w_load_20' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+
+State 13 <SV = 12> <Delay = 1.88>
+ST_13 : Operation 134 [1/1] (0.71ns)   --->   "%empty_2174 = add i9 %phi_mul26_load, i9 21"   --->   Operation 134 'add' 'empty_2174' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_13 : Operation 135 [1/1] (0.00ns)   --->   "%p_cast56 = zext i9 %empty_2174"   --->   Operation 135 'zext' 'p_cast56' <Predicate = true> <Delay = 0.00>
+ST_13 : Operation 136 [1/1] (0.00ns)   --->   "%c1w_addr_22 = getelementptr i8 %c1w, i64 0, i64 %p_cast56"   --->   Operation 136 'getelementptr' 'c1w_addr_22' <Predicate = true> <Delay = 0.00>
+ST_13 : Operation 137 [1/1] (0.71ns)   --->   "%empty_2175 = add i9 %phi_mul26_load, i9 22"   --->   Operation 137 'add' 'empty_2175' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_13 : Operation 138 [1/1] (0.00ns)   --->   "%p_cast57 = zext i9 %empty_2175"   --->   Operation 138 'zext' 'p_cast57' <Predicate = true> <Delay = 0.00>
+ST_13 : Operation 139 [1/1] (0.00ns)   --->   "%c1w_addr_23 = getelementptr i8 %c1w, i64 0, i64 %p_cast57"   --->   Operation 139 'getelementptr' 'c1w_addr_23' <Predicate = true> <Delay = 0.00>
+ST_13 : Operation 140 [1/2] (1.17ns)   --->   "%c1w_load_19 = load i9 %c1w_addr_20"   --->   Operation 140 'load' 'c1w_load_19' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_13 : Operation 141 [1/2] (1.17ns)   --->   "%c1w_load_20 = load i9 %c1w_addr_21"   --->   Operation 141 'load' 'c1w_load_20' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_13 : Operation 142 [2/2] (1.17ns)   --->   "%c1w_load_21 = load i9 %c1w_addr_22"   --->   Operation 142 'load' 'c1w_load_21' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_13 : Operation 143 [2/2] (1.17ns)   --->   "%c1w_load_22 = load i9 %c1w_addr_23"   --->   Operation 143 'load' 'c1w_load_22' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+
+State 14 <SV = 13> <Delay = 1.88>
+ST_14 : Operation 144 [1/1] (0.00ns)   --->   "%zext_ln63 = zext i5 %oc_4" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 144 'zext' 'zext_ln63' <Predicate = true> <Delay = 0.00>
+ST_14 : Operation 145 [1/1] (0.71ns)   --->   "%empty = add i9 %phi_mul26_load, i9 24"   --->   Operation 145 'add' 'empty' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_14 : Operation 146 [1/1] (0.00ns)   --->   "%p_cast = zext i9 %empty"   --->   Operation 146 'zext' 'p_cast' <Predicate = true> <Delay = 0.00>
+ST_14 : Operation 147 [1/1] (0.00ns)   --->   "%c1w_addr = getelementptr i8 %c1w, i64 0, i64 %p_cast"   --->   Operation 147 'getelementptr' 'c1w_addr' <Predicate = true> <Delay = 0.00>
+ST_14 : Operation 148 [1/1] (0.71ns)   --->   "%empty_2176 = add i9 %phi_mul26_load, i9 23"   --->   Operation 148 'add' 'empty_2176' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_14 : Operation 149 [1/1] (0.00ns)   --->   "%p_cast58 = zext i9 %empty_2176"   --->   Operation 149 'zext' 'p_cast58' <Predicate = true> <Delay = 0.00>
+ST_14 : Operation 150 [1/1] (0.00ns)   --->   "%c1w_addr_24 = getelementptr i8 %c1w, i64 0, i64 %p_cast58"   --->   Operation 150 'getelementptr' 'c1w_addr_24' <Predicate = true> <Delay = 0.00>
+ST_14 : Operation 151 [1/1] (0.00ns)   --->   "%c1s_addr = getelementptr i32 %c1s, i64 0, i64 %zext_ln63" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 151 'getelementptr' 'c1s_addr' <Predicate = true> <Delay = 0.00>
+ST_14 : Operation 152 [2/2] (0.69ns)   --->   "%c1s_load = load i4 %c1s_addr" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 152 'load' 'c1s_load' <Predicate = true> <Delay = 0.69> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 0.69> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 16> <RAM>
+ST_14 : Operation 153 [1/2] (1.17ns)   --->   "%c1w_load_21 = load i9 %c1w_addr_22"   --->   Operation 153 'load' 'c1w_load_21' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_14 : Operation 154 [1/2] (1.17ns)   --->   "%c1w_load_22 = load i9 %c1w_addr_23"   --->   Operation 154 'load' 'c1w_load_22' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_14 : Operation 155 [2/2] (1.17ns)   --->   "%c1w_load_23 = load i9 %c1w_addr_24"   --->   Operation 155 'load' 'c1w_load_23' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_14 : Operation 156 [2/2] (1.17ns)   --->   "%c1w_load_24 = load i9 %c1w_addr"   --->   Operation 156 'load' 'c1w_load_24' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+
+State 15 <SV = 14> <Delay = 1.88>
+ST_15 : Operation 157 [1/1] (0.71ns)   --->   "%empty_2177 = add i9 %phi_mul26_load, i9 25"   --->   Operation 157 'add' 'empty_2177' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_15 : Operation 158 [1/1] (0.00ns)   --->   "%p_cast59 = zext i9 %empty_2177"   --->   Operation 158 'zext' 'p_cast59' <Predicate = true> <Delay = 0.00>
+ST_15 : Operation 159 [1/1] (0.00ns)   --->   "%c1w_addr_25 = getelementptr i8 %c1w, i64 0, i64 %p_cast59"   --->   Operation 159 'getelementptr' 'c1w_addr_25' <Predicate = true> <Delay = 0.00>
+ST_15 : Operation 160 [1/1] (0.71ns)   --->   "%empty_2178 = add i9 %phi_mul26_load, i9 26"   --->   Operation 160 'add' 'empty_2178' <Predicate = true> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_15 : Operation 161 [1/1] (0.00ns)   --->   "%p_cast60 = zext i9 %empty_2178"   --->   Operation 161 'zext' 'p_cast60' <Predicate = true> <Delay = 0.00>
+ST_15 : Operation 162 [1/1] (0.00ns)   --->   "%c1w_addr_26 = getelementptr i8 %c1w, i64 0, i64 %p_cast60"   --->   Operation 162 'getelementptr' 'c1w_addr_26' <Predicate = true> <Delay = 0.00>
+ST_15 : Operation 163 [1/1] (0.00ns)   --->   "%c1b_addr = getelementptr i32 %c1b, i64 0, i64 %zext_ln63" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 163 'getelementptr' 'c1b_addr' <Predicate = true> <Delay = 0.00>
+ST_15 : Operation 164 [2/2] (0.69ns)   --->   "%c1b_load = load i4 %c1b_addr" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 164 'load' 'c1b_load' <Predicate = true> <Delay = 0.69> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 0.69> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 16> <RAM>
+ST_15 : Operation 165 [1/1] (0.00ns)   --->   "%c1m_addr = getelementptr i32 %c1m, i64 0, i64 %zext_ln63" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 165 'getelementptr' 'c1m_addr' <Predicate = true> <Delay = 0.00>
+ST_15 : Operation 166 [2/2] (0.69ns)   --->   "%c1m_load = load i4 %c1m_addr" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 166 'load' 'c1m_load' <Predicate = true> <Delay = 0.69> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 0.69> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 16> <RAM>
+ST_15 : Operation 167 [1/2] (0.69ns)   --->   "%c1s_load = load i4 %c1s_addr" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 167 'load' 'c1s_load' <Predicate = true> <Delay = 0.69> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 0.69> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 16> <RAM>
+ST_15 : Operation 168 [1/2] (1.17ns)   --->   "%c1w_load_23 = load i9 %c1w_addr_24"   --->   Operation 168 'load' 'c1w_load_23' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_15 : Operation 169 [1/2] (1.17ns)   --->   "%c1w_load_24 = load i9 %c1w_addr"   --->   Operation 169 'load' 'c1w_load_24' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_15 : Operation 170 [2/2] (1.17ns)   --->   "%c1w_load_25 = load i9 %c1w_addr_25"   --->   Operation 170 'load' 'c1w_load_25' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_15 : Operation 171 [2/2] (1.17ns)   --->   "%c1w_load_26 = load i9 %c1w_addr_26"   --->   Operation 171 'load' 'c1w_load_26' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_15 : Operation 172 [1/1] (0.00ns)   --->   "%tmp_2415 = bitselect i1 @_ssdm_op_BitSelect.i1.i32.i32, i32 %c1s_load, i32 31" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 172 'bitselect' 'tmp_2415' <Predicate = true> <Delay = 0.00>
+
+State 16 <SV = 15> <Delay = 2.34>
+ST_16 : Operation 173 [1/1] (0.00ns)   --->   "%tmp_s = bitconcatenate i11 @_ssdm_op_BitConcatenate.i11.i5.i6, i5 %oc_4, i6 0" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 173 'bitconcatenate' 'tmp_s' <Predicate = true> <Delay = 0.00>
+ST_16 : Operation 174 [1/1] (0.00ns)   --->   "%zext_ln86 = zext i11 %tmp_s" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 174 'zext' 'zext_ln86' <Predicate = true> <Delay = 0.00>
+ST_16 : Operation 175 [1/1] (0.00ns)   --->   "%tmp_2406 = bitconcatenate i9 @_ssdm_op_BitConcatenate.i9.i5.i4, i5 %oc_4, i4 0" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 175 'bitconcatenate' 'tmp_2406' <Predicate = true> <Delay = 0.00>
+ST_16 : Operation 176 [1/1] (0.00ns)   --->   "%zext_ln86_10 = zext i9 %tmp_2406" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 176 'zext' 'zext_ln86_10' <Predicate = true> <Delay = 0.00>
+ST_16 : Operation 177 [1/1] (0.73ns)   --->   "%sub_ln86 = sub i12 %zext_ln86, i12 %zext_ln86_10" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 177 'sub' 'sub_ln86' <Predicate = true> <Delay = 0.73> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.73> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_16 : Operation 178 [1/1] (0.00ns)   --->   "%speclooptripcount_ln63 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 16, i64 16, i64 16" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 178 'speclooptripcount' 'speclooptripcount_ln63' <Predicate = true> <Delay = 0.00>
+ST_16 : Operation 179 [1/1] (0.00ns)   --->   "%specloopname_ln63 = specloopname void @_ssdm_op_SpecLoopName, void @empty_2" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 179 'specloopname' 'specloopname_ln63' <Predicate = true> <Delay = 0.00>
+ST_16 : Operation 180 [1/2] (0.69ns)   --->   "%c1b_load = load i4 %c1b_addr" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 180 'load' 'c1b_load' <Predicate = true> <Delay = 0.69> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 0.69> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 16> <RAM>
+ST_16 : Operation 181 [1/2] (0.69ns)   --->   "%c1m_load = load i4 %c1m_addr" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 181 'load' 'c1m_load' <Predicate = true> <Delay = 0.69> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 0.69> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 16> <RAM>
+ST_16 : Operation 182 [1/2] (1.17ns)   --->   "%c1w_load_25 = load i9 %c1w_addr_25"   --->   Operation 182 'load' 'c1w_load_25' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_16 : Operation 183 [1/2] (1.17ns)   --->   "%c1w_load_26 = load i9 %c1w_addr_26"   --->   Operation 183 'load' 'c1w_load_26' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 83 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 432> <RAM>
+ST_16 : Operation 184 [1/1] (0.00ns)   --->   "%conv3_i_i_i_i = sext i32 %c1s_load" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 184 'sext' 'conv3_i_i_i_i' <Predicate = true> <Delay = 0.00>
+ST_16 : Operation 185 [1/1] (0.88ns)   --->   "%sub_i_i_i = add i33 %conv3_i_i_i_i, i33 8589934591" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 185 'add' 'sub_i_i_i' <Predicate = true> <Delay = 0.88> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.88> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_16 : Operation 186 [1/1] (0.00ns)   --->   "%tmp = bitselect i1 @_ssdm_op_BitSelect.i1.i33.i32, i33 %sub_i_i_i, i32 32" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 186 'bitselect' 'tmp' <Predicate = true> <Delay = 0.00>
+ST_16 : Operation 187 [1/1] (0.88ns)   --->   "%sub_i_i_i74_i = sub i32 1, i32 %c1s_load" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 187 'sub' 'sub_i_i_i74_i' <Predicate = true> <Delay = 0.88> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.88> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_16 : Operation 188 [1/1] (0.00ns)   --->   "%sh_prom_i10_i_i = zext i32 %sub_i_i_i74_i" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 188 'zext' 'sh_prom_i10_i_i' <Predicate = true> <Delay = 0.00>
+ST_16 : Operation 189 [1/1] (1.05ns)   --->   "%round = lshr i64 1, i64 %sh_prom_i10_i_i" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 189 'lshr' 'round' <Predicate = true> <Delay = 1.05> <CoreInst = "Shifter">   --->   Core 75 'Shifter' <Latency = 0> <II = 1> <Delay = 1.05> <FuncUnit> <Opcode : 'shl' 'lshr' 'ashr'> <InPorts = 2> <OutPorts = 1>
+ST_16 : Operation 190 [1/1] (0.00ns)   --->   "%empty_2179 = trunc i33 %sub_i_i_i" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 190 'trunc' 'empty_2179' <Predicate = true> <Delay = 0.00>
+ST_16 : Operation 191 [1/1] (0.00ns)   --->   "%sh_prom_i_i88_i = zext i32 %empty_2179" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 191 'zext' 'sh_prom_i_i88_i' <Predicate = true> <Delay = 0.00>
+ST_16 : Operation 192 [1/1] (1.05ns)   --->   "%shl_i_i89_i = shl i64 1, i64 %sh_prom_i_i88_i" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 192 'shl' 'shl_i_i89_i' <Predicate = true> <Delay = 1.05> <CoreInst = "Shifter">   --->   Core 75 'Shifter' <Latency = 0> <II = 1> <Delay = 1.05> <FuncUnit> <Opcode : 'shl' 'lshr' 'ashr'> <InPorts = 2> <OutPorts = 1>
+ST_16 : Operation 193 [1/1] (0.88ns)   --->   "%sub_i_i_i_i = sub i32 0, i32 %c1s_load" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 193 'sub' 'sub_i_i_i_i' <Predicate = true> <Delay = 0.88> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.88> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_16 : Operation 194 [1/1] (0.41ns)   --->   "%round_6 = select i1 %tmp, i64 %round, i64 %shl_i_i89_i" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 194 'select' 'round_6' <Predicate = true> <Delay = 0.41> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.41> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_16 : Operation 195 [1/1] (0.38ns)   --->   "%br_ln65 = br void %CONV_COL" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 195 'br' 'br_ln65' <Predicate = true> <Delay = 0.38>
+
+State 17 <SV = 16> <Delay = 2.16>
+ST_17 : Operation 196 [1/1] (0.00ns)   --->   "%y = phi i7 %add_ln65_4, void %CONV_COL.split, i7 0, void %CONV_ROW.split" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 196 'phi' 'y' <Predicate = true> <Delay = 0.00>
+ST_17 : Operation 197 [1/1] (0.00ns)   --->   "%phi_mul21 = phi i15 %add_ln65_8, void %CONV_COL.split, i15 0, void %CONV_ROW.split" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 197 'phi' 'phi_mul21' <Predicate = true> <Delay = 0.00>
+ST_17 : Operation 198 [1/1] (0.00ns)   --->   "%phi_urem23 = phi i7 %select_ln65, void %CONV_COL.split, i7 0, void %CONV_ROW.split" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 198 'phi' 'phi_urem23' <Predicate = true> <Delay = 0.00>
+ST_17 : Operation 199 [1/1] (0.77ns)   --->   "%add_ln65_8 = add i15 %phi_mul21, i15 171" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 199 'add' 'add_ln65_8' <Predicate = true> <Delay = 0.77> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.77> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_17 : Operation 200 [1/1] (0.70ns)   --->   "%icmp_ln65 = icmp_eq  i7 %y, i7 96" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 200 'icmp' 'icmp_ln65' <Predicate = true> <Delay = 0.70> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'icmp'> <InPorts = 2> <OutPorts = 1>
+ST_17 : Operation 201 [1/1] (0.70ns)   --->   "%add_ln65_4 = add i7 %y, i7 1" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 201 'add' 'add_ln65_4' <Predicate = true> <Delay = 0.70> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_17 : Operation 202 [1/1] (0.00ns)   --->   "%br_ln65 = br i1 %icmp_ln65, void %CONV_COL.split, void %for.inc63" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 202 'br' 'br_ln65' <Predicate = true> <Delay = 0.00>
+ST_17 : Operation 203 [1/1] (0.00ns)   --->   "%trunc_ln65 = trunc i7 %y" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 203 'trunc' 'trunc_ln65' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_17 : Operation 204 [1/1] (0.00ns)   --->   "%lshr_ln = partselect i6 @_ssdm_op_PartSelect.i6.i7.i32.i32, i7 %y, i32 1, i32 6" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 204 'partselect' 'lshr_ln' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_17 : Operation 205 [1/1] (0.00ns)   --->   "%zext_ln86_11 = zext i6 %lshr_ln" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 205 'zext' 'zext_ln86_11' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_17 : Operation 206 [1/1] (0.74ns)   --->   "%add_ln86 = add i12 %sub_ln86, i12 %zext_ln86_11" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 206 'add' 'add_ln86' <Predicate = (!icmp_ln65)> <Delay = 0.74> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.74> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_17 : Operation 207 [1/1] (0.00ns)   --->   "%trunc_ln86 = trunc i12 %add_ln86" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 207 'trunc' 'trunc_ln86' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_17 : Operation 208 [1/1] (0.00ns)   --->   "%tmp_2417 = bitconcatenate i17 @_ssdm_op_BitConcatenate.i17.i10.i7, i10 %trunc_ln86, i7 0" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 208 'bitconcatenate' 'tmp_2417' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_17 : Operation 209 [1/1] (0.00ns)   --->   "%tmp_2418 = bitconcatenate i17 @_ssdm_op_BitConcatenate.i17.i12.i5, i12 %add_ln86, i5 0" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 209 'bitconcatenate' 'tmp_2418' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_17 : Operation 210 [1/1] (0.79ns)   --->   "%sub_ln86_3 = sub i17 %tmp_2417, i17 %tmp_2418" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 210 'sub' 'sub_ln86_3' <Predicate = (!icmp_ln65)> <Delay = 0.79> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.79> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_17 : Operation 211 [1/1] (0.70ns)   --->   "%add_ln65 = add i7 %y, i7 2" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 211 'add' 'add_ln65' <Predicate = (!icmp_ln65)> <Delay = 0.70> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_17 : Operation 212 [1/1] (0.00ns)   --->   "%tmp_2419 = partselect i6 @_ssdm_op_PartSelect.i6.i15.i32.i32, i15 %phi_mul21, i32 9, i32 14" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 212 'partselect' 'tmp_2419' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_17 : Operation 213 [1/1] (0.00ns)   --->   "%trunc_ln65_3 = trunc i7 %phi_urem23" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 213 'trunc' 'trunc_ln65_3' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_17 : Operation 214 [1/1] (0.00ns)   --->   "%add_ln65_4_cast = zext i7 %add_ln65_4" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 214 'zext' 'add_ln65_4_cast' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_17 : Operation 215 [1/1] (1.46ns)   --->   "%mul5 = mul i15 %add_ln65_4_cast, i15 171" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 215 'mul' 'mul5' <Predicate = (!icmp_ln65)> <Delay = 1.46> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 0> <II = 1> <Delay = 1.46> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_17 : Operation 216 [1/1] (0.00ns)   --->   "%tmp_2420 = partselect i6 @_ssdm_op_PartSelect.i6.i15.i32.i32, i15 %mul5, i32 9, i32 14" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 216 'partselect' 'tmp_2420' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_17 : Operation 217 [1/1] (0.00ns)   --->   "%zext_ln67 = zext i7 %add_ln65" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67]   --->   Operation 217 'zext' 'zext_ln67' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_17 : Operation 218 [1/1] (1.46ns)   --->   "%mul_ln67 = mul i15 %zext_ln67, i15 171" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67]   --->   Operation 218 'mul' 'mul_ln67' <Predicate = (!icmp_ln65)> <Delay = 1.46> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 0> <II = 1> <Delay = 1.46> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_17 : Operation 219 [1/1] (0.00ns)   --->   "%tmp_2421 = partselect i6 @_ssdm_op_PartSelect.i6.i15.i32.i32, i15 %mul_ln67, i32 9, i32 14" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:67]   --->   Operation 219 'partselect' 'tmp_2421' <Predicate = (!icmp_ln65)> <Delay = 0.00>
+ST_17 : Operation 220 [1/1] (0.70ns)   --->   "%add_ln65_9 = add i7 %phi_urem23, i7 1" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 220 'add' 'add_ln65_9' <Predicate = (!icmp_ln65)> <Delay = 0.70> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_17 : Operation 221 [1/1] (0.70ns)   --->   "%icmp_ln65_3 = icmp_ult  i7 %add_ln65_9, i7 3" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 221 'icmp' 'icmp_ln65_3' <Predicate = (!icmp_ln65)> <Delay = 0.70> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'icmp'> <InPorts = 2> <OutPorts = 1>
+ST_17 : Operation 222 [1/1] (0.30ns)   --->   "%select_ln65 = select i1 %icmp_ln65_3, i7 %add_ln65_9, i7 0" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 222 'select' 'select_ln65' <Predicate = (!icmp_ln65)> <Delay = 0.30> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.30> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_17 : Operation 223 [1/1] (0.38ns)   --->   "%store_ln63 = store i5 %add_ln63, i5 %oc" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 223 'store' 'store_ln63' <Predicate = (icmp_ln65)> <Delay = 0.38>
+ST_17 : Operation 224 [1/1] (0.38ns)   --->   "%store_ln63 = store i9 %add_ln63_1, i9 %phi_mul26" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 224 'store' 'store_ln63' <Predicate = (icmp_ln65)> <Delay = 0.38>
+ST_17 : Operation 225 [1/1] (0.00ns)   --->   "%br_ln63 = br void %CONV_ROW" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63]   --->   Operation 225 'br' 'br_ln63' <Predicate = (icmp_ln65)> <Delay = 0.00>
+
+State 18 <SV = 17> <Delay = 0.73>
+ST_18 : Operation 226 [1/1] (0.00ns)   --->   "%zext_ln81 = zext i6 %tmp_2419" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:81]   --->   Operation 226 'zext' 'zext_ln81' <Predicate = true> <Delay = 0.00>
+ST_18 : Operation 227 [1/1] (0.00ns)   --->   "%tmp_2407 = bitconcatenate i11 @_ssdm_op_BitConcatenate.i11.i6.i5, i6 %tmp_2419, i5 0" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:81]   --->   Operation 227 'bitconcatenate' 'tmp_2407' <Predicate = true> <Delay = 0.00>
+ST_18 : Operation 228 [1/1] (0.73ns)   --->   "%add_ln81 = add i11 %tmp_2407, i11 %zext_ln81" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:81]   --->   Operation 228 'add' 'add_ln81' <Predicate = true> <Delay = 0.73> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.73> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_18 : Operation 229 [1/1] (0.00ns)   --->   "%zext_ln81_49 = zext i6 %tmp_2420" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:81]   --->   Operation 229 'zext' 'zext_ln81_49' <Predicate = true> <Delay = 0.00>
+ST_18 : Operation 230 [1/1] (0.00ns)   --->   "%tmp_2408 = bitconcatenate i11 @_ssdm_op_BitConcatenate.i11.i6.i5, i6 %tmp_2420, i5 0" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:81]   --->   Operation 230 'bitconcatenate' 'tmp_2408' <Predicate = true> <Delay = 0.00>
+ST_18 : Operation 231 [1/1] (0.73ns)   --->   "%add_ln81_37 = add i11 %tmp_2408, i11 %zext_ln81_49" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:81]   --->   Operation 231 'add' 'add_ln81_37' <Predicate = true> <Delay = 0.73> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.73> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_18 : Operation 232 [1/1] (0.00ns)   --->   "%zext_ln81_50 = zext i6 %tmp_2421" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:81]   --->   Operation 232 'zext' 'zext_ln81_50' <Predicate = true> <Delay = 0.00>
+ST_18 : Operation 233 [1/1] (0.00ns)   --->   "%tmp_2409 = bitconcatenate i11 @_ssdm_op_BitConcatenate.i11.i6.i5, i6 %tmp_2421, i5 0" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:81]   --->   Operation 233 'bitconcatenate' 'tmp_2409' <Predicate = true> <Delay = 0.00>
+ST_18 : Operation 234 [1/1] (0.73ns)   --->   "%add_ln81_38 = add i11 %tmp_2409, i11 %zext_ln81_50" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:81]   --->   Operation 234 'add' 'add_ln81_38' <Predicate = true> <Delay = 0.73> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.73> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_18 : Operation 235 [2/2] (0.00ns)   --->   "%call_ln86 = call void @conv3x3_requant<3, 16, 96, 96>_Pipeline_CONV_COL, i17 %sub_ln86_3, i11 %add_ln81, i11 %add_ln81_37, i11 %add_ln81_38, i2 %trunc_ln65_3, i8 %c1w_load, i8 %c1w_load_1, i8 %c1w_load_2, i8 %c1w_load_3, i8 %c1w_load_4, i8 %c1w_load_5, i8 %c1w_load_6, i8 %c1w_load_7, i8 %c1w_load_8, i8 %c1w_load_9, i8 %c1w_load_10, i8 %c1w_load_11, i8 %c1w_load_12, i8 %c1w_load_13, i8 %c1w_load_14, i8 %c1w_load_15, i8 %c1w_load_16, i8 %c1w_load_17, i8 %c1w_load_18, i8 %c1w_load_19, i8 %c1w_load_20, i8 %c1w_load_21, i8 %c1w_load_22, i8 %c1w_load_23, i8 %c1w_load_24, i8 %c1w_load_25, i8 %c1w_load_26, i32 %c1b_load, i32 %c1m_load, i64 %round_6, i32 %sub_i_i_i_i, i32 %c1s_load, i1 %tmp_2415, i1 %trunc_ln65, i8 %a1_1, i8 %p_ZZ10pcam_inferE3x0p_0_0_0, i8 %p_ZZ10pcam_inferE3x0p_0_0_1, i8 %p_ZZ10pcam_inferE3x0p_0_0_2, i8 %p_ZZ10pcam_inferE3x0p_0_1_0, i8 %p_ZZ10pcam_inferE3x0p_0_1_1, i8 %p_ZZ10pcam_inferE3x0p_0_1_2, i8 %p_ZZ10pcam_inferE3x0p_0_2_0, i8 %p_ZZ10pcam_inferE3x0p_0_2_1, i8 %p_ZZ10pcam_inferE3x0p_0_2_2, i8 %p_ZZ10pcam_inferE3x0p_1_0_0, i8 %p_ZZ10pcam_inferE3x0p_1_0_1, i8 %p_ZZ10pcam_inferE3x0p_1_0_2, i8 %p_ZZ10pcam_inferE3x0p_1_1_0, i8 %p_ZZ10pcam_inferE3x0p_1_1_1, i8 %p_ZZ10pcam_inferE3x0p_1_1_2, i8 %p_ZZ10pcam_inferE3x0p_1_2_0, i8 %p_ZZ10pcam_inferE3x0p_1_2_1, i8 %p_ZZ10pcam_inferE3x0p_1_2_2, i8 %p_ZZ10pcam_inferE3x0p_2_0_0, i8 %p_ZZ10pcam_inferE3x0p_2_0_1, i8 %p_ZZ10pcam_inferE3x0p_2_0_2, i8 %p_ZZ10pcam_inferE3x0p_2_1_0, i8 %p_ZZ10pcam_inferE3x0p_2_1_1, i8 %p_ZZ10pcam_inferE3x0p_2_1_2, i8 %p_ZZ10pcam_inferE3x0p_2_2_0, i8 %p_ZZ10pcam_inferE3x0p_2_2_1, i8 %p_ZZ10pcam_inferE3x0p_2_2_2, i8 %a1" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 235 'call' 'call_ln86' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+
+State 19 <SV = 18> <Delay = 0.00>
+ST_19 : Operation 236 [1/1] (0.00ns)   --->   "%speclooptripcount_ln65 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 96, i64 96, i64 96" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 236 'speclooptripcount' 'speclooptripcount_ln65' <Predicate = true> <Delay = 0.00>
+ST_19 : Operation 237 [1/1] (0.00ns)   --->   "%specloopname_ln65 = specloopname void @_ssdm_op_SpecLoopName, void @empty_3" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 237 'specloopname' 'specloopname_ln65' <Predicate = true> <Delay = 0.00>
+ST_19 : Operation 238 [1/2] (0.00ns)   --->   "%call_ln86 = call void @conv3x3_requant<3, 16, 96, 96>_Pipeline_CONV_COL, i17 %sub_ln86_3, i11 %add_ln81, i11 %add_ln81_37, i11 %add_ln81_38, i2 %trunc_ln65_3, i8 %c1w_load, i8 %c1w_load_1, i8 %c1w_load_2, i8 %c1w_load_3, i8 %c1w_load_4, i8 %c1w_load_5, i8 %c1w_load_6, i8 %c1w_load_7, i8 %c1w_load_8, i8 %c1w_load_9, i8 %c1w_load_10, i8 %c1w_load_11, i8 %c1w_load_12, i8 %c1w_load_13, i8 %c1w_load_14, i8 %c1w_load_15, i8 %c1w_load_16, i8 %c1w_load_17, i8 %c1w_load_18, i8 %c1w_load_19, i8 %c1w_load_20, i8 %c1w_load_21, i8 %c1w_load_22, i8 %c1w_load_23, i8 %c1w_load_24, i8 %c1w_load_25, i8 %c1w_load_26, i32 %c1b_load, i32 %c1m_load, i64 %round_6, i32 %sub_i_i_i_i, i32 %c1s_load, i1 %tmp_2415, i1 %trunc_ln65, i8 %a1_1, i8 %p_ZZ10pcam_inferE3x0p_0_0_0, i8 %p_ZZ10pcam_inferE3x0p_0_0_1, i8 %p_ZZ10pcam_inferE3x0p_0_0_2, i8 %p_ZZ10pcam_inferE3x0p_0_1_0, i8 %p_ZZ10pcam_inferE3x0p_0_1_1, i8 %p_ZZ10pcam_inferE3x0p_0_1_2, i8 %p_ZZ10pcam_inferE3x0p_0_2_0, i8 %p_ZZ10pcam_inferE3x0p_0_2_1, i8 %p_ZZ10pcam_inferE3x0p_0_2_2, i8 %p_ZZ10pcam_inferE3x0p_1_0_0, i8 %p_ZZ10pcam_inferE3x0p_1_0_1, i8 %p_ZZ10pcam_inferE3x0p_1_0_2, i8 %p_ZZ10pcam_inferE3x0p_1_1_0, i8 %p_ZZ10pcam_inferE3x0p_1_1_1, i8 %p_ZZ10pcam_inferE3x0p_1_1_2, i8 %p_ZZ10pcam_inferE3x0p_1_2_0, i8 %p_ZZ10pcam_inferE3x0p_1_2_1, i8 %p_ZZ10pcam_inferE3x0p_1_2_2, i8 %p_ZZ10pcam_inferE3x0p_2_0_0, i8 %p_ZZ10pcam_inferE3x0p_2_0_1, i8 %p_ZZ10pcam_inferE3x0p_2_0_2, i8 %p_ZZ10pcam_inferE3x0p_2_1_0, i8 %p_ZZ10pcam_inferE3x0p_2_1_1, i8 %p_ZZ10pcam_inferE3x0p_2_1_2, i8 %p_ZZ10pcam_inferE3x0p_2_2_0, i8 %p_ZZ10pcam_inferE3x0p_2_2_1, i8 %p_ZZ10pcam_inferE3x0p_2_2_2, i8 %a1" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:86]   --->   Operation 238 'call' 'call_ln86' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+ST_19 : Operation 239 [1/1] (0.00ns)   --->   "%br_ln65 = br void %CONV_COL" [C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65]   --->   Operation 239 'br' 'br_ln65' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 3.330ns, clock uncertainty: 0.899ns.
+
+ <State 1>: 0.387ns
+The critical path consists of the following:
+	'alloca' operation 5 bit ('oc', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63) [35]  (0.000 ns)
+	'store' operation 0 bit ('store_ln63', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63) of constant 0 on local variable 'oc', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63 [36]  (0.387 ns)
+
+ <State 2>: 1.171ns
+The critical path consists of the following:
+	'load' operation 9 bit ('phi_mul26_load') on local variable 'phi_mul26' [40]  (0.000 ns)
+	'getelementptr' operation 9 bit ('c1w_addr_1', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63) [57]  (0.000 ns)
+	'load' operation 8 bit ('c1w_load', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63) on array 'c1w' [141]  (1.171 ns)
+
+ <State 3>: 1.886ns
+The critical path consists of the following:
+	'add' operation 9 bit ('empty_2154') [58]  (0.715 ns)
+	'getelementptr' operation 9 bit ('c1w_addr_2') [60]  (0.000 ns)
+	'load' operation 8 bit ('c1w_load_1') on array 'c1w' [142]  (1.171 ns)
+
+ <State 4>: 1.886ns
+The critical path consists of the following:
+	'add' operation 9 bit ('empty_2156') [64]  (0.715 ns)
+	'getelementptr' operation 9 bit ('c1w_addr_4') [66]  (0.000 ns)
+	'load' operation 8 bit ('c1w_load_3') on array 'c1w' [144]  (1.171 ns)
+
+ <State 5>: 1.886ns
+The critical path consists of the following:
+	'add' operation 9 bit ('empty_2158') [70]  (0.715 ns)
+	'getelementptr' operation 9 bit ('c1w_addr_6') [72]  (0.000 ns)
+	'load' operation 8 bit ('c1w_load_5') on array 'c1w' [146]  (1.171 ns)
+
+ <State 6>: 1.886ns
+The critical path consists of the following:
+	'add' operation 9 bit ('empty_2160') [76]  (0.715 ns)
+	'getelementptr' operation 9 bit ('c1w_addr_8') [78]  (0.000 ns)
+	'load' operation 8 bit ('c1w_load_7') on array 'c1w' [148]  (1.171 ns)
+
+ <State 7>: 1.886ns
+The critical path consists of the following:
+	'add' operation 9 bit ('empty_2162') [82]  (0.715 ns)
+	'getelementptr' operation 9 bit ('c1w_addr_10') [84]  (0.000 ns)
+	'load' operation 8 bit ('c1w_load_9') on array 'c1w' [150]  (1.171 ns)
+
+ <State 8>: 1.886ns
+The critical path consists of the following:
+	'add' operation 9 bit ('empty_2164') [88]  (0.715 ns)
+	'getelementptr' operation 9 bit ('c1w_addr_12') [90]  (0.000 ns)
+	'load' operation 8 bit ('c1w_load_11') on array 'c1w' [152]  (1.171 ns)
+
+ <State 9>: 1.886ns
+The critical path consists of the following:
+	'add' operation 9 bit ('empty_2166') [94]  (0.715 ns)
+	'getelementptr' operation 9 bit ('c1w_addr_14') [96]  (0.000 ns)
+	'load' operation 8 bit ('c1w_load_13') on array 'c1w' [154]  (1.171 ns)
+
+ <State 10>: 1.886ns
+The critical path consists of the following:
+	'add' operation 9 bit ('empty_2168') [100]  (0.715 ns)
+	'getelementptr' operation 9 bit ('c1w_addr_16') [102]  (0.000 ns)
+	'load' operation 8 bit ('c1w_load_15') on array 'c1w' [156]  (1.171 ns)
+
+ <State 11>: 1.886ns
+The critical path consists of the following:
+	'add' operation 9 bit ('empty_2170') [106]  (0.715 ns)
+	'getelementptr' operation 9 bit ('c1w_addr_18') [108]  (0.000 ns)
+	'load' operation 8 bit ('c1w_load_17') on array 'c1w' [158]  (1.171 ns)
+
+ <State 12>: 1.886ns
+The critical path consists of the following:
+	'add' operation 9 bit ('empty_2172') [112]  (0.715 ns)
+	'getelementptr' operation 9 bit ('c1w_addr_20') [114]  (0.000 ns)
+	'load' operation 8 bit ('c1w_load_19') on array 'c1w' [160]  (1.171 ns)
+
+ <State 13>: 1.886ns
+The critical path consists of the following:
+	'add' operation 9 bit ('empty_2174') [118]  (0.715 ns)
+	'getelementptr' operation 9 bit ('c1w_addr_22') [120]  (0.000 ns)
+	'load' operation 8 bit ('c1w_load_21') on array 'c1w' [162]  (1.171 ns)
+
+ <State 14>: 1.886ns
+The critical path consists of the following:
+	'add' operation 9 bit ('empty_2176') [124]  (0.715 ns)
+	'getelementptr' operation 9 bit ('c1w_addr_24') [126]  (0.000 ns)
+	'load' operation 8 bit ('c1w_load_23') on array 'c1w' [164]  (1.171 ns)
+
+ <State 15>: 1.886ns
+The critical path consists of the following:
+	'add' operation 9 bit ('empty_2177') [127]  (0.715 ns)
+	'getelementptr' operation 9 bit ('c1w_addr_25') [129]  (0.000 ns)
+	'load' operation 8 bit ('c1w_load_25') on array 'c1w' [166]  (1.171 ns)
+
+ <State 16>: 2.344ns
+The critical path consists of the following:
+	'add' operation 33 bit ('sub_i_i_i', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63) [169]  (0.880 ns)
+	'shl' operation 64 bit ('shl_i_i89_i', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63) [177]  (1.053 ns)
+	'select' operation 64 bit ('round_6', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:63) [179]  (0.411 ns)
+
+ <State 17>: 2.166ns
+The critical path consists of the following:
+	'phi' operation 7 bit ('y', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65) with incoming values : ('add_ln65_4', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65) [182]  (0.000 ns)
+	'add' operation 7 bit ('add_ln65_4', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65) [187]  (0.706 ns)
+	'mul' operation 15 bit ('mul5', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:65) [207]  (1.460 ns)
+
+ <State 18>: 0.735ns
+The critical path consists of the following:
+	'add' operation 11 bit ('add_ln81', C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:81) [204]  (0.735 ns)
+
+ <State 19>: 0.000ns
+The critical path consists of the following:
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+	State 4
+	State 5
+	State 6
+	State 7
+	State 8
+	State 9
+	State 10
+	State 11
+	State 12
+	State 13
+	State 14
+	State 15
+	State 16
+	State 17
+	State 18
+	State 19
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

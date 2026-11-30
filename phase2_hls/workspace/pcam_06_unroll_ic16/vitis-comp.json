@@ -1,0 +1,12 @@
+{
+  "name": "pcam_06_unroll_ic16",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "hls_config.cfg"
+    ],
+    "work_dir": "pcam_06_unroll_ic16"
+  },
+  "previousBuildStatusMap": {}
+}
