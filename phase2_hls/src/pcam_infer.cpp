@@ -296,6 +296,52 @@ HS_TILE:
 }
 
 // =====================================================================
+// The tile pipeline: one DATAFLOW region, ten processes, nine streams
+// between conv/pool stages plus the input and conv5 streams.
+// =====================================================================
+// Each process runs its own loop over all n_tiles, so consecutive tiles
+// overlap across stages as well as rows within a tile. The chain is
+// linear (no fork or join), each process reads one stream and writes
+// one. Every weight array is read by exactly one process.
+static void run_tiles(const px_t *tiles, score_t *scores, int n_tiles,
+                      const wt_t c1w[CONV1_OUT][CONV1_IN][3][3],
+                      const acc_t c1b[CONV1_OUT], const acc_t c1m[CONV1_OUT], const acc_t c1s[CONV1_OUT],
+                      const wt_t c2w[CONV2_OUT][CONV2_IN][3][3],
+                      const acc_t c2b[CONV2_OUT], const acc_t c2m[CONV2_OUT], const acc_t c2s[CONV2_OUT],
+                      const wt_t c3w[CONV3_OUT][CONV3_IN][3][3],
+                      const acc_t c3b[CONV3_OUT], const acc_t c3m[CONV3_OUT], const acc_t c3s[CONV3_OUT],
+                      const wt_t c4w[CONV4_OUT][CONV4_IN][3][3],
+                      const acc_t c4b[CONV4_OUT], const acc_t c4m[CONV4_OUT], const acc_t c4s[CONV4_OUT],
+                      const wt_t c5w[CONV5_OUT][CONV5_IN][3][3],
+                      const acc_t c5b[CONV5_OUT], const acc_t c5m[CONV5_OUT], const acc_t c5s[CONV5_OUT],
+                      const acc_t gpb[GAP_CH], const acc_t gpm[GAP_CH], const acc_t gps[GAP_CH],
+                      const wt_t fcw[FC_OUT][FC_IN], const acc_t fcb[FC_OUT]) {
+#pragma HLS DATAFLOW
+    hls::stream<ap_uint<TILE_C * 8> >    s_x1("s_x1");
+    hls::stream<ap_uint<CONV1_OUT * 8> > s_x2("s_x2");
+    hls::stream<ap_uint<CONV2_OUT * 8> > s_x3("s_x3");
+    hls::stream<ap_uint<CONV3_OUT * 8> > s_x4("s_x4");
+    hls::stream<ap_uint<CONV4_OUT * 8> > s_x5("s_x5");
+    hls::stream<ap_uint<CONV1_OUT * 8> > s_c1("s_c1");
+    hls::stream<ap_uint<CONV2_OUT * 8> > s_c2("s_c2");
+    hls::stream<ap_uint<CONV3_OUT * 8> > s_c3("s_c3");
+    hls::stream<ap_uint<CONV4_OUT * 8> > s_c4("s_c4");
+    hls::stream<ap_uint<CONV5_OUT * 8> > s_c5("s_c5");
+
+    load_tile_stream(tiles, s_x1, n_tiles);
+    conv3x3_stream<TILE_C, CONV1_OUT, H1, H1, 32, 4>(s_x1, c1w, c1b, c1m, c1s, s_c1, n_tiles);
+    maxpool2x2_stream<CONV1_OUT, H1, H1>(s_c1, s_x2, n_tiles);
+    conv3x3_stream<CONV1_OUT, CONV2_OUT, H2, H2, 32, 4>(s_x2, c2w, c2b, c2m, c2s, s_c2, n_tiles);
+    maxpool2x2_stream<CONV2_OUT, H2, H2>(s_c2, s_x3, n_tiles);
+    conv3x3_stream<CONV2_OUT, CONV3_OUT, H3, H3, 32, 1>(s_x3, c3w, c3b, c3m, c3s, s_c3, n_tiles);
+    maxpool2x2_stream<CONV3_OUT, H3, H3>(s_c3, s_x4, n_tiles);
+    conv3x3_stream<CONV3_OUT, CONV4_OUT, H4, H4, 16, 1>(s_x4, c4w, c4b, c4m, c4s, s_c4, n_tiles);
+    maxpool2x2_stream<CONV4_OUT, H4, H4>(s_c4, s_x5, n_tiles);
+    conv3x3_stream<CONV4_OUT, CONV5_OUT, H5, H5, 16, 1>(s_x5, c5w, c5b, c5m, c5s, s_c5, n_tiles);
+    head_stream(s_c5, gpb, gpm, gps, fcw, fcb, scores, n_tiles);
+}
+
+// =====================================================================
 // Top level
 // =====================================================================
 //
@@ -367,34 +413,8 @@ LOAD_WEIGHTS:
         for (int i = 0; i < FC_OUT; i++) fcb[i] = p_blob[POFF_FC + i];
     }
 
-    // -----------------------------------------------------------------
-    // One tile at a time (step 7a2): every stage is a stream function
-    // called with n_tiles = 1. Step 7b moves the tile loop into the
-    // stages and makes this region a DATAFLOW region.
-    // -----------------------------------------------------------------
-TILE_LOOP:
-    for (int t = 0; t < n_tiles; t++) {
-        hls::stream<ap_uint<TILE_C * 8> >    s_x1("s_x1");
-        hls::stream<ap_uint<CONV1_OUT * 8> > s_x2("s_x2");
-        hls::stream<ap_uint<CONV2_OUT * 8> > s_x3("s_x3");
-        hls::stream<ap_uint<CONV3_OUT * 8> > s_x4("s_x4");
-        hls::stream<ap_uint<CONV4_OUT * 8> > s_x5("s_x5");
-        hls::stream<ap_uint<CONV1_OUT * 8> > s_c1("s_c1");
-        hls::stream<ap_uint<CONV2_OUT * 8> > s_c2("s_c2");
-        hls::stream<ap_uint<CONV3_OUT * 8> > s_c3("s_c3");
-        hls::stream<ap_uint<CONV4_OUT * 8> > s_c4("s_c4");
-        hls::stream<ap_uint<CONV5_OUT * 8> > s_c5("s_c5");
-
-        load_tile_stream(tiles + (long)t * TILE_BYTES, s_x1, 1);
-        conv3x3_stream<TILE_C, CONV1_OUT, H1, H1, 32, 4>(s_x1, c1w, c1b, c1m, c1s, s_c1, 1);
-        maxpool2x2_stream<CONV1_OUT, H1, H1>(s_c1, s_x2, 1);
-        conv3x3_stream<CONV1_OUT, CONV2_OUT, H2, H2, 32, 4>(s_x2, c2w, c2b, c2m, c2s, s_c2, 1);
-        maxpool2x2_stream<CONV2_OUT, H2, H2>(s_c2, s_x3, 1);
-        conv3x3_stream<CONV2_OUT, CONV3_OUT, H3, H3, 32, 1>(s_x3, c3w, c3b, c3m, c3s, s_c3, 1);
-        maxpool2x2_stream<CONV3_OUT, H3, H3>(s_c3, s_x4, 1);
-        conv3x3_stream<CONV3_OUT, CONV4_OUT, H4, H4, 16, 1>(s_x4, c4w, c4b, c4m, c4s, s_c4, 1);
-        maxpool2x2_stream<CONV4_OUT, H4, H4>(s_c4, s_x5, 1);
-        conv3x3_stream<CONV4_OUT, CONV5_OUT, H5, H5, 16, 1>(s_x5, c5w, c5b, c5m, c5s, s_c5, 1);
-        head_stream(s_c5, gpb, gpm, gps, fcw, fcb, scores + (long)t * FC_OUT, 1);
-    }
+    run_tiles(tiles, scores, n_tiles,
+              c1w, c1b, c1m, c1s, c2w, c2b, c2m, c2s, c3w, c3b, c3m, c3s,
+              c4w, c4b, c4m, c4s, c5w, c5b, c5m, c5s,
+              gpb, gpm, gps, fcw, fcb);
 }

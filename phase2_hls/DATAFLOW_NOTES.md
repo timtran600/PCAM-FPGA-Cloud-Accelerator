@@ -277,3 +277,18 @@ what broke.)
   banks), `win` complete, `bytewise_max` unrolled, `load` buffer
   complete dim 1, `head` accumulators complete.
 - Gate: **PASS 1,024/1,024** (src `B48A3453…`).
+
+### Step 7b — DATAFLOW region
+
+- `run_tiles()`: ten processes (load, conv1, pool1, ..., conv5, head)
+  connected by ten `hls::stream`s, each process running its own loop
+  over all `n_tiles`, under `#pragma HLS DATAFLOW`. `pcam_infer` loads
+  the weights, then calls `run_tiles`. `TILE_LOOP` no longer exists:
+  tiles overlap across stages.
+- Gate: **PASS 1,024/1,024** (src `18DEB516…`).
+- **What this gate does not prove:** in C simulation the processes run
+  one after another and the streams are unbounded (the largest stream
+  held 9,216 x 32 elements in a 32-tile shard). Deadlock and stalls from
+  finite FIFO depths only show in RTL co-simulation. The chain is linear
+  (no fork or join), so with any depth >= 1 it cannot deadlock in
+  principle, only stall. Cosim has to confirm that.
