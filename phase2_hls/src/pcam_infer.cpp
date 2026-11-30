@@ -528,7 +528,14 @@ TILE_LOOP:
         }
         maxpool2x2     <CONV4_OUT, H4, H4>            (a4, p4p);
 
-        conv3x3_requant<CONV4_OUT, CONV5_OUT, H5, H5, 16, 1>(p4p, c5w, c5b, c5m, c5s, a5);
+        // conv5: streamed line-buffer convolution (run 13 branch, step 5).
+        {
+            hls::stream<ap_uint<CONV4_OUT * 8> > s_x5("s_x5");
+            hls::stream<ap_uint<CONV5_OUT * 8> > s_c5("s_c5");
+            padded_to_stream<CONV4_OUT, H5, H5>(p4p, s_x5);
+            conv3x3_stream<CONV4_OUT, CONV5_OUT, H5, H5, 16, 1>(s_x5, c5w, c5b, c5m, c5s, s_c5, 1);
+            stream_to_array<CONV5_OUT, H5, H5>(s_c5, a5);
+        }
 
         global_sum_requant<GAP_CH, H5, H5>(a5, gpb, gpm, gps, g);
         dense<FC_IN, FC_OUT>(g, fcw, fcb, logits);
