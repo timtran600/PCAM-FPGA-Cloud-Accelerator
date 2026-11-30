@@ -1,0 +1,12 @@
+{
+  "name": "pcam_10_uram",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "hls_config.cfg"
+    ],
+    "work_dir": "pcam_10_uram"
+  },
+  "previousBuildStatusMap": {}
+}

@@ -1,0 +1,1 @@
+﻿WATCHDOG: csynth_design finished at 2026-11-29T23:02:27 (32.1 min); export skipped by policy, killing PID 19944 tree

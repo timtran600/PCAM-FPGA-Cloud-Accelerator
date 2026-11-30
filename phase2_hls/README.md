@@ -173,10 +173,17 @@ copied. As a result:
   (`#pragma HLS UNROLL factor=IC_UNROLL`, set at the five call sites),
   because a cfg directive on `conv3x3_requant/CONV_IC` applies one factor to
   all five conv instances. Components from run 09 on must not also carry a
-  `syn.directive.unroll` on `CONV_IC`. Rebuilding `pcam_05_unroll_ic4`,
-  `pcam_06_unroll_ic16` or `pcam_07_unroll_ic32` from the current source
-  would stack the source UNROLL on their cfg unroll and not reproduce their
-  DSE_LOG rows; reproduce them from commit `1ee636a`.
+  `syn.directive.unroll` on `CONV_IC`.
+- **Reproducing rows 00-08:** every row before 09 used source without the
+  in-source UNROLL, so rebuilding any of them from the current source does
+  not reproduce its DSE_LOG row. Rows 05-07 would stack the source UNROLL on
+  their cfg unroll, and rows 00-04 would pick up the source UNROLL too.
+  - To rebuild a row, check out that row's own commit: row 00 from
+    `4cacb5c` (source); the components were added in their run commits,
+    e.g. 05 `fb88abc`, 06 `acce6b6`, 07 `826eac6`.
+  - Alternatively, use any commit before `8557d67` that contains both the
+    old source and the component cfg, such as `ff526e1`.
+  - `1ee636a` alone has the old source but lacks the 05-07 components.
 - **A source edit changes every component the next time it is built**, past
   variants included. Re-synthesizing an old variant after the source has
   changed does **not** reproduce its DSE_LOG row.
