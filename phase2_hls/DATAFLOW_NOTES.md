@@ -1031,3 +1031,28 @@ SDK), and the fix did not need it.
     emitting. conv1 is read-blocked 109,483 cycles ≈ 4 × 27,648.
     With depth 2, emit runs at conv1's consumption rate, so the next
     read cannot start until conv1 has nearly finished the tile.
+
+## Run 18 — cosim automatic FIFO sizing, 2 tiles
+
+- **Run:** `cosim.enable_fifo_sizing=true` plus dataflow profiling, 2
+  tiles, 46 min. **PASS 2/2 bit-exact.**
+- **Tool result** (`reports/run18_cosim_fifosizing/fifo_size.rpt`): "total
+  executing time improved from 774,702 to 739,271 cycles". The tool
+  notes that it assumes no blocking from the testbench side, so real use
+  may need margin.
+- **Suggested depths** (all other channels, including every n_tiles
+  scalar FIFO, stay at 2):
+
+| Channel | Producer → consumer | Width | Default | Suggested |
+|---|---|---:|---:|---:|
+| s_x1 | load → conv1 | 24 b | 2 | 1,001 |
+| s_x2 | pool1 → conv2 | 128 b | 2 | 3 |
+| s_x3 | pool2 → conv3 | 256 b | 2 | 41 |
+| s_x4 | pool3 → conv4 | 512 b | 2 | 14 |
+| s_x5 | pool4 → conv5 | 512 b | 2 | 3 |
+
+- No channel is on a deadlock path.
+- Every conv-output channel (s_c*) stays at 2: conv→pool is not where
+  the coupling is.
+- The 2-tile gain (−35,431 cycles) mixes fill and interval. The
+  interval is measured in run 19 by the same 2/4-tile difference.
