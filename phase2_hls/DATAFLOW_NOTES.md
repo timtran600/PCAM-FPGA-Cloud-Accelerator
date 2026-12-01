@@ -703,3 +703,26 @@ in them needs changing.
 Native build with the csim compiler (MSYS2 g++ 6.2.0,
 `build_native_csim.bat`), `run_full_split.ps1` over tiles 0..1023:
 **PASS 1,024/1,024 bit-exact**. Source SHA-256 `887ED958…`.
+
+## Run 16 (`pcam_16_fixedsel`) — prediction, committed before csim and csynth
+
+- **Component:** clone of `pcam_14_flatconv`, the same cfg (one directive:
+  `pipeline SC_STEP II=1`). Source = step 16a. Compared against run 14,
+  not run 15 (no run 15 report exists).
+- **Per-stage cycles:** unchanged from run 14 (same loops, same trip
+  counts). Only pipeline depths may move.
+- **LUT:** run 14's 2,342,018 minus the 1,450,240 in `chan` instances
+  and the 2 × 312,624 in conv4/conv5's 144 runtime `lshr` each, minus a
+  few thousand in the runtime `o.range` shifters. Plus the replacements:
+  - about 0.7-1.5K per pool (pool2's inlined max cost 736);
+  - conv4/5's 9 × 128-bit 4:1 chunk muxes.
+  - Predicted **~0.23-0.32 M LUT (18-25% of 1,303,680): fits**.
+- **FF / DSP / BRAM:** about run 14's (420K / 768 / 189), FF somewhat lower
+  because the `chan` modules' registered ports go.
+- **Timing:** conv4/5 estimated 3.438 ns in run 14. The 512-bit shifters
+  were on the window-to-MAC path, so I expect that path to shorten. I am
+  not committing a number.
+- **Risk:** the run 15 front-end out-of-memory crash. Its trigger is not
+  isolated, and this source again puts constant-position `range()` on
+  512/1,024-bit words inside unrolled loops (the shape INLINE produced).
+  If it recurs, fall back to (b)-style narrowing as instructed.
