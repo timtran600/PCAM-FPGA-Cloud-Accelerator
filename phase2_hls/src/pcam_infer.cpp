@@ -285,17 +285,23 @@ SP_TILE:
                 } else {
                     // pair = max(a, b) or max(d, e); on an odd row, res =
                     // max(rowbuf, pair) = max(max(a, b), max(d, e)).
+                    // Packing is by shift-and-concatenate, channel C-1
+                    // first, so channel c ends at [8c+7 : 8c] as before.
+                    // Part-set writes (pair.range(c*8+7, c*8) = m) here send
+                    // the HLS 2023.2 front end out of memory at any C, even
+                    // 8 (run 16 and its per-stage diagnostics); this form
+                    // synthesizes pool3 alone in 17 s, 3,633 LUT, II=1.
                     const pix_t up = rowbuf[x / 2];
                     pix_t pair = 0, res = 0;
                 SP_C:
-                    for (int c = 0; c < C; c++) {
+                    for (int c = C - 1; c >= 0; c--) {
 #pragma HLS UNROLL
                         const px_t a = left.range(c * 8 + 7, c * 8);
                         const px_t b = v.range(c * 8 + 7, c * 8);
                         const px_t m = a > b ? a : b;
                         const px_t u = up.range(c * 8 + 7, c * 8);
-                        pair.range(c * 8 + 7, c * 8) = m;
-                        res.range(c * 8 + 7, c * 8)  = u > m ? u : m;
+                        pair = (pair << 8) | (pix_t)m;
+                        res  = (res << 8)  | (pix_t)(u > m ? u : m);
                     }
                     if ((y & 1) == 0) rowbuf[x / 2] = pair;
                     else              out.write(res);

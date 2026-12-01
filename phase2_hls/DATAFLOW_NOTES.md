@@ -749,3 +749,42 @@ Native build with the csim compiler (MSYS2 g++ 6.2.0,
   stage is synthesized alone from the run 16 source through a
   diagnostic top-level wrapper, outside the repo. No source change, so
   these are diagnostics, not DSE runs.
+
+## Run 16 diagnostics: per-stage tops (scratch, no source change)
+
+- **Method:** each stage of the run 16 source synthesized alone through
+  a wrapper top. clang memory was sampled every 0.5 s; a run is killed
+  past 16 GB (8 GB for the second batch). Files are in
+  `reports/run16_diag/`: wrappers `diag.cpp`/`diag2.cpp`, runner, logs.
+- **Results** (Vitis HLS 2023.2, same part and clock, `SC_STEP II=1`
+  directive):
+
+| Top | What it is | Outcome | clang peak |
+|---|---|---|---:|
+| `d_pool64` | pool3 (C=64), run 16 code | **OOM**, killed at 0.7 min | 30.1 GB |
+| `d_pool32` | pool2 (C=32), run 16 code | **OOM**, killed | 30.1 GB |
+| `d_pool16` | run 16 pool at C=16 | **OOM**, killed | 15.1 GB |
+| `d_pool8` | run 16 pool at C=8 (106 instructions) | **OOM**, killed | 15.1 GB |
+| `d_bmax64` | one bare 64-byte max, part-set packing, no loop or stream | csynth OK | 0.09 GB |
+| `d_poolcat64` | pool3 with shift-and-concatenate packing | **csynth OK** in 17 s: 3,633 LUT, II=1, 421 MHz est. | 0.08 GB |
+| `d_conv4` | conv4, run 16 code (chunk mux, shift-in) | csynth OK | 0.09 GB |
+| `d_conv1` | conv1, run 16 code | csynth OK | 0.08 GB |
+| `d_head` | head, run 16 code (rerun; the first try was polluted by the previous top's clang) | csynth OK | 0.10 GB |
+
+- `d_poolcat64` stopped afterwards in export on a Windows path-length
+  error in the scratch folder. That is after csynth and irrelevant here.
+- **Narrowed trigger:** part-set writes (`pair.range(c*8+7, c*8) = m`)
+  inside the pool's pipelined pixel loop. It does not depend on width:
+  C=8 fails too. The same part-set in a bare function is fine. Why the
+  pool context matters I have not isolated further; it is not needed
+  for the fix.
+- The run 15 crash is consistent with this: INLINE put `bytewise_max`'s
+  part-sets into the pool loop.
+
+## Step 16b — pool packing by shift-and-concatenate, gate PASS 1,024/1,024
+
+- `SP_C` runs channel C-1 down to 0. `pair = (pair << 8) | m` puts
+  channel c at [8c+7 : 8c], the same fixed positions as before. Same
+  compares, same operands. Nothing else changes.
+- Native csim-compiler gate: **PASS 1,024/1,024**. Source SHA-256
+  `577A05AB…`.

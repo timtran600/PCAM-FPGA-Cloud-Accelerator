@@ -1,0 +1,9 @@
+d_pool64 : KILLED: clang 30.1 GB > 16 GB ; 0.7 min ; clang peak 30.13 GB
+  INFO: [HLS 200-1995] There were 498 instructions in the design after the 'Performance' phase of compilation. See the Design Size Report for more details: C:/Use
+d_head : KILLED: clang 30.1 GB > 16 GB ; 0.0 min ; clang peak 30.06 GB
+d_conv4 : csynth finished ; 0.7 min ; clang peak 0.09 GB
+d_pool32 : KILLED: clang 30.1 GB > 16 GB ; 0.6 min ; clang peak 30.13 GB
+  INFO: [HLS 200-1995] There were 274 instructions in the design after the 'Performance' phase of compilation. See the Design Size Report for more details: C:/Use
+d_conv1 : csynth finished ; 0.7 min ; clang peak 0.08 GB
+
+[exited with code 0]
