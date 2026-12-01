@@ -413,3 +413,65 @@ stall is a result and gets logged as one.
 - **Correction to the run 13 section above:** run 12's conv4/conv5 use
   IC_UNROLL 16, so their per-step width is 144 MACs, not 288 (now fixed
   in the text).
+
+## Run 14 (`pcam_14_flatconv`) — prediction, committed before csim and csynth
+
+**What is synthesized:** the step 14a source (674946e). The component is
+cloned from run 13; the copied parent build dir was removed from the
+clone.
+
+**cfg:** run 13's four conv directives are replaced by one line,
+`syn.directive.pipeline=location=conv3x3_stream/SC_STEP II=1`.
+- `SC_COL` no longer exists.
+- `SC_IC`, `SC_KH` and `SC_KW` are unrolled by in-source pragmas inside
+  the pipelined step.
+- Unroll factors are run 12's (IC 32/32/32/16/16, OC 4/4/1/1/1).
+
+**One change vs run 13:** the conv compute-loop structure. Run 13 has no
+csynth report, so the only measured reference is run 12.
+
+**Per-stage cycles per tile** (INFERENCE from the loop structure, at
+II=1). Each figure is the iteration latency of the process's tile loop.
+`run_tiles`'s own latency will be "?" because `n_tiles` is a runtime
+argument.
+
+| Stage | Prediction | Reasoning |
+|---|---:|---|
+| load | ~37k (36.9-38k) | 27,648 byte reads + 9,216 emits |
+| conv1 | ~38.5k (37.4-40k) | (H+1) x (1+W*J) = 97 x 385 = 37,345, + ~10-15 pipeline depth per row |
+| pool1 | ~9.3k | 9,216 input pixels |
+| conv2 | ~19.5k (18.9-20.5k) | 49 x 385 = 18,865 + depth |
+| pool2 | ~2.4k | |
+| conv3 | ~38.8k (38.4-40k) | 25 x 1,537 = 38,425 + depth |
+| pool3 | ~0.6k | |
+| conv4 | **~40.2k (39.9-41k)** | 13 x 3,073 = 39,949 + depth |
+| pool4 | ~0.15k | |
+| conv5 | ~21.7k (21.5-22.5k) | 7 x 3,073 = 21,511 + depth |
+| head | ~1k | |
+
+- **Throughput:** the slowest stage is conv4, **~40.2k cycles/tile
+  (38-45k)**. That is **~13.6x run 12** (12-14.4x), if the stages
+  overlap. The overlap itself is only demonstrated by cosim.
+- **Sum of stages:** ~250k, about the single-tile latency.
+- **What would show the prediction wrong:**
+  - `SC_STEP` II > 1 in any conv. That would scale that conv; II=2 on
+    conv4 gives ~80k. The candidates:
+    - the 3-bank line buffer `lb[yy%3]`: two reads and one write per
+      step, dynamic bank;
+    - weight indexing by the runtime counters `oc0`/`icc` instead of
+      loop indices;
+    - the `acc` recurrence.
+  - Latency "?" for a conv.
+  - Instructions after Performance (2) far above run 12's: a misplaced
+    unroll again.
+- **Resources:** the same MAC copies as run 12 (108+576+288+144+144 =
+  1,260 per cycle).
+  - DSP 650-800.
+  - LUT 180-300k.
+  - BRAM_18K below run 12's 497 (feature maps gone; weights unchanged):
+    150-450.
+  - FF within ±20% of 340,897.
+- **Timing:** expect HLS 200-871 again (**not timing-closed**). tiles/s
+  stays an estimate at an assumed 300 MHz.
+- **Untested until this run:** DATAFLOW acceptance, and `gmem` shared by
+  load and head.
