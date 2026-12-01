@@ -726,3 +726,26 @@ Native build with the csim compiler (MSYS2 g++ 6.2.0,
   isolated, and this source again puts constant-position `range()` on
   512/1,024-bit words inside unrolled loops (the shape INLINE produced).
   If it recurs, fall back to (b)-style narrowing as instructed.
+
+## Run 16 (`pcam_16_fixedsel`) — result: **tool failure, same as run 15**
+
+- **csim:** PASS 1,024/1,024 (`reports/run16_fixedsel_csim.log`).
+- **csynth** (23:11-23:14, 3.0 min): HLS 200-1715 "Encountered problem
+  during source synthesis / Pre-synthesis failed".
+  - `reports/run16_fixedsel_clang_reflow_err.log` line 1314:
+    `LLVM ERROR: out of memory`, in the same `a.g.ld.0.bc.clang.reflow`
+    step as run 15.
+  - Last phase reported: Performance, 17,147 instructions (run 15: 17,088;
+    run 14: 25,315). The design is not big; one pass blows up.
+  - A third crash dump (`clang.exe-c11d9b.dmp`, 47 KB) was left in the
+    user Temp folder.
+- **No csynth report:** no resources, no per-stage cycles, timing closure
+  unknown.
+- **What this settles:** the INLINE pragma was not the trigger. Source
+  with fixed-position byte selection and no pragma fails the same way.
+  Run 14, whose pools and head selected bytes through non-inlined
+  modules, is the only one of the three that passed this step.
+- **Next (as instructed, since (a) failed): narrow what is left.** Each
+  stage is synthesized alone from the run 16 source through a
+  diagnostic top-level wrapper, outside the repo. No source change, so
+  these are diagnostics, not DSE runs.

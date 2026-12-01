@@ -196,6 +196,7 @@
 | 13 | `pcam_13_dataflow` | **Branch `dataflow13`, not on `main`.** Source rewrite (fa6ddc4, user Task B): streamed line-buffer convs and pools, `hls::stream` of `ap_uint<C*8>` per pixel, `#pragma HLS DATAFLOW` over ten processes; run 12 unroll factors; cfg = run 12 conv directives renamed to `conv3x3_stream/SC_*`, the ten feature-map `array_partition` lines dropped (arrays removed). **Did not converge (killed at 60 min)** in "code transformations": conv1-3 `SC_COL` auto-pipelined, `SC_OC` fully unrolled (conv3 18,432 MACs/iteration). See run 13 notes | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | yes (1,024 tiles, csim -O2; native g++ 6.2.0 gate 1,024/1,024) |
 | 14 | `pcam_14_flatconv` | **Branch `dataflow13`. Does not fit: LUT 179%.** Source 674946e: one flattened conv compute loop `SC_STEP` per row, (pixel, oc-group, ic-chunk), pipelined II=1 from the cfg; run 12 unroll factors. Parent run 13. DATAFLOW applied (12 processes); every conv II=1. LUT from non-inlined `chan`/`bytewise_max` helpers (runtime-index byte muxes): pool3 560k, pool4 560k, conv4/5 334k/336k, head 289k. See run 14 notes | 205,932 summed over stages; bottleneck stage conv4 39,949 (overlap not yet shown; cosim pending) | dataflow (per-stage II=1) | n/a | 2,342,018 (179.6%) | 420,143 (16.1%) | 189 (4.7%) | 768 (8.5%) | 0 (0.0%) | 290.87 MHz est. — **not timing-closed** (HLS 200-871: conv4/conv5 3.438 ns) | yes (1,024 tiles, csim -O2; native g++ 6.2.0 gate 1,024/1,024) |
 | 15 | `pcam_15_inline` | **Branch `dataflow13`. Tool failure, reproducible:** source 48aad34 = run 14 + `#pragma HLS INLINE` in `chan` and `bytewise_max`; cfg = run 14. HLS front end (`clang-3.9-csynth`) `LLVM ERROR: out of memory` in the Performance stage, memory doubling to 60 GB in 81 s (try 3, sampled); HLS 200-1715 "Pre-synthesis failed". See run 15 notes | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | yes (1,024 tiles, csim -O2; native g++ 6.2.0 gate 1,024/1,024) |
+| 16 | `pcam_16_fixedsel` | **Branch `dataflow13`. Tool failure, same as run 15:** source 1ba2e61 = run 14 with `chan`/`bytewise_max` removed and every byte select written at a fixed position (pools, head), conv chunk as NIC:1 mux over constant ranges, conv output packed by shift-in; no INLINE pragma; cfg = run 14. `LLVM ERROR: out of memory` in the same front-end reflow step after Performance (17,147 instructions); HLS 200-1715 "Pre-synthesis failed" after 174 s. See run 16 notes | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | yes (1,024 tiles, csim -O2; native g++ 6.2.0 gate 1,024/1,024) |
 
 | Run | Speedup vs 00 | Tiles/s @300 MHz | Source commit | Directives (verbatim) | Report note |
 |---|---|---|---|---|---|
@@ -216,6 +217,7 @@
 | 13 | n/a (no csynth report) | n/a (no csynth report) | fa6ddc4 (source); component, cfg and prediction 5ef6d1c | 11b/12 conv directives renamed:<br>`syn.directive.unroll=location=conv3x3_stream/SC_KH`<br>`syn.directive.unroll=location=conv3x3_stream/SC_KW`<br>`syn.directive.pipeline=location=conv3x3_stream/SC_IC II=1`<br>`syn.directive.loop_flatten=location=conv3x3_stream/SC_COL off` | **did not converge — killed at 60 min by the watchdog** (`reports/run13_dataflow_watchdog.txt`) after 106 s of front end, in "Starting code transformations". Performance (2) 25,587 -> 377,334 instructions (`reports/run13_dataflow_csynth_design_size.rpt`). No per-stage cycles, resources or Fmax; timing closure unknown (never scheduled). DATAFLOW / shared `gmem` acceptance untested. Exchange rate n/a. |
 | 14 | n/a (does not fit) | n/a (does not fit) — **not timing-closed**, est. Fmax 290.87 MHz < 300 | 674946e (source); component, cfg and prediction 72ff161 | `syn.directive.pipeline=location=conv3x3_stream/SC_STEP II=1` (replaces run 13's four conv lines) | **Cycles as predicted, resources not.** Per-stage cycles within 3% of the prediction; conv4 bottleneck 39,949 cycles/tile would be 13.68x run 12 if overlapped (unproven). LUT 2.34M, 179% of the device. csynth 4.3 min. HLS 200-1449 on convs and head (inputs read from caller). Exchange rate n/a (does not fit). |
 | 15 | n/a (tool failure) | n/a (tool failure) | 48aad34 (source); component and prediction 1c226e4 | = run 14 | **Pre-synthesis failed twice (try 1, try 3; try 2 killed spuriously by the watchdog, invalid).** No csynth report; timing closure unknown. Exchange rate n/a. |
+| 16 | n/a (tool failure) | n/a (tool failure) | 1ba2e61 (source); component and prediction 7d10496 | = run 14 | **Pre-synthesis failed (one try, 3.0 min).** No csynth report; timing closure unknown. The pragma is not the trigger: fixed-position source without INLINE fails identically. Exchange rate n/a. |
 
 ## Run 00 notes (2026-11-24, baseline — `pcam_base`, classic `sol1`)
 
@@ -3764,6 +3766,26 @@ Full write-up, per-stage table and per-process LUTs:
 - **Logs:** `reports/run15_inline_*`. Full write-up:
   `phase2_hls/DATAFLOW_NOTES.md`, "Run 15".
 - **Stopped for the user's decision** on the next step.
+
+## Run 16 notes (`pcam_16_fixedsel`, 2026-11-30): branch `dataflow13`, tool failure
+
+- **Change (user-directed option (a)):** byte selections rewritten as
+  fixed positions in the source; `chan` and `bytewise_max` deleted; no
+  INLINE pragma. The cfg is unchanged from run 14.
+- **Diagnosis before the change (run 14 reports):** 1,450,240 of run 14's
+  2,342,018 LUT are 768 non-inlined `chan` instances (runtime-index
+  shifters, 2,171 LUT each at 512 bits). Pool3/pool4 are 99.3% `chan`.
+  Conv4/conv5 hold 312,624 LUT each in 144 inlined runtime `lshr` from the
+  same line. The pool cost is not unpack/repack as such: pool2's
+  auto-inlined fixed-position max costs 736 LUT.
+- **csim:** 1,024/1,024 (also the native g++ 6.2.0 gate).
+- **csynth:** `LLVM ERROR: out of memory` in the front-end reflow step,
+  after Performance, as run 15. HLS 200-1715 "Pre-synthesis failed".
+- **Reading:** the INLINE pragma was not the cause. Fixed-position byte
+  selection itself (on the 512/1,024-bit words, in unrolled loops) is
+  what the front end cannot process, or one of the four sub-changes is.
+- **Logs:** `reports/run16_fixedsel_*`. Full write-up:
+  `phase2_hls/DATAFLOW_NOTES.md`, "Run 16".
 
 ## Hardware handoff (Phase 3, user decision D2, 2026-11-29, operator-reported)
 
