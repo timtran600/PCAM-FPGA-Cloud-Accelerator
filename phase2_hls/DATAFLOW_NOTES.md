@@ -1129,3 +1129,21 @@ SDK), and the fix did not need it.
   - conv4 inherits the same starvation (98,410 read-blocked on s_x4).
   - The 2-tile sizing run undersized s_x1. To cover the read phase,
     s_x1 needs close to a full tile (9,216 pixels).
+
+## Run 20 (`pcam_20_fifo_tile`) — prediction, committed before csynth
+
+- **Change (cfg only):** s_x1 depth 1001 → **9,216**, one full tile of
+  conv1 input pixels. The other four depths stay as in run 19. The
+  source is identical (SHA `577A05AB…`).
+- **Reason:** run 19's channel monitor. `load_tile_stream` reads 27,648
+  bytes before emitting. With a full-tile FIFO it emits the whole tile
+  in ~9.2K cycles, unblocked, and is reading the next tile while conv1
+  drains this one. Load's own period is 36,874 < conv1's 37,345.
+- **Resources:** s_x1 at 24 b × 9,216 in BRAM, about +12 to +24 BRAM_18K
+  over run 19's 198. LUT and FF about run 19's. Total BRAM still under
+  6% of 4,032.
+- **Timing:** unchanged, conv4/5 3.432 ns.
+- **Interval (cosim, 4-tile minus 3-tile):** **40-45K cycles/tile**,
+  conv4-bound (39,949) plus residual coupling. In the channel monitor,
+  s_x1 should no longer be write-blocked in steady state, and conv1's
+  read-blocked time should fall to its first-tile wait.

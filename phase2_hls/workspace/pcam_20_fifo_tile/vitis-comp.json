@@ -1,0 +1,12 @@
+{
+  "name": "pcam_20_fifo_tile",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "hls_config.cfg"
+    ],
+    "work_dir": "pcam_20_fifo_tile"
+  },
+  "previousBuildStatusMap": {}
+}
