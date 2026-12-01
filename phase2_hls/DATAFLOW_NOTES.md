@@ -825,3 +825,115 @@ Native build with the csim compiler (MSYS2 g++ 6.2.0,
   - The cost was each unpack being a runtime shifter. So the
     byte-selection fix was enough for the pools; the only extra issue
     was a tool crash on the way to it (part-set writes in the pool loop).
+
+## Finding: the byte-select helper that cost 88% of the LUT (runs 14-17)
+
+### The pattern
+
+Each stream element packs C channels into one `ap_uint<C*8>` word. Run 14
+read channel c through a small helper:
+
+```cpp
+template <int C>
+static px_t chan(const ap_uint<C * 8> &v, int c) {
+    return (px_t)v.range(c * 8 + 7, c * 8);
+}
+```
+
+It was called inside fully unrolled channel loops (pool max, head sum,
+conv taps). At every call site `c` is a loop constant after unrolling,
+so the intended hardware is a fixed 8-bit slice of the word, i.e.
+wires.
+
+### Why HLS built a full-width runtime shifter instead
+
+- **Where it was not inlined** (pool3, pool4, head, and pool2's first
+  max), `chan` became its own RTL module. A module's arguments are
+  ports, so inside it `c` is a runtime value, and
+  `v.range(c*8+7, c*8)` with variable bounds becomes a logical
+  right-shift of the whole word by `8c`, then truncation to 8 bits: a
+  barrel shifter as wide as the stream element.
+- Each call site in a II=1 pipeline gets its own instance. Run 14's
+  estimates: **2,171 LUT** per instance at 512 or 1,024 bits, **950**
+  at 256 bits.
+- **Where it was inlined** (conv4, conv5), the index really was a
+  runtime value: `ic = icc*16 + i`, with `icc` the input-channel chunk
+  counter. The same shifter appeared inline as an `lshr` operator.
+
+### How many
+
+| Where | Instances | LUT |
+|---|---:|---:|
+| pool3, pool4 (C=64): 64 ch × 2 operands × 2 maxes each | 512 | 1,111,552 |
+| head GAP sum (C=128) | 128 | 277,888 |
+| pool2, first max (C=32) | 64 | 60,800 |
+| conv4, conv5: 16 ch × 9 taps each, inlined `lshr` | 288 | 625,248 |
+| **Total** | **992** | **2,075,488** |
+
+That is **88.6%** of run 14's 2,342,018 LUT (179% of the device).
+
+- Pool3 alone was 559,639 LUT, 99.3% of it in its 256 `chan` instances.
+  A 2×2 max pool is a comparator tree and should cost a few thousand.
+- Cross-check from inside run 14: pool2's *second* max was a separate
+  module, but HLS inlined `chan` into it, so the byte positions folded
+  to constants. It cost 736 LUT.
+
+### The fix (run 17)
+
+- No helper functions. Every `range()` read is written directly in the
+  unrolled loop, with a compile-time position.
+- In conv4/5 the runtime chunk choice is an explicit 4:1 mux over
+  constant 128-bit ranges, then a constant byte within the chunk.
+- The conv output word is assembled by shifting each finished channel
+  group in, instead of a part-select write at a runtime position.
+- Pool output words are assembled by shift-and-concatenate
+  (`pair = (pair << 8) | m`).
+- Result: total LUT 2,342,018 → 235,529.
+
+| Stage | Run 14 LUT | Run 17 LUT |
+|---|---:|---:|
+| pool3 | 559,639 | 3,743 |
+| conv4 | 333,959 | 17,792 |
+| head | 289,334 | 11,441 |
+
+- Arithmetic is unchanged; 1,024/1,024 bit-exact.
+
+The LUT saving comes from making the positions compile-time. The
+shift-and-concatenate packing in the pools saved no LUT. It was needed
+because the first fixed-position version (run 16) wrote the pool output
+with part-select assignment (`pair.range(c*8+7, c*8) = m`) inside the
+pool's pipelined pixel loop. The HLS 2023.2 front end ran out of memory
+on that (below). Shift-and-concatenate expresses the same fixed
+positions and compiles in seconds.
+
+### How it was diagnosed
+
+1. **Read the hierarchy, not just the totals.**
+   - The run 14 `csynth.rpt` lists every `chan_*` instance under
+     `bytewise_max_*`; summing them gave 1,450,240 LUT.
+   - In conv4's per-module report, the Expression table attributes
+     312,624 of 327,443 LUT to 144 `lshr` operators from the one source
+     line of `chan`.
+2. **Run 15: `#pragma HLS INLINE` on the helpers.** The HLS front end
+   (`clang-3.9-csynth`) ran out of memory: 0.7 → 60 GB, doubling, in 81
+   s. Reproducible.
+3. **Run 16: remove the helpers, positions fixed in source, no
+   pragma.** Same out-of-memory, so the pragma was not the cause.
+4. **Stage-by-stage isolation.** Each stage of the run 16 source was
+   synthesized alone through a wrapper top, with clang memory sampled
+   every 0.5 s and a memory cap (`reports/run16_diag/`).
+   - conv1, conv4 and head: compile normally.
+   - Every pool: fails, at C = 64, 32, 16 and 8. So it is not word width.
+   - A bare 64-byte max with part-select writes: compiles. So it is
+     part-select assignment *inside the pool's pipelined loop*.
+   - The same pool with shift-and-concatenate: compiles in 17 s, 3,633
+     LUT, II=1.
+5. **Run 17** = run 16 + that pool change: fits.
+
+Whole-design runs fail after 3-4 minutes with no indication of which
+stage is at fault. The isolation tops answered in under a minute each
+and turned "the compiler crashes" into one construct in one function.
+
+**Not established:** why part-select assignment in that loop context
+exhausts the front end. The symbolized backtrace is unavailable (no DIA
+SDK), and the fix did not need it.
