@@ -937,3 +937,25 @@ and turned "the compiler crashes" into one construct in one function.
 **Not established:** why part-select assignment in that loop context
 exhausts the front end. The symbolized backtrace is unavailable (no DIA
 SDK), and the fix did not need it.
+
+## Run 18 (`pcam_18_cosim`) — prediction, committed before csynth
+
+- **Why it exists:** cosim of run 17 stopped before simulating: "A depth
+  specification is required for MAXI interface port 'gmem' for
+  cosimulation". The source has no INTERFACE pragmas, so no pointer has
+  a depth.
+- **Change (cfg only):** four `syn.directive.interface` lines on
+  `pcam_infer` (`mode=m_axi bundle=gmem` restated, as the default):
+
+| Port | Depth | Basis |
+|---|---:|---|
+| `w_blob` | 134,320 | W_TOTAL |
+| `p_blob` | 1,298 | P_TOTAL |
+| `tiles` | 110,592 | 4 tiles × 27,648 |
+| `scores` | 8 | 4 tiles × 2 |
+
+  Depth sizes only the cosim memory model. The source is identical to
+  run 17 (SHA `577A05AB…`), so the 1,024-tile csim of run 17 stands and
+  is not repeated.
+- **Prediction:** RTL, resources, per-stage cycles and timing identical
+  to run 17 (LUT 235,529; conv4/5 3.432 ns).
