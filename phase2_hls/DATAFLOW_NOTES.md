@@ -1173,3 +1173,24 @@ SDK), and the fix did not need it.
   stimulus memory only; the 2 compared tiles were bit-exact. I am
   treating run 18's 83,177 interval as valid but will re-measure it with
   the padded testbench if time allows.
+
+## Run 20 — csynth (4.0 min)
+
+- **HLS estimate:** LUT 236,150, FF 401,413, BRAM_18K 198, DSP 768,
+  identical to run 19 in every column.
+- **Timing unchanged:** conv4/conv5 3.432 ns, est. 291.39 MHz; **not
+  timing-closed.**
+- **The BRAM figure for s_x1 is a placeholder, not a count.**
+  - The FIFO table lists s_x1 (24 b × 9,216 = 221,184 bits) as
+    1 BRAM_18K. In run 19 (24 b × 1,001 = 24,024 bits) it was also 1.
+  - The log says "Implementing FIFO 's_x1_U(pcam_infer_fifo_w24_d9216_A)'
+    using Vivado Default RAMs". HLS leaves the RAM choice to Vivado and
+    does not count it.
+  - Physical minimum: 221,184 / 18,432 = **12 BRAM_18K** (more with
+    width/depth rounding, e.g. 15-16 in 2K×9 or 1K×18 shapes); in run 19,
+    at least 2.
+  - Real totals would be about **209-214 BRAM_18K (5.2-5.3%)** for run 20
+    and ~199 for run 19, not 198. Only Vivado synthesis gives the exact
+    figure, and it is not run in this task.
+  - s_x3 (8 BRAM_18K for 256 b × 41) is consistent with width-limited
+    BRAM use.
