@@ -640,3 +640,66 @@ argument.
   - Either changes only how bytes are selected, never the arithmetic,
     and needs a 1,024-tile gate. (b) is the quickest way to find the
     trigger.
+
+## Step 16a — fixed-position byte selection (source), gate PASS 1,024/1,024
+
+Requested: go straight to option (a). Option (b), the pragma bisection,
+only if (a) fails.
+
+### Where run 14's LUT went (measured from the run 14 reports, before editing)
+
+Every `chan` instance in `reports/run14_flatconv_csynth.rpt`:
+
+| Instance | Count | LUT each | LUT total |
+|---|---:|---:|---:|
+| `chan_32_s` (pool2, first max) | 64 | 950 | 60,800 |
+| `chan_64_*` (pool3, pool4) | 512 | 2,171 | 1,111,552 |
+| `chan_128_s` (head GAP sum) | 128 | 2,171 | 277,888 |
+| **Total** | 768 | | **1,450,240** (62% of 2,342,018) |
+
+- **Pool3:** 559,523 LUT. 256 × 2,171 = 555,776 of that (99.3%) is `chan`
+  instances, in two non-inlined `bytewise_max_64` modules of 279,374
+  each. Pool4 is the same.
+- **Pool2:** its *second* `bytewise_max_32` was inlined by HLS on its own
+  and costs **736 LUT**. That is what a fixed-position byte-wise max
+  costs.
+- **Conv4 / conv5:** no `chan` sub-instances, but in conv4's
+  `SC_STEP` module report, 312,624 of its 327,443 expression LUT are 144
+  `lshr` operators from the `chan` line (512-bit runtime shifters,
+  `ic = icc*16+i` with runtime `icc`). Another 4,342 is two 512-bit `shl`
+  from `o.range(oc*8+7, oc*8)` with runtime `oc`.
+
+### Is the pool cost unpack/repack of the stream element?
+
+No, not in itself. Taking the element apart at a fixed byte position is
+wiring; pool2's inlined instance (736 LUT for a 32-channel max) shows
+it. A max pool cannot forward elements whole, because the max is per
+channel, but with fixed positions the unpack/repack is free and what
+remains is C 8-bit compare-selects per max. The 560K came from each
+unpack being a runtime-indexed shifter over the whole 512-bit word
+(`chan` became a module, so `c` was a port), not from unpacking as such.
+So the byte-selection fix is the same fix for the pools; nothing else
+in them needs changing.
+
+### Change (`src/pcam_infer.cpp`)
+
+- `chan` and `bytewise_max` deleted; no helper functions and no INLINE
+  pragmas.
+- Pools: one unrolled `SP_C` loop in the process body computes `pair`
+  and `res = max(rowbuf, pair)` per channel with constant ranges; same
+  compares, same order of operands.
+- Head: `v.range(c*8+7, c*8)` directly in the unrolled `HS_SUM_C`.
+- Conv input: per tap, the ICU-channel chunk is selected by an explicit
+  `NIC:1` mux over constant ranges (`SC_CK`/`SC_CQ`; no mux when NIC = 1,
+  i.e. conv1-3), then channel i is a fixed byte of the chunk.
+- Conv output: the runtime `o.range(oc*8+7, oc*8)` is replaced by a
+  shift-in. Each finished OC group (oc0 = 0..NOC-1, in order) enters at
+  the top of `o`, which shifts down one group, so after the last group
+  channel oc is at [8oc+7 : 8oc] as before, every position fixed.
+- Arithmetic, quantization, rounding and clamp are untouched.
+
+### Gate
+
+Native build with the csim compiler (MSYS2 g++ 6.2.0,
+`build_native_csim.bat`), `run_full_split.ps1` over tiles 0..1023:
+**PASS 1,024/1,024 bit-exact**. Source SHA-256 `887ED958…`.

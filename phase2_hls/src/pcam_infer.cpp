@@ -1,5 +1,6 @@
 // pcam_infer.cpp — PCam INT8 CNN inference kernel, streamed version
-// (branch `dataflow13`: DSE run 13 DATAFLOW, run 14 flattened conv loop).
+// (branch `dataflow13`: DSE run 13 DATAFLOW, run 14 flattened conv loop,
+// run 16 fixed-position byte selection).
 //
 // Every layer is a function that reads and writes hls::stream channels of
 // packed pixels; there are no feature-map arrays. The arithmetic is the
@@ -55,14 +56,18 @@ static px_t requantize(acc_t acc, acc_t m0, acc_t shift) {
 // Stream element: one pixel, all C channels, packed in ap_uint<C*8>.
 // Channel c occupies bits [8c+7 : 8c]. Pixels in raster order (y outer,
 // x inner) within a tile; tiles back to back.
+//
+// Byte selection (since run 16): every v.range(c*8+7, c*8) in this file is
+// written directly in the body of a fully unrolled loop whose index c is a
+// compile-time constant after unrolling, so each is a fixed bit selection
+// (wires). There is no byte-select helper function: in run 14 the helper
+// `chan(v, c)` was not inlined, c became a module port, and each call was a
+// runtime shifter over the whole word (2,171 LUT for 512 bits; 1,450,240
+// LUT in 768 instances, 62% of the run 14 design), and its INLINE pragma
+// crashed the front end in run 15. A runtime channel index appears only in
+// the conv chunk select (conv4/5), where it is an explicit NIC:1 mux over
+// constant ranges.
 // ---------------------------------------------------------------------
-template <int C>
-static px_t chan(const ap_uint<C * 8> &v, int c) {
-    // Inlined so a constant c is a fixed bit selection. As a separate
-    // module c is a port and every call is a C:1 byte mux (run 14).
-#pragma HLS INLINE
-    return (px_t)v.range(c * 8 + 7, c * 8);
-}
 
 // ---------------------------------------------------------------------
 // 3x3 stride-1 pad-1 convolution on a pixel stream, line buffer of three
@@ -107,6 +112,8 @@ static void conv3x3_stream(hls::stream<ap_uint<CIN * 8> >  &in,
     static_assert(OC_UNROLL >= 1 && COUT % OC_UNROLL == 0, "OC_UNROLL must divide COUT");
     typedef ap_uint<CIN * 8>  in_t;
     typedef ap_uint<COUT * 8> out_t;
+    typedef ap_uint<IC_UNROLL >= CIN ? CIN * 8 : IC_UNROLL * 8> chunk_t;
+    typedef ap_uint<OC_UNROLL * 8> group_t;
     // Work per output pixel: NOC output-channel groups x NIC input-channel
     // chunks, one (group, chunk) step per pipelined iteration.
     const int ICU = IC_UNROLL >= CIN ? CIN : IC_UNROLL;
@@ -174,6 +181,26 @@ SC_TILE:
                     // One input-channel chunk: ICU x 3 x 3 window taps, each
                     // read once and fed to the OC_UNROLL copies. Within a
                     // channel the sum runs over ic, kh, kw in order, as before.
+                    // Chunk select: the ICU channels icc*ICU .. icc*ICU+ICU-1
+                    // of each tap, as an NIC:1 mux over constant ranges (no
+                    // mux when NIC == 1). Channel i of the chunk is then a
+                    // fixed byte of chk.
+                    chunk_t chk[3][3];
+#pragma HLS ARRAY_PARTITION variable=chk complete dim=0
+                SC_CK:
+                    for (int kh = 0; kh < 3; kh++) {
+#pragma HLS UNROLL
+                        for (int kw = 0; kw < 3; kw++) {
+#pragma HLS UNROLL
+                            chunk_t s = win[kh][kw].range(ICU * 8 - 1, 0);
+                        SC_CQ:
+                            for (int q = 1; q < NIC; q++) {
+#pragma HLS UNROLL
+                                if (icc == q) s = win[kh][kw].range(q * ICU * 8 + ICU * 8 - 1, q * ICU * 8);
+                            }
+                            chk[kh][kw] = s;
+                        }
+                    }
                 SC_IC:
                     for (int i = 0; i < ICU; i++) {
 #pragma HLS UNROLL
@@ -184,7 +211,7 @@ SC_TILE:
                         SC_KW:
                             for (int kw = 0; kw < 3; kw++) {
 #pragma HLS UNROLL
-                                const px_t xv = chan<CIN>(win[kh][kw], ic);
+                                const px_t xv = (px_t)chk[kh][kw].range(i * 8 + 7, i * 8);
                             SC_U:
                                 for (int u = 0; u < OC_UNROLL; u++) {
 #pragma HLS UNROLL
@@ -195,12 +222,22 @@ SC_TILE:
                         }
                     }
                     if (icc == NIC - 1) {
+                        // Output packing: groups finish in order oc0 = 0 ..
+                        // NOC-1, each enters at the top of o and the word
+                        // shifts down one group, so after the last group
+                        // group g sits at bits [g*G*8 ...] (G = OC_UNROLL):
+                        // channel oc at [8oc+7 : 8oc] as before, with every
+                        // byte position fixed. Every byte of o is rewritten
+                        // for each pixel.
+                        group_t g = 0;
                     SC_REQ:
                         for (int u = 0; u < OC_UNROLL; u++) {
 #pragma HLS UNROLL
                             const int oc = oc0 * OC_UNROLL + u;
-                            o.range(oc * 8 + 7, oc * 8) = requantize(acc[u], m0[oc], shift[oc]);
+                            g.range(u * 8 + 7, u * 8) = requantize(acc[u], m0[oc], shift[oc]);
                         }
+                        if (NOC == 1) o = g;
+                        else          o = (o >> (OC_UNROLL * 8)) | ((out_t)g << ((COUT - OC_UNROLL) * 8));
                     }
                     if (j == J - 1) out.write(o);
                 }
@@ -223,20 +260,12 @@ SC_TILE:
 // Even input row: the pair max of (a, b) for output column x/2 goes into
 // a W/2-entry row buffer. Odd input row: max(rowbuf, max(d, e)) is
 // emitted. One row of pair maxima is all that has to be held.
-template <int C>
-static ap_uint<C * 8> bytewise_max(const ap_uint<C * 8> &p, const ap_uint<C * 8> &q) {
-#pragma HLS INLINE
-    ap_uint<C * 8> r = 0;
-BM_C:
-    for (int c = 0; c < C; c++) {
-#pragma HLS UNROLL
-        const px_t a = chan<C>(p, c);
-        const px_t b = chan<C>(q, c);
-        r.range(c * 8 + 7, c * 8) = a > b ? a : b;
-    }
-    return r;
-}
-
+//
+// The per-channel max needs each byte, so the element is taken apart per
+// channel; with the channel a constant per unrolled copy (since run 16),
+// taking it apart and putting it back together are fixed bit selections,
+// and the cost is C 8-bit compare-and-selects per max. There is no helper
+// function (see the byte-selection note above).
 template <int C, int H, int W>
 static void maxpool2x2_stream(hls::stream<ap_uint<C * 8> > &in,
                               hls::stream<ap_uint<C * 8> > &out,
@@ -254,9 +283,22 @@ SP_TILE:
                 if ((x & 1) == 0) {
                     left = v;                          // a (even row) or d (odd row)
                 } else {
-                    const pix_t pair = bytewise_max<C>(left, v);   // max(a,b) or max(d,e)
+                    // pair = max(a, b) or max(d, e); on an odd row, res =
+                    // max(rowbuf, pair) = max(max(a, b), max(d, e)).
+                    const pix_t up = rowbuf[x / 2];
+                    pix_t pair = 0, res = 0;
+                SP_C:
+                    for (int c = 0; c < C; c++) {
+#pragma HLS UNROLL
+                        const px_t a = left.range(c * 8 + 7, c * 8);
+                        const px_t b = v.range(c * 8 + 7, c * 8);
+                        const px_t m = a > b ? a : b;
+                        const px_t u = up.range(c * 8 + 7, c * 8);
+                        pair.range(c * 8 + 7, c * 8) = m;
+                        res.range(c * 8 + 7, c * 8)  = u > m ? u : m;
+                    }
                     if ((y & 1) == 0) rowbuf[x / 2] = pair;
-                    else              out.write(bytewise_max<C>(rowbuf[x / 2], pair));
+                    else              out.write(res);
                 }
             }
         }
@@ -312,7 +354,7 @@ HS_TILE:
         HS_SUM_C:
             for (int c = 0; c < GAP_CH; c++) {
 #pragma HLS UNROLL
-                acc[c] += (acc_t)chan<GAP_CH>(v, c);
+                acc[c] += (acc_t)(px_t)v.range(c * 8 + 7, c * 8);
             }
         }
         px_t g[GAP_CH];
