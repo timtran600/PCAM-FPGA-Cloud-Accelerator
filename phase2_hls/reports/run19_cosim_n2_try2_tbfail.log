@@ -1,0 +1,100 @@
+
+****** vitis-run v2023.2 (64-bit)
+  **** SW Build 4026344 on 2023-10-11-15:42:11
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+Running Dispatch Server on port: 60776
+INFO: [vitis-run 60-1548] Creating build summary session with primary output C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/pcam_19_fifo\pcam_19_fifo.hlsrun_cosim_summary, at 12/01/26 06:17:18
+INFO: [vitis-run 82-31] Launching vitis_hls: vitis_hls -nolog -run cosim -work_dir C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/pcam_19_fifo -config C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg -cmdlineconfig C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/pcam_19_fifo/hls/config.cmdline
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2023.2 (64-bit)
+  **** SW Build 4023990 on Oct 11 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source C:/Xilinx/Vitis_HLS/2023.2/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] Running 'C:/Xilinx/Vitis_HLS/2023.2/bin/unwrapped/win64.o/vitis_hls.exe'
+INFO: [HLS 200-10] For user 'theec' on host 'icarus' (Windows NT_amd64 version 6.2) on Tue Dec 01 06:17:20 -0500 2026
+INFO: [HLS 200-10] In directory 'C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo'
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/pcam_19_fifo/hls/config.cmdline
+INFO: [HLS 200-2005] Using work_dir C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/pcam_19_fifo 
+INFO: [HLS 200-1510] Running: open_project C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/pcam_19_fifo -diskless 
+INFO: [HLS 200-1510] Running: open_solution hls 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1510] Running: apply_ini C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg 
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg
+INFO: [HLS 200-1465] Applying ini 'syn.file=../../src/pcam_infer.cpp' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(9)
+INFO: [HLS 200-10] Adding design file 'C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file_cflags=../../src/pcam_infer.cpp,-IC:/GitRepos/PCAMCNN/phase2_hls/src -IC:/GitRepos/PCAMCNN/artifacts/weights -std=c++14' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(10)
+INFO: [HLS 200-1465] Applying ini 'syn.file_csimflags=../../src/pcam_infer.cpp,-O2' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(11)
+INFO: [HLS 200-1465] Applying ini 'tb.file=../../tb/tb_top.cpp' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(12)
+INFO: [HLS 200-10] Adding test bench file 'C:/GitRepos/PCAMCNN/phase2_hls/tb/tb_top.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file_cflags=../../tb/tb_top.cpp,-IC:/GitRepos/PCAMCNN/phase2_hls/src -IC:/GitRepos/PCAMCNN/artifacts/weights -std=c++14 -O2' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(13)
+INFO: [HLS 200-1465] Applying ini 'syn.top=pcam_infer' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(8)
+INFO: [HLS 200-1465] Applying ini 'flow_target=vitis' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(4)
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_latency=64
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
+INFO: [HLS 200-1465] Applying ini 'part=xcu280-fsvh2892-2L-e' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xcu280-fsvh2892-2L-e'
+INFO: [HLS 200-1465] Applying ini 'clock=3.33ns' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(7)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 3.33ns.
+INFO: [HLS 200-1465] Applying ini 'cosim.argv=2 C:/GitRepos/PCAMCNN/artifacts' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(26)
+INFO: [HLS 200-1465] Applying ini 'cosim.enable_dataflow_profiling=true' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(27)
+INFO: [HLS 200-1465] Applying ini 'csim.O=true' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(14)
+INFO: [HLS 200-1465] Applying ini 'csim.argv=1024 C:/GitRepos/PCAMCNN/artifacts' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(15)
+INFO: [HLS 200-1465] Applying ini 'package.output.format=xo' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(5)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.interface=pcam_infer w_blob mode=m_axi bundle=gmem depth=134320' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(17)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.interface=pcam_infer p_blob mode=m_axi bundle=gmem depth=1298' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(18)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.interface=pcam_infer tiles mode=m_axi bundle=gmem depth=110592' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(19)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.interface=pcam_infer scores mode=m_axi bundle=gmem depth=8' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(20)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.pipeline=location=conv3x3_stream/SC_STEP II=1' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(16)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.stream=run_tiles s_x1 depth=1001' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(21)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.stream=run_tiles s_x2 depth=3' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(22)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.stream=run_tiles s_x3 depth=41' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(23)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.stream=run_tiles s_x4 depth=14' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(24)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.stream=run_tiles s_x5 depth=3' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/hls_config_cosim_n2.cfg(25)
+INFO: [HLS 200-1510] Running: apply_ini C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/pcam_19_fifo/hls/config.cmdline 
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_19_fifo/pcam_19_fifo/hls/config.cmdline
+INFO: [HLS 200-1510] Running: cosim_design 
+INFO: [COSIM 212-47] Using XSIM for RTL simulation.
+INFO: [COSIM 212-14] Instrumenting C test bench ...
+   Build using "C:/Xilinx/Vitis_HLS/2023.2/tps/win64/msys64/mingw64/bin/g++"
+   Compiling apatb_pcam_infer.cpp
+   Compiling pcam_infer.cpp_pre.cpp.tb.cpp
+   Compiling tb_top.cpp_pre.cpp.tb.cpp
+   Compiling apatb_pcam_infer_ir.ll
+   Generating cosim.tv.exe
+INFO: [COSIM 212-302] Starting C TB testing ... 
+=== pcam_infer C simulation ===
+tiles       : 2 (global indices 0..1)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 2 tiles (global 0..1)
+PASS: 2/2 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 18432
+ERROR: [COSIM 212-360] Aborting co-simulation: C TB simulation failed.
+ERROR: [COSIM 212-320] C TB testing failed, stop generating test vectors. Please check C TB or re-run cosim.
+ERROR: [COSIM 212-5] *** C/RTL co-simulation file generation failed. ***
+ERROR: [COSIM 212-4] *** C/RTL co-simulation finished: FAIL ***
+INFO: [HLS 200-111] Finished Command cosim_design CPU user time: 177 seconds. CPU system time: 95 seconds. Elapsed time: 307.694 seconds; current allocated memory: 37.176 MB.
+INFO: [HLS 200-1510] Running: close_project 
+ERROR: 
+INFO: [HLS 200-112] Total CPU user time: 179 seconds. Total CPU system time: 97 seconds. Total elapsed time: 310.472 seconds; peak allocated memory: 204.668 MB.
+INFO: [Common 17-206] Exiting vitis_hls at Tue Dec  1 06:22:30 2026...

@@ -1073,3 +1073,59 @@ SDK), and the fix did not need it.
 - **Timing:** = run 18 (conv4/5 3.432 ns); FIFOs are not on that path.
 - **Interval (cosim, 2/4-tile difference):** **40-50K cycles/tile**
   (run 18: 83,177; conv4: 39,949).
+
+## Run 19 (`pcam_19_fifo`) — csynth and cosim, 4 tiles
+
+- **csynth** (4.3 min): the five `syn.directive.stream` lines were applied.
+
+| | Run 18 | Run 19 | Delta |
+|---|---:|---:|---:|
+| LUT | 235,529 (18.1%) | 236,150 (18.1%) | +621 |
+| FF | 400,580 (15.4%) | 401,413 (15.4%) | +833 |
+| BRAM_18K | 189 (4.7%) | 198 (4.9%) | +9 |
+| DSP | 768 | 768 | 0 |
+
+  - s_x1 (24 b × 1001): 1 BRAM_18K.
+  - s_x3 (256 b × 41): 8 BRAM_18K.
+  - s_x4 (512 b × 14): registers, 1,552 FF.
+  - s_x2, s_x5 (depth 3): registers.
+  - **Timing unchanged:** conv4/conv5 3.432 ns, est. 291.39 MHz;
+    **not timing-closed**. The FIFO depths did not move the MAC-chain
+    path.
+- **Cosim, 4 tiles: PASS 4/4 bit-exact.** Latency **860,469** cycles
+  (run 18: 941,055).
+- **Cosim, 2 tiles: tool failure, twice.**
+  - The C testbench prints "PASS: 2/2", then the wrapper reports
+    "COSIM 212-360 Aborting co-simulation: C TB simulation failed".
+  - The generated `cosim.tv.exe`, run by hand with the same arguments,
+    exits 0 with PASS.
+  - Not investigated further. The interval is taken from 3 and 4 tiles
+    instead.
+  - A first 3-tile attempt failed because my own shell's working
+    directory was inside `sim/wrapc` and locked it.
+  - The second was killed by a Windows update reboot (06:30).
+- **Channel monitor, 4 tiles** (`reports/run19_cosim_n4_chan/`, 860,508
+  cycles):
+
+| Channel | Write-blocked | Read-blocked | Max occupancy / depth |
+|---|---:|---:|---:|
+| s_x1 load → conv1 | 94,904 | 97,469 | 1001 / 1001 |
+| s_c1 | 0 | 210,010 | 1 / 2 |
+| s_x2 | 0 | 171,809 | 2 / 3 |
+| s_c2 | 0 | 238,076 | 1 / 2 |
+| s_x3 | 0 | 97,779 | 40 / 41 |
+| s_c3 | 0 | 249,197 | 1 / 2 |
+| s_x4 | 0 | 98,410 | 13 / 14 |
+| s_c4 | 0 | 257,647 | 1 / 2 |
+| s_x5 | 0 | 176,527 | 2 / 3 |
+| s_c5 | 0 | 0 | 1 / 2 |
+
+- **Reading:**
+  - Only s_x1 still blocks its producer.
+  - `load_tile_stream` reads the whole tile (27,648 cycles) before
+    emitting. A 1,001-entry FIFO covers only ~4K cycles of conv1's
+    consumption, so conv1 still starves ~24K cycles per tile
+    (97,469 / 4).
+  - conv4 inherits the same starvation (98,410 read-blocked on s_x4).
+  - The 2-tile sizing run undersized s_x1. To cover the read phase,
+    s_x1 needs close to a full tile (9,216 pixels).
