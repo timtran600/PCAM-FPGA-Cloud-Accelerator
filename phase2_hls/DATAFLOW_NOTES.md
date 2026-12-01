@@ -1194,3 +1194,14 @@ SDK), and the fix did not need it.
     figure, and it is not run in this task.
   - s_x3 (8 BRAM_18K for 256 b × 41) is consistent with width-limited
     BRAM use.
+
+## Run 19 — cosim, 3 tiles (padded testbench)
+
+- **PASS 3/3 bit-exact.** Latency 799,870 cycles (33 min).
+- **Interval** = 860,469 (4 tiles) − 799,870 (3 tiles) = **60,599
+  cycles/tile**.
+  - 0.73× run 18 (83,177); 1.52× conv4 (39,949).
+  - Speedup vs run 00: 520.63×.
+  - 4,950.6 tiles/s at 300 MHz (not timing-closed).
+  - The remaining gap is the load → conv1 FIFO shown in the channel
+    monitor; run 20 addresses it.

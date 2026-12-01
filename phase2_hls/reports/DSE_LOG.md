@@ -200,7 +200,7 @@
 | 16 | `pcam_16_fixedsel` | **Changed:** helpers removed, every byte position fixed in source, no pragma. **Failed:** same compiler out-of-memory; isolated to part-select writes inside the pool loop | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | yes (csim 1,024) |
 | 17 | `pcam_17_poolcat` | **Changed:** run 16 + pool output packed by shift-and-concatenate. **Improved:** fits; LUT 2.34 M -> 236 K (pool3 559,639 -> 3,743) | 205,931 (stage sum, not measured) | dataflow, II=1 per stage | n/a | 235,529 (18.1%) | 400,324 (15.4%) | 189 (4.7%) | 768 (8.5%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | yes (csim 1,024) |
 | 18 | `pcam_18_cosim` | **Changed:** run 17 + m_axi depth directives so cosim can run (RTL unchanged). **Result:** first RTL cosim; stages overlap only partly, the default depth-2 FIFOs make neighbouring stages stall each other | **83,177** (cosim, measured) | 83,177 | 398.9 | 235,529 (18.1%) | 400,580 (15.4%) | 189 (4.7%) | 768 (8.5%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 2/2 and 4/4 tiles; csim 1,024 |
-| 19 | `pcam_19_fifo` | **Changed:** run 18 + five FIFO depths from cosim auto-sizing. **Limit:** the load -> conv1 FIFO (1,001) is still too small; the load stage still stalls | pending (3-tile cosim running) | pending | pending | 236,150 (18.1%) | 401,413 (15.4%) | 198 (4.9%)* | 768 (8.5%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 4/4 tiles |
+| 19 | `pcam_19_fifo` | **Changed:** run 18 + five FIFO depths from cosim auto-sizing. **Limit:** the load -> conv1 FIFO (1,001) is still too small; the load stage still stalls | **60,599** (cosim, measured) | 60,599 | 547.5 | 236,150 (18.1%) | 401,413 (15.4%) | 198 (4.9%)* | 768 (8.5%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 3/3 and 4/4 tiles |
 | 20 | `pcam_20_fifo_tile` | **Changed:** run 19 + load -> conv1 FIFO holds one full tile (9,216) | pending (cosim running) | pending | pending | 236,150 (18.1%) | 401,413 (15.4%) | 198 (4.9%)* | 768 (8.5%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | pending (csim 1,024 = run 17 source) |
 
 | Run | Speedup vs 00 | Tiles/s @300 MHz | Source commit | Directives (verbatim) | Report note |
@@ -225,7 +225,7 @@
 | 16 | n/a | n/a | 1ba2e61; 7d10496 | = run 14 | Compiler out of memory; partial design-size report only. |
 | 17 | n/a (not measured) | n/a — **not timing-closed** | d040062; 5b8541a | = run 14 | Fits. Cosim needed m_axi depths (run 18). |
 | 18 | 379.31x | 3,606.8 — **not timing-closed** | d040062; 07ac016 | run 14 + `syn.directive.interface=pcam_infer w_blob mode=m_axi bundle=gmem depth=134320`<br>`syn.directive.interface=pcam_infer p_blob mode=m_axi bundle=gmem depth=1298`<br>`syn.directive.interface=pcam_infer tiles mode=m_axi bundle=gmem depth=110592`<br>`syn.directive.interface=pcam_infer scores mode=m_axi bundle=gmem depth=8` | Interval = (lat 4 tiles 941,055 - lat 2 tiles 774,702) / 2. 6.57x run 12. |
-| 19 | pending | pending | d040062; b391632 | run 18 + `syn.directive.stream=run_tiles s_x1 depth=1001`<br>`syn.directive.stream=run_tiles s_x2 depth=3`<br>`syn.directive.stream=run_tiles s_x3 depth=41`<br>`syn.directive.stream=run_tiles s_x4 depth=14`<br>`syn.directive.stream=run_tiles s_x5 depth=3` | 4 tiles: 860,469 cycles (run 18: 941,055). Interval pending. |
+| 19 | 520.63x | 4,950.6 — **not timing-closed** | d040062; b391632 | run 18 + `syn.directive.stream=run_tiles s_x1 depth=1001`<br>`syn.directive.stream=run_tiles s_x2 depth=3`<br>`syn.directive.stream=run_tiles s_x3 depth=41`<br>`syn.directive.stream=run_tiles s_x4 depth=14`<br>`syn.directive.stream=run_tiles s_x5 depth=3` | Interval = lat 4 tiles 860,469 - lat 3 tiles 799,870. 0.73x run 18; 1.52x conv4. |
 | 20 | pending | pending | d040062; 2411c5d | run 19, s_x1 depth 1001 -> `syn.directive.stream=run_tiles s_x1 depth=9216` | Cosim pending. |
 
 ## Run 00 notes (2026-11-24, baseline — `pcam_base`, classic `sol1`)
@@ -3737,7 +3737,7 @@ Logs and reports are `reports/runNN_*`.
 - **Changed:** five FIFO depths from cosim's FIFO-sizing pass (load->conv1
   1,001; pool1->conv2 3; pool2->conv3 41; pool3->conv4 14; pool4->conv5 3).
   +9 BRAM_18K (HLS estimate), +621 LUT. Timing unchanged.
-- **Result:** RTL cosim 4/4 bit-exact; 4-tile latency 860,469 (run 18: 941,055). Interval pending (3-tile cosim running).
+- **Result:** RTL cosim 3/3 and 4/4 bit-exact. Measured interval **60,599 cycles/tile** (run 18: 83,177; conv4: 39,949).
 - **Limit:** the load stage reads a whole tile before emitting any of
   it; a 1,001-entry FIFO covers only ~4K cycles of that, so conv1 and
   everything after it still wait ~24K cycles per tile. Auto-sizing ran
