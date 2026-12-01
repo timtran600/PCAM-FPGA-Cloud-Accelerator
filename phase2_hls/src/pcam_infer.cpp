@@ -58,6 +58,9 @@ static px_t requantize(acc_t acc, acc_t m0, acc_t shift) {
 // ---------------------------------------------------------------------
 template <int C>
 static px_t chan(const ap_uint<C * 8> &v, int c) {
+    // Inlined so a constant c is a fixed bit selection. As a separate
+    // module c is a port and every call is a C:1 byte mux (run 14).
+#pragma HLS INLINE
     return (px_t)v.range(c * 8 + 7, c * 8);
 }
 
@@ -222,6 +225,7 @@ SC_TILE:
 // emitted. One row of pair maxima is all that has to be held.
 template <int C>
 static ap_uint<C * 8> bytewise_max(const ap_uint<C * 8> &p, const ap_uint<C * 8> &q) {
+#pragma HLS INLINE
     ap_uint<C * 8> r = 0;
 BM_C:
     for (int c = 0; c < C; c++) {

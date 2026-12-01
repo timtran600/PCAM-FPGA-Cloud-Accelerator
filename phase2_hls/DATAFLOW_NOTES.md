@@ -559,3 +559,8 @@ argument.
   pipeline restarts vanished because HLS flattened the row loop). The
   resource prediction (LUT 180-300k) was badly wrong, because I did not
   check whether the helpers would be inlined.
+
+### Step 15a — `#pragma HLS INLINE` in `chan` and `bytewise_max`
+
+- No C-level change. Gate **PASS 1,024/1,024** (src `B5911F96…`, g++
+  6.2.0, 2 min 16 s).
