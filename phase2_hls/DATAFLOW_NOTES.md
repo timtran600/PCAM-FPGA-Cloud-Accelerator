@@ -804,3 +804,24 @@ Native build with the csim compiler (MSYS2 g++ 6.2.0,
 - **Timing:** not predicted. Run 14's worst was conv4/5 at 3.438 ns.
   Fmax will be quoted only if the design fits, and then only as the HLS
   estimate (not placed or routed).
+
+## Run 17 (`pcam_17_poolcat`) — result: **fits (HLS estimate), not timing-closed**
+
+- **csim:** PASS 1,024/1,024. **csynth:** 4.0 min.
+- **Resources:**
+  - LUT 235,529 (18.1%), FF 400,324 (15.4%), BRAM 189 (4.7%), DSP 768
+    (8.5%), URAM 0.
+  - Prediction 0.24-0.32 M LUT: held, at the low edge.
+- **Per stage:** see DSE_LOG run 17 notes. Each pool is now 1.3-3.7K LUT,
+  conv4/5 about 18K, head 11K.
+- **Per-stage cycles:** = run 14, sum 205,931, conv4 the bottleneck at
+  39,949 per tile.
+- **Timing:** est. 291.39 MHz (HLS estimate, not placed); **not
+  timing-closed**. The conv4/5 SC_STEP path is 3.432 ns (run 14: 3.438),
+  so it is not caused by the removed shifters; not yet investigated.
+- **Answer to "is the pool cost unpack/repack?":**
+  - No. Fixed-position unpack/repack costs nothing; pool3 went from
+    559,639 to 3,743 LUT with the element still taken apart per channel.
+  - The cost was each unpack being a runtime shifter. So the
+    byte-selection fix was enough for the pools; the only extra issue
+    was a tool crash on the way to it (part-set writes in the pool loop).
