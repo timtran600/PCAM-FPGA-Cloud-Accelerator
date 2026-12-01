@@ -1,0 +1,12 @@
+{
+  "name": "pcam_19_fifo",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "hls_config.cfg"
+    ],
+    "work_dir": "pcam_19_fifo"
+  },
+  "previousBuildStatusMap": {}
+}

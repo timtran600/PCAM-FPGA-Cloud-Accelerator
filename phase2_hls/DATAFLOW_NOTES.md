@@ -1056,3 +1056,20 @@ SDK), and the fix did not need it.
   the coupling is.
 - The 2-tile gain (−35,431 cycles) mixes fill and interval. The
   interval is measured in run 19 by the same 2/4-tile difference.
+
+## Run 19 (`pcam_19_fifo`) — prediction, committed before csynth
+
+- **Change (cfg only):** five `syn.directive.stream` depth lines on
+  `run_tiles`, the run 18 FIFO-sizing suggestions as given: s_x1 1001,
+  s_x2 3, s_x3 41, s_x4 14, s_x5 3. One change: the FIFO depth set.
+- The source is identical to run 17/18 (SHA `577A05AB…`). csim does not
+  model stream depth (`hls::stream` is unbounded in csim), so the run 17
+  csim stands.
+- **Resources:**
+  - s_x1 (24 b × 1001): BRAM, about 2 BRAM_18K.
+  - s_x3 (256 b × 41) and s_x4 (512 b × 14): SRL or BRAM at the tool's
+    choice; at most ~1-2K LUT or ~8-15 BRAM_18K each.
+  - Predicted LUT +0.5-3K, BRAM +2 to +25. Everything else = run 18.
+- **Timing:** = run 18 (conv4/5 3.432 ns); FIFOs are not on that path.
+- **Interval (cosim, 2/4-tile difference):** **40-50K cycles/tile**
+  (run 18: 83,177; conv4: 39,949).
