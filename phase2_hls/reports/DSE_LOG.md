@@ -3709,7 +3709,7 @@ format: `phase2_hls/DATAFLOW_NOTES.md` on this branch.
   synthesized.
 - **Next (run 14):** one flattened, explicitly pipelined
   (pixel, oc-group, ic-chunk) loop per conv, with run 12's MAC widths
-  (108/576/288/288/288 per cycle). Prototype gate 1,024/1,024.
+  (108/576/288/144/144 per cycle). Prototype gate 1,024/1,024.
 
 ## Hardware handoff (Phase 3, user decision D2, 2026-11-29, operator-reported)
 

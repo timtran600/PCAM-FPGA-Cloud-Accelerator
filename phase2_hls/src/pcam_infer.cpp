@@ -1,5 +1,5 @@
 // pcam_infer.cpp — PCam INT8 CNN inference kernel, streamed version
-// (DSE run 13 branch `dataflow13`).
+// (branch `dataflow13`: DSE run 13 DATAFLOW, run 14 flattened conv loop).
 //
 // Every layer is a function that reads and writes hls::stream channels of
 // packed pixels; there are no feature-map arrays. The arithmetic is the
@@ -82,7 +82,14 @@ static px_t chan(const ap_uint<C * 8> &v, int c) {
 // of one channel is still taken over ic, kh, kw in the same order, and
 // acc_t wraps modulo 2^32 in any case, so the result is order-independent.
 //
-// IC_UNROLL: CONV_IC unroll factor (>= CIN unrolls fully), as since run 09.
+// Since run 14 the compute is one loop per row, SC_STEP, pipelined from
+// the cfg: one iteration = one (output-channel group, input-channel chunk)
+// step of one pixel, ICU x 9 x OC_UNROLL MACs, fully unrolled inside. Run
+// 13's nested pixel / SC_OC / SC_IC loops let the auto-pipeline land on the
+// pixel loop and unroll SC_OC completely (DSE_LOG run 13); with a single
+// pipelined loop there is nothing above it to pick.
+//
+// IC_UNROLL: input channels per step (>= CIN takes all), as since run 09.
 // OC_UNROLL: output channels computed together, sharing one window read,
 // as since run 11.
 template <int CIN, int COUT, int H, int W, int IC_UNROLL, int OC_UNROLL>
@@ -97,79 +104,94 @@ static void conv3x3_stream(hls::stream<ap_uint<CIN * 8> >  &in,
     static_assert(OC_UNROLL >= 1 && COUT % OC_UNROLL == 0, "OC_UNROLL must divide COUT");
     typedef ap_uint<CIN * 8>  in_t;
     typedef ap_uint<COUT * 8> out_t;
+    // Work per output pixel: NOC output-channel groups x NIC input-channel
+    // chunks, one (group, chunk) step per pipelined iteration.
+    const int ICU = IC_UNROLL >= CIN ? CIN : IC_UNROLL;
+    const int NIC = CIN / ICU;
+    const int NOC = COUT / OC_UNROLL;
+    const int J   = NOC * NIC;
+    const int TRIP = 1 + W * J;
 
     in_t lb[3][W];      // rows yy%3: the last three input rows
 #pragma HLS ARRAY_PARTITION variable=lb complete dim=1
     in_t win[3][3];     // win[kh][kw], kh = row oy-1+kh, kw = col ox-1+kw
 #pragma HLS ARRAY_PARTITION variable=win complete dim=0
+    acc_t acc[OC_UNROLL];
+#pragma HLS ARRAY_PARTITION variable=acc complete
+    out_t o = 0;
 
 SC_TILE:
     for (int t = 0; t < n_tiles; t++) {
     SC_ROW:
         for (int yy = 0; yy <= H; yy++) {
-        SC_COL:
-            for (int xx = 0; xx <= W; xx++) {
-                const bool in_row = yy < H;
-                const bool in_col = xx < W;
-
-                in_t pix = 0;
-                if (in_row && in_col) pix = in.read();
-
-                // New right-hand column of the window: input column xx,
-                // rows yy-2, yy-1, yy. Out-of-image rows/cols are 0.
-                in_t top = 0, mid = 0, bot = 0;
-                if (in_col) {
-                    if (yy >= 2) top = lb[(yy - 2) % 3][xx];
-                    if (yy >= 1) mid = lb[(yy - 1) % 3][xx];
-                    bot = pix;                       // 0 when yy == H
+            // Row trip count: column 0 takes one step, each emitting column
+            // J steps. Row 0 emits nothing, so its W + 1 positions take one
+            // step each and its remaining steps are idle (xx > W): a constant
+            // trip count for every row, so csynth reports a fixed latency.
+            int xx = 0, j = 0, oc0 = 0, icc = 0;
+        SC_STEP:
+            for (int it = 0; it < TRIP; it++) {
+                const bool emit = (yy >= 1) && (xx >= 1);
+                if (j == 0 && xx <= W) {
+                    // First step at this position: take the pixel, slide
+                    // the window. Identical to the run 13 window logic.
+                    const bool in_row = yy < H;
+                    const bool in_col = xx < W;
+                    in_t pix = 0;
+                    if (in_row && in_col) pix = in.read();
+                    in_t top = 0, mid = 0, bot = 0;
+                    if (in_col) {
+                        if (yy >= 2) top = lb[(yy - 2) % 3][xx];
+                        if (yy >= 1) mid = lb[(yy - 1) % 3][xx];
+                        bot = pix;                       // 0 when yy == H
+                    }
+                    if (in_row && in_col) lb[yy % 3][xx] = pix;
+                    if (xx == 0) {
+                    SC_WZ:
+                        for (int r = 0; r < 3; r++)
+                            for (int c = 0; c < 3; c++) win[r][c] = 0;
+                    }
+                SC_WS:
+                    for (int r = 0; r < 3; r++) {
+                        win[r][0] = win[r][1];
+                        win[r][1] = win[r][2];
+                    }
+                    win[0][2] = top;
+                    win[1][2] = mid;
+                    win[2][2] = bot;
                 }
-                if (in_row && in_col) lb[yy % 3][xx] = pix;
-
-                // Column -1 is padding: start every row from a zero window.
-                if (xx == 0) {
-                SC_WZ:
-                    for (int r = 0; r < 3; r++)
-                        for (int c = 0; c < 3; c++) win[r][c] = 0;
-                }
-            SC_WS:
-                for (int r = 0; r < 3; r++) {
-                    win[r][0] = win[r][1];
-                    win[r][1] = win[r][2];
-                }
-                win[0][2] = top;
-                win[1][2] = mid;
-                win[2][2] = bot;
-
-                if (yy >= 1 && xx >= 1) {
-                    out_t o = 0;
-                SC_OC:
-                    for (int oc0 = 0; oc0 < COUT / OC_UNROLL; oc0++) {
-                        acc_t acc[OC_UNROLL];
-#pragma HLS ARRAY_PARTITION variable=acc complete
+                if (emit) {
+                    if (icc == 0) {
                     SC_BIAS:
                         for (int u = 0; u < OC_UNROLL; u++) {
 #pragma HLS UNROLL
                             acc[u] = bias[oc0 * OC_UNROLL + u];
                         }
-                    SC_IC:
-                        for (int ic = 0; ic < CIN; ic++) {
-#pragma HLS UNROLL factor=IC_UNROLL
-                        SC_KH:
-                            for (int kh = 0; kh < 3; kh++) {
-                            SC_KW:
-                                for (int kw = 0; kw < 3; kw++) {
-                                    // One window read serves all
-                                    // OC_UNROLL copies.
-                                    const px_t xv = chan<CIN>(win[kh][kw], ic);
-                                SC_U:
-                                    for (int u = 0; u < OC_UNROLL; u++) {
+                    }
+                    // One input-channel chunk: ICU x 3 x 3 window taps, each
+                    // read once and fed to the OC_UNROLL copies. Within a
+                    // channel the sum runs over ic, kh, kw in order, as before.
+                SC_IC:
+                    for (int i = 0; i < ICU; i++) {
 #pragma HLS UNROLL
-                                        acc[u] += (acc_t)w[oc0 * OC_UNROLL + u][ic][kh][kw] *
-                                                  (acc_t)xv;
-                                    }
+                        const int ic = icc * ICU + i;
+                    SC_KH:
+                        for (int kh = 0; kh < 3; kh++) {
+#pragma HLS UNROLL
+                        SC_KW:
+                            for (int kw = 0; kw < 3; kw++) {
+#pragma HLS UNROLL
+                                const px_t xv = chan<CIN>(win[kh][kw], ic);
+                            SC_U:
+                                for (int u = 0; u < OC_UNROLL; u++) {
+#pragma HLS UNROLL
+                                    acc[u] += (acc_t)w[oc0 * OC_UNROLL + u][ic][kh][kw] *
+                                              (acc_t)xv;
                                 }
                             }
                         }
+                    }
+                    if (icc == NIC - 1) {
                     SC_REQ:
                         for (int u = 0; u < OC_UNROLL; u++) {
 #pragma HLS UNROLL
@@ -177,7 +199,14 @@ SC_TILE:
                             o.range(oc * 8 + 7, oc * 8) = requantize(acc[u], m0[oc], shift[oc]);
                         }
                     }
-                    out.write(o);
+                    if (j == J - 1) out.write(o);
+                }
+                // Advance (oc0, icc) within the position, then the column.
+                if (!emit || j == J - 1) {
+                    j = 0; oc0 = 0; icc = 0; xx++;
+                } else {
+                    j++;
+                    if (icc == NIC - 1) { icc = 0; oc0++; } else { icc++; }
                 }
             }
         }

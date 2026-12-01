@@ -386,6 +386,30 @@ stall is a result and gets logged as one.
   - One flattened, explicitly pipelined loop per conv over
     (pixel, oc-group, ic-chunk).
   - Everything inside it is unrolled at a fixed size, ICU x 9 x OC_UNROLL
-    MACs: 108 / 576 / 288 / 288 / 288 for conv1-5, run 12's per-cycle
+    MACs: 108 / 576 / 288 / 144 / 144 for conv1-5, run 12's per-cycle
     widths.
   - Nothing above it is left for the auto-pipeline to pick.
+
+### Step 14a — flattened conv compute loop (`SC_STEP`)
+
+- `conv3x3_stream`: the nested pixel / `SC_OC` / `SC_IC` loops are
+  replaced by one loop per row, `SC_STEP`.
+  - Each iteration is one (oc-group, ic-chunk) step of one pixel:
+    ICU x 3 x 3 x OC_UNROLL MACs, all unrolled inside.
+  - `ICU = min(IC_UNROLL, CIN)`, `NIC = CIN/ICU`, `NOC = COUT/OC_UNROLL`,
+    `J = NOC*NIC` steps per output pixel.
+  - The window update happens on the first step at a position (`j == 0`).
+  - Bias init when `icc == 0`; requantize when `icc == NIC-1`; write the
+    packed pixel when `j == J-1`.
+  - The window logic, the per-channel ic/kh/kw sum order and the
+    arithmetic are unchanged.
+- Constant trip `TRIP = 1 + W*J` for every row, so csynth reports a fixed
+  latency, not "?". Row 0 emits nothing: its W+1 positions take one step
+  each and the remaining steps idle (`xx > W` skips the window update).
+- Prototyped first in scratch with a variable per-row trip; gate
+  1,024/1,024 there.
+- Gate on `src` with the constant trip: **PASS 1,024/1,024**
+  (src `273FCB51…`, g++ 6.2.0, 2 min 21 s).
+- **Correction to the run 13 section above:** run 12's conv4/conv5 use
+  IC_UNROLL 16, so their per-step width is 144 MACs, not 288 (now fixed
+  in the text).
