@@ -788,3 +788,19 @@ Native build with the csim compiler (MSYS2 g++ 6.2.0,
   compares, same operands. Nothing else changes.
 - Native csim-compiler gate: **PASS 1,024/1,024**. Source SHA-256
   `577A05AB…`.
+
+## Run 17 (`pcam_17_poolcat`) — prediction, committed before csim and csynth
+
+- **Component:** clone of `pcam_16_fixedsel`, cfg = run 14's (one
+  directive). Source = step 16b (run 16 + pool shift-and-concatenate).
+- **Front end:** passes. Every stage passed alone in the diagnostics:
+  pools in the 16b form, conv and head in the run 16 form.
+- **Per-stage cycles:** = run 14 (same loops and trip counts).
+- **LUT:** run 14 minus the `chan` instances (1,450,240) and conv4/5's
+  runtime shifters (2 × 312,624) leaves ~0.27 M. Add pools ~1-4K each
+  (pool3 alone measured 3,633) and conv4/5 chunk muxes.
+  - Predicted **0.24-0.32 M (18-25%): fits**.
+- **FF / DSP / BRAM:** near run 14's 420K / 768 / 189.
+- **Timing:** not predicted. Run 14's worst was conv4/5 at 3.438 ns.
+  Fmax will be quoted only if the design fits, and then only as the HLS
+  estimate (not placed or routed).
