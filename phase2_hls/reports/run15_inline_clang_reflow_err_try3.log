@@ -1,0 +1,34 @@
+LLVM ERROR: out of memory
+Wrote crash dump file "C:\Users\theec\AppData\Local\Temp\clang.exe-527625.dmp"
+LLVMSymbolizer: error reading file: PDB Error: DIA is not installed on the system
+LLVMSymbolizer: error reading file: PDB Error: DIA is not installed on the system
+LLVMSymbolizer: error reading file: PDB Error: DIA is not installed on the system
+#0 0x00007ff7fb1b64a5 (C:\Xilinx\Vitis_HLS\2023.2\win64\tools\clang-3.9-csynth\bin\clang.exe+0x8d64a5)
+#1 0x00007ff8a02a2139 (C:\Windows\System32\ucrtbase.dll+0xc2139)
+#2 0x00007ff8a0285261 (C:\Windows\System32\ucrtbase.dll+0xa5261)
+#3 0x00007ff7fb1bac35 (C:\Xilinx\Vitis_HLS\2023.2\win64\tools\clang-3.9-csynth\bin\clang.exe+0x8dac35)
+#4 0x00007ff7fb193ed6 (C:\Xilinx\Vitis_HLS\2023.2\win64\tools\clang-3.9-csynth\bin\clang.exe+0x8b3ed6)
+#5 0x00007ff7fbbea58c boost::serialization::singleton_module::unlock(void) (C:\Xilinx\Vitis_HLS\2023.2\win64\tools\clang-3.9-csynth\bin\clang.exe+0x130a58c)
+#6 0x00007ff7fbbec371 boost::serialization::singleton_module::unlock(void) (C:\Xilinx\Vitis_HLS\2023.2\win64\tools\clang-3.9-csynth\bin\clang.exe+0x130c371)
+#7 0x00007ff7fbbebd88 boost::serialization::singleton_module::unlock(void) (C:\Xilinx\Vitis_HLS\2023.2\win64\tools\clang-3.9-csynth\bin\clang.exe+0x130bd88)
+#8 0x00007ff7fae2b673 (C:\Xilinx\Vitis_HLS\2023.2\win64\tools\clang-3.9-csynth\bin\clang.exe+0x54b673)
+#9 0x00007ff7fae2ad79 (C:\Xilinx\Vitis_HLS\2023.2\win64\tools\clang-3.9-csynth\bin\clang.exe+0x54ad79)
+#10 0x00007ff7fb3705b8 (C:\Xilinx\Vitis_HLS\2023.2\win64\tools\clang-3.9-csynth\bin\clang.exe+0xa905b8)
+#11 0x00007ff7fb370b94 (C:\Xilinx\Vitis_HLS\2023.2\win64\tools\clang-3.9-csynth\bin\clang.exe+0xa90b94)
+#12 0x00007ff7fcd3dfda boost::serialization::singleton_module::unlock(void) (C:\Xilinx\Vitis_HLS\2023.2\win64\tools\clang-3.9-csynth\bin\clang.exe+0x245dfda)
+#13 0x00007ff7fb6bb833 (C:\Xilinx\Vitis_HLS\2023.2\win64\tools\clang-3.9-csynth\bin\clang.exe+0xddb833)
+#14 0x00007ff7fb688d88 (C:\Xilinx\Vitis_HLS\2023.2\win64\tools\clang-3.9-csynth\bin\clang.exe+0xda8d88)
+#15 0x00007ff7fb7053dd (C:\Xilinx\Vitis_HLS\2023.2\win64\tools\clang-3.9-csynth\bin\clang.exe+0xe253dd)
+#16 0x00007ff7fa931625 (C:\Xilinx\Vitis_HLS\2023.2\win64\tools\clang-3.9-csynth\bin\clang.exe+0x51625)
+#17 0x00007ff7fa92c951 (C:\Xilinx\Vitis_HLS\2023.2\win64\tools\clang-3.9-csynth\bin\clang.exe+0x4c951)
+#18 0x00007ff7fa92e82c (C:\Xilinx\Vitis_HLS\2023.2\win64\tools\clang-3.9-csynth\bin\clang.exe+0x4e82c)
+#19 0x00007ff7fcba7104 boost::serialization::singleton_module::unlock(void) (C:\Xilinx\Vitis_HLS\2023.2\win64\tools\clang-3.9-csynth\bin\clang.exe+0x22c7104)
+#20 0x00007ff8a22bdda7 (C:\Windows\System32\KERNEL32.DLL+0x2dda7)
+#21 0x00007ff8a2d99c5c (C:\Windows\SYSTEM32\ntdll.dll+0xc9c5c)
+clang.exe: error: clang frontend command failed due to signal (use -v to see invocation)
+clang version 7.0.0 
+Target: fpga64-xilinx-none
+Thread model: posix
+InstalledDir: C:\Xilinx\Vitis_HLS\2023.2\win64\tools\clang-3.9-csynth\bin
+clang.exe: note: diagnostic msg: PLEASE submit a bug report to http://llvm.org/bugs/ and include the crash backtrace, preprocessed source, and associated run script.
+clang.exe: note: diagnostic msg: Error generating preprocessed source(s) - no preprocessable inputs.

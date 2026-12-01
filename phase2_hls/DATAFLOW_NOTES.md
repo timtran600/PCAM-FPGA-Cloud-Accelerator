@@ -591,3 +591,52 @@ argument.
   **Not timing-closed.**
 - **If LUT is still over 100%:** stop and report per the run rules. Do
   not shrink unroll factors.
+
+## Run 15 (`pcam_15_inline`) — result: **tool failure (HLS front end out of memory), reproducible**
+
+- **csim:** PASS 1,024/1,024 (`reports/run15_inline_csim.log`).
+- **csynth try 1** (20:23-20:26): "ERROR: [HLS 200-1715] Encountered
+  problem during source synthesis / Pre-synthesis failed" after 171 s.
+  - The internal reflow log has `LLVM ERROR: out of memory` from
+    `clang-3.9-csynth\bin\clang.exe`.
+  - Last phase reported: Performance (1), 17,088 instructions (run 14:
+    25,315).
+- **csynth try 2:** invalid. My watchdog matched the stale "Finished
+  Command" line in try 1's log and killed v++ after 20 s. The watchdog
+  now deletes the old log before it starts.
+- **csynth try 3** (20:29-20:30), with clang's memory sampled every
+  0.5 s (`reports/run15_inline_try3_clang_memory.txt`):
+
+| Time | clang private memory (GB) |
+|---|---:|
+| 25.4 s | 0.73 |
+| 25.9 s | 1.98 |
+| 27.5 s | 3.86 |
+| 30.8 s | 7.61 |
+| 37.8 s | 15.13 |
+| 52.0 s | 30.16 |
+| 80.8 s | 60.22 |
+
+  - The pattern is a doubling.
+  - Same error, same phase (`reports/run15_inline_synth_try3.log`,
+    `run15_inline_clang_reflow_err_try3.log`).
+  - The machine has 31.4 GB RAM and an 82.4 GB commit limit, with 21 GB
+    free before the run. **Deterministic, not a resource accident.**
+- **Reading:** inlining `chan`/`bytewise_max` sends a Performance-stage
+  pass of the HLS front end into a runaway (memory doubling). Run 14
+  without the pragma passed that stage (peak 1.8 GB). **Which** pass and
+  which construct, I have not isolated. The symbolized backtrace is
+  unavailable ("DIA is not installed"). Candidates (not verified):
+  - the dynamic part-select `o.range(oc*8+7, oc*8)` on 512/1,024-bit
+    words;
+  - `chan<CIN>(win, icc*ICU+i)` with runtime `icc`;
+  - the GAP's `chan<128>` in the head.
+- **Stopped here** per my run-14 note ("stop and report before changing
+  anything else"). Possible next runs, each one change, not started:
+  - (a) Replace `chan`/`bytewise_max` with explicit constant-index
+    `range()` code in the pools and head only (all their indices are
+    loop constants), and leave the conv as in run 14.
+  - (b) Bisect: INLINE in `bytewise_max` only (pools), then `chan` only.
+  - Either changes only how bytes are selected, never the arithmetic,
+    and needs a 1,024-tile gate. (b) is the quickest way to find the
+    trigger.
