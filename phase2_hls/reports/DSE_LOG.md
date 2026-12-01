@@ -171,6 +171,7 @@
   BRAM_18K 4,032, DSP 9,024, URAM 960. Per-SLR availability (from
   `run1_baseline_pcam_infer_csynth.rpt`, "Available SLR"): BRAM_18K 1,344,
   DSP 3,008, FF 869,120, LUT 434,560, URAM 320.
+- **Cycles/tile for dataflow runs (14 on)** is not a csynth latency: csynth reports none for tile loops inside DATAFLOW processes. Runs 14 and 17 show the sum of per-stage cycles (an upper bound, no overlap). From run 18 it is the interval measured in RTL cosim: the difference of total latency at two tile counts divided by the tile difference, which cancels the one-time weight load and pipeline fill. MAC/cycle, Speedup and Tiles/s use that measured interval.
 - **Fmax** is the HLS estimate (`HLS 200-789`), not a post-route result.
   Rows whose report contains `HLS 200-871` (estimated clock over budget) are
   flagged **not timing-closed** on Fmax and Tiles/s.
@@ -193,11 +194,14 @@
 | 11 | `pcam_11_oc_conv1` | **INVALID (stop rule: conv1 CONV_COL Final II = 14 ≠ 1)** — not a design point; rerun as 11b. Source change (e4dcf72): per-layer `OC_UNROLL` template argument of `conv3x3_requant` (output-channel copy loop `CONV_U` inside `CONV_KW`, one input read shared by the copies), call sites conv1 = 4, conv2-5 = 1; cfg identical to run 09. Parent run 09. The `x0p` partition that run 09 inferred (complete d1, cyclic 3 d2/d3) was not inferred: `x0p` is 1 bank with 2 read ports for 27 loads per `CONV_COL` iteration (HLS 200-885 x6 on `x0p`), so conv1 went 173,825 -> 524,385 (see run 11 notes). **csynth only; `export_design` skipped by policy (standing rule 1), no .xo** | 1,103,506 | not pipelined (= latency) | 30.07 (invalid run, not a design point) | 216,855 (16.6%) | 325,816 (12.5%) | 480 (11.9%) | 481 (5.3%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | yes (1,024 tiles, csim -O2; C model e4dcf72; RTL cosim deferred) |
 | 11b | `pcam_11b_oc_conv1_part` | **Design point (one change under D1; agent's reading per user A2, 2026-11-30)**: conv1 output-channel parallelism `OC_UNROLL=4`. New best design; parent for any later run. (Provisional until user decisions A2/A3 of 2026-11-30; see Flow.) Rerun of invalid run 11, parent run 09. Source e4dcf72 (unchanged from run 11); cfg = run 11 cfg + 5 `array_partition` lines (`x0p` complete d1 + cyclic 3 d2 + cyclic 3 d3 = run 09's inferred layout, measured 27 banks x 1,089 as in run 09; `a1` cyclic 4 d1 + cyclic 2 d2, 8 banks x 18,432, run 09 2 x 73,728). conv1 `CONV_COL` Final II 1, Depth 14; conv1 173,825 -> 43,617; everything else = run 09 (see run 11b notes). ~~**csynth only; `export_design` skipped by policy (standing rule 1), no .xo**~~ *Update 2026-11-30: `.xo` exported afterwards (package step only, no re-synthesis); now the Phase 3 shipping candidate. See Hardware handoff, "Run 11b `.xo` provenance".* | 622,738 | not pipelined (= latency) | 53.28 | 220,454 (16.9%) | 326,610 (12.5%) | 493 (12.2%) | 480 (5.3%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871) | **yes — full test split, 32,768/32,768 tiles** (C model e4dcf72, native g++ 8.3.0 -O2 ~~= csim compiler~~ — *correction: csim uses MSYS2 g++ 6.2.0, see run 12 notes* — 256 shards; run 11b notes; 1,024-tile csim gate passed before synthesis; RTL cosim deferred) |
 | 12 | `pcam_12_oc_conv2_part` | **Design point (one change under D1, overnight instruction O1)**: conv2 output-channel parallelism `OC_UNROLL=4` (call sites 4/4/1/1/1) + 5 `array_partition` lines serving it (`p1p` complete d1 + cyclic 3 d2 + cyclic 3 d3, restating 11b's inferred layout; `a2` cyclic 4 d1 + cyclic 2 d2). Parent 11b. **Fastest design point.** ~~Not adopted as shipping candidate (exchange rate worse than 11b; series stopped — see run 12 notes).~~ *Update 2026-11-30 (user decision): run 12 is the shipping design; `.xo` exported (package step only, no re-synthesis) and full split bit-exact. See Hardware handoff, "Run 12 `.xo` provenance".* | 546,658 | `TILE_LOOP` not pipelined (= latency) | 60.69 | 250,070 (19%) | 340,897 (13%) | 497 (12%) | 723 (8%) | 0 (0.0%) | 356.13 MHz est. (2.808 ns est. vs 3.33 ns target) — **not timing-closed** (HLS 200-871, same four modules as 11b) | **yes — full test split, 32,768/32,768 tiles** (C model 5b5ab64, native MinGW g++ 8.3.0 -O2, 256 shards; run 12 notes; 1,024-tile csim gate passed before synthesis; RTL cosim deferred) |
-| 13 | `pcam_13_dataflow` | **Branch `dataflow13`, not on `main`.** Source rewrite (fa6ddc4, user Task B): streamed line-buffer convs and pools, `hls::stream` of `ap_uint<C*8>` per pixel, `#pragma HLS DATAFLOW` over ten processes; run 12 unroll factors; cfg = run 12 conv directives renamed to `conv3x3_stream/SC_*`, the ten feature-map `array_partition` lines dropped (arrays removed). **Did not converge (killed at 60 min)** in "code transformations": conv1-3 `SC_COL` auto-pipelined, `SC_OC` fully unrolled (conv3 18,432 MACs/iteration). See run 13 notes | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | n/a (no csynth report) | yes (1,024 tiles, csim -O2; native g++ 6.2.0 gate 1,024/1,024) |
-| 14 | `pcam_14_flatconv` | **Branch `dataflow13`. Does not fit: LUT 179%.** Source 674946e: one flattened conv compute loop `SC_STEP` per row, (pixel, oc-group, ic-chunk), pipelined II=1 from the cfg; run 12 unroll factors. Parent run 13. DATAFLOW applied (12 processes); every conv II=1. LUT from non-inlined `chan`/`bytewise_max` helpers (runtime-index byte muxes): pool3 560k, pool4 560k, conv4/5 334k/336k, head 289k. See run 14 notes | 205,932 summed over stages; bottleneck stage conv4 39,949 (overlap not yet shown; cosim pending) | dataflow (per-stage II=1) | n/a | 2,342,018 (179.6%) | 420,143 (16.1%) | 189 (4.7%) | 768 (8.5%) | 0 (0.0%) | 290.87 MHz est. — **not timing-closed** (HLS 200-871: conv4/conv5 3.438 ns) | yes (1,024 tiles, csim -O2; native g++ 6.2.0 gate 1,024/1,024) |
-| 15 | `pcam_15_inline` | **Branch `dataflow13`. Tool failure, reproducible:** source 48aad34 = run 14 + `#pragma HLS INLINE` in `chan` and `bytewise_max`; cfg = run 14. HLS front end (`clang-3.9-csynth`) `LLVM ERROR: out of memory` in the Performance stage, memory doubling to 60 GB in 81 s (try 3, sampled); HLS 200-1715 "Pre-synthesis failed". See run 15 notes | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | yes (1,024 tiles, csim -O2; native g++ 6.2.0 gate 1,024/1,024) |
-| 16 | `pcam_16_fixedsel` | **Branch `dataflow13`. Tool failure, same as run 15:** source 1ba2e61 = run 14 with `chan`/`bytewise_max` removed and every byte select written at a fixed position (pools, head), conv chunk as NIC:1 mux over constant ranges, conv output packed by shift-in; no INLINE pragma; cfg = run 14. `LLVM ERROR: out of memory` in the same front-end reflow step after Performance (17,147 instructions); HLS 200-1715 "Pre-synthesis failed" after 174 s. See run 16 notes | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | n/a (tool failure) | yes (1,024 tiles, csim -O2; native g++ 6.2.0 gate 1,024/1,024) |
-| 17 | `pcam_17_poolcat` | **Branch `dataflow13`. Fits (HLS estimate): LUT 18%.** Source d040062 = run 16 + pool packing by shift-and-concatenate (the run 15/16 front-end OOM trigger was part-set writes in the pool loop, isolated by per-stage diagnostics); every byte select at a fixed position, no helper functions, no INLINE; cfg = run 14. Parent run 14 (16 produced no report). DATAFLOW applied; every conv/pool II=1. LUT 2,342,018 -> 235,529 (pool3 559,639 -> 3,743; conv4 333,959 -> 17,792; head 289,334 -> 11,441). See run 17 notes | 205,931 summed over stages; bottleneck stage conv4 39,949 (overlap not yet shown; cosim pending) | dataflow (per-stage II=1) | n/a | 235,529 (18.1%) | 400,324 (15.4%) | 189 (4.7%) | 768 (8.5%) | 0 (0.0%) | 291.39 MHz est. (HLS estimate, not placed) — **not timing-closed** (HLS 200-871: conv4/conv5 3.432 ns) | yes (1,024 tiles, csim -O2; native g++ 6.2.0 gate 1,024/1,024) |
+| 13 | `pcam_13_dataflow` | **Changed:** streamed rewrite, 10 stream processes under DATAFLOW, run 12 unrolls. **Failed:** did not finish in 60 min; HLS fully unrolled the inner conv loops (conv3 18,432 MACs per iteration). Uncapped retry: see run 13 notes | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | yes (csim 1,024) |
+| 14 | `pcam_14_flatconv` | **Changed:** each conv is one flat pipelined loop (`SC_STEP`, II=1). **Improved:** synthesizes in 4 min, every stage II=1. **Failed:** does not fit, LUT 179.6%; the byte-select helper `chan()` became 992 full-width runtime shifters | 205,932 (stage sum, not measured) | dataflow, II=1 per stage | n/a | 2,342,018 (179.6%) | 420,143 (16.1%) | 189 (4.7%) | 768 (8.5%) | 0 (0.0%) | 290.87 MHz est. — **not timing-closed** (HLS 200-871) | yes (csim 1,024) |
+| 15 | `pcam_15_inline` | **Changed:** run 14 + `#pragma HLS INLINE` on the byte-select helpers. **Failed:** HLS compiler ran out of memory (60 GB), twice; no report | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | yes (csim 1,024) |
+| 16 | `pcam_16_fixedsel` | **Changed:** helpers removed, every byte position fixed in source, no pragma. **Failed:** same compiler out-of-memory; isolated to part-select writes inside the pool loop | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | yes (csim 1,024) |
+| 17 | `pcam_17_poolcat` | **Changed:** run 16 + pool output packed by shift-and-concatenate. **Improved:** fits; LUT 2.34 M -> 236 K (pool3 559,639 -> 3,743) | 205,931 (stage sum, not measured) | dataflow, II=1 per stage | n/a | 235,529 (18.1%) | 400,324 (15.4%) | 189 (4.7%) | 768 (8.5%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | yes (csim 1,024) |
+| 18 | `pcam_18_cosim` | **Changed:** run 17 + m_axi depth directives so cosim can run (RTL unchanged). **Result:** first RTL cosim; stages overlap only partly, the default depth-2 FIFOs make neighbouring stages stall each other | **83,177** (cosim, measured) | 83,177 | 398.9 | 235,529 (18.1%) | 400,580 (15.4%) | 189 (4.7%) | 768 (8.5%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 2/2 and 4/4 tiles; csim 1,024 |
+| 19 | `pcam_19_fifo` | **Changed:** run 18 + five FIFO depths from cosim auto-sizing. **Limit:** the load -> conv1 FIFO (1,001) is still too small; the load stage still stalls | pending (3-tile cosim running) | pending | pending | 236,150 (18.1%) | 401,413 (15.4%) | 198 (4.9%)* | 768 (8.5%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 4/4 tiles |
+| 20 | `pcam_20_fifo_tile` | **Changed:** run 19 + load -> conv1 FIFO holds one full tile (9,216) | pending (cosim running) | pending | pending | 236,150 (18.1%) | 401,413 (15.4%) | 198 (4.9%)* | 768 (8.5%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | pending (csim 1,024 = run 17 source) |
 
 | Run | Speedup vs 00 | Tiles/s @300 MHz | Source commit | Directives (verbatim) | Report note |
 |---|---|---|---|---|---|
@@ -215,11 +219,14 @@
 | 11 | n/a (invalid run) | n/a (invalid run) — **not timing-closed** | e4dcf72 (source, run 11 prediction and `pcam_11_oc_conv1` config) | `syn.directive.unroll=location=conv3x3_requant/CONV_KH`<br>`syn.directive.unroll=location=conv3x3_requant/CONV_KW`<br>`syn.directive.pipeline=location=conv3x3_requant/CONV_IC II=1`<br>`syn.directive.loop_flatten=location=conv3x3_requant/CONV_COL off`<br>(cfg identical to run 09; the change is in the source: `OC_UNROLL` template argument, call sites 4/1/1/1/1) | **INVALID (stop rule: conv1 CONV_COL Final II = 14 ≠ 1).** Not a design point; speedup and exchange rate n/a (invalid run). `TILE_LOOP` 1,103,506 (+350,560 vs run 09, +46.56%); the whole delta is conv1, 173,825 -> 524,385 (`CONV_OC` trip 4 x 131,096 + 1); conv2-5 103,745 / 72,321 / 204,545 / 103,425 = run 09; load, pools, GAP, FC = run 09. **Cause (measured):** HLS 200-885 `Unable to schedule 'load' operation 8 bit ('xv', pcam_infer.cpp:110) on array 'x0p' due to limited memory ports` at II = 1, 2, 3, 4, 11, 13 (synth log 856-866), then `Final II = 14, Depth = 30` on conv1 `CONV_COL` (log 868). The HLS 214-270/214-248 list (log 296-364) has no `x0p` entry; run 09 inferred complete d1 + cyclic 3 d2 + cyclic 3 d3 (run 09 log 314-320). `x0p` is now `x0p_U`, 1 bank x 28,812 words, 14 BRAM_18K (rpt line 1226; run 09 27 banks x 1,089 words); the pipeline module has only `x0p_address0`/`address1`, so 27 loads / 2 ports = II 14. Why the inference was lost is not reported by the tool (INFERENCE: the added `CONV_U` nest). The committed fallback (explicit `a1` partition) does not address this; `a1` would cap II at >= 4 anyway (INFERENCE). DSP 481 (conv1 `Pipeline_CONV_COL` 72 vs 15) shows the 4 MAC copies were built; c1w/c1b/c1m/c1s hoisted into 108 + 4 + 4 + 4 `_s` registers (per-OC overhead 56). Vs run 09: LUT +4,798 (+2.26%), FF +4,096, BRAM_18K -13 (`x0p` 27 -> 14), DSP +58 (conv1 +57, `LOAD_TILE` +1). Other committed stop thresholds also tripped (`TILE_LOOP`, conv1 `_s`, BRAM_18K, new HLS 200-871 module `LOAD_TILE` 2.692 ns; conv1 `CONV_COL` left the 200-871 list at 2.410 ns). HLS 200-1995 WARNING: Performance (3) 234,013 instructions. csynth 683.6 s elapsed vs 552 + 45 s CPU (log 1801); conv1 scheduling 5.838 s. Warnings: HLS 200-885 x16 (10 LOAD_PARAMS + 6 `x0p`), 200-871 x4, 200-1016 x4, 214-189 x3, 200-960 x1, 200-1995 x1, SYN 201-103 x12, RTGEN 206-101 x5. Zero-border re-check: pass (`x0p` 1 instance, `.dat` 28,812 all-zero entries). Archived as `run11_oc_conv1_*`. See run 11 notes. |
 | 11b | 50.66x | 481.74 — **not timing-closed** | e4dcf72 (source, unchanged from run 11); `pcam_11b_oc_conv1_part` config and the 11b prediction committed in 871f12c (00:34:50), before csim (00:35:09) and csynth (00:52:57) | `syn.directive.unroll=location=conv3x3_requant/CONV_KH`<br>`syn.directive.unroll=location=conv3x3_requant/CONV_KW`<br>`syn.directive.pipeline=location=conv3x3_requant/CONV_IC II=1`<br>`syn.directive.loop_flatten=location=conv3x3_requant/CONV_COL off`<br>`syn.directive.array_partition=location=pcam_infer variable=x0p type=complete dim=1`<br>`syn.directive.array_partition=location=pcam_infer variable=x0p type=cyclic factor=3 dim=2`<br>`syn.directive.array_partition=location=pcam_infer variable=x0p type=cyclic factor=3 dim=3`<br>`syn.directive.array_partition=location=pcam_infer variable=a1 type=cyclic factor=4 dim=1`<br>`syn.directive.array_partition=location=pcam_infer variable=a1 type=cyclic factor=2 dim=2` (the five `array_partition` lines new in this run; cfg lines 20-24; source call sites `OC_UNROLL` 4/1/1/1/1 as in run 11) | **Design point (one change under D1; agent's reading per user A2, 2026-11-30).** (Provisional until A2/A3; the fix beyond run 11's fallback satisfies A3 retroactively, committed in 871f12c before the run.) **Faster: -130,208 cycles/tile vs run 09 (-17.29%, 1.209x), 50.66x vs 00.** Not an invalid run: all five lines applied (HLS 200-1465, synth log 96-104, cfg 20-24); `x0p` HLS 214-248 complete d1 + cyclic 3 d2 + cyclic 3 d3 (log 260); `a1` 214-248 cyclic 4 d1 + cyclic 2 d2 (log 262); conv1 `CONV_COL` `Final II = 1, Depth = 14` (log 859); no HLS 200-885 on `x0p`/`a1`. **`TILE_LOOP` 622,738 = the predicted Depth-14 value; conv1 43,617 = predicted** (`CONV_OC` trip 4 x 10,904 + 1; `CONV_ROW` 113 x 96 as in run 09; per-OC overhead 56 vs 16). conv2-5 103,745 / 72,321 / 204,545 / 103,425, `LOAD_TILE` 27,725, pools 36,875 / 18,442 / 9,225 / 2,312, GAP 136, FC 133 = run 09. **No committed stop threshold tripped; kill not triggered.** DSP 480 is 1 below the predicted 481-493 range (inside the 460-495 stop band): conv1 +57 (15 -> 72), `LOAD_TILE` back to 0 (run 11 had +1). Vs run 09: LUT +8,397 (+3.96%; conv1 `_s` +7,957, pool1 +137, Multiplexer +303), FF +4,890 (+1.52%), DSP +57 (+13.48%), BRAM_18K 0 (`a1` 72 in 8 banks of 9 vs 2 of 36; `x0p` 27 = run 09). **Exchange rate vs run 09: 18.9% LUT per 1x, 64.4% DSP per 1x, 0 BRAM_18K** (06 -> 07: 85.8% / 69.8%; 05 -> 06: 124.4% / 204.2%; run 09 vs 07 was negative, see notes); cheapest positive-cost step in the ladder, does not trip rule 3 under A1. LUT 50% of one SLR. HLS 200-871: same four modules and estimates as run 09 (FC weight load 2.808, conv1 `CONV_COL` 2.553, conv2 2.643, conv3 2.466 ns); run 11's `LOAD_TILE` entry gone. HLS 200-1995 WARNING: Performance (3) 234,868 instructions. csynth 693.177 s elapsed vs 568 + 42 s CPU (log 1803); conv1 scheduling 4.68 s / 1 s CPU. Warnings 40 (= run 09): HLS 200-885 x10 (LOAD_PARAMS gmem only), 200-871 x4, 200-1016 x4, 214-189 x3, 200-960 x1, 200-1995 x1, SYN 201-103 x12, RTGEN 206-101 x5. Zero-border re-check: pass (same as run 09). Archived as `run11b_oc_conv1_part_*`. See run 11b notes. |
 | 12 | 57.71x | 548.79 — **not timing-closed** | 5b5ab64 (source: conv2 call site `OC_UNROLL` 1 -> 4; component + cfg); prediction committed in dd672ba before 5b5ab64, csim (05:14) and csynth (05:30) | 11b's nine lines (cfg 16-24) plus<br>`syn.directive.array_partition=location=pcam_infer variable=p1p type=complete dim=1`<br>`syn.directive.array_partition=location=pcam_infer variable=p1p type=cyclic factor=3 dim=2`<br>`syn.directive.array_partition=location=pcam_infer variable=p1p type=cyclic factor=3 dim=3`<br>`syn.directive.array_partition=location=pcam_infer variable=a2 type=cyclic factor=4 dim=1`<br>`syn.directive.array_partition=location=pcam_infer variable=a2 type=cyclic factor=2 dim=2` (cfg 25-29, new in this run) | **Design point; prediction hit exactly on cycles.** `TILE_LOOP` 546,658 = predicted; conv2 27,665 = predicted (`CONV_OC` 8 x 3,458 + 1; `CONV_COL` Final II 1, Depth 15, log 1234). All other modules = 11b. **-76,080 cycles/tile vs 11b (1.139x), 57.71x vs 00.** Not invalid: all 5 lines applied (HLS 200-1465); `p1p` 214-248 complete d1 + cyclic 3 d2 + cyclic 3 d3 (log 272), 144 banks x 289 words; `a2` 214-248 cyclic 4 d1 + cyclic 2 d2 (log 274), 8 banks x 9,216 words x 5 BRAM_18K; HLS 200-885 x10 = 11b's LOAD_PARAMS gmem loops only. **No stop threshold tripped** (LUT 250,070 and FF 340,897 are below the predicted central ranges 252-271k / 345-363k but inside the stop bands; DSP 723 in 720-796; BRAM 497; URAM 0). Vs 11b: LUT +29,616 (+13.43%), FF +14,287 (+4.37%), DSP +243 (+50.6%; conv2 `_s` 81 -> 324), BRAM_18K +4. **Exchange rate vs 11b (rule 3 per A1): 96.5% LUT per 1x, 363.8% DSP per 1x, 5.8% BRAM_18K per 1x** — worse than 11b's 18.9% / 64.4% (and than 06 -> 07's 85.8% LUT): **series stop rule fires; runs 13-14 not run.** LUT 57.5% of one SLR (434,560). HLS 200-871: same four modules and estimates as 11b (2.808 / 2.553 / 2.643 / 2.466 ns). Performance (3) 216,568 instructions (predicted 400-700k; below the prediction and below 11b's 234,868 — noted, not a threshold). csynth 675.708 s elapsed / 530 + 48 s CPU (log 2050). Warnings 40, same mix as 11b. Zero-border re-check: pass. Archived as `run12_oc_conv2_part_*`. See run 12 notes. |
-| 13 | n/a (no csynth report) | n/a (no csynth report) | fa6ddc4 (source); component, cfg and prediction 5ef6d1c | 11b/12 conv directives renamed:<br>`syn.directive.unroll=location=conv3x3_stream/SC_KH`<br>`syn.directive.unroll=location=conv3x3_stream/SC_KW`<br>`syn.directive.pipeline=location=conv3x3_stream/SC_IC II=1`<br>`syn.directive.loop_flatten=location=conv3x3_stream/SC_COL off` | **did not converge — killed at 60 min by the watchdog** (`reports/run13_dataflow_watchdog.txt`) after 106 s of front end, in "Starting code transformations". Performance (2) 25,587 -> 377,334 instructions (`reports/run13_dataflow_csynth_design_size.rpt`). No per-stage cycles, resources or Fmax; timing closure unknown (never scheduled). DATAFLOW / shared `gmem` acceptance untested. Exchange rate n/a. |
-| 14 | n/a (does not fit) | n/a (does not fit) — **not timing-closed**, est. Fmax 290.87 MHz < 300 | 674946e (source); component, cfg and prediction 72ff161 | `syn.directive.pipeline=location=conv3x3_stream/SC_STEP II=1` (replaces run 13's four conv lines) | **Cycles as predicted, resources not.** Per-stage cycles within 3% of the prediction; conv4 bottleneck 39,949 cycles/tile would be 13.68x run 12 if overlapped (unproven). LUT 2.34M, 179% of the device. csynth 4.3 min. HLS 200-1449 on convs and head (inputs read from caller). Exchange rate n/a (does not fit). |
-| 15 | n/a (tool failure) | n/a (tool failure) | 48aad34 (source); component and prediction 1c226e4 | = run 14 | **Pre-synthesis failed twice (try 1, try 3; try 2 killed spuriously by the watchdog, invalid).** No csynth report; timing closure unknown. Exchange rate n/a. |
-| 16 | n/a (tool failure) | n/a (tool failure) | 1ba2e61 (source); component and prediction 7d10496 | = run 14 | **Pre-synthesis failed (one try, 3.0 min).** No csynth report; timing closure unknown. The pragma is not the trigger: fixed-position source without INLINE fails identically. Exchange rate n/a. |
-| 17 | n/a (not timing-closed; cosim pending) | **not timing-closed**, est. Fmax 291.39 MHz < 300 (HLS estimate only; never placed or routed) | d040062 (source); component and prediction 5b8541a | = run 14 | **Fits; prediction held** (LUT 235,529, inside the predicted 0.24-0.32 M band at its low edge). Per-stage cycles = run 14 (pipeline depths moved by 1). csynth 4.0 min. conv4/5 critical path 3.432 ns vs run 14 3.438 ns: the removed shifters were not on it. Same HLS 200-1449 and weight-param-load II=3 warnings as run 14. Exchange rate n/a until cosim shows the overlap. |
+| 13 | n/a | n/a | fa6ddc4 (source); 5ef6d1c (component, prediction) | `syn.directive.unroll=location=conv3x3_stream/SC_KH`<br>`syn.directive.unroll=location=conv3x3_stream/SC_KW`<br>`syn.directive.pipeline=location=conv3x3_stream/SC_IC II=1`<br>`syn.directive.loop_flatten=location=conv3x3_stream/SC_COL off` | Killed at the 60-min cap in code transformations (instructions 25,587 -> 377,334). |
+| 14 | n/a (not measured) | n/a — **not timing-closed** | 674946e; 72ff161 | `syn.directive.pipeline=location=conv3x3_stream/SC_STEP II=1` | LUT 179.6%: does not fit. |
+| 15 | n/a | n/a | 48aad34; 1c226e4 | = run 14 | Compiler out of memory; partial design-size report only. |
+| 16 | n/a | n/a | 1ba2e61; 7d10496 | = run 14 | Compiler out of memory; partial design-size report only. |
+| 17 | n/a (not measured) | n/a — **not timing-closed** | d040062; 5b8541a | = run 14 | Fits. Cosim needed m_axi depths (run 18). |
+| 18 | 379.31x | 3,606.8 — **not timing-closed** | d040062; 07ac016 | run 14 + `syn.directive.interface=pcam_infer w_blob mode=m_axi bundle=gmem depth=134320`<br>`syn.directive.interface=pcam_infer p_blob mode=m_axi bundle=gmem depth=1298`<br>`syn.directive.interface=pcam_infer tiles mode=m_axi bundle=gmem depth=110592`<br>`syn.directive.interface=pcam_infer scores mode=m_axi bundle=gmem depth=8` | Interval = (lat 4 tiles 941,055 - lat 2 tiles 774,702) / 2. 6.57x run 12. |
+| 19 | pending | pending | d040062; b391632 | run 18 + `syn.directive.stream=run_tiles s_x1 depth=1001`<br>`syn.directive.stream=run_tiles s_x2 depth=3`<br>`syn.directive.stream=run_tiles s_x3 depth=41`<br>`syn.directive.stream=run_tiles s_x4 depth=14`<br>`syn.directive.stream=run_tiles s_x5 depth=3` | 4 tiles: 860,469 cycles (run 18: 941,055). Interval pending. |
+| 20 | pending | pending | d040062; 2411c5d | run 19, s_x1 depth 1001 -> `syn.directive.stream=run_tiles s_x1 depth=9216` | Cosim pending. |
 
 ## Run 00 notes (2026-11-24, baseline — `pcam_base`, classic `sol1`)
 
@@ -3678,181 +3685,76 @@ Run 1 notes:
     (g++ 8.3.0) are therefore two compilers agreeing, not one.
   - *Scope:* C-level only. RTL not co-simulated (D3); hardware not run.
 
-## Run 13 notes (`pcam_13_dataflow`, 2026-11-30) — branch `dataflow13`, did not converge
+## Runs 13-20 notes (branch `dataflow13`) — short form
 
-**Scope:** user Task B (DATAFLOW as run 13, on a branch; run 12 on
-`main` untouched). Step-by-step conversion log, gates and the stream
-format: `phase2_hls/DATAFLOW_NOTES.md` on this branch.
+Full detail for every run below is in `phase2_hls/DATAFLOW_NOTES.md`.
+Logs and reports are `reports/runNN_*`.
 
-- **What was synthesized:** source fa6ddc4.
-  - Every conv and pool is a stream process with a 3-row line buffer.
-  - Tile load and the GAP/FC head are stream stages too.
-  - Ten `hls::stream<ap_uint<C*8>>`, `#pragma HLS DATAFLOW` in `run_tiles`.
-  - Feature-map arrays removed.
-  - Unroll factors unchanged from run 12.
-  - Prediction committed in 5ef6d1c before csim and csynth.
-- **csim:** PASS 1,024/1,024 (`reports/run13_dataflow_csim.log`). Every
-  conversion step before it also passed a 1,024-tile native gate built
-  with csim's g++ 6.2.0.
-- **csynth:** killed at 60 min (18:14:45 -> 19:14:50) in "Starting code
-  transformations" (`reports/run13_dataflow_synth.log`, line 378).
-  - No csynth report.
-  - No per-stage cycle breakdown, resources or Fmax.
-  - **Timing closure: unknown (the design never reached scheduling).**
-  - Whether DATAFLOW and the shared `gmem` bundle across two processes
-    are accepted is **untested**.
-- **Cause:**
-  - In conv1-3, CIN <= IC_UNROLL, so `SC_IC` unrolls fully and its
-    pipeline directive is dropped (HLS 214-189).
-  - The auto-pipeline then lands on `SC_COL` (HLS 214-376, log line 286)
-    and fully unrolls `SC_OC` (214-291).
-  - conv3 becomes 18,432 MACs per iteration; `chan<32>` has 18,432 calls,
-    316,463 of 377,334 instructions.
-  - Run 12 avoided this only because its loop order puts OC outside COL.
-    Streaming requires pixel-major order.
-  - Same mechanism as run 02.
-- **Prediction miss:** the auto-pipeline was predicted on `SC_OC`, not
-  `SC_COL`.
-- **Not a stream-width or FIFO-depth failure.** Those were never
-  synthesized.
-- **Next (run 14):** one flattened, explicitly pipelined
-  (pixel, oc-group, ic-chunk) loop per conv, with run 12's MAC widths
-  (108/576/288/144/144 per cycle). Prototype gate 1,024/1,024.
+### Run 13 `pcam_13_dataflow` — did not finish
+- **Changed:** array design replaced by a streamed one: every layer is a
+  process passing one pixel (all channels) per stream element, with
+  DATAFLOW over the ten processes.
+- **Failed:** killed at the 60-min cap. HLS pipelined the pixel loop and
+  fully unrolled the loops inside it (conv3: 18,432 MACs per iteration).
+  This is the run 02 mechanism again.
+- **Uncapped retry:** running (started 2026-12-01, no time cap).
 
-## Run 14 notes (`pcam_14_flatconv`, 2026-11-30) — branch `dataflow13`, does not fit
+### Run 14 `pcam_14_flatconv` — does not fit
+- **Changed:** each conv's inner loops flattened into one pipelined loop
+  (`SC_STEP`), so there is nothing above it for HLS to unroll.
+- **Improved:** synthesis in 4 min; all stages II=1; per-stage cycles
+  within 3% of prediction (conv4 slowest, 39,949).
+- **Failed:** LUT 179.6%. The byte-select helper `chan(v, c)` was not
+  inlined, so `c` became a runtime port and each call a full-width
+  shifter (2,171 LUT each). 992 of them were 88.6% of the LUT.
 
-Full write-up, per-stage table and per-process LUTs:
-`phase2_hls/DATAFLOW_NOTES.md`, "Run 14".
+### Run 15 `pcam_15_inline` — tool failure
+- **Changed:** `#pragma HLS INLINE` on the helpers.
+- **Failed:** HLS front end out of memory (0.7 -> 60 GB in 81 s), twice.
 
-- **Change vs run 13:** the conv compute loop is one pipelined `SC_STEP`
-  loop per row; the cfg's four conv lines become one SC_STEP pipeline.
-- **csim:** 1,024/1,024. **csynth:** 4.3 min.
-- **Pipelining:** DATAFLOW applied to 12 processes; every conv II=1.
-- **Per-stage cycles per tile:**
+### Run 16 `pcam_16_fixedsel` — tool failure
+- **Changed:** helpers deleted; every byte position written as a constant
+  in source; no pragma.
+- **Failed:** same out-of-memory, so the pragma was not the cause.
+  Synthesizing each stage alone showed the trigger: part-select writes
+  (`x.range(..) = v`) inside the pool loop, at any channel count.
 
-| Stage | Cycles |
-|---|---:|
-| load | 36,874 |
-| conv1 | 37,345 |
-| pool1 | 9,216 |
-| conv2 | 18,865 |
-| pool2 | 2,304 |
-| conv3 | 38,425 |
-| pool3 | 576 |
-| conv4 | 39,949 |
-| pool4 | 144 |
-| conv5 | 21,511 |
-| head | 723 |
+### Run 17 `pcam_17_poolcat` — fits
+- **Changed:** pool output packed by shift-and-concatenate instead.
+- **Improved:** LUT 2,342,018 -> 235,529 (18.1%); pool3 559,639 -> 3,743,
+  conv4 333,959 -> 17,792. Not timing-closed (conv4/5 3.432 ns).
 
-  - Sum 205,932. Bottleneck: conv4.
-- **Timing:** est. Fmax 290.87 MHz, below 300. **Not timing-closed.**
-- **Resources:** LUT 2,342,018 (179%), FF 420,143, BRAM_18K 189,
-  DSP 768.
-- **Cause of the LUT:** the `chan`/`bytewise_max` helpers are not
-  inlined, so each byte select is a runtime C:1 mux. Pool3 and pool4 are
-  560k LUT each.
-- **Next:** run 15 inlines the helpers. That is one change, and it leaves
-  parallelism and arithmetic unchanged.
+### Run 18 `pcam_18_cosim` — first cosim
+- **Changed:** m_axi depths declared (cosim refuses to run without them).
+  RTL unchanged.
+- **Result:** RTL matches golden bit-exactly (2/2, 4/4 tiles). Measured
+  interval 83,177 cycles/tile: the stages overlap (0.40x the 205,931
+  stage sum) but not fully (2.08x conv4's 39,949).
+- **Why not fully:** with depth-2 FIFOs, a stage that is blocked writing
+  stalls its whole pipeline, so neighbours run in lockstep.
 
-## Run 15 notes (`pcam_15_inline`, 2026-11-30): branch `dataflow13`, tool failure
+### Run 19 `pcam_19_fifo` — FIFO depths from auto-sizing
+- **Changed:** five FIFO depths from cosim's FIFO-sizing pass (load->conv1
+  1,001; pool1->conv2 3; pool2->conv3 41; pool3->conv4 14; pool4->conv5 3).
+  +9 BRAM_18K (HLS estimate), +621 LUT. Timing unchanged.
+- **Result:** RTL cosim 4/4 bit-exact; 4-tile latency 860,469 (run 18: 941,055). Interval pending (3-tile cosim running).
+- **Limit:** the load stage reads a whole tile before emitting any of
+  it; a 1,001-entry FIFO covers only ~4K cycles of that, so conv1 and
+  everything after it still wait ~24K cycles per tile. Auto-sizing ran
+  on 2 tiles, too few to see this.
 
-- **Change:** `#pragma HLS INLINE` in `chan` and `bytewise_max`, the run 14
-  fix. The cfg is unchanged.
-- **csim:** 1,024/1,024.
-- **csynth:** the HLS front end ran out of memory in the Performance
-  stage, twice; HLS 200-1715 "Pre-synthesis failed".
-  - Try 3 sampled clang's private memory: 0.73 -> 1.98 -> 3.86 -> 7.61
-    -> 15.13 -> 30.16 -> 60.22 GB over 25-81 s.
-  - The machine has 31.4 GB RAM and an 82.4 GB commit limit.
-  - The trigger construct is not isolated.
-- **Logs:** `reports/run15_inline_*`. Full write-up:
-  `phase2_hls/DATAFLOW_NOTES.md`, "Run 15".
-- **Stopped for the user's decision** on the next step.
+### Run 20 `pcam_20_fifo_tile` — load FIFO = one tile
+- **Changed:** load->conv1 FIFO 1,001 -> 9,216 (one tile).
+- **Result:** pending (3- and 4-tile cosim running).
+- **BRAM note:** HLS lists this FIFO as 1 BRAM_18K ("Vivado Default
+  RAMs", not counted). 221,184 bits need at least 12, so the real total
+  is ~209-214 BRAM_18K (5.2-5.3%). Same issue, smaller, in run 19.
 
-## Run 16 notes (`pcam_16_fixedsel`, 2026-11-30): branch `dataflow13`, tool failure
-
-- **Change (user-directed option (a)):** byte selections rewritten as
-  fixed positions in the source; `chan` and `bytewise_max` deleted; no
-  INLINE pragma. The cfg is unchanged from run 14.
-- **Diagnosis before the change (run 14 reports):** 1,450,240 of run 14's
-  2,342,018 LUT are 768 non-inlined `chan` instances (runtime-index
-  shifters, 2,171 LUT each at 512 bits). Pool3/pool4 are 99.3% `chan`.
-  Conv4/conv5 hold 312,624 LUT each in 144 inlined runtime `lshr` from the
-  same line. The pool cost is not unpack/repack as such: pool2's
-  auto-inlined fixed-position max costs 736 LUT.
-- **csim:** 1,024/1,024 (also the native g++ 6.2.0 gate).
-- **csynth:** `LLVM ERROR: out of memory` in the front-end reflow step,
-  after Performance, as run 15. HLS 200-1715 "Pre-synthesis failed".
-- **Reading:** the INLINE pragma was not the cause. Fixed-position byte
-  selection itself (on the 512/1,024-bit words, in unrolled loops) is
-  what the front end cannot process, or one of the four sub-changes is.
-- **Logs:** `reports/run16_fixedsel_*`. Full write-up:
-  `phase2_hls/DATAFLOW_NOTES.md`, "Run 16".
-
-## Run 17 notes (`pcam_17_poolcat`, 2026-11-30): branch `dataflow13`, fits (HLS estimate)
-
-- **Change:** run 16's fixed-position byte selection, with the pool
-  packing written as shift-and-concatenate (step 16b). The cfg is
-  unchanged from run 14.
-- **csim:** 1,024/1,024 (also the native g++ 6.2.0 gate).
-- **csynth:** 4.0 min.
-
-| Resource | Used | Device | % |
-|---|---:|---:|---:|
-| LUT | 235,529 | 1,303,680 | 18.1 |
-| FF | 400,324 | 2,607,360 | 15.4 |
-| BRAM_18K | 189 | 4,032 | 4.7 |
-| DSP | 768 | 9,024 | 8.5 |
-| URAM | 0 | 960 | 0 |
-
-- **Per stage (LUT, run 14 -> 17):**
-
-| Stage | Run 14 LUT | Run 17 LUT |
-|---|---:|---:|
-| load | 1,605 | 1,605 |
-| conv1 | 15,466 | 10,518 |
-| pool1 | 1,314 | 1,314 |
-| conv2 | 55,018 | 44,283 |
-| pool2 | 62,996 | 2,160 |
-| conv3 | 30,527 | 24,620 |
-| pool3 | 559,639 | 3,743 |
-| conv4 | 333,959 | 17,792 |
-| pool4 | 559,624 | 3,728 |
-| conv5 | 336,044 | 18,341 |
-| head | 289,334 | 11,441 |
-
-  Outside `run_tiles` (235,529 - 143,556 = 91,973 LUT):
-  - top-level multiplexers, 48,919 (the on-chip weight and param arrays
-    are shared between the load loops and `run_tiles`);
-  - weight/param memories, 14,550 LUT and 144 BRAM;
-  - the one-time weight-load loop instances, about 27K LUT and ~249K FF
-    (most of the design's FF).
-- **Per-stage cycles per tile** (II × trip count, as for run 14):
-
-| Stage | Cycles per tile |
-|---|---:|
-| load | 36,874 |
-| conv1 | 37,345 |
-| pool1 | 9,216 |
-| conv2 | 18,865 |
-| pool2 | 2,304 |
-| conv3 | 38,425 |
-| pool3 | 576 |
-| conv4 | 39,949 |
-| pool4 | 144 |
-| conv5 | 21,511 |
-| head | 722 |
-| **Sum** | **205,931** |
-
-  Every SC_STEP and SP loop is at II=1.
-- **Timing:** **not timing-closed.**
-  - Estimated 291.39 MHz (HLS estimate, never placed or routed).
-  - conv4/conv5 SC_STEP at 3.432 ns vs the 3.33 ns target. Run 14 was
-    3.438 ns, so the byte-select shifters were not the critical path.
-  - load_tile_stream and the weight-param load loop also have negative
-    slack (-0.22 / -0.38 ns) but estimate under 3.33 ns.
-- **Still open:** cosim for FIFO depths and to show the stages
-  overlapping. Then the conv4/5 critical path, then rebalancing.
+### Cosim testbench fix (applies to runs 19-20)
+- With fewer than 4 tiles, cosim failed after the testbench passed
+  ("COSIM 212-360"): the wrapper copies the declared m_axi depth (4
+  tiles) from buffers sized for n_tiles. `tb_top.cpp` now pads its
+  buffers to 4 tiles; only n_tiles are run and compared.
 
 ## Hardware handoff (Phase 3, user decision D2, 2026-11-29, operator-reported)
 
