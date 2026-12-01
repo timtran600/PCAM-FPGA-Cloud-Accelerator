@@ -983,3 +983,51 @@ SDK), and the fix did not need it.
   - The per-tile interval is taken from the difference with a 4-tile run.
   - The profiling waveform (`pcam_infer.wdb`, 576 MB) is readable only
     in the GUI and is not archived.
+
+## Run 18 — cosim, 4 tiles: the overlap is partial
+
+- **PASS: 4/4 tiles bit-exact** (no profiling or trace; 24.7 min).
+  Latency **941,055** cycles.
+- **Measured per-tile interval** = (941,055 − 774,702) / 2 =
+  **83,177 cycles/tile**. The weight load and pipeline fill cancel in
+  the difference.
+
+| Reference | Cycles/tile | Measured / reference |
+|---|---:|---:|
+| Sum of stages (no overlap) | 205,931 | 0.40 |
+| conv4 (full overlap) | 39,949 | 2.08 |
+| **Measured, default FIFO depth 2** | **83,177** | — |
+
+  At 300 MHz that would be 3,607 tiles/s; this is arithmetic on the
+  estimate, the design is not timing-closed.
+- **Channel monitor** (cosim dataflow monitor, whole 4-tile call, 941,094
+  cycles; `reports/run18_cosim_n4_chan/`):
+
+| Channel | Producer → consumer | Write-blocked cycles | Read-blocked cycles | Max occupancy (of 2) |
+|---|---|---:|---:|---:|
+| s_x1 | load → conv1 | 182,386 | 109,483 | 2 |
+| s_c1 | conv1 → pool1 | 71,462 | 205,311 | 2 |
+| s_x2 | pool1 → conv2 | 88,485 | 172,534 | 2 |
+| s_c2 | conv2 → pool2 | 83,962 | 209,911 | 2 |
+| s_x3 | pool2 → conv3 | 119,330 | 158,125 | 2 |
+| s_c3 | conv3 → pool3 | 22,421 | 270,365 | 2 |
+| s_x4 | pool3 → conv4 | 70,843 | 179,006 | 2 |
+| s_c4 | conv4 → pool4 | 0 | 338,243 | 1 |
+| s_x5 | pool4 → conv5 | 0 | 257,122 | 1 |
+| s_c5 | conv5 → head | 0 | 0 | 1 |
+
+  - Read-blocked time includes the one-time weight-load phase, when no
+    process has data.
+- **Reading:**
+  - Everything upstream of conv4 fills its 2-entry FIFOs and blocks its
+    producer. A blocked write stalls the producer's whole single-loop
+    pipeline, so neighbouring stages run in near-lockstep instead of
+    absorbing each other's bursts.
+  - conv4 is starved: 179,006 read-blocked cycles on s_x4, ~45K per
+    tile. It runs at its upstream's coupled rate, not its own.
+  - Downstream of conv4 nothing ever fills.
+  - **load → conv1** accounts for one clear part.
+    `load_tile_stream` reads the whole tile (27,648 cycles) before
+    emitting. conv1 is read-blocked 109,483 cycles ≈ 4 × 27,648.
+    With depth 2, emit runs at conv1's consumption rate, so the next
+    read cannot start until conv1 has nearly finished the tile.
