@@ -1147,3 +1147,29 @@ SDK), and the fix did not need it.
   conv4-bound (39,949) plus residual coupling. In the channel monitor,
   s_x1 should no longer be write-blocked in steady state, and conv1's
   read-blocked time should fall to its first-tile wait.
+
+## Cosim failures at n_tiles < 4 — cause and testbench fix
+
+- **Symptom:** run 19 cosim with 2 tiles (twice) and 3 tiles (once,
+  after the reboot) printed "PASS" from the C testbench, then failed with
+  "COSIM 212-360 C TB simulation failed". 4 tiles passed.
+- **Cause (inferred, not confirmed by the tool):** run 18 declared m_axi
+  depths for 4 tiles (`tiles` 110,592, `scores` 8). The cosim wrapper
+  copies `depth` elements of each pointer. With n_tiles < 4 the testbench
+  buffers were exactly n_tiles long, so the wrapper read past their end.
+  Whether that fails depends on heap layout, which explains why run 18's
+  2-tile cosim passed by luck. The hand-run `cosim.tv.exe` exits 0 because
+  it does not take the wrapper's path.
+- **Fix:** `tb/tb_top.cpp` allocates `tin` and `out` for at least 4 tiles
+  (zero padding, never compared). The kernel is still called with
+  n_tiles, and only n_tiles results are compared. No change to the kernel
+  or golden model.
+- **Checks** with the padded testbench (native csim-compiler build):
+  1,024-tile gate PASS 1,024/1,024; 1-, 2- and 3-tile runs each PASS.
+  tb SHA-256 `880348C4…`.
+- **Consequence:** the run 18 2-tile figure (774,702) and the run 18
+  FIFO-sizing run (2 tiles) came from cosims where the wrapper read past
+  the testbench buffers, though both reported PASS. The read is of
+  stimulus memory only; the 2 compared tiles were bit-exact. I am
+  treating run 18's 83,177 interval as valid but will re-measure it with
+  the padded testbench if time allows.

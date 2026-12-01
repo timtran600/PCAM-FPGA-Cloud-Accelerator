@@ -167,10 +167,18 @@ int main(int argc, char **argv) {
     for (int i = 0; i < n_tiles; i++)
         memcpy(&gold[i], &gold_raw[4 * ((size_t)first + i)], 4);
 
-    std::vector<px_t> tin(n_tiles * TILE_BYTES);
+    // The buffers are allocated for at least TB_MIN_TILES tiles (padding
+    // zero-filled, never compared). C/RTL cosim copies `depth` elements of
+    // each m_axi pointer, and the cosim components (DSE run 18 on) declare
+    // depths for 4 tiles; with n_tiles < 4 a buffer of exactly n_tiles
+    // would be read past its end by the cosim wrapper. The kernel is still
+    // called with n_tiles, and only n_tiles results are compared.
+    const int TB_MIN_TILES = 4;
+    const int alloc_tiles = n_tiles > TB_MIN_TILES ? n_tiles : TB_MIN_TILES;
+    std::vector<px_t> tin((size_t)alloc_tiles * TILE_BYTES, px_t(0));
     for (int i = 0; i < n_tiles * TILE_BYTES; i++) tin[i] = (px_t)tiles[i];
 
-    std::vector<score_t> out(n_tiles * FC_OUT);
+    std::vector<score_t> out((size_t)alloc_tiles * FC_OUT, score_t(0));
 
     printf("running kernel...\n");
     pcam_infer(w_blob.data(), p_blob.data(), tin.data(), out.data(), n_tiles);
