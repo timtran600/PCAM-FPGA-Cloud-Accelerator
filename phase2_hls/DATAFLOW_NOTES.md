@@ -959,3 +959,27 @@ SDK), and the fix did not need it.
   is not repeated.
 - **Prediction:** RTL, resources, per-stage cycles and timing identical
   to run 17 (LUT 235,529; conv4/5 3.432 ns).
+
+## Run 18 — csynth result and cosim, 2 tiles
+
+- **Cosim attempt on run 17** (no depths): "ERROR: A depth specification
+  is required for MAXI interface port 'gmem' for cosimulation"; C TB
+  stage aborted (`reports/run17_poolcat_cosim_attempt_nodepth.log`).
+- **Run 18 csynth** (4.7 min), as predicted:
+  - LUT 235,529, BRAM 189, DSP 768, Fmax est. 291.39 MHz; conv4/conv5
+    still 3.432 ns; not timing-closed.
+  - FF 400,580 (+256 vs run 17). Not explained; the depth directives
+    restate the default interface.
+  - The four `syn.directive.interface` lines were applied (log).
+- **Cosim, 2 tiles** (xsim, Verilog, default FIFO depths, dataflow
+  profiling + port trace, 31 min wall):
+  - **PASS: 2/2 tiles bit-exact against the golden model.** First
+    evidence that the RTL matches the C model.
+  - No deadlock reported (deadlock detection on).
+  - Latency of the single call: **774,702 cycles**, covering the
+    one-time weight load plus 2 tiles. The testbench calls the kernel
+    once, so cosim's II is NA ("measurable only when transaction number
+    is greater than 1").
+  - The per-tile interval is taken from the difference with a 4-tile run.
+  - The profiling waveform (`pcam_infer.wdb`, 576 MB) is readable only
+    in the GUI and is not archived.

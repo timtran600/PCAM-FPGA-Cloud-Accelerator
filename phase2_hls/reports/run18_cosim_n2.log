@@ -1,0 +1,702 @@
+
+****** vitis-run v2023.2 (64-bit)
+  **** SW Build 4026344 on 2023-10-11-15:42:11
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+Running Dispatch Server on port: 50437
+INFO: [vitis-run 60-1548] Creating build summary session with primary output C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim\pcam_18_cosim.hlsrun_cosim_summary, at 12/01/26 03:53:52
+INFO: [vitis-run 82-31] Launching vitis_hls: vitis_hls -nolog -run cosim -work_dir C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim -config C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg -cmdlineconfig C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/config.cmdline
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2023.2 (64-bit)
+  **** SW Build 4023990 on Oct 11 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source C:/Xilinx/Vitis_HLS/2023.2/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] Running 'C:/Xilinx/Vitis_HLS/2023.2/bin/unwrapped/win64.o/vitis_hls.exe'
+INFO: [HLS 200-10] For user 'theec' on host 'icarus' (Windows NT_amd64 version 6.2) on Tue Dec 01 03:53:54 -0500 2026
+INFO: [HLS 200-10] In directory 'C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim'
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/config.cmdline
+INFO: [HLS 200-2005] Using work_dir C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim 
+INFO: [HLS 200-1510] Running: open_project C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim -diskless 
+INFO: [HLS 200-1510] Running: open_solution hls 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1510] Running: apply_ini C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg 
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg
+INFO: [HLS 200-1465] Applying ini 'syn.file=../../src/pcam_infer.cpp' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(9)
+INFO: [HLS 200-10] Adding design file 'C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file_cflags=../../src/pcam_infer.cpp,-IC:/GitRepos/PCAMCNN/phase2_hls/src -IC:/GitRepos/PCAMCNN/artifacts/weights -std=c++14' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(10)
+INFO: [HLS 200-1465] Applying ini 'syn.file_csimflags=../../src/pcam_infer.cpp,-O2' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(11)
+INFO: [HLS 200-1465] Applying ini 'tb.file=../../tb/tb_top.cpp' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(12)
+INFO: [HLS 200-10] Adding test bench file 'C:/GitRepos/PCAMCNN/phase2_hls/tb/tb_top.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file_cflags=../../tb/tb_top.cpp,-IC:/GitRepos/PCAMCNN/phase2_hls/src -IC:/GitRepos/PCAMCNN/artifacts/weights -std=c++14 -O2' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(13)
+INFO: [HLS 200-1465] Applying ini 'syn.top=pcam_infer' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(8)
+INFO: [HLS 200-1465] Applying ini 'flow_target=vitis' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(4)
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_latency=64
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
+INFO: [HLS 200-1465] Applying ini 'part=xcu280-fsvh2892-2L-e' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xcu280-fsvh2892-2L-e'
+INFO: [HLS 200-1465] Applying ini 'clock=3.33ns' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(7)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 3.33ns.
+INFO: [HLS 200-1465] Applying ini 'cosim.argv=2 C:/GitRepos/PCAMCNN/artifacts' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(21)
+INFO: [HLS 200-1465] Applying ini 'cosim.enable_dataflow_profiling=true' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(22)
+INFO: [HLS 200-1465] Applying ini 'cosim.trace_level=port' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(23)
+INFO: [HLS 200-1465] Applying ini 'csim.O=true' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(14)
+INFO: [HLS 200-1465] Applying ini 'csim.argv=1024 C:/GitRepos/PCAMCNN/artifacts' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(15)
+INFO: [HLS 200-1465] Applying ini 'package.output.format=xo' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(5)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.interface=pcam_infer w_blob mode=m_axi bundle=gmem depth=134320' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(17)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.interface=pcam_infer p_blob mode=m_axi bundle=gmem depth=1298' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(18)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.interface=pcam_infer tiles mode=m_axi bundle=gmem depth=110592' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(19)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.interface=pcam_infer scores mode=m_axi bundle=gmem depth=8' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(20)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.pipeline=location=conv3x3_stream/SC_STEP II=1' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/hls_config_cosim_n2.cfg(16)
+INFO: [HLS 200-1510] Running: apply_ini C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/config.cmdline 
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/config.cmdline
+INFO: [HLS 200-1510] Running: cosim_design 
+INFO: [COSIM 212-47] Using XSIM for RTL simulation.
+INFO: [COSIM 212-14] Instrumenting C test bench ...
+   Build using "C:/Xilinx/Vitis_HLS/2023.2/tps/win64/msys64/mingw64/bin/g++"
+   Compiling apatb_pcam_infer.cpp
+   Compiling pcam_infer.cpp_pre.cpp.tb.cpp
+   Compiling tb_top.cpp_pre.cpp.tb.cpp
+   Compiling apatb_pcam_infer_ir.ll
+   Generating cosim.tv.exe
+INFO: [COSIM 212-302] Starting C TB testing ... 
+=== pcam_infer C simulation ===
+tiles       : 2 (global indices 0..1)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 2 tiles (global 0..1)
+PASS: 2/2 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 18432
+INFO: [COSIM 212-333] Generating C post check test bench ...
+INFO: [COSIM 212-12] Generating RTL test bench ...
+INFO: [COSIM 212-1] *** C/RTL co-simulation file generation completed. ***
+INFO: [COSIM 212-323] Starting verilog simulation. 
+INFO: [COSIM 212-15] Starting XSIM ...
+
+C:\GitRepos\PCAMCNN\phase2_hls\workspace\pcam_18_cosim\pcam_18_cosim\hls\sim\verilog>set PATH= 
+
+C:\GitRepos\PCAMCNN\phase2_hls\workspace\pcam_18_cosim\pcam_18_cosim\hls\sim\verilog>call C:/Xilinx/Vivado/2023.2/bin/xelab xil_defaultlib.apatb_pcam_infer_top glbl -Oenable_linking_all_libraries  -prj pcam_infer.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm  -L floating_point_v7_1_16 -L floating_point_v7_0_21 --lib "ieee_proposed=./ieee_proposed" -s pcam_infer -debug all 
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe xil_defaultlib.apatb_pcam_infer_top glbl -Oenable_linking_all_libraries -prj pcam_infer.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm -L floating_point_v7_1_16 -L floating_point_v7_0_21 --lib ieee_proposed=./ieee_proposed -s pcam_infer -debug all 
+Multi-threading is on. Using 22 slave threads.
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/glbl.v" into library work
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/AESL_axi_master_gmem.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_master_gmem
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/AESL_axi_slave_control.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_slave_control
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/AESL_deadlock_detection_unit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_detect_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/AESL_deadlock_detector.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_detector
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/AESL_deadlock_report_unit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_report_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer.autotb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module apatb_pcam_infer_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_c1b_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_c1b_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_c2s_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_c2s_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_c3s_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_c3s_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_c5s_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_c5s_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_control_s_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_control_s_axi
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_conv3x3_stream_16_32_48_48_32_4_Pipeline_SC_TILE_SC_ROW_SC_STEP.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_conv3x3_stream_16_32_48_48_32_4_Pipeline_SC_TILE_SC_ROW_SC_STEP
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_conv3x3_stream_16_32_48_48_32_4_Pipeline_SC_TILE_SC_ROW_SC_STEP_lb_RAM_AUTO_1dEe.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_conv3x3_stream_16_32_48_48_32_4_Pipeline_SC_TILE_SC_ROW_SC_STEP_lb_RAM_AUTO_1dEe
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_conv3x3_stream_16_32_48_48_32_4_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_conv3x3_stream_16_32_48_48_32_4_s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_conv3x3_stream_32_64_24_24_32_1_Pipeline_SC_TILE_SC_ROW_SC_STEP.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_conv3x3_stream_32_64_24_24_32_1_Pipeline_SC_TILE_SC_ROW_SC_STEP
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_conv3x3_stream_32_64_24_24_32_1_Pipeline_SC_TILE_SC_ROW_SC_STEP_lb_RAM_AUTO_1g8j.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_conv3x3_stream_32_64_24_24_32_1_Pipeline_SC_TILE_SC_ROW_SC_STEP_lb_RAM_AUTO_1g8j
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_conv3x3_stream_32_64_24_24_32_1_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_conv3x3_stream_32_64_24_24_32_1_s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_conv3x3_stream_3_16_96_96_32_4_Pipeline_SC_TILE_SC_ROW_SC_STEP.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_conv3x3_stream_3_16_96_96_32_4_Pipeline_SC_TILE_SC_ROW_SC_STEP
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_conv3x3_stream_3_16_96_96_32_4_Pipeline_SC_TILE_SC_ROW_SC_STEP_lb_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_conv3x3_stream_3_16_96_96_32_4_Pipeline_SC_TILE_SC_ROW_SC_STEP_lb_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_conv3x3_stream_3_16_96_96_32_4_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_conv3x3_stream_3_16_96_96_32_4_s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_conv3x3_stream_64_128_6_6_16_1_Pipeline_SC_TILE_SC_ROW_SC_STEP.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_conv3x3_stream_64_128_6_6_16_1_Pipeline_SC_TILE_SC_ROW_SC_STEP
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_conv3x3_stream_64_128_6_6_16_1_Pipeline_SC_TILE_SC_ROW_SC_STEP_lb_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_conv3x3_stream_64_128_6_6_16_1_Pipeline_SC_TILE_SC_ROW_SC_STEP_lb_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_conv3x3_stream_64_128_6_6_16_1_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_conv3x3_stream_64_128_6_6_16_1_s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_conv3x3_stream_64_64_12_12_16_1_Pipeline_SC_TILE_SC_ROW_SC_STEP.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_conv3x3_stream_64_64_12_12_16_1_Pipeline_SC_TILE_SC_ROW_SC_STEP
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_conv3x3_stream_64_64_12_12_16_1_Pipeline_SC_TILE_SC_ROW_SC_STEP_lb_RAM_AUTO_1jbC.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_conv3x3_stream_64_64_12_12_16_1_Pipeline_SC_TILE_SC_ROW_SC_STEP_lb_RAM_AUTO_1jbC
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_conv3x3_stream_64_64_12_12_16_1_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_conv3x3_stream_64_64_12_12_16_1_s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_entry_proc.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_entry_proc
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_fcb_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_fcb_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_fifo_w1024_d3_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_fifo_w1024_d3_S
+INFO: [VRFC 10-311] analyzing module pcam_infer_fifo_w1024_d3_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_fifo_w128_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_fifo_w128_d2_S
+INFO: [VRFC 10-311] analyzing module pcam_infer_fifo_w128_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_fifo_w24_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_fifo_w24_d2_S
+INFO: [VRFC 10-311] analyzing module pcam_infer_fifo_w24_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_fifo_w256_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_fifo_w256_d2_S
+INFO: [VRFC 10-311] analyzing module pcam_infer_fifo_w256_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_fifo_w32_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_fifo_w32_d2_S
+INFO: [VRFC 10-311] analyzing module pcam_infer_fifo_w32_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_fifo_w512_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_fifo_w512_d2_S
+INFO: [VRFC 10-311] analyzing module pcam_infer_fifo_w512_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_fifo_w64_d12_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_fifo_w64_d12_S
+INFO: [VRFC 10-311] analyzing module pcam_infer_fifo_w64_d12_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_flow_control_loop_pipe_sequential_init.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_flow_control_loop_pipe_sequential_init
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_frp_pipeline_valid.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_frp_pipeline_valid
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_gmem_m_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_gmem_m_axi
+INFO: [VRFC 10-311] analyzing module pcam_infer_gmem_m_axi_load
+INFO: [VRFC 10-311] analyzing module pcam_infer_gmem_m_axi_store
+INFO: [VRFC 10-311] analyzing module pcam_infer_gmem_m_axi_read
+INFO: [VRFC 10-311] analyzing module pcam_infer_gmem_m_axi_write
+INFO: [VRFC 10-311] analyzing module pcam_infer_gmem_m_axi_burst_converter
+INFO: [VRFC 10-311] analyzing module pcam_infer_gmem_m_axi_throttle
+INFO: [VRFC 10-311] analyzing module pcam_infer_gmem_m_axi_reg_slice
+INFO: [VRFC 10-311] analyzing module pcam_infer_gmem_m_axi_fifo
+INFO: [VRFC 10-311] analyzing module pcam_infer_gmem_m_axi_srl
+INFO: [VRFC 10-311] analyzing module pcam_infer_gmem_m_axi_mem
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_head_stream.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_head_stream
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_head_stream_g_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_head_stream_g_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_head_stream_Pipeline_HS_FC_IC.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_head_stream_Pipeline_HS_FC_IC
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_head_stream_Pipeline_HS_INIT.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_head_stream_Pipeline_HS_INIT
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_head_stream_Pipeline_HS_REQ.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_head_stream_Pipeline_HS_REQ
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_head_stream_Pipeline_HS_SUM.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_head_stream_Pipeline_HS_SUM
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_load_tile_stream.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_load_tile_stream
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_load_tile_stream_buf_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_load_tile_stream_buf_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_load_tile_stream_Pipeline_LS_EMIT.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_load_tile_stream_Pipeline_LS_EMIT
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_load_tile_stream_Pipeline_LS_READ_VITIS_LOOP_328_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_load_tile_stream_Pipeline_LS_READ_VITIS_LOOP_328_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_mac_muladd_8ns_8s_32s_32_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_mac_muladd_8ns_8s_32s_32_4_1_DSP48_3
+INFO: [VRFC 10-311] analyzing module pcam_infer_mac_muladd_8ns_8s_32s_32_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_mac_muladd_8s_8ns_16s_17_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_mac_muladd_8s_8ns_16s_17_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module pcam_infer_mac_muladd_8s_8ns_16s_17_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_mac_muladd_8s_8ns_17s_18_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_mac_muladd_8s_8ns_17s_18_4_1_DSP48_1
+INFO: [VRFC 10-311] analyzing module pcam_infer_mac_muladd_8s_8ns_17s_18_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_mac_muladd_8s_8ns_32s_32_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_mac_muladd_8s_8ns_32s_32_4_1_DSP48_2
+INFO: [VRFC 10-311] analyzing module pcam_infer_mac_muladd_8s_8ns_32s_32_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_maxpool2x2_stream_16_96_96_Pipeline_SP_TILE_SP_ROW_SP_COL.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_maxpool2x2_stream_16_96_96_Pipeline_SP_TILE_SP_ROW_SP_COL
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_maxpool2x2_stream_16_96_96_Pipeline_SP_TILE_SP_ROW_SP_COL_rowbuf_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_maxpool2x2_stream_16_96_96_Pipeline_SP_TILE_SP_ROW_SP_COL_rowbuf_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_maxpool2x2_stream_16_96_96_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_maxpool2x2_stream_16_96_96_s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_maxpool2x2_stream_32_48_48_Pipeline_SP_TILE_SP_ROW_SP_COL.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_maxpool2x2_stream_32_48_48_Pipeline_SP_TILE_SP_ROW_SP_COL
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_maxpool2x2_stream_32_48_48_Pipeline_SP_TILE_SP_ROW_SP_COL_rowbuf_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_maxpool2x2_stream_32_48_48_Pipeline_SP_TILE_SP_ROW_SP_COL_rowbuf_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_maxpool2x2_stream_32_48_48_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_maxpool2x2_stream_32_48_48_s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_maxpool2x2_stream_64_12_12_Pipeline_SP_TILE_SP_ROW_SP_COL.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_maxpool2x2_stream_64_12_12_Pipeline_SP_TILE_SP_ROW_SP_COL
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_maxpool2x2_stream_64_12_12_Pipeline_SP_TILE_SP_ROW_SP_COL_rowbuf_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_maxpool2x2_stream_64_12_12_Pipeline_SP_TILE_SP_ROW_SP_COL_rowbuf_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_maxpool2x2_stream_64_12_12_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_maxpool2x2_stream_64_12_12_s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_maxpool2x2_stream_64_24_24_Pipeline_SP_TILE_SP_ROW_SP_COL.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_maxpool2x2_stream_64_24_24_Pipeline_SP_TILE_SP_ROW_SP_COL
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_maxpool2x2_stream_64_24_24_Pipeline_SP_TILE_SP_ROW_SP_COL_rowbuf_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_maxpool2x2_stream_64_24_24_Pipeline_SP_TILE_SP_ROW_SP_COL_rowbuf_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_maxpool2x2_stream_64_24_24_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_maxpool2x2_stream_64_24_24_s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_mul_32ns_16ns_38_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_mul_32ns_16ns_38_2_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_mul_32ns_16ns_47_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_mul_32ns_16ns_47_2_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_mul_32ns_17ns_48_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_mul_32ns_17ns_48_2_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_mul_32s_32s_64_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_mul_32s_32s_64_2_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_mul_5ns_6ns_10_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_mul_5ns_6ns_10_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_mul_8s_8ns_16_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_mul_8s_8ns_16_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_477_1_VITIS_LOOP_477_2_VITIS_LOOP_477_3_VITIS_LOO.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_477_1_VITIS_LOOP_477_2_VITIS_LOOP_477_3_VITIS_LOO
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_478_5_VITIS_LOOP_478_6_VITIS_LOOP_478_7_VITIS_LOO.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_478_5_VITIS_LOOP_478_6_VITIS_LOOP_478_7_VITIS_LOO
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_479_9_VITIS_LOOP_479_10_VITIS_LOOP_479_11_VITIS_L.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_479_9_VITIS_LOOP_479_10_VITIS_LOOP_479_11_VITIS_L
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_480_13_VITIS_LOOP_480_14_VITIS_LOOP_480_15_VITIS_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_480_13_VITIS_LOOP_480_14_VITIS_LOOP_480_15_VITIS_s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_481_17_VITIS_LOOP_481_18_VITIS_LOOP_481_19_VITIS_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_481_17_VITIS_LOOP_481_18_VITIS_LOOP_481_19_VITIS_s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_483_21_VITIS_LOOP_484_22.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_483_21_VITIS_LOOP_484_22
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_487_23.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_487_23
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_488_24.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_488_24
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_489_25.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_489_25
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_490_26.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_490_26
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_491_27.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_491_27
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_492_28.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_492_28
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_494_29.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_pcam_infer_Pipeline_VITIS_LOOP_494_29
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_p_ZZ10pcam_inferE3c1w_0_0_0_0_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_p_ZZ10pcam_inferE3c1w_0_0_0_0_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_p_ZZ10pcam_inferE3c2w_0_0_0_0_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_p_ZZ10pcam_inferE3c2w_0_0_0_0_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_p_ZZ10pcam_inferE3c3w_0_0_0_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_p_ZZ10pcam_inferE3c3w_0_0_0_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_p_ZZ10pcam_inferE3c4w_0_0_0_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_p_ZZ10pcam_inferE3c4w_0_0_0_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_p_ZZ10pcam_inferE3c5w_0_0_0_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_p_ZZ10pcam_inferE3c5w_0_0_0_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_run_tiles.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_run_tiles
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_sparsemux_257_7_32_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_sparsemux_257_7_32_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_sparsemux_7_2_128_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_sparsemux_7_2_128_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_sparsemux_7_2_24_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_sparsemux_7_2_24_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_sparsemux_7_2_256_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_sparsemux_7_2_256_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_sparsemux_7_2_512_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_sparsemux_7_2_512_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_start_for_maxpool2x2_stream_16_96_96_U0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_start_for_maxpool2x2_stream_16_96_96_U0
+INFO: [VRFC 10-311] analyzing module pcam_infer_start_for_maxpool2x2_stream_16_96_96_U0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_start_for_maxpool2x2_stream_32_48_48_U0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_start_for_maxpool2x2_stream_32_48_48_U0
+INFO: [VRFC 10-311] analyzing module pcam_infer_start_for_maxpool2x2_stream_32_48_48_U0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_start_for_maxpool2x2_stream_64_12_12_U0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_start_for_maxpool2x2_stream_64_12_12_U0
+INFO: [VRFC 10-311] analyzing module pcam_infer_start_for_maxpool2x2_stream_64_12_12_U0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_start_for_maxpool2x2_stream_64_24_24_U0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_start_for_maxpool2x2_stream_64_24_24_U0
+INFO: [VRFC 10-311] analyzing module pcam_infer_start_for_maxpool2x2_stream_64_24_24_U0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_urem_3ns_3ns_2_7_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_urem_3ns_3ns_2_7_1_divider
+INFO: [VRFC 10-311] analyzing module pcam_infer_urem_3ns_3ns_2_7_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_urem_4ns_3ns_2_8_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_urem_4ns_3ns_2_8_1_divider
+INFO: [VRFC 10-311] analyzing module pcam_infer_urem_4ns_3ns_2_8_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_urem_5ns_3ns_2_9_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_urem_5ns_3ns_2_9_1_divider
+INFO: [VRFC 10-311] analyzing module pcam_infer_urem_5ns_3ns_2_9_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_urem_6ns_3ns_2_10_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_urem_6ns_3ns_2_10_1_divider
+INFO: [VRFC 10-311] analyzing module pcam_infer_urem_6ns_3ns_2_10_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_urem_7ns_3ns_2_11_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pcam_infer_urem_7ns_3ns_2_11_1_divider
+INFO: [VRFC 10-311] analyzing module pcam_infer_urem_7ns_3ns_2_11_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/dataflow_monitor.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dataflow_monitor
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-5021] port 'reset' is not connected on this instance [C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_fifo_w64_d12_S.v:49]
+WARNING: [VRFC 10-5021] port 'reset' is not connected on this instance [C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_fifo_w24_d2_S.v:49]
+WARNING: [VRFC 10-5021] port 'reset' is not connected on this instance [C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_fifo_w32_d2_S.v:49]
+WARNING: [VRFC 10-5021] port 'reset' is not connected on this instance [C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_fifo_w128_d2_S.v:49]
+WARNING: [VRFC 10-5021] port 'reset' is not connected on this instance [C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_fifo_w256_d2_S.v:49]
+WARNING: [VRFC 10-5021] port 'reset' is not connected on this instance [C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_fifo_w512_d2_S.v:49]
+WARNING: [VRFC 10-5021] port 'reset' is not connected on this instance [C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_fifo_w1024_d3_S.v:49]
+WARNING: [VRFC 10-5021] port 'reset' is not connected on this instance [C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_start_for_maxpool2x2_stream_16_96_96_U0.v:46]
+WARNING: [VRFC 10-5021] port 'reset' is not connected on this instance [C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_start_for_maxpool2x2_stream_32_48_48_U0.v:46]
+WARNING: [VRFC 10-5021] port 'reset' is not connected on this instance [C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_start_for_maxpool2x2_stream_64_24_24_U0.v:46]
+WARNING: [VRFC 10-5021] port 'reset' is not connected on this instance [C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer_start_for_maxpool2x2_stream_64_12_12_U0.v:46]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package xil_defaultlib.$unit_dataflow_monitor_sv
+Compiling module xil_defaultlib.pcam_infer_p_ZZ10pcam_inferE3c1w...
+Compiling module xil_defaultlib.pcam_infer_p_ZZ10pcam_inferE3c2w...
+Compiling module xil_defaultlib.pcam_infer_p_ZZ10pcam_inferE3c3w...
+Compiling module xil_defaultlib.pcam_infer_p_ZZ10pcam_inferE3c4w...
+Compiling module xil_defaultlib.pcam_infer_p_ZZ10pcam_inferE3c5w...
+Compiling module xil_defaultlib.pcam_infer_c1b_RAM_AUTO_1R1W
+Compiling module xil_defaultlib.pcam_infer_c2s_RAM_AUTO_1R1W
+Compiling module xil_defaultlib.pcam_infer_c3s_RAM_AUTO_1R1W
+Compiling module xil_defaultlib.pcam_infer_c5s_RAM_AUTO_1R1W
+Compiling module xil_defaultlib.pcam_infer_fcb_RAM_AUTO_1R1W
+Compiling module xil_defaultlib.pcam_infer_mul_5ns_6ns_10_1_1(NU...
+Compiling module xil_defaultlib.pcam_infer_flow_control_loop_pip...
+Compiling module xil_defaultlib.pcam_infer_pcam_infer_Pipeline_V...
+Compiling module xil_defaultlib.pcam_infer_pcam_infer_Pipeline_V...
+Compiling module xil_defaultlib.pcam_infer_pcam_infer_Pipeline_V...
+Compiling module xil_defaultlib.pcam_infer_pcam_infer_Pipeline_V...
+Compiling module xil_defaultlib.pcam_infer_pcam_infer_Pipeline_V...
+Compiling module xil_defaultlib.pcam_infer_pcam_infer_Pipeline_V...
+Compiling module xil_defaultlib.pcam_infer_pcam_infer_Pipeline_V...
+Compiling module xil_defaultlib.pcam_infer_pcam_infer_Pipeline_V...
+Compiling module xil_defaultlib.pcam_infer_pcam_infer_Pipeline_V...
+Compiling module xil_defaultlib.pcam_infer_pcam_infer_Pipeline_V...
+Compiling module xil_defaultlib.pcam_infer_pcam_infer_Pipeline_V...
+Compiling module xil_defaultlib.pcam_infer_pcam_infer_Pipeline_V...
+Compiling module xil_defaultlib.pcam_infer_pcam_infer_Pipeline_V...
+Compiling module xil_defaultlib.pcam_infer_entry_proc
+Compiling module xil_defaultlib.pcam_infer_load_tile_stream_buf_...
+Compiling module xil_defaultlib.pcam_infer_load_tile_stream_Pipe...
+Compiling module xil_defaultlib.pcam_infer_load_tile_stream_Pipe...
+Compiling module xil_defaultlib.pcam_infer_mul_32ns_16ns_38_2_1(...
+Compiling module xil_defaultlib.pcam_infer_load_tile_stream
+Compiling module xil_defaultlib.pcam_infer_conv3x3_stream_3_16_9...
+Compiling module xil_defaultlib.pcam_infer_mul_32s_32s_64_2_1(NU...
+Compiling module xil_defaultlib.pcam_infer_urem_7ns_3ns_2_11_1_d...
+Compiling module xil_defaultlib.pcam_infer_urem_7ns_3ns_2_11_1(N...
+Compiling module xil_defaultlib.pcam_infer_sparsemux_7_2_24_1_1(...
+Compiling module xil_defaultlib.pcam_infer_mul_8s_8ns_16_1_1(NUM...
+Compiling module xil_defaultlib.pcam_infer_mac_muladd_8s_8ns_16s...
+Compiling module xil_defaultlib.pcam_infer_mac_muladd_8s_8ns_16s...
+Compiling module xil_defaultlib.pcam_infer_mac_muladd_8s_8ns_17s...
+Compiling module xil_defaultlib.pcam_infer_mac_muladd_8s_8ns_17s...
+Compiling module xil_defaultlib.pcam_infer_conv3x3_stream_3_16_9...
+Compiling module xil_defaultlib.pcam_infer_mul_32ns_17ns_48_2_1(...
+Compiling module xil_defaultlib.pcam_infer_conv3x3_stream_3_16_9...
+Compiling module xil_defaultlib.pcam_infer_maxpool2x2_stream_16_...
+Compiling module xil_defaultlib.pcam_infer_maxpool2x2_stream_16_...
+Compiling module xil_defaultlib.pcam_infer_maxpool2x2_stream_16_...
+Compiling module xil_defaultlib.pcam_infer_conv3x3_stream_16_32_...
+Compiling module xil_defaultlib.pcam_infer_urem_6ns_3ns_2_10_1_d...
+Compiling module xil_defaultlib.pcam_infer_urem_6ns_3ns_2_10_1(N...
+Compiling module xil_defaultlib.pcam_infer_sparsemux_7_2_128_1_1...
+Compiling module xil_defaultlib.pcam_infer_mac_muladd_8s_8ns_32s...
+Compiling module xil_defaultlib.pcam_infer_mac_muladd_8s_8ns_32s...
+Compiling module xil_defaultlib.pcam_infer_conv3x3_stream_16_32_...
+Compiling module xil_defaultlib.pcam_infer_mul_32ns_16ns_47_2_1(...
+Compiling module xil_defaultlib.pcam_infer_conv3x3_stream_16_32_...
+Compiling module xil_defaultlib.pcam_infer_maxpool2x2_stream_32_...
+Compiling module xil_defaultlib.pcam_infer_maxpool2x2_stream_32_...
+Compiling module xil_defaultlib.pcam_infer_maxpool2x2_stream_32_...
+Compiling module xil_defaultlib.pcam_infer_conv3x3_stream_32_64_...
+Compiling module xil_defaultlib.pcam_infer_urem_5ns_3ns_2_9_1_di...
+Compiling module xil_defaultlib.pcam_infer_urem_5ns_3ns_2_9_1(NU...
+Compiling module xil_defaultlib.pcam_infer_sparsemux_7_2_256_1_1...
+Compiling module xil_defaultlib.pcam_infer_conv3x3_stream_32_64_...
+Compiling module xil_defaultlib.pcam_infer_conv3x3_stream_32_64_...
+Compiling module xil_defaultlib.pcam_infer_maxpool2x2_stream_64_...
+Compiling module xil_defaultlib.pcam_infer_maxpool2x2_stream_64_...
+Compiling module xil_defaultlib.pcam_infer_maxpool2x2_stream_64_...
+Compiling module xil_defaultlib.pcam_infer_conv3x3_stream_64_64_...
+Compiling module xil_defaultlib.pcam_infer_urem_4ns_3ns_2_8_1_di...
+Compiling module xil_defaultlib.pcam_infer_urem_4ns_3ns_2_8_1(NU...
+Compiling module xil_defaultlib.pcam_infer_sparsemux_7_2_512_1_1...
+Compiling module xil_defaultlib.pcam_infer_conv3x3_stream_64_64_...
+Compiling module xil_defaultlib.pcam_infer_conv3x3_stream_64_64_...
+Compiling module xil_defaultlib.pcam_infer_maxpool2x2_stream_64_...
+Compiling module xil_defaultlib.pcam_infer_maxpool2x2_stream_64_...
+Compiling module xil_defaultlib.pcam_infer_maxpool2x2_stream_64_...
+Compiling module xil_defaultlib.pcam_infer_conv3x3_stream_64_128...
+Compiling module xil_defaultlib.pcam_infer_urem_3ns_3ns_2_7_1_di...
+Compiling module xil_defaultlib.pcam_infer_urem_3ns_3ns_2_7_1(NU...
+Compiling module xil_defaultlib.pcam_infer_conv3x3_stream_64_128...
+Compiling module xil_defaultlib.pcam_infer_conv3x3_stream_64_128...
+Compiling module xil_defaultlib.pcam_infer_head_stream_g_RAM_AUT...
+Compiling module xil_defaultlib.pcam_infer_head_stream_Pipeline_...
+Compiling module xil_defaultlib.pcam_infer_frp_pipeline_valid(Pi...
+Compiling module xil_defaultlib.pcam_infer_head_stream_Pipeline_...
+Compiling module xil_defaultlib.pcam_infer_sparsemux_257_7_32_1_...
+Compiling module xil_defaultlib.pcam_infer_head_stream_Pipeline_...
+Compiling module xil_defaultlib.pcam_infer_mac_muladd_8ns_8s_32s...
+Compiling module xil_defaultlib.pcam_infer_mac_muladd_8ns_8s_32s...
+Compiling module xil_defaultlib.pcam_infer_head_stream_Pipeline_...
+Compiling module xil_defaultlib.pcam_infer_head_stream
+Compiling module xil_defaultlib.pcam_infer_fifo_w64_d12_S_ShiftR...
+Compiling module xil_defaultlib.pcam_infer_fifo_w64_d12_S
+Compiling module xil_defaultlib.pcam_infer_fifo_w24_d2_S_ShiftRe...
+Compiling module xil_defaultlib.pcam_infer_fifo_w24_d2_S
+Compiling module xil_defaultlib.pcam_infer_fifo_w32_d2_S_ShiftRe...
+Compiling module xil_defaultlib.pcam_infer_fifo_w32_d2_S
+Compiling module xil_defaultlib.pcam_infer_fifo_w128_d2_S_ShiftR...
+Compiling module xil_defaultlib.pcam_infer_fifo_w128_d2_S
+Compiling module xil_defaultlib.pcam_infer_fifo_w256_d2_S_ShiftR...
+Compiling module xil_defaultlib.pcam_infer_fifo_w256_d2_S
+Compiling module xil_defaultlib.pcam_infer_fifo_w512_d2_S_ShiftR...
+Compiling module xil_defaultlib.pcam_infer_fifo_w512_d2_S
+Compiling module xil_defaultlib.pcam_infer_fifo_w1024_d3_S_Shift...
+Compiling module xil_defaultlib.pcam_infer_fifo_w1024_d3_S
+Compiling module xil_defaultlib.pcam_infer_start_for_maxpool2x2_...
+Compiling module xil_defaultlib.pcam_infer_start_for_maxpool2x2_...
+Compiling module xil_defaultlib.pcam_infer_start_for_maxpool2x2_...
+Compiling module xil_defaultlib.pcam_infer_start_for_maxpool2x2_...
+Compiling module xil_defaultlib.pcam_infer_start_for_maxpool2x2_...
+Compiling module xil_defaultlib.pcam_infer_start_for_maxpool2x2_...
+Compiling module xil_defaultlib.pcam_infer_start_for_maxpool2x2_...
+Compiling module xil_defaultlib.pcam_infer_start_for_maxpool2x2_...
+Compiling module xil_defaultlib.pcam_infer_run_tiles
+Compiling module xil_defaultlib.pcam_infer_control_s_axi
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_srl(DATA_W...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_fifo(DATA_...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_mem(MEM_ST...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_fifo(MEM_S...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_srl(DATA_W...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_fifo(DATA_...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_srl(DATA_W...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_fifo(DATA_...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_store(NUM_...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_mem(MEM_ST...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_fifo(MEM_S...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_load(NUM_R...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_reg_slice(...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_burst_conv...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_srl(DATA_W...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_fifo(DATA_...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_reg_slice(...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_srl(DATA_W...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_fifo(DATA_...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_srl(DATA_W...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_fifo(DATA_...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_throttle(C...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_reg_slice(...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_write(CONS...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_reg_slice(...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi_read(C_USE...
+Compiling module xil_defaultlib.pcam_infer_gmem_m_axi(CONSERVATI...
+Compiling module xil_defaultlib.pcam_infer
+Compiling module xil_defaultlib.AESL_axi_master_gmem
+Compiling module xil_defaultlib.AESL_axi_slave_control
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_report_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detector_1
+Compiling module xil_defaultlib.df_fifo_intf
+Compiling module xil_defaultlib.df_process_intf
+Compiling module xil_defaultlib.nodf_module_intf
+Compiling module xil_defaultlib.seq_loop_intf(FSM_WIDTH=79)
+Compiling module xil_defaultlib.seq_loop_intf(FSM_WIDTH=80)
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=1)
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=3)
+Compiling module xil_defaultlib.dataflow_monitor_1
+Compiling module xil_defaultlib.apatb_pcam_infer_top
+Compiling module work.glbl
+Built simulation snapshot pcam_infer
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/pcam_infer/xsim_script.tcl
+# xsim {pcam_infer} -view {{pcam_infer_dataflow_ana.wcfg}} -tclbatch {pcam_infer.tcl} -protoinst {pcam_infer.protoinst}
+INFO: [Wavedata 42-565] Reading protoinst file pcam_infer.protoinst
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer//AESL_inst_pcam_infer_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_477_1_VITIS_LOOP_477_2_VITIS_LOOP_477_3_VITIS_LOO_fu_2768/grp_pcam_infer_Pipeline_VITIS_LOOP_477_1_VITIS_LOOP_477_2_VITIS_LOOP_477_3_VITIS_LOO_fu_2768_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_478_5_VITIS_LOOP_478_6_VITIS_LOOP_478_7_VITIS_LOO_fu_2992/grp_pcam_infer_Pipeline_VITIS_LOOP_478_5_VITIS_LOOP_478_6_VITIS_LOOP_478_7_VITIS_LOO_fu_2992_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_479_9_VITIS_LOOP_479_10_VITIS_LOOP_479_11_VITIS_L_fu_4151/grp_pcam_infer_Pipeline_VITIS_LOOP_479_9_VITIS_LOOP_479_10_VITIS_LOOP_479_11_VITIS_L_fu_4151_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_480_13_VITIS_LOOP_480_14_VITIS_LOOP_480_15_VITIS_s_fu_4734/grp_pcam_infer_Pipeline_VITIS_LOOP_480_13_VITIS_LOOP_480_14_VITIS_LOOP_480_15_VITIS_s_fu_4734_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_481_17_VITIS_LOOP_481_18_VITIS_LOOP_481_19_VITIS_s_fu_5029/grp_pcam_infer_Pipeline_VITIS_LOOP_481_17_VITIS_LOOP_481_18_VITIS_LOOP_481_19_VITIS_s_fu_5029_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_483_21_VITIS_LOOP_484_22_fu_5324/grp_pcam_infer_Pipeline_VITIS_LOOP_483_21_VITIS_LOOP_484_22_fu_5324_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_487_23_fu_5333/grp_pcam_infer_Pipeline_VITIS_LOOP_487_23_fu_5333_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_488_24_fu_5352/grp_pcam_infer_Pipeline_VITIS_LOOP_488_24_fu_5352_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_489_25_fu_5373/grp_pcam_infer_Pipeline_VITIS_LOOP_489_25_fu_5373_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_490_26_fu_5388/grp_pcam_infer_Pipeline_VITIS_LOOP_490_26_fu_5388_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_491_27_fu_5403/grp_pcam_infer_Pipeline_VITIS_LOOP_491_27_fu_5403_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_492_28_fu_5418/grp_pcam_infer_Pipeline_VITIS_LOOP_492_28_fu_5418_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_494_29_fu_5433/grp_pcam_infer_Pipeline_VITIS_LOOP_494_29_fu_5433_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_16_32_48_48_32_4_U0/conv3x3_stream_16_32_48_48_32_4_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_16_32_48_48_32_4_U0/grp_conv3x3_stream_16_32_48_48_32_4_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_1216/grp_conv3x3_stream_16_32_48_48_32_4_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_1216_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_32_64_24_24_32_1_U0/conv3x3_stream_32_64_24_24_32_1_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_32_64_24_24_32_1_U0/grp_conv3x3_stream_32_64_24_24_32_1_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_634/grp_conv3x3_stream_32_64_24_24_32_1_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_634_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_3_16_96_96_32_4_U0/conv3x3_stream_3_16_96_96_32_4_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_3_16_96_96_32_4_U0/grp_conv3x3_stream_3_16_96_96_32_4_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_280/grp_conv3x3_stream_3_16_96_96_32_4_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_280_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_64_128_6_6_16_1_U0/conv3x3_stream_64_128_6_6_16_1_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_64_128_6_6_16_1_U0/grp_conv3x3_stream_64_128_6_6_16_1_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_346/grp_conv3x3_stream_64_128_6_6_16_1_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_346_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_64_64_12_12_16_1_U0/conv3x3_stream_64_64_12_12_16_1_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_64_64_12_12_16_1_U0/grp_conv3x3_stream_64_64_12_12_16_1_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_346/grp_conv3x3_stream_64_64_12_12_16_1_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_346_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/entry_proc_U0/entry_proc_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/grp_run_tiles_fu_5440_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/head_stream_U0/grp_head_stream_Pipeline_HS_FC_IC_fu_1732/grp_head_stream_Pipeline_HS_FC_IC_fu_1732_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/head_stream_U0/grp_head_stream_Pipeline_HS_INIT_fu_1199/grp_head_stream_Pipeline_HS_INIT_fu_1199_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/head_stream_U0/grp_head_stream_Pipeline_HS_REQ_fu_1595/grp_head_stream_Pipeline_HS_REQ_fu_1595_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/head_stream_U0/grp_head_stream_Pipeline_HS_SUM_fu_1333/grp_head_stream_Pipeline_HS_SUM_fu_1333_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/head_stream_U0/head_stream_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/load_tile_stream_U0/grp_load_tile_stream_Pipeline_LS_EMIT_fu_130/grp_load_tile_stream_Pipeline_LS_EMIT_fu_130_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/load_tile_stream_U0/grp_load_tile_stream_Pipeline_LS_READ_VITIS_LOOP_328_1_fu_120/grp_load_tile_stream_Pipeline_LS_READ_VITIS_LOOP_328_1_fu_120_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/load_tile_stream_U0/load_tile_stream_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/maxpool2x2_stream_16_96_96_U0/grp_maxpool2x2_stream_16_96_96_Pipeline_SP_TILE_SP_ROW_SP_COL_fu_58/grp_maxpool2x2_stream_16_96_96_Pipeline_SP_TILE_SP_ROW_SP_COL_fu_58_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/maxpool2x2_stream_16_96_96_U0/maxpool2x2_stream_16_96_96_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/maxpool2x2_stream_32_48_48_U0/grp_maxpool2x2_stream_32_48_48_Pipeline_SP_TILE_SP_ROW_SP_COL_fu_58/grp_maxpool2x2_stream_32_48_48_Pipeline_SP_TILE_SP_ROW_SP_COL_fu_58_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/maxpool2x2_stream_32_48_48_U0/maxpool2x2_stream_32_48_48_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/maxpool2x2_stream_64_12_12_U0/grp_maxpool2x2_stream_64_12_12_Pipeline_SP_TILE_SP_ROW_SP_COL_fu_58/grp_maxpool2x2_stream_64_12_12_Pipeline_SP_TILE_SP_ROW_SP_COL_fu_58_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/maxpool2x2_stream_64_12_12_U0/maxpool2x2_stream_64_12_12_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/maxpool2x2_stream_64_24_24_U0/grp_maxpool2x2_stream_64_24_24_Pipeline_SP_TILE_SP_ROW_SP_COL_fu_58/grp_maxpool2x2_stream_64_24_24_Pipeline_SP_TILE_SP_ROW_SP_COL_fu_58_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/maxpool2x2_stream_64_24_24_U0/maxpool2x2_stream_64_24_24_U0_activity
+Time resolution is 1 ps
+open_wave_config pcam_infer_dataflow_ana.wcfg
+open_wave_config: Time (s): cpu = 00:00:06 ; elapsed = 00:00:14 . Memory (MB): peak = 471.047 ; gain = 177.457
+source pcam_infer.tcl
+## log_wave [get_objects -filter {type == in_port || type == out_port || type == inout_port || type == port} /apatb_pcam_infer_top/AESL_inst_pcam_infer/*]
+## set designtopgroup [add_wave_group "Design Top Signals"]
+## set cinoutgroup [add_wave_group "C InOuts" -into $designtopgroup]
+## set w_blob__p_blob__tiles__scores_group [add_wave_group w_blob__p_blob__tiles__scores(axi_master) -into $cinoutgroup]
+## set rdata_group [add_wave_group "Read Channel" -into $w_blob__p_blob__tiles__scores_group]
+## set wdata_group [add_wave_group "Write Channel" -into $w_blob__p_blob__tiles__scores_group]
+## set ctrl_group [add_wave_group "Handshakes" -into $w_blob__p_blob__tiles__scores_group]
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_BUSER -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_BID -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_BRESP -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_BREADY -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_BVALID -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_RRESP -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_RUSER -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_RID -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_RLAST -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_RDATA -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_RREADY -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_RVALID -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARUSER -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARREGION -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARQOS -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARPROT -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARCACHE -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARLOCK -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARBURST -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARSIZE -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARLEN -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARID -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARADDR -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARREADY -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARVALID -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_WUSER -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_WID -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_WLAST -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_WSTRB -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_WDATA -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_WREADY -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_WVALID -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWUSER -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWREGION -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWQOS -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWPROT -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWCACHE -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWLOCK -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWBURST -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWSIZE -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWLEN -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWID -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWADDR -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWREADY -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWVALID -into $ctrl_group -color #ffff00 -radix hex
+## set w_blob__p_blob__tiles__scores__n_tiles__return_group [add_wave_group w_blob__p_blob__tiles__scores__n_tiles__return(axi_slave) -into $cinoutgroup]
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/interrupt -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_BRESP -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_BREADY -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_BVALID -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_RRESP -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_RDATA -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_RREADY -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_RVALID -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_ARREADY -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_ARVALID -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_ARADDR -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_WSTRB -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_WDATA -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_WREADY -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_WVALID -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_AWREADY -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_AWVALID -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_AWADDR -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -radix hex
+## set resetgroup [add_wave_group "Reset" -into $designtopgroup]
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/ap_rst_n -into $resetgroup
+## set clockgroup [add_wave_group "Clock" -into $designtopgroup]
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/ap_clk -into $clockgroup
+## save_wave_config pcam_infer.wcfg
+## run all
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 1 [n/a] @ "119000"
+// RTL Simulation : 1 / 1 [n/a] @ "2587630000"
+////////////////////////////////////////////////////////////////////////////////////
+$finish called at time : 2587649970 ps : File "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer.autotb.v" Line 445
+run: Time (s): cpu = 00:07:09 ; elapsed = 00:19:24 . Memory (MB): peak = 550.652 ; gain = 79.605
+## quit
+INFO: xsimkernel Simulation Memory Usage: 852740 KB (Peak: 852740 KB), Simulation CPU Usage: 1055921 ms
+INFO: [Common 17-206] Exiting xsim at Tue Dec  1 04:24:45 2026...
+INFO: [COSIM 212-316] Starting C post checking ...
+=== pcam_infer C simulation ===
+tiles       : 2 (global indices 0..1)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 2 tiles (global 0..1)
+PASS: 2/2 tiles bit-exact against the golden model
+INFO: [COSIM 212-1000] *** C/RTL co-simulation finished: PASS ***
+INFO: [COSIM 212-211] II is measurable only when transaction number is greater than 1 in RTL simulation. Otherwise, they will be marked as all NA. If user wants to calculate them, please make sure there are at least 2 transactions in RTL simulation.
+INFO: [HLS 200-111] Finished Command cosim_design CPU user time: 371 seconds. CPU system time: 175 seconds. Elapsed time: 1850.59 seconds; current allocated memory: 60.195 MB.
+INFO: [HLS 200-1510] Running: close_project 
+INFO: [HLS 200-112] Total CPU user time: 373 seconds. Total CPU system time: 176 seconds. Total elapsed time: 1853.27 seconds; peak allocated memory: 227.574 MB.
+INFO: [Common 17-206] Exiting vitis_hls at Tue Dec  1 04:24:47 2026...
+INFO: [vitis-run 60-791] Total elapsed time: 0h 30m 57s

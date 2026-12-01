@@ -1,0 +1,153 @@
+#-----------------------------------------------------------
+# xsim v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Tue Dec  1 04:05:02 2026
+# Process ID: 53988
+# Current directory: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog
+# Command line: xsim.exe -mode tcl -source {xsim.dir/pcam_infer/xsim_script.tcl}
+# Log file: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/xsim.log
+# Journal file: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog\xsim.jou
+# Running On: icarus, OS: Windows, CPU Frequency: 3072 MHz, CPU Physical cores: 24, Host memory: 33690 MB
+#-----------------------------------------------------------
+source xsim.dir/pcam_infer/xsim_script.tcl
+# xsim {pcam_infer} -view {{pcam_infer_dataflow_ana.wcfg}} -tclbatch {pcam_infer.tcl} -protoinst {pcam_infer.protoinst}
+INFO: [Wavedata 42-565] Reading protoinst file pcam_infer.protoinst
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer//AESL_inst_pcam_infer_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_477_1_VITIS_LOOP_477_2_VITIS_LOOP_477_3_VITIS_LOO_fu_2768/grp_pcam_infer_Pipeline_VITIS_LOOP_477_1_VITIS_LOOP_477_2_VITIS_LOOP_477_3_VITIS_LOO_fu_2768_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_478_5_VITIS_LOOP_478_6_VITIS_LOOP_478_7_VITIS_LOO_fu_2992/grp_pcam_infer_Pipeline_VITIS_LOOP_478_5_VITIS_LOOP_478_6_VITIS_LOOP_478_7_VITIS_LOO_fu_2992_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_479_9_VITIS_LOOP_479_10_VITIS_LOOP_479_11_VITIS_L_fu_4151/grp_pcam_infer_Pipeline_VITIS_LOOP_479_9_VITIS_LOOP_479_10_VITIS_LOOP_479_11_VITIS_L_fu_4151_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_480_13_VITIS_LOOP_480_14_VITIS_LOOP_480_15_VITIS_s_fu_4734/grp_pcam_infer_Pipeline_VITIS_LOOP_480_13_VITIS_LOOP_480_14_VITIS_LOOP_480_15_VITIS_s_fu_4734_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_481_17_VITIS_LOOP_481_18_VITIS_LOOP_481_19_VITIS_s_fu_5029/grp_pcam_infer_Pipeline_VITIS_LOOP_481_17_VITIS_LOOP_481_18_VITIS_LOOP_481_19_VITIS_s_fu_5029_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_483_21_VITIS_LOOP_484_22_fu_5324/grp_pcam_infer_Pipeline_VITIS_LOOP_483_21_VITIS_LOOP_484_22_fu_5324_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_487_23_fu_5333/grp_pcam_infer_Pipeline_VITIS_LOOP_487_23_fu_5333_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_488_24_fu_5352/grp_pcam_infer_Pipeline_VITIS_LOOP_488_24_fu_5352_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_489_25_fu_5373/grp_pcam_infer_Pipeline_VITIS_LOOP_489_25_fu_5373_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_490_26_fu_5388/grp_pcam_infer_Pipeline_VITIS_LOOP_490_26_fu_5388_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_491_27_fu_5403/grp_pcam_infer_Pipeline_VITIS_LOOP_491_27_fu_5403_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_492_28_fu_5418/grp_pcam_infer_Pipeline_VITIS_LOOP_492_28_fu_5418_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_pcam_infer_Pipeline_VITIS_LOOP_494_29_fu_5433/grp_pcam_infer_Pipeline_VITIS_LOOP_494_29_fu_5433_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_16_32_48_48_32_4_U0/conv3x3_stream_16_32_48_48_32_4_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_16_32_48_48_32_4_U0/grp_conv3x3_stream_16_32_48_48_32_4_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_1216/grp_conv3x3_stream_16_32_48_48_32_4_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_1216_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_32_64_24_24_32_1_U0/conv3x3_stream_32_64_24_24_32_1_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_32_64_24_24_32_1_U0/grp_conv3x3_stream_32_64_24_24_32_1_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_634/grp_conv3x3_stream_32_64_24_24_32_1_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_634_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_3_16_96_96_32_4_U0/conv3x3_stream_3_16_96_96_32_4_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_3_16_96_96_32_4_U0/grp_conv3x3_stream_3_16_96_96_32_4_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_280/grp_conv3x3_stream_3_16_96_96_32_4_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_280_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_64_128_6_6_16_1_U0/conv3x3_stream_64_128_6_6_16_1_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_64_128_6_6_16_1_U0/grp_conv3x3_stream_64_128_6_6_16_1_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_346/grp_conv3x3_stream_64_128_6_6_16_1_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_346_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_64_64_12_12_16_1_U0/conv3x3_stream_64_64_12_12_16_1_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/conv3x3_stream_64_64_12_12_16_1_U0/grp_conv3x3_stream_64_64_12_12_16_1_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_346/grp_conv3x3_stream_64_64_12_12_16_1_Pipeline_SC_TILE_SC_ROW_SC_STEP_fu_346_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/entry_proc_U0/entry_proc_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/grp_run_tiles_fu_5440_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/head_stream_U0/grp_head_stream_Pipeline_HS_FC_IC_fu_1732/grp_head_stream_Pipeline_HS_FC_IC_fu_1732_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/head_stream_U0/grp_head_stream_Pipeline_HS_INIT_fu_1199/grp_head_stream_Pipeline_HS_INIT_fu_1199_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/head_stream_U0/grp_head_stream_Pipeline_HS_REQ_fu_1595/grp_head_stream_Pipeline_HS_REQ_fu_1595_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/head_stream_U0/grp_head_stream_Pipeline_HS_SUM_fu_1333/grp_head_stream_Pipeline_HS_SUM_fu_1333_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/head_stream_U0/head_stream_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/load_tile_stream_U0/grp_load_tile_stream_Pipeline_LS_EMIT_fu_130/grp_load_tile_stream_Pipeline_LS_EMIT_fu_130_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/load_tile_stream_U0/grp_load_tile_stream_Pipeline_LS_READ_VITIS_LOOP_328_1_fu_120/grp_load_tile_stream_Pipeline_LS_READ_VITIS_LOOP_328_1_fu_120_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/load_tile_stream_U0/load_tile_stream_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/maxpool2x2_stream_16_96_96_U0/grp_maxpool2x2_stream_16_96_96_Pipeline_SP_TILE_SP_ROW_SP_COL_fu_58/grp_maxpool2x2_stream_16_96_96_Pipeline_SP_TILE_SP_ROW_SP_COL_fu_58_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/maxpool2x2_stream_16_96_96_U0/maxpool2x2_stream_16_96_96_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/maxpool2x2_stream_32_48_48_U0/grp_maxpool2x2_stream_32_48_48_Pipeline_SP_TILE_SP_ROW_SP_COL_fu_58/grp_maxpool2x2_stream_32_48_48_Pipeline_SP_TILE_SP_ROW_SP_COL_fu_58_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/maxpool2x2_stream_32_48_48_U0/maxpool2x2_stream_32_48_48_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/maxpool2x2_stream_64_12_12_U0/grp_maxpool2x2_stream_64_12_12_Pipeline_SP_TILE_SP_ROW_SP_COL_fu_58/grp_maxpool2x2_stream_64_12_12_Pipeline_SP_TILE_SP_ROW_SP_COL_fu_58_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/maxpool2x2_stream_64_12_12_U0/maxpool2x2_stream_64_12_12_U0_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/maxpool2x2_stream_64_24_24_U0/grp_maxpool2x2_stream_64_24_24_Pipeline_SP_TILE_SP_ROW_SP_COL_fu_58/grp_maxpool2x2_stream_64_24_24_Pipeline_SP_TILE_SP_ROW_SP_COL_fu_58_activity
+INFO: [Wavedata 42-564]   Found protocol instance at /apatb_pcam_infer_top/AESL_inst_pcam_infer/grp_run_tiles_fu_5440/maxpool2x2_stream_64_24_24_U0/maxpool2x2_stream_64_24_24_U0_activity
+Time resolution is 1 ps
+open_wave_config pcam_infer_dataflow_ana.wcfg
+open_wave_config: Time (s): cpu = 00:00:06 ; elapsed = 00:00:14 . Memory (MB): peak = 471.047 ; gain = 177.457
+source pcam_infer.tcl
+## log_wave [get_objects -filter {type == in_port || type == out_port || type == inout_port || type == port} /apatb_pcam_infer_top/AESL_inst_pcam_infer/*]
+## set designtopgroup [add_wave_group "Design Top Signals"]
+## set cinoutgroup [add_wave_group "C InOuts" -into $designtopgroup]
+## set w_blob__p_blob__tiles__scores_group [add_wave_group w_blob__p_blob__tiles__scores(axi_master) -into $cinoutgroup]
+## set rdata_group [add_wave_group "Read Channel" -into $w_blob__p_blob__tiles__scores_group]
+## set wdata_group [add_wave_group "Write Channel" -into $w_blob__p_blob__tiles__scores_group]
+## set ctrl_group [add_wave_group "Handshakes" -into $w_blob__p_blob__tiles__scores_group]
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_BUSER -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_BID -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_BRESP -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_BREADY -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_BVALID -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_RRESP -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_RUSER -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_RID -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_RLAST -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_RDATA -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_RREADY -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_RVALID -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARUSER -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARREGION -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARQOS -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARPROT -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARCACHE -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARLOCK -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARBURST -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARSIZE -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARLEN -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARID -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARADDR -into $rdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARREADY -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_ARVALID -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_WUSER -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_WID -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_WLAST -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_WSTRB -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_WDATA -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_WREADY -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_WVALID -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWUSER -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWREGION -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWQOS -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWPROT -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWCACHE -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWLOCK -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWBURST -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWSIZE -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWLEN -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWID -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWADDR -into $wdata_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWREADY -into $ctrl_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/m_axi_gmem_AWVALID -into $ctrl_group -color #ffff00 -radix hex
+## set w_blob__p_blob__tiles__scores__n_tiles__return_group [add_wave_group w_blob__p_blob__tiles__scores__n_tiles__return(axi_slave) -into $cinoutgroup]
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/interrupt -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_BRESP -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_BREADY -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_BVALID -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_RRESP -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_RDATA -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_RREADY -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_RVALID -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_ARREADY -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_ARVALID -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_ARADDR -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_WSTRB -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_WDATA -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_WREADY -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_WVALID -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_AWREADY -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_AWVALID -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -color #ffff00 -radix hex
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/s_axi_control_AWADDR -into $w_blob__p_blob__tiles__scores__n_tiles__return_group -radix hex
+## set resetgroup [add_wave_group "Reset" -into $designtopgroup]
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/ap_rst_n -into $resetgroup
+## set clockgroup [add_wave_group "Clock" -into $designtopgroup]
+## add_wave /apatb_pcam_infer_top/AESL_inst_pcam_infer/ap_clk -into $clockgroup
+## save_wave_config pcam_infer.wcfg
+## run all
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 1 [n/a] @ "119000"
+// RTL Simulation : 1 / 1 [n/a] @ "2587630000"
+////////////////////////////////////////////////////////////////////////////////////
+$finish called at time : 2587649970 ps : File "C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_18_cosim/pcam_18_cosim/hls/sim/verilog/pcam_infer.autotb.v" Line 445
+run: Time (s): cpu = 00:07:09 ; elapsed = 00:19:24 . Memory (MB): peak = 550.652 ; gain = 79.605
+## quit
+INFO: xsimkernel Simulation Memory Usage: 852740 KB (Peak: 852740 KB), Simulation CPU Usage: 1055921 ms
+INFO: [Common 17-206] Exiting xsim at Tue Dec  1 04:24:45 2026...
