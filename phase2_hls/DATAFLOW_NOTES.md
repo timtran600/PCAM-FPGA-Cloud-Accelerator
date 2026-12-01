@@ -564,3 +564,30 @@ argument.
 
 - No C-level change. Gate **PASS 1,024/1,024** (src `B5911F96…`, g++
   6.2.0, 2 min 16 s).
+
+## Run 15 (`pcam_15_inline`) — prediction, committed before csim and csynth
+
+- **One change vs run 14:** source 48aad34 adds `#pragma HLS INLINE` in
+  `chan` and `bytewise_max`. The cfg is identical to run 14 (cloned).
+- **Cycles: identical to run 14** (no loop changes):
+  - conv4 bottleneck 39,949 cycles/tile;
+  - sum 205,932;
+  - every conv II=1.
+  - A change in any conv II or trip count would mean the inlining
+    altered scheduling.
+- **LUT: 200-450k (15-35% of the device), down from 2.34M.**
+  - pool2-4 to under 5k each: per channel, one 8-bit compare + select.
+  - head to under 40k.
+  - conv4/conv5 to 30-80k each. What remains there is real runtime
+    selection:
+    - `ic = icc*16+i` is a 4:1 mux per tap;
+    - `o.range(oc0*8..)` is a dynamic insert into a 512/1024-bit word;
+    - the weight banks are addressed by `oc0`/`icc`.
+  - conv1-3 roughly unchanged (15k / 55k / 31k), because their `icc` is
+    always 0.
+  - The `pcam_infer` remainder is ~92k (weight-load loops, m_axi).
+- **Other resources:** DSP ~768, BRAM_18K ~189, FF 350-430k.
+- **Timing:** HLS 200-871 still expected; est. Fmax 270-310 MHz.
+  **Not timing-closed.**
+- **If LUT is still over 100%:** stop and report per the run rules. Do
+  not shrink unroll factors.

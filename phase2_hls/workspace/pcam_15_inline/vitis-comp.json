@@ -1,0 +1,12 @@
+{
+  "name": "pcam_15_inline",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "hls_config.cfg"
+    ],
+    "work_dir": "pcam_15_inline"
+  },
+  "previousBuildStatusMap": {}
+}
