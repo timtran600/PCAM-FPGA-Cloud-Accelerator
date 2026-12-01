@@ -345,3 +345,47 @@ stall is a result and gets logged as one.
   MAC copies; predicted stages
   ~(H+1)(W+1) x COUT/OCU x CIN/ICU = 37.6k / 19.2k / 40k / 43.3k / 25k.
 - **Then:** cosim with FIFO depths, and rebalancing.
+
+## Run 13 (`pcam_13_dataflow`) — result: did not converge (killed at 60 min)
+
+- **csim:** PASS 1,024/1,024 (`reports/run13_dataflow_csim.log`).
+- **csynth:** started 18:14:45. The front end finished in 106 s; the
+  tool then sat in "Starting code transformations ..." (log line 378)
+  until the 60-min watchdog killed it at 19:14:50. There is no csynth
+  report, no per-stage cycle breakdown, and no resource or timing
+  figure. Whether DATAFLOW and the shared `gmem` bundle are accepted is
+  **untested**, because the tool never reached that check.
+- **Cause (from the log and `reports/run13_dataflow_csynth_design_size.rpt`):**
+  - Instructions jumped from 25,587 to **377,334** at "Performance (2)
+    parallelization" (422,568 at step 3).
+  - In conv1-3, CIN <= IC_UNROLL (3/16/32 vs 32), so `SC_IC` is fully
+    unrolled and the `SC_IC` pipeline directive is dropped (HLS 214-189,
+    log lines 190/208/226).
+  - The `vitis` auto-pipeline then went to **`SC_COL`** (HLS 214-376,
+    line 286), the pixel loop. That fully unrolled `SC_OC` (214-291,
+    line 324): conv1 x4, conv2 x8, conv3 **x64**.
+  - conv3 alone becomes 64 oc x 32 ic x 9 = **18,432 MACs per pipeline
+    iteration** (`chan<32>` 18,432 calls; 316,463 of the 377k
+    instructions). That is 64x run 12's conv3 width.
+  - conv4/conv5 (CIN 64 > 32) kept the `SC_IC` pipeline and are small
+    (1,916 instructions each).
+- **Why run 12 did not hit this:** run 12's loop order is
+  OC -> ROW -> COL -> IC. When IC is fully unrolled, the auto-pipeline on
+  COL sits *inside* OC, so OC stays rolled. Streaming needs pixel-major
+  order (ROW -> COL -> OC -> IC), which puts OC *inside* COL.
+- **Prediction miss:** the prediction expected the auto-pipeline on
+  `SC_OC` (a per-pixel restart, ~186k for conv1). It went one level up
+  instead. This is the same mechanism as run 02 (auto-pipeline on an
+  outer loop fully unrolls an inner one), and I should have predicted
+  it from run 02.
+- **Not a width or FIFO-fit failure.** The stream widths and FIFOs were
+  never synthesized. The blow-up is a misplaced pipeline in the conv
+  compute loop, so the stop rule ("widths/depths do not fit") does not
+  apply.
+- **Fix = run 14** (already planned in the prediction above):
+  - One flattened, explicitly pipelined loop per conv over
+    (pixel, oc-group, ic-chunk).
+  - Everything inside it is unrolled at a fixed size, ICU x 9 x OC_UNROLL
+    MACs: 108 / 576 / 288 / 288 / 288 for conv1-5, run 12's per-cycle
+    widths.
+  - Nothing above it is left for the auto-pipeline to pick.

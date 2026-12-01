@@ -1,0 +1,194 @@
+
+****** v++ v2023.2 (64-bit)
+  **** SW Build 4026344 on 2023-10-11-15:42:11
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+Running Dispatch Server on port: 61793
+INFO: [v++ 60-1548] Creating build summary session with primary output C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow\pcam_13_dataflow.hlscompile_summary, at 11/30/26 18:14:44
+INFO: [v++ 82-31] Launching vitis_hls: vitis_hls -nolog -run csynth -work_dir C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow -config C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg -cmdlineconfig C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/config.cmdline
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2023.2 (64-bit)
+  **** SW Build 4023990 on Oct 11 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source C:/Xilinx/Vitis_HLS/2023.2/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] Running 'C:/Xilinx/Vitis_HLS/2023.2/bin/unwrapped/win64.o/vitis_hls.exe'
+INFO: [HLS 200-10] For user 'theec' on host 'icarus' (Windows NT_amd64 version 6.2) on Mon Nov 30 18:14:45 -0500 2026
+INFO: [HLS 200-10] In directory 'C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow'
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/config.cmdline
+INFO: [HLS 200-2005] Using work_dir C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow 
+INFO: [HLS 200-1510] Running: open_project C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow -diskless 
+INFO: [HLS 200-1510] Running: open_solution hls 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1510] Running: apply_ini C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg 
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg
+INFO: [HLS 200-1465] Applying ini 'syn.file=../../src/pcam_infer.cpp' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg(9)
+INFO: [HLS 200-10] Adding design file 'C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file_cflags=../../src/pcam_infer.cpp,-IC:/GitRepos/PCAMCNN/phase2_hls/src -IC:/GitRepos/PCAMCNN/artifacts/weights -std=c++14' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg(10)
+INFO: [HLS 200-1465] Applying ini 'syn.file_csimflags=../../src/pcam_infer.cpp,-O2' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg(11)
+INFO: [HLS 200-1465] Applying ini 'tb.file=../../tb/tb_top.cpp' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg(12)
+INFO: [HLS 200-10] Adding test bench file 'C:/GitRepos/PCAMCNN/phase2_hls/tb/tb_top.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file_cflags=../../tb/tb_top.cpp,-IC:/GitRepos/PCAMCNN/phase2_hls/src -IC:/GitRepos/PCAMCNN/artifacts/weights -std=c++14 -O2' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg(13)
+INFO: [HLS 200-1465] Applying ini 'syn.top=pcam_infer' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg(8)
+INFO: [HLS 200-1465] Applying ini 'flow_target=vitis' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg(4)
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_latency=64
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
+INFO: [HLS 200-1465] Applying ini 'part=xcu280-fsvh2892-2L-e' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xcu280-fsvh2892-2L-e'
+INFO: [HLS 200-1465] Applying ini 'clock=3.33ns' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg(7)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 3.33ns.
+INFO: [HLS 200-1465] Applying ini 'csim.O=true' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg(14)
+INFO: [HLS 200-1465] Applying ini 'csim.argv=1024 C:/GitRepos/PCAMCNN/artifacts' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg(15)
+INFO: [HLS 200-1465] Applying ini 'package.output.format=xo' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg(5)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.loop_flatten=location=conv3x3_stream/SC_COL off' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg(19)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.pipeline=location=conv3x3_stream/SC_IC II=1' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg(18)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.unroll=location=conv3x3_stream/SC_KH' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg(16)
+INFO: [HLS 200-1465] Applying ini 'syn.directive.unroll=location=conv3x3_stream/SC_KW' at C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/hls_config.cfg(17)
+INFO: [HLS 200-1510] Running: apply_ini C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/config.cmdline 
+INFO: [HLS 200-1909] Reading HLS ini file C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/config.cmdline
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.112 seconds; current allocated memory: 168.195 MB.
+INFO: [HLS 200-10] Analyzing design file 'C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp' ... 
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 3.767 seconds; current allocated memory: 171.359 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vitis' flow target.
+INFO: [HLS 200-1995] There were 13,498 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 42,894 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 31,147 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 29,910 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 29,376 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 27,689 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 26,804 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 26,804 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 26,803 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 27,565 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 25,587 instructions in the design after the 'Performance' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/syn/report/csynth_design_size.rpt
+WARNING: [HLS 200-1995] There were 377,334 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/syn/report/csynth_design_size.rpt
+WARNING: [HLS 200-1995] There were 422,568 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/syn/report/csynth_design_size.rpt
+WARNING: [HLS 200-1995] There were 379,333 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/syn/report/csynth_design_size.rpt
+WARNING: [HLS 200-1995] There were 379,382 instructions in the design after the 'HW Transforms' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/syn/report/csynth_design_size.rpt
+WARNING: [HLS 200-1995] There were 339,881 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details: C:/GitRepos/PCAMCNN/phase2_hls/workspace/pcam_13_dataflow/pcam_13_dataflow/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 214-291] Loop 'SC_KH' is marked as complete unroll implied by the pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:158:29)
+INFO: [HLS 214-291] Loop 'SC_KW' is marked as complete unroll implied by the pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:160:33)
+INFO: [HLS 214-291] Loop 'SC_U' is marked as complete unroll implied by the pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:165:37)
+INFO: [HLS 214-186] Unrolling loop 'HS_SUM_C' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:280:13) in function 'head_stream' completely with a factor of 128 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:269:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_BIAS' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:150:25) in function 'conv3x3_stream<64, 128, 6, 6, 16, 1>' completely with a factor of 1 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-188] Unrolling loop 'SC_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:155:25) in function 'conv3x3_stream<64, 128, 6, 6, 16, 1>' partially with a factor of 16 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_KH' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:158:29) in function 'conv3x3_stream<64, 128, 6, 6, 16, 1>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_KW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:160:33) in function 'conv3x3_stream<64, 128, 6, 6, 16, 1>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_U' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:165:37) in function 'conv3x3_stream<64, 128, 6, 6, 16, 1>' completely with a factor of 1 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_REQ' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:174:25) in function 'conv3x3_stream<64, 128, 6, 6, 16, 1>' completely with a factor of 1 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_BIAS' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:150:25) in function 'conv3x3_stream<64, 64, 12, 12, 16, 1>' completely with a factor of 1 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-188] Unrolling loop 'SC_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:155:25) in function 'conv3x3_stream<64, 64, 12, 12, 16, 1>' partially with a factor of 16 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_KH' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:158:29) in function 'conv3x3_stream<64, 64, 12, 12, 16, 1>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_KW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:160:33) in function 'conv3x3_stream<64, 64, 12, 12, 16, 1>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_U' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:165:37) in function 'conv3x3_stream<64, 64, 12, 12, 16, 1>' completely with a factor of 1 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_REQ' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:174:25) in function 'conv3x3_stream<64, 64, 12, 12, 16, 1>' completely with a factor of 1 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'BM_C' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:198:5) in function 'bytewise_max<64>' completely with a factor of 64 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:195:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_BIAS' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:150:25) in function 'conv3x3_stream<32, 64, 24, 24, 32, 1>' completely with a factor of 1 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-359] Unrolling loop 'SC_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:155:25) in function 'conv3x3_stream<32, 64, 24, 24, 32, 1>': changing partial unrolling into complete unrolling since the unrolling factor (=32) is no less than the loop trip count (=32). (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:155:25) in function 'conv3x3_stream<32, 64, 24, 24, 32, 1>' completely with a factor of 32 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+WARNING: [HLS 214-189] Pipeline directive for loop 'SC_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:155:25) in function 'conv3x3_stream<32, 64, 24, 24, 32, 1>' has been removed because the loop is unrolled completely (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_KH' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:158:29) in function 'conv3x3_stream<32, 64, 24, 24, 32, 1>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_KW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:160:33) in function 'conv3x3_stream<32, 64, 24, 24, 32, 1>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_U' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:165:37) in function 'conv3x3_stream<32, 64, 24, 24, 32, 1>' completely with a factor of 1 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_REQ' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:174:25) in function 'conv3x3_stream<32, 64, 24, 24, 32, 1>' completely with a factor of 1 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'BM_C' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:198:5) in function 'bytewise_max<32>' completely with a factor of 32 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:195:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_BIAS' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:150:25) in function 'conv3x3_stream<16, 32, 48, 48, 32, 4>' completely with a factor of 4 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-359] Unrolling loop 'SC_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:155:25) in function 'conv3x3_stream<16, 32, 48, 48, 32, 4>': changing partial unrolling into complete unrolling since the unrolling factor (=16) is no less than the loop trip count (=16). (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:155:25) in function 'conv3x3_stream<16, 32, 48, 48, 32, 4>' completely with a factor of 16 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+WARNING: [HLS 214-189] Pipeline directive for loop 'SC_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:155:25) in function 'conv3x3_stream<16, 32, 48, 48, 32, 4>' has been removed because the loop is unrolled completely (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_KH' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:158:29) in function 'conv3x3_stream<16, 32, 48, 48, 32, 4>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_KW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:160:33) in function 'conv3x3_stream<16, 32, 48, 48, 32, 4>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_U' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:165:37) in function 'conv3x3_stream<16, 32, 48, 48, 32, 4>' completely with a factor of 4 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_REQ' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:174:25) in function 'conv3x3_stream<16, 32, 48, 48, 32, 4>' completely with a factor of 4 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'BM_C' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:198:5) in function 'bytewise_max<16>' completely with a factor of 16 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:195:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_BIAS' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:150:25) in function 'conv3x3_stream<3, 16, 96, 96, 32, 4>' completely with a factor of 4 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-359] Unrolling loop 'SC_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:155:25) in function 'conv3x3_stream<3, 16, 96, 96, 32, 4>': changing partial unrolling into complete unrolling since the unrolling factor (=3) is no less than the loop trip count (=3). (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:155:25) in function 'conv3x3_stream<3, 16, 96, 96, 32, 4>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+WARNING: [HLS 214-189] Pipeline directive for loop 'SC_IC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:155:25) in function 'conv3x3_stream<3, 16, 96, 96, 32, 4>' has been removed because the loop is unrolled completely (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_KH' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:158:29) in function 'conv3x3_stream<3, 16, 96, 96, 32, 4>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_KW' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:160:33) in function 'conv3x3_stream<3, 16, 96, 96, 32, 4>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_U' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:165:37) in function 'conv3x3_stream<3, 16, 96, 96, 32, 4>' completely with a factor of 4 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_REQ' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:174:25) in function 'conv3x3_stream<3, 16, 96, 96, 32, 4>' completely with a factor of 4 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+WARNING: [HLS 214-366] Duplicating function 'ap_uint<(64) * (8)> bytewise_max<64>(ap_uint<(64) * (8)> const&, ap_uint<(64) * (8)> const&)' as different function signatures were detected between this call site and other call site(s). This may impact the resources used in the design. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:224:40)
+WARNING: [HLS 214-366] Duplicating function 'ap_uint<8> chan<64>(ap_uint<(64) * (8)> const&, int) (.75)' as different function signatures were detected between this call site and other call site(s). This may impact the resources used in the design. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:200:17)
+WARNING: [HLS 214-366] Duplicating function 'ap_uint<(32) * (8)> bytewise_max<32>(ap_uint<(32) * (8)> const&, ap_uint<(32) * (8)> const&)' as different function signatures were detected between this call site and other call site(s). This may impact the resources used in the design. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:224:40)
+WARNING: [HLS 214-366] Duplicating function 'ap_uint<8> chan<32>(ap_uint<(32) * (8)> const&, int) (.51)' as different function signatures were detected between this call site and other call site(s). This may impact the resources used in the design. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:200:17)
+WARNING: [HLS 214-366] Duplicating function 'ap_uint<(16) * (8)> bytewise_max<16>(ap_uint<(16) * (8)> const&, ap_uint<(16) * (8)> const&)' as different function signatures were detected between this call site and other call site(s). This may impact the resources used in the design. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:224:40)
+WARNING: [HLS 214-366] Duplicating function 'ap_uint<8> chan<16>(ap_uint<(16) * (8)> const&, int) (.27)' as different function signatures were detected between this call site and other call site(s). This may impact the resources used in the design. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:200:17)
+INFO: [HLS 214-178] Inlining function 'ap_uint<8> chan<16>(ap_uint<(16) * (8)> const&, int) (.27.234)' into 'ap_uint<(16) * (8)> bytewise_max<16>(ap_uint<(16) * (8)> const&, ap_uint<(16) * (8)> const&)' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:195:0)
+INFO: [HLS 214-178] Inlining function 'ap_uint<8> chan<16>(ap_uint<(16) * (8)> const&, int) (.27)' into 'ap_uint<(16) * (8)> bytewise_max<16>(ap_uint<(16) * (8)> const&, ap_uint<(16) * (8)> const&)' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:195:0)
+INFO: [HLS 214-178] Inlining function 'requantize(ap_int<32>, ap_int<32>, ap_int<32>)' into 'void conv3x3_stream<32, 64, 24, 24, 32, 1>(hls::stream<ap_uint<(32) * (8)>, 0>&, ap_int<8> const (*) [32][3][3], ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, hls::stream<ap_uint<(64) * (8)>, 0>&, int)' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-178] Inlining function 'requantize(ap_int<32>, ap_int<32>, ap_int<32>)' into 'void conv3x3_stream<64, 64, 12, 12, 16, 1>(hls::stream<ap_uint<(64) * (8)>, 0>&, ap_int<8> const (*) [64][3][3], ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, hls::stream<ap_uint<(64) * (8)>, 0>&, int)' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-178] Inlining function 'requantize(ap_int<32>, ap_int<32>, ap_int<32>)' into 'void conv3x3_stream<64, 128, 6, 6, 16, 1>(hls::stream<ap_uint<(64) * (8)>, 0>&, ap_int<8> const (*) [64][3][3], ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, hls::stream<ap_uint<(128) * (8)>, 0>&, int)' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-178] Inlining function 'requantize(ap_int<32>, ap_int<32>, ap_int<32>)' into 'head_stream(hls::stream<ap_uint<1024>, 0>&, ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, ap_int<8> const (*) [128], ap_int<32> const*, ap_int<32>*, int)' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:269:0)
+INFO: [HLS 214-248] Applying array_partition to 'buf': Complete partitioning on dimension 1. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:241:10)
+INFO: [HLS 214-248] Applying array_partition to 'lb': Complete partitioning on dimension 1. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:101:10)
+INFO: [HLS 214-248] Applying array_partition to 'win': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:103:7)
+INFO: [HLS 214-248] Applying array_partition to 'acc': Complete partitioning on dimension 1. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:272:15)
+INFO: [HLS 214-364] Automatically inlining function 'ap_uint<8> chan<64>(ap_uint<(64) * (8)> const&, int) (.86.89)' to improve effectiveness of pipeline pragma in function 'void conv3x3_stream<64, 64, 12, 12, 16, 1>(hls::stream<ap_uint<(64) * (8)>, 0>&, ap_int<8> const (*) [64][3][3], ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, hls::stream<ap_uint<(64) * (8)>, 0>&, int)' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:163:53)
+INFO: [HLS 214-364] Automatically inlining function 'ap_uint<8> chan<64>(ap_uint<(64) * (8)> const&, int) (.86.89)' to improve effectiveness of pipeline pragma in function 'void conv3x3_stream<64, 128, 6, 6, 16, 1>(hls::stream<ap_uint<(64) * (8)>, 0>&, ap_int<8> const (*) [64][3][3], ap_int<32> const*, ap_int<32> const*, ap_int<32> const*, hls::stream<ap_uint<(128) * (8)>, 0>&, int)' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:163:53)
+INFO: [HLS 214-376] automatically set the pipeline for Loop< HS_FC_IC> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:292:13 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< HS_REQ> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:287:9 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< HS_SUM> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:277:9 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< HS_INIT> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:275:9 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< SC_WS> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:135:17 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_132_1> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:132:43 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< SP_COL> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:219:13 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< SC_COL> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:111:13 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< LS_EMIT> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:250:9 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_247_1> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:247:31 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_396_4> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:396:175 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_397_8> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:397:176 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_398_12> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:398:179 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_399_16> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:399:180 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_400_20> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:400:181 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_403_22> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:403:32 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_406_23> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:406:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_407_24> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:407:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_408_25> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:408:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_409_26> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:409:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_410_27> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:410:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_411_28> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:411:28 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_413_29> at C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:413:28 
+INFO: [HLS 214-291] Loop 'SC_WZ' is marked as complete unroll implied by the pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:131:21)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_132_1' is marked as complete unroll implied by the pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:132:43)
+INFO: [HLS 214-291] Loop 'SC_WS' is marked as complete unroll implied by the pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:135:17)
+INFO: [HLS 214-291] Loop 'SC_OC' is marked as complete unroll implied by the pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:146:21)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_252_2' is marked as complete unroll implied by the pipeline pragma (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:252:31)
+INFO: [HLS 214-186] Unrolling loop 'SC_WZ' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:131:21) in function 'conv3x3_stream<32, 64, 24, 24, 32, 1>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_132_1' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:132:43) in function 'conv3x3_stream<32, 64, 24, 24, 32, 1>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_WS' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:135:17) in function 'conv3x3_stream<32, 64, 24, 24, 32, 1>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_OC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:146:21) in function 'conv3x3_stream<32, 64, 24, 24, 32, 1>' completely with a factor of 64 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_WZ' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:131:21) in function 'conv3x3_stream<16, 32, 48, 48, 32, 4>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_132_1' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:132:43) in function 'conv3x3_stream<16, 32, 48, 48, 32, 4>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_WS' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:135:17) in function 'conv3x3_stream<16, 32, 48, 48, 32, 4>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_OC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:146:21) in function 'conv3x3_stream<16, 32, 48, 48, 32, 4>' completely with a factor of 8 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_WZ' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:131:21) in function 'conv3x3_stream<3, 16, 96, 96, 32, 4>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_132_1' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:132:43) in function 'conv3x3_stream<3, 16, 96, 96, 32, 4>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_WS' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:135:17) in function 'conv3x3_stream<3, 16, 96, 96, 32, 4>' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'SC_OC' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:146:21) in function 'conv3x3_stream<3, 16, 96, 96, 32, 4>' completely with a factor of 4 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_252_2' (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:252:31) in function 'load_tile_stream' completely with a factor of 3 (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:240:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=3' for array 'pcam_infer::c4w' due to pipeline pragma (directive:2:9)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=16 dim=2' for array 'pcam_infer::c4w' due to pipeline pragma (directive:2:9)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=4' for array 'pcam_infer::c4w' due to pipeline pragma (directive:2:9)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=3' for array 'pcam_infer::c5w' due to pipeline pragma (directive:2:9)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=16 dim=2' for array 'pcam_infer::c5w' due to pipeline pragma (directive:2:9)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=4' for array 'pcam_infer::c5w' due to pipeline pragma (directive:2:9)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE3c5w': Cyclic partitioning with factor 16 on dimension 2. Complete partitioning on dimension 3. Complete partitioning on dimension 4. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:363:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ10pcam_inferE3c4w': Cyclic partitioning with factor 16 on dimension 2. Complete partitioning on dimension 3. Complete partitioning on dimension 4. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:362:0)
+INFO: [HLS 214-115] Multiple burst reads of variable length and bit width 512 has been inferred on bundle 'gmem'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:244:5)
+INFO: [HLS 214-115] Multiple burst reads of length 3 and bit width 512 has been inferred on bundle 'gmem'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (C:/GitRepos/PCAMCNN/phase2_hls/src/pcam_infer.cpp:406:28)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 9 seconds. CPU system time: 1 seconds. Elapsed time: 106.318 seconds; current allocated memory: 195.422 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.002 seconds; current allocated memory: 195.426 MB.
+INFO: [HLS 200-10] Starting code transformations ...

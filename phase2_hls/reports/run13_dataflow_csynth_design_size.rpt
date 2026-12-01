@@ -1,0 +1,83 @@
+================================================================
+== Design Size Report
+================================================================
+
+* Total Instructions per Compilation Phase
++---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
+| Phase         | Step                        | Instructions | Description                                                                            |
++---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
+| Compile/Link  |                             |  13,498      | After all functions are compiled and linked into a single design                       |
+|               |                             |              |                                                                                        |
+| Unroll/Inline |                             |              | After user unroll and inline pragmas are applied                                       |
+|               | (1) unroll                  |  42,894      | user unroll pragmas are applied                                                        |
+|               | (2) simplification          |  31,147      | simplification of applied user unroll pragmas                                          |
+|               | (3) inline                  |  29,910      | user inline pragmas are applied                                                        |
+|               | (4) simplification          |  29,376      | simplification of applied user inline pragmas                                          |
+|               |                             |              |                                                                                        |
+| Array/Struct  |                             |              | After user array partition and struct aggregate/disaggregate pragmas are applied       |
+|               | (1) array partition         |  27,689      | user array partition pragmas are applied                                               |
+|               | (2) simplification          |  26,804      | simplification of applied user array partition & struct aggregate/disaggregate pragmas |
+|               | (3) aggregate/disaggregate  |  26,804      | user struct aggregate/disaggregate pragmas are applied                                 |
+|               | (4) array reshape           |  26,803      | apply array reshape pragmas                                                            |
+|               | (5) access patterns         |  27,565      | array access pattern optmizations                                                      |
+|               |                             |              |                                                                                        |
+| Performance   |                             |              | After transformations are applied to meet performance pragma targets                   |
+|               | (1) loop simplification     |  25,587      | loop and instruction simplification                                                    |
+|               | (2) parallelization         | 377,334 *    | loops are unrolled or pipelined to meet performance targets                            |
+|               | (3) array partition         | 422,568 *    | arrays are partitioned to meet performance targets                                     |
+|               | (4) simplification          | 379,333 *    | simplification of design after performance transformations                             |
+|               |                             |              |                                                                                        |
+| HW Transforms |                             |              | After hardware transfomations                                                          |
+|               | (1) lowering                | 379,382 *    | initial conversion to HW specific instructions                                         |
+|               | (2) optimizations           | 339,881 *    | high level synthesis optimizations                                                     |
++---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
+    * - Exceeded design size warning message threshold
+
+* Instructions per Function for each Compilation Phase
++-------------------------------------+--------------------+-----------------+-------------------+-------------------+----------------------+----------------------+
+| Function                            | Location           | Compile/Link    | Unroll/Inline     | Array/Struct      | Performance          | HW Transforms        |
++-------------------------------------+--------------------+-----------------+-------------------+-------------------+----------------------+----------------------+
+| + pcam_infer                        | pcam_infer.cpp:352 | 13,498          | 29,376            | 27,565            | 379,333 *            | 339,881 *            |
+|  + run_tiles                        | pcam_infer.cpp:306 | 12,995          | 29,058            | 27,118            | 376,887              | 337,297              |
+|     load_tile_stream                | pcam_infer.cpp:238 |   158           |    48             |    86             |     77               |     88               |
+|   + conv3x3_stream<3, 16, 96, 96... | pcam_infer.cpp:89  | 1,800           | 1,564             | 1,712             |  5,144               |  4,908               |
+|      chan<3>                        | pcam_infer.cpp:60  |    53           |   135 (27 calls)  |   135 (27 calls)  |    432 (108 calls)   |    432 (108 calls)   |
+|      requantize                     | pcam_infer.cpp:43  | 1,068           |   216 (4 calls)   |   216 (4 calls)   |    816 (16 calls)    |    816 (16 calls)    |
+|   + maxpool2x2_stream<16, 96, 96... | pcam_infer.cpp:208 |   549           |   587             |   323             |    289               |    296               |
+|    + bytewise_max<16>               | pcam_infer.cpp:195 |   444 (2 calls) |   528 (2 calls)   |   264 (2 calls)   |    230 (2 calls)     |    230 (2 calls)     |
+|       chan<16>                      | pcam_infer.cpp:60  |   212 (4 calls) |   128 (32 calls)  |   128 (32 calls)  |     96 (32 calls)    |     96 (32 calls)    |
+|   + conv3x3_stream<16, 32, 48, 4... | pcam_infer.cpp:89  | 1,800           | 6,595             | 6,743             | 45,744               | 43,388               |
+|      chan<16>                       | pcam_infer.cpp:60  |    53           |   720 (144 calls) |   720 (144 calls) |  4,608 (1152 calls)  |  4,608 (1152 calls)  |
+|      requantize                     | pcam_infer.cpp:43  | 1,068           |   216 (4 calls)   |   216 (4 calls)   |  1,632 (32 calls)    |  1,632 (32 calls)    |
+|   + maxpool2x2_stream<32, 48, 48... | pcam_infer.cpp:208 |   549           | 1,353             |   833             |    705               |    712               |
+|    + bytewise_max<32>               | pcam_infer.cpp:195 |   444 (2 calls) | 1,294 (2 calls)   |   774 (2 calls)   |    646 (2 calls)     |    646 (2 calls)     |
+|       chan<32>                      | pcam_infer.cpp:60  |   212 (4 calls) |   512 (128 calls) |   512 (128 calls) |    384 (128 calls)   |    384 (128 calls)   |
+|   + conv3x3_stream<32, 64, 24, 2... | pcam_infer.cpp:89  | 1,800           | 5,640             | 5,704             | 316,463              | 279,611              |
+|      chan<32>                       | pcam_infer.cpp:60  |    53           | 1,440 (288 calls) | 1,440 (288 calls) | 73,728 (18432 calls) | 73,728 (18432 calls) |
+|      requantize                     | pcam_infer.cpp:43  | 1,068           |                   |                   |                      |                      |
+|   + maxpool2x2_stream<64, 24, 24... | pcam_infer.cpp:208 |   549           | 2,633             | 1,601             |  1,345               |  1,352               |
+|    + bytewise_max<64>               | pcam_infer.cpp:195 |   444 (2 calls) | 2,574 (2 calls)   | 1,542 (2 calls)   |  1,286 (2 calls)     |  1,286 (2 calls)     |
+|       chan<64>                      | pcam_infer.cpp:60  |   212 (4 calls) | 1,024 (256 calls) | 1,024 (256 calls) |    768 (256 calls)   |    768 (256 calls)   |
+|   + conv3x3_stream<64, 64, 12, 1... | pcam_infer.cpp:89  | 1,800           | 2,943             | 3,091             |  1,916               |  1,932               |
+|      chan<64>                       | pcam_infer.cpp:60  |    53           |   720 (144 calls) |   720 (144 calls) |                      |                      |
+|      requantize                     | pcam_infer.cpp:43  | 1,068           |                   |                   |                      |                      |
+|   + maxpool2x2_stream<64, 12, 12... | pcam_infer.cpp:208 |   549           | 2,633             | 1,601             |  1,345               |  1,352               |
+|    + bytewise_max<64>               | pcam_infer.cpp:195 |   444 (2 calls) | 2,574 (2 calls)   | 1,542 (2 calls)   |  1,286 (2 calls)     |  1,286 (2 calls)     |
+|       chan<64>                      | pcam_infer.cpp:60  |   212 (4 calls) | 1,024 (256 calls) | 1,024 (256 calls) |    768 (256 calls)   |    768 (256 calls)   |
+|   + conv3x3_stream<64, 128, 6, 6... | pcam_infer.cpp:89  | 1,800           | 2,943             | 3,091             |  1,916               |  1,932               |
+|      chan<64>                       | pcam_infer.cpp:60  |    53           |   720 (144 calls) |   720 (144 calls) |                      |                      |
+|      requantize                     | pcam_infer.cpp:43  | 1,068           |                   |                   |                      |                      |
+|   + head_stream                     | pcam_infer.cpp:265 | 1,517           | 2,045             | 2,301             |  1,911               |  1,682               |
+|      chan<128>                      | pcam_infer.cpp:60  |    53           |   640 (128 calls) |   640 (128 calls) |    512 (128 calls)   |    512 (128 calls)   |
+|      requantize                     | pcam_infer.cpp:43  | 1,068           |                   |                   |                      |                      |
++-------------------------------------+--------------------+-----------------+-------------------+-------------------+----------------------+----------------------+
+    * - Exceeded design size warning message threshold
+
+* Design Size Message Settings
++---------------------------------------------+--------+------------------------------------------------------------------+
+| Message Setting                             | Value  | Description                                                      |
++---------------------------------------------+--------+------------------------------------------------------------------+
+| config_compile -design_size_maximum_warning | 100000 | Show a warning when total design instructions exceeds this value |
++---------------------------------------------+--------+------------------------------------------------------------------+
+
+
