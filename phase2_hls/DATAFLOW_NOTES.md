@@ -475,3 +475,87 @@ argument.
   stays an estimate at an assumed 300 MHz.
 - **Untested until this run:** DATAFLOW acceptance, and `gmem` shared by
   load and head.
+
+## Run 14 (`pcam_14_flatconv`) — result: synthesized, **does not fit (LUT 179%)**
+
+- **csim:** PASS 1,024/1,024. **csynth:** converged in 4.3 min.
+  - Performance (3) peaked at 504,023 instructions, then dropped to
+    28,419.
+  - No `.xo` (exploration run).
+- **DATAFLOW applied** to `run_tiles`: 12 processes (HLS XFORM 203-712).
+  - **HLS 200-1449** for the five convs and the head: each "has both a
+    predecessor and reads an input from its caller" (the weight arrays
+    and `n_tiles`). This may lower throughput; only cosim shows by how
+    much.
+  - The shared `gmem` bundle (load + head) was accepted, with no m_axi
+    error.
+- **Every conv `SC_STEP` reaches II=1.** HLS flattened it to
+  `SC_TILE_SC_ROW_SC_STEP`; depth 26/24/24/20/19, conv1 to conv5.
+- **Per-stage cycles per tile.** For the streamed stages, the count is
+  the reported II=1 times the loop's per-tile trip count, because a
+  flattened loop over a runtime `n_tiles` has no per-tile latency in the
+  report. Load and head are reported iteration latencies.
+
+| Stage | Run 14 | Prediction | Run 12 (measured) |
+|---|---:|---:|---:|
+| load | 36,874 (reported) | ~37k | 27,725 |
+| conv1 | 37,345 (97 x 385) | ~38.5k | 43,617 |
+| pool1 | 9,216 | ~9.3k | 36,875 |
+| conv2 | 18,865 (49 x 385) | ~19.5k | 27,665 |
+| pool2 | 2,304 | ~2.4k | 18,442 |
+| conv3 | 38,425 (25 x 1,537) | ~38.8k | 72,321 |
+| pool3 | 576 | ~0.6k | 9,225 |
+| **conv4** | **39,949 (13 x 3,073)** | ~40.2k | 204,545 |
+| pool4 | 144 | ~0.15k | 2,312 |
+| conv5 | 21,511 (7 x 3,073) | ~21.7k | 103,425 |
+| head | 723 (reported) | ~1k | ~408 (GAP + FC) |
+| **sum** | **205,932** | ~250k | 546,658 (run 12 total) |
+
+  - **Bottleneck: conv4, 39,949 cycles/tile.** If the stages overlap,
+    that is 13.68x run 12 (546,658 / 39,949). The overlap is not
+    demonstrated: csynth cannot show it for a runtime trip count, and
+    cosim is the check.
+  - The sum, 205,932, is ~2.65x run 12 even with no overlap at all.
+- **Timing: not closed.**
+  - HLS 200-871 on conv4 and conv5 `SC_STEP` (est. 3.438 ns vs the
+    2.431 ns effective budget), on the load read loop (2.646 ns) and on
+    the weight-load loop (2.808 ns).
+  - **Estimated Fmax 290.87 MHz, below the assumed 300 MHz.** Any tiles/s
+    figure is an estimate. At 290.87 MHz the bottleneck gives ~7,281
+    tiles/s, but it is not a design point (see resources).
+- **Resources: LUT 2,342,018 (179% of the device): does not fit.**
+  - FF 420,143 (16%), BRAM_18K 189 (4%), DSP 768 (8%), URAM 0.
+  - Run 12: LUT 250,070, FF 340,897, BRAM 497, DSP 723.
+- **Where the LUTs are** (csynth.rpt per process):
+
+| Process | LUT |
+|---|---:|
+| pool3 | 559,639 |
+| pool4 | 559,624 |
+| conv5 | 336,044 |
+| conv4 | 333,959 |
+| head | 289,334 |
+| pool2 | 62,996 |
+| conv2 | 55,018 |
+| conv3 | 30,527 |
+| conv1 | 15,466 |
+
+  - Load and pool1 are under 2k each.
+- **Cause:**
+  - The byte-select helpers `chan<C>` and `bytewise_max<C>` are not
+    inlined. HLS pipelined them as separate functions (HLS 200-1470
+    "function 'chan<64>'"; each `chan_32_s` instance is 950 LUT), with the
+    channel index as a runtime port.
+  - So every byte extract, which should be a fixed wire selection, is a
+    full C:1 8-bit mux. A pool of C = 64 has 2 x 2 x 64 of them.
+  - The MAC copies are not the cost: conv2 has the most MACs/cycle (576)
+    and uses 55k LUT.
+- **Not a stream-width or FIFO failure.** The FIFOs cost no BRAM (189
+  total, all weights and the load buffer), and the LUT is in the helper
+  muxes. The stop rule on widths/depths does not apply. Nothing is shrunk:
+  the fix (run 15) is `#pragma HLS INLINE` in `chan` and `bytewise_max`,
+  with no change to parallelism or arithmetic.
+- **Prediction check:** the cycles came out as predicted (within 3%; per-row
+  pipeline restarts vanished because HLS flattened the row loop). The
+  resource prediction (LUT 180-300k) was badly wrong, because I did not
+  check whether the helpers would be inlined.
