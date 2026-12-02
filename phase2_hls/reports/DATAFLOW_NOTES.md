@@ -1432,3 +1432,23 @@ SDK), and the fix did not need it.
   at any clock ≥ **265.2 MHz** (10,000 × 26,521). Est. Fmax is
   291.39 MHz and not timing-closed; only a v++ link on OCT gives the
   real clock.
+
+## Run 25 (`pcam_25_oc2_conv5`) — prediction, committed before csynth
+
+- **Change (source, one line):** conv5 `OC_UNROLL` 1 -> 2
+  (`conv3x3_stream<CONV4_OUT, CONV5_OUT, H5, H5, 16, 2>`). Clone of
+  run 24; cfg identical. Source SHA `4DAC0849…`.
+- **Gate:** PASS 1,024/1,024 bit-exact (native csim).
+- **conv5 stage:** J = 64 × 4 = 256; (6+1)(1 + 6 × 256) = **10,759**
+  (run 24: 21,511). The slowest csynth stage becomes conv4, 19,981.
+- **Interval (cosim):** run 24 measured 26,521, 5,010 above conv5 for
+  an unidentified reason. This run also tests that:
+  - if the excess comes from conv5 or its neighbours, expect
+    **~20-23K** (near conv4);
+  - if it comes from elsewhere (load reads, FIFO coupling upstream),
+    the interval barely moves from ~26.5K.
+- **Resources:** conv5 roughly doubles, as conv4 did in run 21: DSP
+  87 -> ~170, LUT 18.3K -> ~33K, FF 15.9K -> ~38K. Totals about LUT
+  ~296K (22.7%), FF ~475K (18.2%), DSP ~1,175 (13.0%).
+- **Timing:** conv5 already has -1.00 ns slack at the 300 MHz target;
+  est. Fmax expected unchanged at 291.39 MHz, with some risk it drops.
