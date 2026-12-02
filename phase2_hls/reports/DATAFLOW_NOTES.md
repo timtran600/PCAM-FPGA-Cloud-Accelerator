@@ -1388,3 +1388,47 @@ SDK), and the fix did not need it.
 - **Resources:** buf becomes 3 × 8 banks of 1,152 B, about +9 to +12
   BRAM_18K over the load stage's 15. LUT/FF small. DSP unchanged.
 - **Timing:** est. Fmax unchanged at 291.39 MHz (conv4/conv5 limit).
+
+## Run 24 — csynth (7.0 min, second attempt) and cosim, 3 and 4 tiles
+
+- **csim:** Vitis csim PASS 1,024/1,024 bit-exact.
+- **First csynth attempt: compiler crash.** clang segfaulted 13 s in,
+  during the whole-design reflow step ("HLS 200-1715 Encountered
+  problem during source synthesis"; dump `clang.exe-61923b.dmp`).
+  Probes that did **not** crash:
+  - the load stage synthesized on its own in five variants;
+  - a byte-identical copy of the full design;
+  - four full-design copies with one piece removed (no depth
+    directives, no braces, no cyclic split, no unroll).
+  Rerunning the unchanged component then synthesized normally, so the
+  crash is recorded as transient. The original crash log was
+  overwritten by the retry; only the backtrace above survives.
+  The chain script then went on to cosim, because "Finished Command
+  csynth_design" is printed on failure too. Its check now requires a
+  report, an Fmax line and no ERROR.
+- **csynth (retry):** est. Fmax **291.39 MHz**, unchanged; not
+  timing-closed.
+  - `LS_READ_P` "Widened" on m_axi `tiles`: one 64-bit access per
+    iteration, II=1, 3,456 trips, **3,532 cycles** (was 27,651).
+  - Load stage `LS_TILE` **12,755** (read 3,532 + emit 9,219).
+  - `load_tile_stream` BRAM_18K 24, LUT 3,942, FF 1,262.
+  - Totals: LUT 281,118 (21.6%), FF 452,797 (17.4%), DSP 1,092
+    (12.1%), BRAM_18K 207 (5.1%, HLS count), URAM 0.
+- **Cosim:** 3 tiles **PASS 3/3**, latency 702,003; 4 tiles **PASS
+  4/4**, latency 728,524 (43 and 46 min).
+- **Interval: 26,521 cycles/tile.** 11,311.8 tiles/s at 300 MHz; 1.39x
+  run 23, 20.61x run 12, 4.04x CPU, 0.233x GPU. One-tile call ≈
+  648,961 cycles (2,163 µs at 300 MHz), weight load included.
+- **Prediction missed by ~3.5-5K.** csynth stage times: conv5 21,511,
+  conv4 19,981, conv3 19,225, conv2 18,865, conv1 18,721, load
+  12,755. The measured 26,521 is 5,010 above the slowest and equals
+  none of them, unlike runs 20-23 (each within +9 of one stage). The
+  cosim log has no per-stage stall data. Candidates, not tested:
+  - FIFO depths s_x2..s_x5 were auto-sized in run 19 at a 60K pace;
+    with every stage now near 19-21K, back-pressure between
+    neighbours may add stall cycles;
+  - m_axi read stalls on the 64-bit reads in the cosim memory model.
+- **Against the proposal:** 26,521 < 30,000, so ≥10,000 tiles/s holds
+  at any clock ≥ **265.2 MHz** (10,000 × 26,521). Est. Fmax is
+  291.39 MHz and not timing-closed; only a v++ link on OCT gives the
+  real clock.
