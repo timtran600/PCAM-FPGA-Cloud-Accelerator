@@ -1475,3 +1475,32 @@ SDK), and the fix did not need it.
   the load stage's m_axi reads under cosim (the 64-bit reads come in
   short bursts), and FIFO back-pressure between load and conv4 (depths
   from run 19). More conv unrolling will not help until this is found.
+
+## Run 26 (`pcam_26_wload8`) — prediction, committed before csynth
+
+- **Change (source, weight copy only):** `LOAD_CONV_W` becomes one
+  flat loop over the same byte addresses, `UNROLL factor=8`, with the
+  element index recovered as `[p / (CIN*9)][(p / 9) % CIN][(p % 9) / 3]
+  [p % 3]`. Same addresses, same destination element for every byte;
+  kernel arguments and host unchanged. Clone of run 25; cfg identical.
+  Source SHA `D758569F…`.
+- **Gate:** PASS 1,024/1,024 bit-exact (native csim).
+- **Why it can work:** every conv block in `w_blob` starts on an 8-byte
+  boundary (0, 432, 5,040, 23,472, 60,336) and is a multiple of 8
+  long, so HLS can widen the reads to 64 bits as in run 24. 8
+  consecutive bytes always hit 8 different (kh, kw) taps, which the
+  conv stages already need in separate banks, so the 8 stores should
+  not conflict.
+- **Weight copy (csynth):** conv loops 508 + 4,684 + 18,508 + 36,940 +
+  73,805 = **134,445 cycles** (run 24/25) -> 54 + 576 + 2,304 + 4,608 +
+  9,216 iterations + ~75 pipeline depth each = **~17.1K**. Params and
+  FC (~2K) unchanged.
+- **Latency:** one-tile call 645,914 -> **~528.6K cycles** (~1,762 µs
+  at 300 MHz), a ~117K-cycle drop in the fixed term. It shows as the
+  same drop in both cosim totals.
+- **Interval:** unchanged, **~26,510**; weights load once per call.
+- **Resources:** a few K LUT for the per-copy index arithmetic and wider
+  write muxes; DSP and BRAM unchanged.
+- **Risks:** reads not widened (loop stays ~134K), or store conflicts
+  / divider depth giving II > 1 on the copy loops. Both show in the
+  csynth loop table.
