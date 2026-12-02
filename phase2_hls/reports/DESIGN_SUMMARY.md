@@ -11,7 +11,7 @@ figures for a design that has never been placed or routed.
 
 Util = LUT / FF / BRAM_18K / DSP / URAM, % of the U280.
 Fmax = HLS estimate (MHz).
-Cycles/tile: runs 00-12 = csynth tile latency; 18-24 = interval measured
+Cycles/tile: runs 00-12 = csynth tile latency; 18-25 = interval measured
 in RTL cosim.
 Speedup = FPGA tiles/s ÷ FP32 PyTorch tiles/s at the best batch size.
 
@@ -43,15 +43,16 @@ Speedup = FPGA tiles/s ÷ FP32 PyTorch tiles/s at the best batch size.
 | 22 | conv3 output channels x2 | OC_UNROLL=2 conv3 (source) | 21.0 / 17.1 / 4.9 / 11.3 / 0.0 | 291 | 37,345 | 8,033.2 | 2,241 µs† | 266.52 | 2.87x | 0.165x | ok (cosim) |
 | 23 | conv1 output channels x2 | OC_UNROLL=8 conv1 (source) | 21.4 / 17.4 / 4.9 / 12.1 / 0.0 | 291 | 36,872 | 8,136.3 | 2,205 µs† | 269.94 | 2.91x | 0.167x | ok (cosim) |
 | 24 | Load stage reads 8 bytes per cycle | UNROLL 8 + cyclic split on tile buffer (source) | 21.6 / 17.4 / 5.1 / 12.1 / 0.0 | 291 | 26,521 | 11,311.8 | 2,163 µs† | 375.30 | 4.04x | 0.233x | ok (cosim) |
+| 25 | conv5 output channels x2 | OC_UNROLL=2 conv5 (source) | 22.8 / 18.2 / 5.1 / 13.0 / 0.0 | 291 | 26,510 | 11,316.5 | 2,153 µs† | 375.46 | 4.04x | 0.233x | ok (cosim), no gain |
 
-† Runs 18-24 latency = one-tile kernel call, extrapolated from the
+† Runs 18-25 latency = one-tile kernel call, extrapolated from the
 cosim totals (total = fixed + n × interval). It includes the per-call
 weight load. Runs 00-12 latency = tile latency only, weight load
 excluded.
 
-BRAM for runs 19-24 is the HLS figure. HLS leaves the load->conv1 FIFO
+BRAM for runs 19-25 is the HLS figure. HLS leaves the load->conv1 FIFO
 to "Vivado Default RAMs" and counts it as 1 BRAM_18K. Physically it
-needs at least 12 at 9,216 entries (runs 20-24), so those are ~5.2-5.4% BRAM.
+needs at least 12 at 9,216 entries (runs 20-25), so those are ~5.2-5.4% BRAM.
 
 ## Software baselines (FP32 PyTorch, measured 2026-11-29, `report/bench_baseline.json`)
 
@@ -82,7 +83,11 @@ needs at least 12 at 9,216 entries (runs 20-24), so those are ~5.2-5.4% BRAM.
 - **Against the proposal:** 26,521 < 30,000 cycles/tile, so 10,000
   tiles/s holds at any clock >= 265.2 MHz. Est. Fmax 291.39 MHz, not
   timing-closed; the real clock comes from the OCT v++ link.
-- **Open:** run 24's interval is 5,010 cycles above the slowest
-  csynth stage (conv5, 21,511); the cause is not yet identified.
+- **Run 25:** conv5 halved in csynth (21,511 -> 10,759) but the
+  interval moved only 11 cycles (26,510), so the excess is not in
+  conv5.
+- **Open:** the measured interval is 6,529 cycles above the slowest
+  csynth stage (conv4, 19,981); the cause is not yet identified.
+  More conv unrolling will not raise throughput until it is.
 - **Bit-exact:** every completed run matches `golden.py`. RTL cosim
   confirms it from run 18 on.

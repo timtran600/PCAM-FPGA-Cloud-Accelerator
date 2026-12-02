@@ -206,6 +206,7 @@
 | 22 | `pcam_22_oc2_conv3` | **Changed:** run 21 + conv3 computes 2 output channels per step (`OC_UNROLL` 1 -> 2). **Improved:** conv3 stage halved (38,425 -> 19,225); the bound moves to conv1 | **37,345** (cosim, measured) | 37,345 | 888.4 | 273,338 (21.0%) | 446,206 (17.1%) | 198 (4.9%)* | 1,018 (11.3%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 3/3 and 4/4 tiles |
 | 23 | `pcam_23_oc8_conv1` | **Changed:** run 22 + conv1 computes 8 output channels per step (`OC_UNROLL` 4 -> 8). **Improved:** conv1 stage halved (37,345 -> 18,721); the bound moves to the load stage | **36,872** (cosim, measured) | 36,872 | 899.8 | 278,781 (21.4%) | 453,067 (17.4%) | 198 (4.9%)* | 1,094 (12.1%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 3/3 and 4/4 tiles |
 | 24 | `pcam_24_load8` | **Changed:** run 23 + the load stage reads 8 tile bytes per iteration (unroll 8 + cyclic split of the tile buffer; HLS widens the reads to 64 bits). **Improved:** read loop 27,651 -> 3,532 cycles; load stage 36,870 -> 12,755. Interval drops but stays 5,010 above the slowest csynth stage (conv5, 21,511); cause not yet identified | **26,521** (cosim, measured) | 26,521 | 1,251.0 | 281,118 (21.6%) | 452,797 (17.4%) | 207 (5.1%)* | 1,092 (12.1%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 3/3 and 4/4 tiles |
+| 25 | `pcam_25_oc2_conv5` | **Changed:** run 24 + conv5 computes 2 output channels per step (`OC_UNROLL` 1 -> 2). **Not improved:** conv5 stage halved in csynth (21,511 -> 10,759) but the measured interval moved only 11 cycles; the run 24 excess is not in conv5 | **26,510** (cosim, measured) | 26,510 | 1,251.5 | 296,669 (22.8%) | 474,891 (18.2%) | 207 (5.1%)* | 1,177 (13.0%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 3/3 and 4/4 tiles |
 
 | Run | Speedup vs 00 | Tiles/s @300 MHz | Source commit | Directives (verbatim) | Report note |
 |---|---|---|---|---|---|
@@ -235,6 +236,7 @@
 | 22 | 844.81x | 8,033.2 — **not timing-closed** | fb03c4b (source + component) | = run 21 cfg; source: conv3 `conv3x3_stream<32, 64, 24, 24, 32, 2>` | Interval = lat 4 tiles 784,360 - lat 3 tiles 747,015. 1.03x run 21; 14.64x run 12; = conv1 stage (37,345) exactly. |
 | 23 | 855.64x | 8,136.3 — **not timing-closed** | eb0234d (source + component) | = run 22 cfg; source: conv1 `conv3x3_stream<3, 16, 96, 96, 32, 8>` | Interval = lat 4 tiles 772,139 - lat 3 tiles 735,267. 1.01x run 22; 14.83x run 12; = load stage (27,651 reads + 9,219 emits) + 2. |
 | 24 | 1,189.60x | 11,311.8 — **not timing-closed** | b2f439e (source + component) | = run 23 cfg; source: `load_tile_stream` `LS_READ_P` `UNROLL factor=8` + `ARRAY_PARTITION variable=buf cyclic factor=8 dim=2` | Interval = lat 4 tiles 728,524 - lat 3 tiles 702,003. 1.39x run 23; 20.61x run 12. Not equal to any csynth stage (max conv5 21,511, +5,010). |
+| 25 | 1,190.09x | 11,316.5 — **not timing-closed** | c285db2 (source + component) | = run 24 cfg; source: conv5 `conv3x3_stream<64, 128, 6, 6, 16, 2>` | Interval = lat 4 tiles 725,444 - lat 3 tiles 698,934. 1.0004x run 24. 6,529 above the slowest csynth stage (conv4 19,981). |
 
 ## Run 00 notes (2026-11-24, baseline — `pcam_base`, classic `sol1`)
 
@@ -3693,7 +3695,7 @@ Run 1 notes:
     (g++ 8.3.0) are therefore two compilers agreeing, not one.
   - *Scope:* C-level only. RTL not co-simulated (D3); hardware not run.
 
-## Runs 13-24 notes (branch `dataflow13`) — short form
+## Runs 13-25 notes (branch `dataflow13`) — short form
 
 Full detail for every run below is in `reports/DATAFLOW_NOTES.md`; one-table overview in `reports/DESIGN_SUMMARY.md`.
 Logs and reports are `reports/runNN_*`.
@@ -3813,6 +3815,19 @@ Logs and reports are `reports/runNN_*`.
 - **First csynth attempt** crashed in clang (HLS 200-1715, 13 s); the
   unchanged component synthesized normally on retry. See
   `DATAFLOW_NOTES.md`.
+
+### Run 25 `pcam_25_oc2_conv5` — conv5 output channels x2 (no gain)
+- **Changed:** conv5 `OC_UNROLL` 1 -> 2 (source, one line). conv5
+  stage 21,511 -> 10,759 in csynth.
+- **Result:** csim 1,024/1,024 and RTL cosim 3/3, 4/4 bit-exact.
+  Measured interval **26,510 cycles/tile**, 11 better than run 24.
+  conv5: DSP 87 -> 172, LUT 18.3K -> 32.6K. Est. Fmax unchanged.
+- **What it shows:** run 24's excess over the csynth stage times is
+  not in conv5. The slowest csynth stage is now conv4 (19,981), and
+  the interval sits 6,529 above it. The remaining candidates are the
+  load stage's memory reads and FIFO coupling upstream of conv5.
+  Kept as the base for run 26: conv5 would set the pace again once
+  that excess is removed.
 
 ### Cosim testbench fix (applies to runs 19-20)
 - With fewer than 4 tiles, cosim failed after the testbench passed

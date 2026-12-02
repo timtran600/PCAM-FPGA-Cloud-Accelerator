@@ -1452,3 +1452,26 @@ SDK), and the fix did not need it.
   ~296K (22.7%), FF ~475K (18.2%), DSP ~1,175 (13.0%).
 - **Timing:** conv5 already has -1.00 ns slack at the 300 MHz target;
   est. Fmax expected unchanged at 291.39 MHz, with some risk it drops.
+
+## Run 25 — csynth (10.6 min) and cosim, 3 and 4 tiles
+
+- **csim:** Vitis csim PASS 1,024/1,024 bit-exact.
+- **csynth:** est. Fmax **291.39 MHz**, unchanged; not timing-closed.
+  Peak memory 2.0 GB.
+  - conv5 instance: DSP 87 → **172**, LUT 18,341 → **32,569**,
+    FF 15,891 → 37,985. As predicted.
+  - Totals: LUT 296,669 (22.8%), FF 474,891 (18.2%), DSP 1,177
+    (13.0%), BRAM_18K 207 (HLS count), URAM 0.
+- **Cosim:** 3 tiles **PASS 3/3**, latency 698,934; 4 tiles **PASS
+  4/4**, latency 725,444. (36 and 77 min; the simulator ran at about a
+  quarter of one core for most of the 4-tile run.)
+- **Interval: 26,510 cycles/tile**, 11 better than run 24. 11,316.5
+  tiles/s at 300 MHz. One-tile call ≈ 645,914 cycles (2,153 µs).
+- **Outcome: the second case of the prediction.** Halving conv5 did
+  not move the interval, so run 24's excess does not come from conv5
+  or the head. csynth stage times are now conv4 19,981, conv3 19,225,
+  conv2 18,865, conv1 18,721, load 12,755, conv5 10,759; the measured
+  26,510 is 6,529 above the slowest. Remaining candidates, not tested:
+  the load stage's m_axi reads under cosim (the 64-bit reads come in
+  short bursts), and FIFO back-pressure between load and conv4 (depths
+  from run 19). More conv unrolling will not help until this is found.
