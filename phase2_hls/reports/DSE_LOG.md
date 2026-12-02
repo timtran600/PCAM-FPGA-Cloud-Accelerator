@@ -202,6 +202,7 @@
 | 18 | `pcam_18_cosim` | **Changed:** run 17 + m_axi depth directives so cosim can run (RTL unchanged). **Result:** first RTL cosim; stages overlap only partly, the default depth-2 FIFOs make neighbouring stages stall each other | **83,177** (cosim, measured) | 83,177 | 398.9 | 235,529 (18.1%) | 400,580 (15.4%) | 189 (4.7%) | 768 (8.5%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 2/2 and 4/4 tiles; csim 1,024 |
 | 19 | `pcam_19_fifo` | **Changed:** run 18 + five FIFO depths from cosim auto-sizing. **Limit:** the load -> conv1 FIFO (1,001) is still too small; the load stage still stalls | **60,599** (cosim, measured) | 60,599 | 547.5 | 236,150 (18.1%) | 401,413 (15.4%) | 198 (4.9%)* | 768 (8.5%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 3/3 and 4/4 tiles |
 | 20 | `pcam_20_fifo_tile` | **Changed:** run 19 + load -> conv1 FIFO holds one full tile (9,216). **Improved:** interval = conv4's stage time; the stages overlap fully | **39,952** (cosim, measured) | 39,952 | 830.4 | 236,150 (18.1%) | 401,413 (15.4%) | 198 (4.9%)* | 768 (8.5%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 3/3 and 4/4 tiles |
+| 21 | `pcam_21_oc2_conv4` | **Changed:** run 20 + conv4 computes 2 output channels per step (`OC_UNROLL` 1 -> 2). **Improved:** conv4 stage halved (39,949 -> 19,981); the bound moves to conv3 | **38,434** (cosim, measured) | 38,434 | 863.2 | 251,699 (19.3%) | 423,542 (16.2%) | 198 (4.9%)* | 853 (9.5%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 3/3 and 4/4 tiles |
 
 | Run | Speedup vs 00 | Tiles/s @300 MHz | Source commit | Directives (verbatim) | Report note |
 |---|---|---|---|---|---|
@@ -227,6 +228,7 @@
 | 18 | 379.31x | 3,606.8 — **not timing-closed** | d040062; 07ac016 | run 14 + `syn.directive.interface=pcam_infer w_blob mode=m_axi bundle=gmem depth=134320`<br>`syn.directive.interface=pcam_infer p_blob mode=m_axi bundle=gmem depth=1298`<br>`syn.directive.interface=pcam_infer tiles mode=m_axi bundle=gmem depth=110592`<br>`syn.directive.interface=pcam_infer scores mode=m_axi bundle=gmem depth=8` | Interval = (lat 4 tiles 941,055 - lat 2 tiles 774,702) / 2. 6.57x run 12. |
 | 19 | 520.63x | 4,950.6 — **not timing-closed** | d040062; b391632 | run 18 + `syn.directive.stream=run_tiles s_x1 depth=1001`<br>`syn.directive.stream=run_tiles s_x2 depth=3`<br>`syn.directive.stream=run_tiles s_x3 depth=41`<br>`syn.directive.stream=run_tiles s_x4 depth=14`<br>`syn.directive.stream=run_tiles s_x5 depth=3` | Interval = lat 4 tiles 860,469 - lat 3 tiles 799,870. 0.73x run 18; 1.52x conv4. |
 | 20 | 789.68x | 7,509.0 — **not timing-closed** | d040062; 2411c5d | run 19, s_x1 depth 1001 -> `syn.directive.stream=run_tiles s_x1 depth=9216` | Interval = lat 4 tiles 797,571 - lat 3 tiles 757,619. 13.68x run 12; = conv4 stage (39,949) + 3. |
+| 21 | 820.87x | 7,805.6 — **not timing-closed** | 881e697 (source + component) | = run 20 cfg; source: conv4 `conv3x3_stream<64, 64, 12, 12, 16, 2>` | Interval = lat 4 tiles 789,563 - lat 3 tiles 751,129. 1.04x run 20; 14.22x run 12; = conv3 stage (38,425) + 9. |
 
 ## Run 00 notes (2026-11-24, baseline — `pcam_base`, classic `sol1`)
 
@@ -3685,7 +3687,7 @@ Run 1 notes:
     (g++ 8.3.0) are therefore two compilers agreeing, not one.
   - *Scope:* C-level only. RTL not co-simulated (D3); hardware not run.
 
-## Runs 13-20 notes (branch `dataflow13`) — short form
+## Runs 13-21 notes (branch `dataflow13`) — short form
 
 Full detail for every run below is in `reports/DATAFLOW_NOTES.md`; one-table overview in `reports/DESIGN_SUMMARY.md`.
 Logs and reports are `reports/runNN_*`.
@@ -3758,6 +3760,16 @@ Logs and reports are `reports/runNN_*`.
 - **BRAM note:** HLS lists this FIFO as 1 BRAM_18K ("Vivado Default
   RAMs", not counted). 221,184 bits need at least 12, so the real total
   is ~209-214 BRAM_18K (5.2-5.3%). Same issue, smaller, in run 19.
+
+### Run 21 `pcam_21_oc2_conv4` — conv4 output channels x2
+- **Changed:** conv4 `OC_UNROLL` 1 -> 2 (source, one line). conv4 stage
+  39,949 -> 19,981 cycles.
+- **Result:** csim 1,024/1,024 and RTL cosim 3/3, 4/4 bit-exact.
+  Measured interval **38,434 cycles/tile** = conv3's stage (38,425) + 9,
+  as predicted. 1.04x run 20. conv4: DSP 87 -> 172, LUT 15.9K -> 32.0K.
+  Est. Fmax unchanged (291.39 MHz).
+- **Next limit:** conv3 (38,425), then conv1 (37,345), then the load
+  stage (~36,870: 27,651 byte reads + 9,219 emits).
 
 ### Cosim testbench fix (applies to runs 19-20)
 - With fewer than 4 tiles, cosim failed after the testbench passed

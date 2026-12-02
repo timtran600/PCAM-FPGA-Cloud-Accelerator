@@ -1269,3 +1269,24 @@ SDK), and the fix did not need it.
 - **Timing:** conv4's adder depth per accumulator and its 4:1 chunk mux
   are unchanged, so expect the same 3.432 ns (conv4/conv5), not
   timing-closed.
+
+## Run 21 — csynth (4.3 min) and cosim, 3 and 4 tiles
+
+- **csim:** Vitis csim PASS 1,024/1,024 bit-exact (28 min).
+- **csynth:** est. Fmax **291.39 MHz**, unchanged (conv4/conv5 slack
+  -1.00 ns; not timing-closed). Peak memory 1.8 GB.
+  - conv4 instance: DSP 87 → **172**, LUT 15,889 → **32,018**,
+    FF 17,792 → 38,018. Now about conv3's size.
+  - Totals: LUT 251,699 (19.3%), FF 423,542 (16.2%), DSP 853 (9.5%),
+    BRAM_18K 198 (HLS count; s_x1 undercount as in run 20), URAM 0.
+- **Cosim:** 3 tiles **PASS 3/3**, latency 751,129 cycles; 4 tiles
+  **PASS 4/4**, latency 789,563 cycles.
+  - The 4-tile cosim overwrote the 3-tile report before it was
+    archived. The 3-tile latency is from the xsim `$finish` time:
+    latency = (t − 145,290 ps) / 3,340 ps. That formula reproduces run
+    19's and run 20's reported 3- and 4-tile latencies exactly.
+- **Interval: 38,434 cycles/tile** = conv3's stage (38,425) + 9, as
+  predicted. 7,805.6 tiles/s at 300 MHz; 1.04x run 20, 14.22x run 12,
+  2.79x CPU, 0.161x GPU.
+- **Next:** run 22, conv3 `OC_UNROLL` 1 → 2 (stage 38,425 → 19,225); the
+  bound then moves to conv1 (37,345).

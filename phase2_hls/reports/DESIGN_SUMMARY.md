@@ -11,7 +11,7 @@ figures for a design that has never been placed or routed.
 
 Util = LUT / FF / BRAM_18K / DSP / URAM, % of the U280.
 Fmax = HLS estimate (MHz).
-Cycles/tile: runs 00-12 = csynth tile latency; 18-20 = interval measured
+Cycles/tile: runs 00-12 = csynth tile latency; 18-21 = interval measured
 in RTL cosim.
 Speedup = FPGA tiles/s ÷ FP32 PyTorch tiles/s at the best batch size.
 
@@ -39,15 +39,16 @@ Speedup = FPGA tiles/s ÷ FP32 PyTorch tiles/s at the best batch size.
 | 18 | m_axi depths for cosim (RTL unchanged) | + interface depth (4 ports) | 18.1 / 15.4 / 4.7 / 8.5 / 0.0 | 291 | 83,177 | 3,606.8 | 2,305 µs† | 119.66 | 1.29x | 0.074x | ok (cosim) |
 | 19 | FIFO depths from cosim auto-sizing | + stream depth (5 FIFOs) | 18.1 / 15.4 / 4.9 / 8.5 / 0.0 | 291 | 60,599 | 4,950.6 | 2,262 µs† | 164.25 | 1.77x | 0.102x | ok (cosim) |
 | 20 | Load->conv1 FIFO = one tile | stream s_x1 depth=9216 | 18.1 / 15.4 / 4.9 / 8.5 / 0.0 | 291 | 39,952 | 7,509.0 | 2,259 µs† | 249.13 | 2.68x | 0.154x | ok (cosim) |
+| 21 | conv4 output channels x2 | OC_UNROLL=2 conv4 (source) | 19.3 / 16.2 / 4.9 / 9.5 / 0.0 | 291 | 38,434 | 7,805.6 | 2,248 µs† | 258.97 | 2.79x | 0.161x | ok (cosim) |
 
-† Runs 18-20 latency = one-tile kernel call, extrapolated from the
+† Runs 18-21 latency = one-tile kernel call, extrapolated from the
 cosim totals (total = fixed + n × interval). It includes the per-call
 weight load. Runs 00-12 latency = tile latency only, weight load
 excluded.
 
-BRAM for runs 19-20 is the HLS figure. HLS leaves the load->conv1 FIFO
+BRAM for runs 19-21 is the HLS figure. HLS leaves the load->conv1 FIFO
 to "Vivado Default RAMs" and counts it as 1 BRAM_18K. Physically it
-needs at least 12 at 9,216 entries (run 20), so run 20 is ~5.2-5.3% BRAM.
+needs at least 12 at 9,216 entries (runs 20-21), so those are ~5.2-5.3% BRAM.
 
 ## Software baselines (FP32 PyTorch, measured 2026-11-29, `report/bench_baseline.json`)
 
@@ -66,11 +67,13 @@ needs at least 12 at 9,216 entries (run 20), so run 20 is ~5.2-5.3% BRAM.
 - **Best array design:** run 12. 546,658 cycles/tile, 549 tiles/s,
   0.20x CPU.
 - **Run 19:** 60,599 cycles/tile; the load FIFO was still too small.
-- **Best measured overall:** run 20. 39,952 cycles/tile, 7,509 tiles/s
-  at 300 MHz: 13.7x run 12, 2.68x the CPU, 0.15x the GPU. That equals
-  conv4's stage time, so the stages overlap completely.
-- **Bound:** the slowest stage, conv4, takes 39,949 cycles/tile, which
-  is now the limit (run 20 reaches it). Beating the GPU needs more
-  parallel MACs per stage, not FIFO tuning.
+- **Run 20:** 39,952 cycles/tile, 7,509 tiles/s. Equals conv4's stage
+  time, so the stages overlap completely.
+- **Best measured overall:** run 21. 38,434 cycles/tile, 7,806 tiles/s
+  at 300 MHz: 14.2x run 12, 2.79x the CPU, 0.16x the GPU. conv4 was
+  halved; the interval now equals conv3's stage time (38,425).
+- **Bound:** the slowest stage sets the interval. Next limits: conv3
+  38,425, conv1 37,345, load ~36,870. The proposal's 10,000 tiles/s
+  needs <= 30,000 cycles/tile at 300 MHz.
 - **Bit-exact:** every completed run matches `golden.py`. RTL cosim
   confirms it from run 18 on.
