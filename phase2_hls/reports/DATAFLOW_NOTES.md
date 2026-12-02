@@ -1308,3 +1308,23 @@ SDK), and the fix did not need it.
 - **Timing:** conv3's per-accumulator adder depth (32 × 9 products) is
   unchanged; expect est. Fmax unchanged at 291.39 MHz (conv4/conv5
   limit), not timing-closed.
+
+## Run 22 — csynth (4.7 min) and cosim, 3 and 4 tiles
+
+- **csim:** Vitis csim PASS 1,024/1,024 bit-exact (23 min).
+- **csynth:** est. Fmax **291.39 MHz**, unchanged; not timing-closed.
+  Peak memory 1.9 GB.
+  - conv3 instance: DSP 167 → **332**, LUT 24,620 → **43,640**,
+    FF 33,959 → 56,623.
+  - Totals: LUT 273,338 (21.0%), FF 446,206 (17.1%), DSP 1,018
+    (11.3%), BRAM_18K 198 (HLS count), URAM 0. All within the
+    prediction.
+- The first chained attempt stopped when the Claude Code session
+  restarted (cosim n3 had just begun); both cosims were rerun.
+- **Cosim:** 3 tiles **PASS 3/3**, latency 747,015; 4 tiles **PASS
+  4/4**, latency 784,360.
+- **Interval: 37,345 cycles/tile** = conv1's stage exactly. 8,033.2
+  tiles/s at 300 MHz; 1.03x run 21, 14.64x run 12,
+  2.87x CPU, 0.165x GPU.
+- **Next:** run 23, conv1 `OC_UNROLL` 4 → 8 (stage 37,345 → 18,721). The
+  bound then moves to the load stage (~36,870).
