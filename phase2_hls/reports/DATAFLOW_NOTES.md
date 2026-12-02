@@ -1248,3 +1248,24 @@ SDK), and the fix did not need it.
 - **Timing unchanged:** conv4/conv5 3.432 ns, est. 291.39 MHz; **not
   timing-closed.**
 - **Next limit:** conv4's MAC rate (its unroll), not data movement.
+
+## Run 21 (`pcam_21_oc2_conv4`) — prediction, committed before csynth
+
+- **Change (source, one line):** conv4 `OC_UNROLL` 1 → **2**
+  (`conv3x3_stream<64, 64, 12, 12, 16, 2>`). Two output channels share
+  each window read. cfg is identical to run 20. Source SHA `A1008C43…`.
+- **Gate:** PASS 1,024/1,024 bit-exact (native csim, g++ 6.2.0).
+- **Goal:** first of three steps to bring every stage under ~25K
+  cycles/tile, against the proposal's 10,000 tiles/s (≤ 30,000 cycles at
+  300 MHz, with margin for a lower post-route clock).
+- **conv4 stage:** J = 32 groups × 4 chunks = 128, trip 1 + 12 × 128 =
+  1,537, × 13 rows = **19,981 cycles/tile** (run 20: 39,949).
+- **Interval (cosim):** bound moves to **conv3, 38,425**. Expect
+  **38.4-40K cycles/tile**, about 7,500-7,800 tiles/s at 300 MHz. A
+  small gain; the point of the run is to move the bottleneck.
+- **Resources:** conv4 instance about doubles toward conv3's size
+  (run 20 conv4: 87 DSP, 15,889 LUT, 17,792 FF). Total about LUT 250K
+  (19%), DSP ~850 (9.4%), FF ~420K. BRAM unchanged.
+- **Timing:** conv4's adder depth per accumulator and its 4:1 chunk mux
+  are unchanged, so expect the same 3.432 ns (conv4/conv5), not
+  timing-closed.
