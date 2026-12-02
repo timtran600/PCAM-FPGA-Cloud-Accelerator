@@ -1222,3 +1222,29 @@ SDK), and the fix did not need it.
     the run 20 cosim stalled. I stopped it (`vitis_hls` PID 31644).
   - No report. Logs: `run13_retry_uncapped_*`.
 - **State:** the machine needs a reboot before further cosims.
+
+## Run 20 — cosim, 4 tiles (after reboot): full overlap reached
+
+- **PASS 4/4 bit-exact.** Latency 797,571 cycles.
+- **Interval** = 797,571 − 757,619 (3 tiles) = **39,952 cycles/tile**.
+  - conv4's own stage time is 39,949, so the pipeline now runs at the
+    bottleneck stage's rate (+3 cycles).
+  - 13.68× run 12; 0.66× run 19.
+  - 7,509 tiles/s at 300 MHz (not timing-closed): 2.68× the FP32 CPU,
+    0.15× the FP32 GPU.
+- **Channel monitor** (`reports/run20_cosim_n4_chan/`):
+  - s_x1 is never write-blocked, peak 8,157 of 9,216.
+  - Its read-blocked time (27,716) is the first tile's load only.
+  - conv4's input (s_x4) waits 35,513 cycles: first-tile fill.
+  - Stages upstream of conv4 now see small write blocks, as expected
+    when conv4 sets the pace.
+- **Settled FIFO depths:** s_x1 9,216, s_x2 3, s_x3 41, s_x4 14, s_x5 3,
+  all others 2.
+  - s_x1 could be 8,157 by this 4-tile run, but one tile is the
+    principled size.
+  - Cost vs run 18 (HLS estimate): +9 BRAM_18K, +621 LUT, +833 FF.
+    Physically s_x1 needs at least 12 BRAM_18K, so the real total is
+    ~209-214 BRAM_18K (≈5.2-5.3%).
+- **Timing unchanged:** conv4/conv5 3.432 ns, est. 291.39 MHz; **not
+  timing-closed.**
+- **Next limit:** conv4's MAC rate (its unroll), not data movement.

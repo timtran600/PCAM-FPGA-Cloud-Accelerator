@@ -38,12 +38,16 @@ Speedup = FPGA tiles/s ÷ FP32 PyTorch tiles/s at the best batch size.
 | 17 | Pool packing by shift-and-concatenate | = 14 | 18.1 / 15.4 / 4.7 / 8.5 / 0.0 | 291 | – | – | – | – | – | – | fits; not measured |
 | 18 | m_axi depths for cosim (RTL unchanged) | + interface depth (4 ports) | 18.1 / 15.4 / 4.7 / 8.5 / 0.0 | 291 | 83,177 | 3,606.8 | 2,305 µs† | 119.66 | 1.29x | 0.074x | ok (cosim) |
 | 19 | FIFO depths from cosim auto-sizing | + stream depth (5 FIFOs) | 18.1 / 15.4 / 4.9 / 8.5 / 0.0 | 291 | 60,599 | 4,950.6 | 2,262 µs† | 164.25 | 1.77x | 0.102x | ok (cosim) |
-| 20 | Load->conv1 FIFO = one tile | stream s_x1 depth=9216 | 18.1 / 15.4 / 4.9 / 8.5 / 0.0 | 291 | pending | pending | pending | pending | pending | pending | RTL cosim 3/3 PASS; 4-tile cosim blocked (machine fault) |
+| 20 | Load->conv1 FIFO = one tile | stream s_x1 depth=9216 | 18.1 / 15.4 / 4.9 / 8.5 / 0.0 | 291 | 39,952 | 7,509.0 | 2,259 µs† | 249.13 | 2.68x | 0.154x | ok (cosim) |
 
 † Runs 18-20 latency = one-tile kernel call, extrapolated from the
 cosim totals (total = fixed + n × interval). It includes the per-call
 weight load. Runs 00-12 latency = tile latency only, weight load
 excluded.
+
+BRAM for runs 19-20 is the HLS figure. HLS leaves the load->conv1 FIFO
+to "Vivado Default RAMs" and counts it as 1 BRAM_18K. Physically it
+needs at least 12 at 9,216 entries (run 20), so run 20 is ~5.2-5.3% BRAM.
 
 ## Software baselines (FP32 PyTorch, measured 2026-11-29, `report/bench_baseline.json`)
 
@@ -61,12 +65,12 @@ excluded.
 
 - **Best array design:** run 12. 546,658 cycles/tile, 549 tiles/s,
   0.20x CPU.
-- **Best measured overall:** run 19. 60,599 cycles/tile, 4,951 tiles/s
-  at 300 MHz: 9.0x run 12, 1.77x the CPU, 0.10x the GPU.
-- **Run 20:** bit-exact in RTL cosim (3 tiles, 757,619 cycles vs run 19 799,870). Interval not yet measured; the 4-tile cosim needs a reboot first.
+- **Run 19:** 60,599 cycles/tile; the load FIFO was still too small.
+- **Best measured overall:** run 20. 39,952 cycles/tile, 7,509 tiles/s
+  at 300 MHz: 13.7x run 12, 2.68x the CPU, 0.15x the GPU. That equals
+  conv4's stage time, so the stages overlap completely.
 - **Bound:** the slowest stage, conv4, takes 39,949 cycles/tile, which
-  caps the current unroll factors at 7,510 tiles/s (2.7x CPU, 0.15x GPU)
-  at 300 MHz. Beating the GPU needs more parallel MACs per stage, not
-  FIFO tuning.
+  is now the limit (run 20 reaches it). Beating the GPU needs more
+  parallel MACs per stage, not FIFO tuning.
 - **Bit-exact:** every completed run matches `golden.py`. RTL cosim
   confirms it from run 18 on.
