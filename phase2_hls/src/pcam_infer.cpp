@@ -410,7 +410,7 @@ static void run_tiles(const px_t *tiles, score_t *scores, int n_tiles,
     hls::stream<ap_uint<CONV5_OUT * 8> > s_c5("s_c5");
 
     load_tile_stream(tiles, s_x1, n_tiles);
-    conv3x3_stream<TILE_C, CONV1_OUT, H1, H1, 32, 4>(s_x1, c1w, c1b, c1m, c1s, s_c1, n_tiles);
+    conv3x3_stream<TILE_C, CONV1_OUT, H1, H1, 32, 8>(s_x1, c1w, c1b, c1m, c1s, s_c1, n_tiles);
     maxpool2x2_stream<CONV1_OUT, H1, H1>(s_c1, s_x2, n_tiles);
     conv3x3_stream<CONV1_OUT, CONV2_OUT, H2, H2, 32, 4>(s_x2, c2w, c2b, c2m, c2s, s_c2, n_tiles);
     maxpool2x2_stream<CONV2_OUT, H2, H2>(s_c2, s_x3, n_tiles);

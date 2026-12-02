@@ -1328,3 +1328,21 @@ SDK), and the fix did not need it.
   2.87x CPU, 0.165x GPU.
 - **Next:** run 23, conv1 `OC_UNROLL` 4 → 8 (stage 37,345 → 18,721). The
   bound then moves to the load stage (~36,870).
+
+## Run 23 (`pcam_23_oc8_conv1`) — prediction, committed before csynth
+
+- **Change (source, one line):** conv1 `OC_UNROLL` 4 → **8**
+  (`conv3x3_stream<3, 16, 96, 96, 32, 8>`). cfg identical to run 22.
+  Source SHA `0F275CA2…`.
+- **Gate:** PASS 1,024/1,024 bit-exact (native csim, g++ 6.2.0).
+- **conv1 stage:** J = 2 groups × 1 chunk = 2, trip 1 + 96 × 2 = 193,
+  × 97 rows = **18,721 cycles/tile** (run 22: 37,345).
+- **Interval (cosim):** bound moves to the **load stage, ~36,870**
+  (27,651 byte reads, then 9,219 emits, in one process). Expect
+  **36.9-37.2K cycles/tile**, about 8,100 tiles/s. A ~1% gain: this run
+  clears conv1 so that run 24 (load) can show its full effect.
+- **Resources:** conv1 instance about doubles (run 22 conv1: DSP 78,
+  LUT 10,518, FF 6,719). Totals about DSP 1,095 (12.1%), LUT 284K
+  (21.8%), FF 453K. BRAM unchanged.
+- **Timing:** conv1 slack is -0.00 with 3 × 9 = 27 products per
+  accumulator; expect est. Fmax unchanged at 291.39 MHz.

@@ -1,0 +1,12 @@
+{
+  "name": "pcam_23_oc8_conv1",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "hls_config.cfg"
+    ],
+    "work_dir": "pcam_23_oc8_conv1"
+  },
+  "previousBuildStatusMap": {}
+}
