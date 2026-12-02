@@ -316,17 +316,27 @@ SP_TILE:
 // ---------------------------------------------------------------------
 // The whole tile is read in address order into a local buffer, then
 // emitted pixel by pixel.
+//
+// Since run 24 the read takes 8 consecutive bytes per iteration
+// (one wider memory access instead of 8 byte reads), with buf
+// split cyclically so those bytes are stored in the same cycle. The
+// addresses, the byte order and the tile layout are unchanged.
+
 static void load_tile_stream(const px_t *tiles,
                              hls::stream<ap_uint<TILE_C * 8> > &out,
                              int n_tiles) {
     px_t buf[TILE_C][TILE_H * TILE_W];
 #pragma HLS ARRAY_PARTITION variable=buf complete dim=1
+#pragma HLS ARRAY_PARTITION variable=buf cyclic factor=8 dim=2
 LS_TILE:
     for (int t = 0; t < n_tiles; t++) {
     LS_READ:
         for (int c = 0; c < TILE_C; c++)
-            for (int p = 0; p < TILE_H * TILE_W; p++)
+        LS_READ_P:
+            for (int p = 0; p < TILE_H * TILE_W; p++) {
+#pragma HLS UNROLL factor=8
                 buf[c][p] = tiles[(long)t * TILE_BYTES + c * TILE_H * TILE_W + p];
+            }
     LS_EMIT:
         for (int p = 0; p < TILE_H * TILE_W; p++) {
             ap_uint<TILE_C * 8> v = 0;

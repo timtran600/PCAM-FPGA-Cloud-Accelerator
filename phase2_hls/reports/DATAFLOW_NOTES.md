@@ -1364,3 +1364,27 @@ SDK), and the fix did not need it.
 - **Stage times now:** load 36,870; conv5 21,511; conv4 19,981; conv3
   19,225; conv2 18,865; conv1 18,721. The load stage is the only one
   above 30,000.
+
+## Run 24 (`pcam_24_load8`) — prediction, committed before csynth
+
+- **Change (source, load stage only):** the tile read loop is unrolled
+  ×8 (`LS_READ_P`, `UNROLL factor=8`), and the tile buffer is split
+  cyclically by 8 on the pixel dimension so 8 bytes are stored per
+  cycle. Same addresses, byte order and tile layout; kernel arguments
+  and host unchanged. cfg identical to run 23. Source SHA `6646ACC9…`.
+- **Gate:** PASS 1,024/1,024 bit-exact (native csim, g++ 6.2.0).
+- **What has to happen:** HLS must merge the 8 consecutive byte reads
+  into one 64-bit access on the 512-bit m_axi port (automatic port
+  widening). If it does not, the 8 reads queue on the single port, the
+  read loop runs at II ≈ 8, and nothing improves. The csynth latency of
+  the read loop shows which happened.
+- **Load stage:** read 27,648 / 8 = **~3,460 cycles** (run 23: 27,651)
+  + emit 9,219 = **~12.7K cycles/tile** (run 23: 36,870).
+- **Interval (cosim):** bound moves to **conv5, 21,511**. Expect
+  **21.5-23K cycles/tile**, about 13,000-13,900 tiles/s at 300 MHz:
+  above the proposal's 10,000 if the post-route clock stays above
+  ~215-230 MHz. The FIFO depths were sized when conv4 set the pace, so
+  some coupling slack above 21,511 is possible.
+- **Resources:** buf becomes 3 × 8 banks of 1,152 B, about +9 to +12
+  BRAM_18K over the load stage's 15. LUT/FF small. DSP unchanged.
+- **Timing:** est. Fmax unchanged at 291.39 MHz (conv4/conv5 limit).
