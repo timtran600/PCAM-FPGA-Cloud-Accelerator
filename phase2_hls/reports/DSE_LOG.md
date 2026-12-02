@@ -207,6 +207,7 @@
 | 23 | `pcam_23_oc8_conv1` | **Changed:** run 22 + conv1 computes 8 output channels per step (`OC_UNROLL` 4 -> 8). **Improved:** conv1 stage halved (37,345 -> 18,721); the bound moves to the load stage | **36,872** (cosim, measured) | 36,872 | 899.8 | 278,781 (21.4%) | 453,067 (17.4%) | 198 (4.9%)* | 1,094 (12.1%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 3/3 and 4/4 tiles |
 | 24 | `pcam_24_load8` | **Changed:** run 23 + the load stage reads 8 tile bytes per iteration (unroll 8 + cyclic split of the tile buffer; HLS widens the reads to 64 bits). **Improved:** read loop 27,651 -> 3,532 cycles; load stage 36,870 -> 12,755. Interval drops but stays 5,010 above the slowest csynth stage (conv5, 21,511); cause not yet identified | **26,521** (cosim, measured) | 26,521 | 1,251.0 | 281,118 (21.6%) | 452,797 (17.4%) | 207 (5.1%)* | 1,092 (12.1%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 3/3 and 4/4 tiles |
 | 25 | `pcam_25_oc2_conv5` | **Changed:** run 24 + conv5 computes 2 output channels per step (`OC_UNROLL` 1 -> 2). **Not improved:** conv5 stage halved in csynth (21,511 -> 10,759) but the measured interval moved only 11 cycles; the run 24 excess is not in conv5 | **26,510** (cosim, measured) | 26,510 | 1,251.5 | 296,669 (22.8%) | 474,891 (18.2%) | 207 (5.1%)* | 1,177 (13.0%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 3/3 and 4/4 tiles |
+| 26 | `pcam_26_wload8` | **Changed:** run 25 + conv weight copy as one flat loop, unroll 8 (64-bit reads). **Regressed (csynth):** reads widened, but stores to the weight arrays conflict: conv3-5 copies run at II=8 (no gain), conv2 copy not pipelined (4,684 -> 71,424). Weight copy 134,445 -> 200,801 cycles; LUT +143K. Reverted; cosim stopped | – (cosim stopped; tile stages = run 25) | – | – | 439,803 (33.7%) | 542,262 (20.8%) | 207 (5.1%)* | 1,225 (13.6%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | csim 1,024/1,024; no cosim |
 
 | Run | Speedup vs 00 | Tiles/s @300 MHz | Source commit | Directives (verbatim) | Report note |
 |---|---|---|---|---|---|
@@ -237,6 +238,7 @@
 | 23 | 855.64x | 8,136.3 — **not timing-closed** | eb0234d (source + component) | = run 22 cfg; source: conv1 `conv3x3_stream<3, 16, 96, 96, 32, 8>` | Interval = lat 4 tiles 772,139 - lat 3 tiles 735,267. 1.01x run 22; 14.83x run 12; = load stage (27,651 reads + 9,219 emits) + 2. |
 | 24 | 1,189.60x | 11,311.8 — **not timing-closed** | b2f439e (source + component) | = run 23 cfg; source: `load_tile_stream` `LS_READ_P` `UNROLL factor=8` + `ARRAY_PARTITION variable=buf cyclic factor=8 dim=2` | Interval = lat 4 tiles 728,524 - lat 3 tiles 702,003. 1.39x run 23; 20.61x run 12. Not equal to any csynth stage (max conv5 21,511, +5,010). |
 | 25 | 1,190.09x | 11,316.5 — **not timing-closed** | c285db2 (source + component) | = run 24 cfg; source: conv5 `conv3x3_stream<64, 128, 6, 6, 16, 2>` | Interval = lat 4 tiles 725,444 - lat 3 tiles 698,934. 1.0004x run 24. 6,529 above the slowest csynth stage (conv4 19,981). |
+| 26 | – | – | cfadeb0 (source + component); reverted in the next commit | = run 25 cfg; source: `LOAD_CONV_W` flat loop `_Pragma("HLS UNROLL factor=8")` | csynth only. Per-call weight copy +66,356 cycles (~221 µs at 300 MHz) vs run 25. Not kept. |
 
 ## Run 00 notes (2026-11-24, baseline — `pcam_base`, classic `sol1`)
 
@@ -3695,7 +3697,7 @@ Run 1 notes:
     (g++ 8.3.0) are therefore two compilers agreeing, not one.
   - *Scope:* C-level only. RTL not co-simulated (D3); hardware not run.
 
-## Runs 13-25 notes (branch `dataflow13`) — short form
+## Runs 13-26 notes (branch `dataflow13`) — short form
 
 Full detail for every run below is in `reports/DATAFLOW_NOTES.md`; one-table overview in `reports/DESIGN_SUMMARY.md`.
 Logs and reports are `reports/runNN_*`.
@@ -3828,6 +3830,22 @@ Logs and reports are `reports/runNN_*`.
   load stage's memory reads and FIFO coupling upstream of conv5.
   Kept as the base for run 26: conv5 would set the pace again once
   that excess is removed.
+
+### Run 26 `pcam_26_wload8` — 8-byte weight reads (regression, reverted)
+- **Changed:** `LOAD_CONV_W` became one flat loop over the same byte
+  addresses, unrolled x8, to cut the per-call weight copy (134,445
+  cycles) for single-tile latency.
+- **Result (csynth only):** reads widened to 64 bits, but the weight
+  arrays are not banked by (kh, kw) as assumed, so the 8 stores per
+  iteration conflict. conv1 copy 508 -> 128; conv3/4/5 II=8, latency
+  unchanged; conv2 copy not pipelined, 4,684 -> 71,424. Total
+  134,445 -> **200,801** cycles. LUT 296,669 -> 439,803 (33.7%), FF
+  +67K, DSP +48 (index arithmetic and write muxes). csim 1,024/1,024
+  bit-exact; Fmax est. unchanged.
+- **Decision (user, 2026-12-02):** cosim stopped during the 3-tile run;
+  source reverted to run 25 (SHA `4DAC0849…`). Keeping the weights
+  on chip between calls remains the other way to cut this cost; it
+  changes the kernel interface and host, so it needs a decision.
 
 ### Cosim testbench fix (applies to runs 19-20)
 - With fewer than 4 tiles, cosim failed after the testbench passed

@@ -467,17 +467,13 @@ extern "C" void pcam_infer(const wt_t  *w_blob,
     // exactly: conv1..conv5, gap, fc; within a layer, bias then m0 then
     // shift.
     // -----------------------------------------------------------------
-    // Since run 26 each conv weight copy is one flat loop over the same
-    // byte addresses, unrolled x8 so the 8 consecutive reads merge into one
-    // wider memory access. p = ((oc * CIN + ic) * 9) + kh * 3 + kw, so the
-    // addresses and the element each byte lands in are unchanged. Every
-    // layer's offset and size is a multiple of 8.
 #define LOAD_CONV_W(DST, OFF, COUT, CIN)                                   \
-    for (int p = 0; p < (COUT) * (CIN) * 9; p++) {                         \
-        _Pragma("HLS UNROLL factor=8")                                     \
-        DST[p / ((CIN) * 9)][(p / 9) % (CIN)][(p % 9) / 3][p % 3] =        \
-            w_blob[(OFF) + p];                                             \
-    }
+    for (int oc = 0; oc < COUT; oc++)                                      \
+        for (int ic = 0; ic < CIN; ic++)                                   \
+            for (int kh = 0; kh < 3; kh++)                                 \
+                for (int kw = 0; kw < 3; kw++)                             \
+                    DST[oc][ic][kh][kw] =                                  \
+                        w_blob[(OFF) + ((oc * (CIN) + ic) * 9) + kh * 3 + kw];
 
 #define LOAD_PARAMS(B, M, S, OFF, N)                                       \
     for (int i = 0; i < N; i++) {                                          \

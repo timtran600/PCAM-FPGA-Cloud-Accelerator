@@ -44,6 +44,7 @@ Speedup = FPGA tiles/s ÷ FP32 PyTorch tiles/s at the best batch size.
 | 23 | conv1 output channels x2 | OC_UNROLL=8 conv1 (source) | 21.4 / 17.4 / 4.9 / 12.1 / 0.0 | 291 | 36,872 | 8,136.3 | 2,205 µs† | 269.94 | 2.91x | 0.167x | ok (cosim) |
 | 24 | Load stage reads 8 bytes per cycle | UNROLL 8 + cyclic split on tile buffer (source) | 21.6 / 17.4 / 5.1 / 12.1 / 0.0 | 291 | 26,521 | 11,311.8 | 2,163 µs† | 375.30 | 4.04x | 0.233x | ok (cosim) |
 | 25 | conv5 output channels x2 | OC_UNROLL=2 conv5 (source) | 22.8 / 18.2 / 5.1 / 13.0 / 0.0 | 291 | 26,510 | 11,316.5 | 2,153 µs† | 375.46 | 4.04x | 0.233x | ok (cosim), no gain |
+| 26 | Weight copy 8 bytes per iteration | flat LOAD_CONV_W, UNROLL factor=8 (source) | 33.7 / 20.8 / 5.1 / 13.6 / 0.0 | 291 | – | – | – | – | – | – | regressed in csynth; reverted |
 
 † Runs 18-25 latency = one-tile kernel call, extrapolated from the
 cosim totals (total = fixed + n × interval). It includes the per-call
@@ -89,5 +90,8 @@ needs at least 12 at 9,216 entries (runs 20-25), so those are ~5.2-5.4% BRAM.
 - **Open:** the measured interval is 6,529 cycles above the slowest
   csynth stage (conv4, 19,981); the cause is not yet identified.
   More conv unrolling will not raise throughput until it is.
+- **Run 26:** 8-byte weight reads made the per-call weight copy slower
+  (134,445 -> 200,801 cycles) and LUT 22.8% -> 33.7%: store conflicts
+  on the weight arrays. Reverted to run 25.
 - **Bit-exact:** every completed run matches `golden.py`. RTL cosim
   confirms it from run 18 on.

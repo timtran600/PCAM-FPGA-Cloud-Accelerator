@@ -1504,3 +1504,26 @@ SDK), and the fix did not need it.
 - **Risks:** reads not widened (loop stays ~134K), or store conflicts
   / divider depth giving II > 1 on the copy loops. Both show in the
   csynth loop table.
+
+## Run 26 — csynth (11.9 min): regression; cosim stopped, reverted
+
+- **csim:** Vitis csim PASS 1,024/1,024 bit-exact (68 min wall; the
+  machine ran csim at ~1/4 speed for most of it).
+- **csynth:** est. Fmax **291.39 MHz**; not timing-closed. Peak memory
+  4.2 GB (run 25: 2.0).
+  - Reads: every copy loop reports "Widened" on `w_blob`.
+  - Copy loops (run 25 -> run 26, cycles): conv1 508 -> **128** (II 1);
+    conv2 4,684 -> **71,424** (not pipelined, 576 × 124); conv3 18,508
+    -> 18,507 (**II 8**); conv4 36,940 -> 36,939 (**II 8**); conv5 73,805
+    -> 73,803 (**II 8**). Total **134,445 -> 200,801**.
+  - Totals: LUT 296,669 -> **439,803 (33.7%)**, FF 474,891 -> 542,262
+    (20.8%), DSP 1,177 -> 1,225 (13.6%), BRAM_18K 207, URAM 0.
+- **Why the prediction failed:** it assumed the conv weight arrays are
+  split by (kh, kw), so 8 consecutive bytes land in 8 banks. They are
+  not; the 8 stores share a write port and serialise (II 8), and the
+  per-copy `/ 9`, `% CIN` index logic plus wide write muxes cost the
+  LUTs. The tile stages are untouched, so the interval would equal run
+  25's.
+- **Decision (user):** stop the cosims (3-tile run killed at ~18:45),
+  log csynth only, revert the source to run 25 (SHA `4DAC0849…`).
+  Run 27's FIFO-sizing cosim runs on run 25's RTL instead.
