@@ -1205,3 +1205,20 @@ SDK), and the fix did not need it.
   - 4,950.6 tiles/s at 300 MHz (not timing-closed).
   - The remaining gap is the load → conv1 FIFO shown in the channel
     monitor; run 20 addresses it.
+
+## Run 20 — cosim, 3 tiles; run 13 uncapped retry; machine fault
+
+- **Run 20, 3 tiles: PASS 3/3 bit-exact**, latency 757,619 cycles (run
+  19: 799,870).
+- **Run 20, 4 tiles:** the first attempt stalled at 18:36 when the run 13
+  retry exhausted memory; it was killed. Every relaunch since exits
+  within 3-4 s with no message. The interval is not measured.
+- **Run 13 uncapped retry** (user request, no time cap):
+  - Run 13's own source (fa6ddc4) and cfg.
+  - Reached "Starting code transformations" (instructions
+    377,334 → 422,568). Memory 70 GB by 15 min, **83.65 GB** (the commit
+    limit) by 138 min.
+  - That starved the machine: PowerShell stopped returning output, and
+    the run 20 cosim stalled. I stopped it (`vitis_hls` PID 31644).
+  - No report. Logs: `run13_retry_uncapped_*`.
+- **State:** the machine needs a reboot before further cosims.

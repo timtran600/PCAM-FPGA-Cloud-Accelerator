@@ -1,0 +1,72 @@
+# Design summary — PCam INT8 CNN on Alveo U280 (Vitis HLS 2023.2)
+
+One row per synthesis run. Detail: `DSE_LOG.md` (per-run notes) and
+`DATAFLOW_NOTES.md` (runs 13 on).
+
+**No run is timing-closed** (every report has HLS 200-871). Throughput,
+latency and MAC/s are at the 300 MHz target clock and are HLS/cosim
+figures for a design that has never been placed or routed.
+
+## Runs
+
+Util = LUT / FF / BRAM_18K / DSP / URAM, % of the U280.
+Fmax = HLS estimate (MHz).
+Cycles/tile: runs 00-12 = csynth tile latency; 18-20 = interval measured
+in RTL cosim.
+Speedup = FPGA tiles/s ÷ FP32 PyTorch tiles/s at the best batch size.
+
+| Run | What changed | Directives / pragmas | Util % (LUT/FF/BRAM/DSP/URAM) | Fmax | Cycles/tile | Tiles/s | Latency | GMAC/s | vs CPU | vs GPU | Status |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| 00 | Baseline C++ (array per layer), no directives | none | 4.9 / 10.6 / 7.2 / 0.8 / 0.0 | 356 | 31,549,338 | 9.5 | 105,164 µs | 0.32 | 0.00x | 0.000x | ok |
+| 01 | Padded conv inputs (removes border branch) | none | 4.7 / 10.5 / 7.4 / 0.3 / 0.0 | 356 | 31,770,498 | 9.4 | 105,902 µs | 0.31 | 0.00x | 0.000x | ok |
+| 02 | Unroll 3x3 kernel loops | unroll KH, KW | – | – | – | – | – | – | – | – | did not finish (45+ min) |
+| 03 | + pipeline input-channel loop | + pipeline CONV_IC II=1 | 5.3 / 10.6 / 8.1 / 0.3 / 0.0 | 356 | 13,716,378 | 21.9 | 45,721 µs | 0.73 | 0.01x | 0.000x | ok |
+| 04 | + stop column-loop flattening | + loop_flatten CONV_COL off | 4.9 / 10.6 / 8.1 / 0.3 / 0.0 | 356 | 8,412,210 | 35.7 | 28,041 µs | 1.18 | 0.01x | 0.001x | ok |
+| 05 | + unroll input channels x4 | + unroll CONV_IC factor=4 | 7.1 / 11.0 / 10.1 / 1.1 / 0.0 | 356 | 3,325,170 | 90.2 | 11,084 µs | 2.99 | 0.03x | 0.002x | ok |
+| 06 | Input-channel unroll 4 -> 16 | unroll CONV_IC factor=16 | 17.4 / 13.0 / 12.0 / 3.8 / 0.0 | 356 | 1,533,362 | 195.6 | 5,111 µs | 6.49 | 0.07x | 0.004x | ok |
+| 07 | Input-channel unroll 16 -> 32 | unroll CONV_IC factor=32 | 32.4 / 16.1 / 8.7 / 6.5 / 0.0 | 356 | 762,930 | 393.2 | 2,543 µs | 13.05 | 0.14x | 0.008x | ok |
+| 08 | Export of run 06 (.xo), no design change | = 06 | – | – | = 06 | – | – | – | – | – | export only |
+| 09 | Per-layer input-channel unroll (in source) | pragma UNROLL factor=IC_UNROLL (per layer) | 16.3 / 12.3 / 12.2 / 4.7 / 0.0 | 356 | 752,946 | 398.4 | 2,510 µs | 13.22 | 0.14x | 0.008x | ok |
+| 10 | Large arrays moved to URAM | + bind_storage impl=uram (6 arrays) | 16.3 / 12.4 / 8.6 / 4.7 / 13.1 | 356 | 756,242 | 396.7 | 2,521 µs | 13.16 | 0.14x | 0.008x | ok |
+| 11 | Output-channel x4 on conv1 (invalid: II 14) | OC_UNROLL=4 conv1 (source) | 16.6 / 12.5 / 11.9 / 5.3 / 0.0 | 356 | 1,103,506 | 271.9 | 3,678 µs | 9.02 | 0.10x | 0.006x | invalid |
+| 11b | Output-channel x4 on conv1 + partitions | run 09 + OC_UNROLL=4 conv1 + 5 array_partition | 16.9 / 12.5 / 12.2 / 5.3 / 0.0 | 356 | 622,738 | 481.7 | 2,076 µs | 15.98 | 0.17x | 0.010x | ok |
+| 12 | Output-channel x4 on conv2 + partitions | + OC_UNROLL=4 conv2 + 5 array_partition | 19.2 / 13.1 / 12.3 / 8.0 / 0.0 | 356 | 546,658 | 548.8 | 1,822 µs | 18.21 | 0.20x | 0.011x | ok (shipped .xo) |
+| 13 | Streamed DATAFLOW rewrite (10 processes) | DATAFLOW; unroll SC_KH/KW, pipeline SC_IC, no-flatten SC_COL | – | – | – | – | – | – | – | – | out of memory (84 GB, uncapped retry) |
+| 14 | Each conv one flat pipelined loop | DATAFLOW; pipeline SC_STEP II=1 | 179.6 / 16.1 / 4.7 / 8.5 / 0.0 | 291 | – | – | – | – | – | – | does not fit (LUT 180%) |
+| 15 | + INLINE on byte-select helpers | + pragma INLINE | – | – | – | – | – | – | – | – | compiler out of memory |
+| 16 | Helpers removed, fixed byte positions | = 14 | – | – | – | – | – | – | – | – | compiler out of memory |
+| 17 | Pool packing by shift-and-concatenate | = 14 | 18.1 / 15.4 / 4.7 / 8.5 / 0.0 | 291 | – | – | – | – | – | – | fits; not measured |
+| 18 | m_axi depths for cosim (RTL unchanged) | + interface depth (4 ports) | 18.1 / 15.4 / 4.7 / 8.5 / 0.0 | 291 | 83,177 | 3,606.8 | 2,305 µs† | 119.66 | 1.29x | 0.074x | ok (cosim) |
+| 19 | FIFO depths from cosim auto-sizing | + stream depth (5 FIFOs) | 18.1 / 15.4 / 4.9 / 8.5 / 0.0 | 291 | 60,599 | 4,950.6 | 2,262 µs† | 164.25 | 1.77x | 0.102x | ok (cosim) |
+| 20 | Load->conv1 FIFO = one tile | stream s_x1 depth=9216 | 18.1 / 15.4 / 4.9 / 8.5 / 0.0 | 291 | pending | pending | pending | pending | pending | pending | RTL cosim 3/3 PASS; 4-tile cosim blocked (machine fault) |
+
+† Runs 18-20 latency = one-tile kernel call, extrapolated from the
+cosim totals (total = fixed + n × interval). It includes the per-call
+weight load. Runs 00-12 latency = tile latency only, weight load
+excluded.
+
+## Software baselines (FP32 PyTorch, measured 2026-11-29, `report/bench_baseline.json`)
+
+| Device | Best throughput (batch 64) | Latency (batch 1, median) | GMAC/s |
+|---|---:|---:|---:|
+| GPU: RTX 5070 Ti Laptop | 48,626.1 tiles/s | 0.766 ms | 1,613 |
+| CPU: Core Ultra 9 275HX, 24 threads | 2,799.6 tiles/s | 1.317 ms | 93 |
+
+- INT8 fake-quant PyTorch is slower on both (GPU 13,199.5, CPU 1,272.7
+  tiles/s). It emulates integer arithmetic in float and is not a
+  deployment baseline.
+- MACs per tile = 33,177,856.
+
+## Key results
+
+- **Best array design:** run 12. 546,658 cycles/tile, 549 tiles/s,
+  0.20x CPU.
+- **Best measured overall:** run 19. 60,599 cycles/tile, 4,951 tiles/s
+  at 300 MHz: 9.0x run 12, 1.77x the CPU, 0.10x the GPU.
+- **Run 20:** bit-exact in RTL cosim (3 tiles, 757,619 cycles vs run 19 799,870). Interval not yet measured; the 4-tile cosim needs a reboot first.
+- **Bound:** the slowest stage, conv4, takes 39,949 cycles/tile, which
+  caps the current unroll factors at 7,510 tiles/s (2.7x CPU, 0.15x GPU)
+  at 300 MHz. Beating the GPU needs more parallel MACs per stage, not
+  FIFO tuning.
+- **Bit-exact:** every completed run matches `golden.py`. RTL cosim
+  confirms it from run 18 on.
