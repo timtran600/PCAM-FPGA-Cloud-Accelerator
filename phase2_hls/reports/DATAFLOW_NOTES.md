@@ -1275,8 +1275,9 @@ SDK), and the fix did not need it.
 - **csim:** Vitis csim PASS 1,024/1,024 bit-exact (28 min).
 - **csynth:** est. Fmax **291.39 MHz**, unchanged (conv4/conv5 slack
   -1.00 ns; not timing-closed). Peak memory 1.8 GB.
-  - conv4 instance: DSP 87 → **172**, LUT 15,889 → **32,018**,
-    FF 17,792 → 38,018. Now about conv3's size.
+  - conv4 instance: DSP 87 → **172**, LUT 17,792 → **32,018**,
+    FF 15,889 → 38,018. (The run 21 prediction above swapped run 20's
+    conv4 LUT and FF: the csynth table lists FF before LUT.)
   - Totals: LUT 251,699 (19.3%), FF 423,542 (16.2%), DSP 853 (9.5%),
     BRAM_18K 198 (HLS count; s_x1 undercount as in run 20), URAM 0.
 - **Cosim:** 3 tiles **PASS 3/3**, latency 751,129 cycles; 4 tiles
@@ -1290,3 +1291,20 @@ SDK), and the fix did not need it.
   2.79x CPU, 0.161x GPU.
 - **Next:** run 22, conv3 `OC_UNROLL` 1 → 2 (stage 38,425 → 19,225); the
   bound then moves to conv1 (37,345).
+
+## Run 22 (`pcam_22_oc2_conv3`) — prediction, committed before csynth
+
+- **Change (source, one line):** conv3 `OC_UNROLL` 1 → **2**
+  (`conv3x3_stream<32, 64, 24, 24, 32, 2>`). cfg identical to run 21.
+  Source SHA `FAE8421D…`.
+- **Gate:** PASS 1,024/1,024 bit-exact (native csim, g++ 6.2.0).
+- **conv3 stage:** J = 32 groups × 1 chunk = 32, trip 1 + 24 × 32 = 769,
+  × 25 rows = **19,225 cycles/tile** (run 21: 38,425).
+- **Interval (cosim):** bound moves to **conv1, 37,345**. Expect
+  **37.3-38K cycles/tile**, about 7,900-8,000 tiles/s at 300 MHz.
+- **Resources:** conv3 instance about doubles (run 21 conv3: DSP 167,
+  LUT 24,620, FF 33,959). Totals about DSP 1,020 (11.3%), LUT 275K
+  (21%), FF 455K (17%). BRAM unchanged.
+- **Timing:** conv3's per-accumulator adder depth (32 × 9 products) is
+  unchanged; expect est. Fmax unchanged at 291.39 MHz (conv4/conv5
+  limit), not timing-closed.

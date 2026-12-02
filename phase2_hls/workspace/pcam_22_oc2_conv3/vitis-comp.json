@@ -1,0 +1,12 @@
+{
+  "name": "pcam_22_oc2_conv3",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "hls_config.cfg"
+    ],
+    "work_dir": "pcam_22_oc2_conv3"
+  },
+  "previousBuildStatusMap": {}
+}

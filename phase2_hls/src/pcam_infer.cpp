@@ -414,7 +414,7 @@ static void run_tiles(const px_t *tiles, score_t *scores, int n_tiles,
     maxpool2x2_stream<CONV1_OUT, H1, H1>(s_c1, s_x2, n_tiles);
     conv3x3_stream<CONV1_OUT, CONV2_OUT, H2, H2, 32, 4>(s_x2, c2w, c2b, c2m, c2s, s_c2, n_tiles);
     maxpool2x2_stream<CONV2_OUT, H2, H2>(s_c2, s_x3, n_tiles);
-    conv3x3_stream<CONV2_OUT, CONV3_OUT, H3, H3, 32, 1>(s_x3, c3w, c3b, c3m, c3s, s_c3, n_tiles);
+    conv3x3_stream<CONV2_OUT, CONV3_OUT, H3, H3, 32, 2>(s_x3, c3w, c3b, c3m, c3s, s_c3, n_tiles);
     maxpool2x2_stream<CONV3_OUT, H3, H3>(s_c3, s_x4, n_tiles);
     conv3x3_stream<CONV3_OUT, CONV4_OUT, H4, H4, 16, 2>(s_x4, c4w, c4b, c4m, c4s, s_c4, n_tiles);
     maxpool2x2_stream<CONV4_OUT, H4, H4>(s_c4, s_x5, n_tiles);

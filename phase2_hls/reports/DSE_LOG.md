@@ -3766,7 +3766,7 @@ Logs and reports are `reports/runNN_*`.
   39,949 -> 19,981 cycles.
 - **Result:** csim 1,024/1,024 and RTL cosim 3/3, 4/4 bit-exact.
   Measured interval **38,434 cycles/tile** = conv3's stage (38,425) + 9,
-  as predicted. 1.04x run 20. conv4: DSP 87 -> 172, LUT 15.9K -> 32.0K.
+  as predicted. 1.04x run 20. conv4: DSP 87 -> 172, LUT 17.8K -> 32.0K.
   Est. Fmax unchanged (291.39 MHz).
 - **Next limit:** conv3 (38,425), then conv1 (37,345), then the load
   stage (~36,870: 27,651 byte reads + 9,219 emits).
