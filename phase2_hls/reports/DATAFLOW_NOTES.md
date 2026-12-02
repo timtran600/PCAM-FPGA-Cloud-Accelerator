@@ -1346,3 +1346,21 @@ SDK), and the fix did not need it.
   (21.8%), FF 453K. BRAM unchanged.
 - **Timing:** conv1 slack is -0.00 with 3 × 9 = 27 products per
   accumulator; expect est. Fmax unchanged at 291.39 MHz.
+
+## Run 23 — csynth (7.3 min) and cosim, 3 and 4 tiles
+
+- **csim:** Vitis csim PASS 1,024/1,024 bit-exact.
+- **csynth:** est. Fmax **291.39 MHz**, unchanged; not timing-closed.
+  Peak memory 2.0 GB.
+  - conv1 instance: DSP 78 → **154**, LUT 10,518 → **20,787**,
+    FF 6,719 → 9,384.
+  - Totals: LUT 278,781 (21.4%), FF 453,067 (17.4%), DSP 1,094
+    (12.1%), BRAM_18K 198 (HLS count), URAM 0. Within the prediction.
+- **Cosim:** 3 tiles **PASS 3/3**, latency 735,267; 4 tiles **PASS
+  4/4**, latency 772,139. (43 and 46 min each, vs ~25 min for run 22.)
+- **Interval: 36,872 cycles/tile** = the load stage (27,651 + 9,219 =
+  36,870) + 2, as predicted. 8,136.3 tiles/s at 300 MHz; 1.01x run
+  22, 14.83x run 12, 2.91x CPU, 0.167x GPU.
+- **Stage times now:** load 36,870; conv5 21,511; conv4 19,981; conv3
+  19,225; conv2 18,865; conv1 18,721. The load stage is the only one
+  above 30,000.
