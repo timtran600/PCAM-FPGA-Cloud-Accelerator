@@ -1724,3 +1724,15 @@ snapshot, logging chosen signals to VCD (scripts and results in
   unchanged). If HLS drops the style again (likely cause: the
   SC_TILE/SC_ROW/SC_STEP flattening), stop and report; the next single
   change would be `loop_flatten off` on SC_ROW.
+
+## Run 29, second attempt — csynth crashed (front end)
+
+- csim 1,024/1,024 PASS with the pragma source (SHA `54685426…`).
+- csynth: `ERROR: [HLS 200-1715] Encountered problem during source
+  synthesis` / `ERROR: Pre-synthesis failed` after 11 s. The HLS clang
+  (`clang-3.9-csynth`, clang 7.0.0) crashed: `clang frontend command
+  failed due to signal`, crash dump, no source location. Archived
+  `run29b_frp_pragma_synth.log`, `run29b_frp_pragma_clang_crash.log`.
+- Not established whether `style=frp` or the pragma placement triggers
+  it. Stopped (stop rule: csynth fails). `src/pcam_infer.cpp` still
+  carries the pragma, so it does not synthesize as committed in 0087b03.
