@@ -1,0 +1,237 @@
+
+This result is generated under the condition there is no block from testbench side.
+So in real working environment, the suggested depth may need some margin.
+
+After FIFO sizing, module total executing time is improved.(from 725444 to 713619 cycles)
+The detailed FIFO info are listed below.
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.scores_c_U):
+    {
+        The user setting depth:       12.
+        The smallest suggest depth:       2.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO always blocks its consumer.
+            FIFO may sometimes or never block its producer.
+            The possible reason is the producer works slowly for this channel.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.s_x1_U):
+    {
+        The user setting depth:       9216.
+        The smallest suggest depth:       4633.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO never blocks its consumer and producer.
+            The possible reason is the FIFO depth is big enough.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.n_tiles_c33_U):
+    {
+        The user setting depth:       2.
+        The smallest suggest depth:       2.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO always blocks its consumer.
+            FIFO may sometimes or never block its producer.
+            The possible reason is the producer works slowly for this channel.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.s_c1_U):
+    {
+        The user setting depth:       2.
+        The smallest suggest depth:       2.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO always blocks its consumer and its producer in pairs.
+            When producer starts writing, it is immediately blocked.
+            When consumer starts reading, it is immdeiately blocked.
+            The possible reason is the FIFO depth is not big enough to make the consumer and producer work smoothly.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.n_tiles_c32_U):
+    {
+        The user setting depth:       2.
+        The smallest suggest depth:       2.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO always blocks its consumer.
+            FIFO may sometimes or never block its producer.
+            The possible reason is the producer works slowly for this channel.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.s_x2_U):
+    {
+        The user setting depth:       3.
+        The smallest suggest depth:       49.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO always blocks its consumer and its producer in pairs.
+            When producer starts writing, it is immediately blocked.
+            When consumer starts reading, it is immdeiately blocked.
+            The possible reason is the FIFO depth is not big enough to make the consumer and producer work smoothly.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.n_tiles_c31_U):
+    {
+        The user setting depth:       2.
+        The smallest suggest depth:       2.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO always blocks its consumer.
+            FIFO may sometimes or never block its producer.
+            The possible reason is the producer works slowly for this channel.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.s_c2_U):
+    {
+        The user setting depth:       2.
+        The smallest suggest depth:       2.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO always blocks its consumer.
+            FIFO may sometimes or never block its producer.
+            The possible reason is the producer works slowly for this channel.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.n_tiles_c30_U):
+    {
+        The user setting depth:       2.
+        The smallest suggest depth:       2.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO always blocks its consumer.
+            FIFO may sometimes or never block its producer.
+            The possible reason is the producer works slowly for this channel.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.s_x3_U):
+    {
+        The user setting depth:       41.
+        The smallest suggest depth:       25.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO always blocks its consumer.
+            FIFO may sometimes or never block its producer.
+            The possible reason is the producer works slowly for this channel.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.n_tiles_c29_U):
+    {
+        The user setting depth:       2.
+        The smallest suggest depth:       2.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO always blocks its consumer.
+            FIFO may sometimes or never block its producer.
+            The possible reason is the producer works slowly for this channel.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.s_c3_U):
+    {
+        The user setting depth:       2.
+        The smallest suggest depth:       2.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO always blocks its consumer.
+            FIFO may sometimes or never block its producer.
+            The possible reason is the producer works slowly for this channel.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.n_tiles_c28_U):
+    {
+        The user setting depth:       2.
+        The smallest suggest depth:       2.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO always blocks its consumer.
+            FIFO may sometimes or never block its producer.
+            The possible reason is the producer works slowly for this channel.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.s_x4_U):
+    {
+        The user setting depth:       14.
+        The smallest suggest depth:       14.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO always blocks its consumer.
+            FIFO may sometimes or never block its producer.
+            The possible reason is the producer works slowly for this channel.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.n_tiles_c27_U):
+    {
+        The user setting depth:       2.
+        The smallest suggest depth:       2.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO always blocks its consumer.
+            FIFO may sometimes or never block its producer.
+            The possible reason is the producer works slowly for this channel.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.s_c4_U):
+    {
+        The user setting depth:       2.
+        The smallest suggest depth:       2.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO always blocks its consumer.
+            FIFO may sometimes or never block its producer.
+            The possible reason is the producer works slowly for this channel.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.n_tiles_c26_U):
+    {
+        The user setting depth:       2.
+        The smallest suggest depth:       2.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO always blocks its consumer.
+            FIFO may sometimes or never block its producer.
+            The possible reason is the producer works slowly for this channel.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.s_x5_U):
+    {
+        The user setting depth:       3.
+        The smallest suggest depth:       3.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO always blocks its consumer.
+            FIFO may sometimes or never block its producer.
+            The possible reason is the producer works slowly for this channel.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.n_tiles_c25_U):
+    {
+        The user setting depth:       2.
+        The smallest suggest depth:       2.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO always blocks its consumer.
+            FIFO may sometimes or never block its producer.
+            The possible reason is the producer works slowly for this channel.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.s_c5_U):
+    {
+        The user setting depth:       3.
+        The smallest suggest depth:       2.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO never blocks its consumer and producer.
+            The possible reason is the FIFO depth is big enough.
+    }
+
+    FIFO(AESL_inst_pcam_infer.grp_run_tiles_fu_6904.n_tiles_c_U):
+    {
+        The user setting depth:       2.
+        The smallest suggest depth:       2.
+        Involved in deadlock path:        No.
+        Work mode:
+            FIFO always blocks its consumer.
+            FIFO may sometimes or never block its producer.
+            The possible reason is the producer works slowly for this channel.
+    }
+

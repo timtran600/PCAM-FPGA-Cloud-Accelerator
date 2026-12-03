@@ -1531,3 +1531,37 @@ SDK), and the fix did not need it.
 - **Decision (user):** stop the cosims (3-tile run killed at ~18:45),
   log csynth only, revert the source to run 25 (SHA `4DAC0849…`).
   Run 27's FIFO-sizing cosim runs on run 25's RTL instead.
+
+## Run 27 step 1 — cosim automatic FIFO sizing, 4 tiles, on run 25's RTL
+
+- **Run:** `cosim.enable_fifo_sizing=true` + dataflow profiling, 4
+  tiles, on `pcam_25_oc2_conv5` (source reverted to run 25, SHA
+  `4DAC0849…`; run 26's tile stages are identical). 59 min. **PASS 4/4
+  bit-exact.** Outputs: `reports/run27_fifosizing/`.
+- **Tool result:** "total executing time improved from 725,444 to
+  713,619 cycles", **−11,825** over 4 tiles. The tool assumes the
+  testbench never blocks.
+- **Suggested minimum depths vs current:** s_x1 4,633 (have 9,216);
+  **s_x2 49 (have 3)**; s_x3 25 (have 41); s_x4 14 (14); s_x5 3 (3);
+  every s_c* and scalar channel 2 (2). s_x2 (pool1 → conv2) is reported
+  as "always blocks its consumer and producer in pairs".
+- **Reading:** only s_x2 is undersized. Its depth 3 came from the run 18
+  sizing at a 60K-cycle pace. The saving is at most 11,825 / 4 ≈ 2,956
+  per tile if all of it is interval, so FIFO coupling explains at most
+  about half of the 6,529-cycle excess over conv4's stage time.
+
+## Run 27 (`pcam_27_fifo_x2`) — prediction, committed before csynth
+
+- **Change (cfg only, one directive):** `syn.directive.stream=run_tiles
+  s_x2 depth=49` (was 3), the FIFO-sizing suggestion. The other
+  suggestions are at or below the current depths and are left as they
+  are. Clone of run 25; source identical to run 25 (SHA `4DAC0849…`),
+  so run 25's gate and csim stand (csim does not model stream depth).
+- **Interval (cosim):** **23.5-26.5K cycles/tile**. Best case ~23.6K
+  (all of the 11,825 saving in the interval; ~12,700 tiles/s at 300
+  MHz). If part of the saving is in the first-tile fill, less. The
+  remaining excess over conv4 (19,981) is not explained by FIFO depths.
+- **Resources:** s_x2 is 128 b × 49: SRL/LUTRAM (~0.5-1.5K LUT) or 1-2
+  BRAM_18K. Everything else = run 25.
+- **Timing:** unchanged (291.39 MHz est.); FIFOs are not on the conv4/5
+  critical path.
