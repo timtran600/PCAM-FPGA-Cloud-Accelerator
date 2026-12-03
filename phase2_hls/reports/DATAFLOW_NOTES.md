@@ -1565,3 +1565,22 @@ SDK), and the fix did not need it.
   BRAM_18K. Everything else = run 25.
 - **Timing:** unchanged (291.39 MHz est.); FIFOs are not on the conv4/5
   critical path.
+
+## Run 27 — csynth (5.9 min) and cosim, 3 and 4 tiles
+
+- **csim:** Vitis csim PASS 1,024/1,024 bit-exact.
+- **csynth:** est. Fmax **291.39 MHz**, unchanged; not timing-closed.
+  Totals: LUT 296,902 (22.8%, +233), FF 475,292 (18.2%), DSP 1,177
+  (13.0%), BRAM_18K 207 (HLS count), URAM 0.
+- **Cosim:** 3 tiles **PASS 3/3**, latency 689,034; 4 tiles **PASS
+  4/4**, latency **713,619** — exactly the FIFO-sizing tool's figure.
+- **Interval: 24,585 cycles/tile** (run 25: 26,510; −1,925). 12,202.6
+  tiles/s at 300 MHz; 1.08x run 25, 22.24x run 12, 4.36x CPU, 0.251x
+  GPU. One-tile call ≈ 639,864 cycles (2,133 µs).
+- **Within the prediction** (23.5-26.5K). The saving split ~2/3 into
+  the interval (−1,925 × 4 = −7,700) and ~1/3 into fixed cost.
+- **Against the proposal:** 10,000 tiles/s needs a clock ≥ 245.9 MHz.
+- **Still open:** 4,604 cycles above conv4's 19,981. FIFO depths are
+  no longer the limit (all ≥ the tool's minimum). Next: an xsim probe
+  logging every inter-stage FIFO's full/empty flags to find the stage
+  that waits.
