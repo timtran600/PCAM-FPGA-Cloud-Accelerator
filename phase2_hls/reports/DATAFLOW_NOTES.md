@@ -1687,3 +1687,22 @@ snapshot, logging chosen signals to VCD (scripts and results in
   warning) — stop if so. The enable may still fan out to memory CE
   pins (HLS-generated memories may keep a CE driven by the valid
   chain); the RTL check tells. Bit-exact must hold in cosim.
+
+## Run 29 — csynth (6.0 min): frp not applied; stopped
+
+- csim 1,024/1,024 PASS (source unchanged). csynth OK; the cfg line was
+  applied (HLS 200-1465, cfg line 16), but **no conv `SC_STEP` pipeline
+  became free-running**: in conv4's RTL
+  (`conv3x3_stream_64_64_12_12_16_2_Pipeline_SC_TILE_SC_ROW_SC_STEP.v`)
+  `c4w_38_ce0` is still `ap_enable_reg_pp0_iter1 & ap_CS_fsm_pp0_stage0
+  & !ap_block_pp0_stage0_11001`, i.e. gated by the stall, as in run 28
+  (`iter2 & !ap_block_pp0_stage0_11001`). The only
+  `pcam_infer_frp_pipeline_valid` user is `head_stream_Pipeline_HS_SUM`,
+  which was already frp in run 28 (HLS chose it there automatically).
+  HLS printed no warning that the style was dropped.
+- Side effects anyway: est. Fmax 291.39 -> 269.54 MHz; per-module slack
+  conv3 +0.01 -> -0.38, conv5 -1.00 -> -1.28 ns; LUT/FF within 0.3%.
+- Cosim stopped (stop rule: frp not applied). Cause of the dropped style
+  not established; candidates: the directive targets `SC_STEP`, but HLS
+  pipelines the flattened `SC_TILE_SC_ROW_SC_STEP` loop; or frp's
+  restrictions on loops with blocking stream reads. Unverified.
