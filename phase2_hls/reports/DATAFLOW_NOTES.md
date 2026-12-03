@@ -1706,3 +1706,21 @@ snapshot, logging chosen signals to VCD (scripts and results in
   not established; candidates: the directive targets `SC_STEP`, but HLS
   pipelines the flattened `SC_TILE_SC_ROW_SC_STEP` loop; or frp's
   restrictions on loops with blocking stream reads. Unverified.
+
+## Run 29, second attempt — frp as a source pragma (user: reuse run 29) — prediction, committed before csynth
+
+- **Change:** the `SC_STEP` pipeline moves from the cfg into the source:
+  `#pragma HLS PIPELINE II=1 style=frp` inside `SC_STEP`; the
+  `syn.directive.pipeline=...` line is deleted from run 29's three cfgs
+  (a cfg directive would override the pragma). Versus run 28: same loop,
+  same II, plus `style=frp`. Source SHA-256 `54685426…`. Run 28's `.xo`
+  embeds the previous source (`4DAC0849…`) and is unaffected; rebuilding
+  run 28's component from `src/` now would pick up this pragma.
+- **Gate:** csim 1,024 tiles (source changed). Full 32,768 split before
+  any export.
+- **Expected:** if frp takes, conv `c4w_*_ce0` in RTL no longer contains
+  `ap_block_pp0_stage0_11001`, an frp valid/skid structure appears in the
+  five conv pipelines, FF/LUT rise somewhat, interval ~19,987 (II
+  unchanged). If HLS drops the style again (likely cause: the
+  SC_TILE/SC_ROW/SC_STEP flattening), stop and report; the next single
+  change would be `loop_flatten off` on SC_ROW.

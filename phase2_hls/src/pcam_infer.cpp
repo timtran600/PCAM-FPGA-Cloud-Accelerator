@@ -90,8 +90,10 @@ static px_t requantize(acc_t acc, acc_t m0, acc_t shift) {
 // of one channel is still taken over ic, kh, kw in the same order, and
 // acc_t wraps modulo 2^32 in any case, so the result is order-independent.
 //
-// Since run 14 the compute is one loop per row, SC_STEP, pipelined from
-// the cfg: one iteration = one (output-channel group, input-channel chunk)
+// Since run 14 the compute is one loop per row, SC_STEP, pipelined (from
+// the cfg until run 28; since run 29 by the pragma in the loop, style=frp:
+// a free-running pipeline, so the stall enable does not fan out to every
+// weight-bank read register): one iteration = one (output-channel group, input-channel chunk)
 // step of one pixel, ICU x 9 x OC_UNROLL MACs, fully unrolled inside. Run
 // 13's nested pixel / SC_OC / SC_IC loops let the auto-pipeline land on the
 // pixel loop and unroll SC_OC completely (DSE_LOG run 13); with a single
@@ -141,6 +143,7 @@ SC_TILE:
             int xx = 0, j = 0, oc0 = 0, icc = 0;
         SC_STEP:
             for (int it = 0; it < TRIP; it++) {
+#pragma HLS PIPELINE II=1 style=frp
                 const bool emit = (yy >= 1) && (xx >= 1);
                 if (j == 0 && xx <= W) {
                     // First step at this position: take the pixel, slide
