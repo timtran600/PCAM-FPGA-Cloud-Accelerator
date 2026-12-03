@@ -1649,3 +1649,41 @@ snapshot, logging chosen signals to VCD (scripts and results in
 - **Next limit:** conv4, with conv3 (19,225), conv2 (18,865) and conv1
   (18,721) within 7%. Further throughput needs all four halved; the
   load stage (~12.8K) would then be next.
+
+## Run 28 — OCT v++ link (2026-12-03): 155 MHz achieved
+
+- Linked on the OCT build VM (Vitis 2023.2, platform
+  `xilinx_u280_gen3x16_xdma_1_202211_1`), 6 h 57 min, 0 errors.
+  **Timing failed at 300 MHz; v++ scaled the kernel clock to 155 MHz.**
+  WNS -3.115 ns, 238,303 failing endpoints (DSE_LOG, Hardware handoff).
+- Worst path: conv4 `SC_STEP` pipeline control register -> clock enable
+  of a `c4w` weight-bank output register. 6.07 ns, 91% routing, 4 logic
+  levels. Reading (one path seen): the pipeline's global stall enable
+  fans out to every partitioned weight bank's read register.
+- Post-route kernel: LUT 108,320, FF 135,457, BRAM 114, DSP 2,021. SLR0
+  LUT 32%; not congestion.
+- At 155 MHz: ~7,755 tiles/s predicted (below the 10,000 target).
+
+## Run 29 (`pcam_29_frp`) — prediction, committed before csynth
+
+- **Change (cfg only, one setting):** `style=frp` added to the existing
+  `syn.directive.pipeline=location=conv3x3_stream/SC_STEP II=1` line
+  (all five conv stages share the template). Clone of run 28; source
+  identical (SHA `4DAC0849…`), so the gate and full split stand.
+- **Mechanism:** a free-running pipeline (frp) runs its stages without
+  the global stall enable; stalls are absorbed by skid buffers at the
+  loop's stream ports. This removes the high-fanout enable seen on the
+  run 28 worst path.
+- **What csynth can show:** HLS confirms frp per SC_STEP loop (log);
+  whether the `c4w` bank read enables in conv4's RTL still include the
+  stall term (check `ce0` drivers). csynth's Fmax estimate is not
+  expected to move much (it does not model this routing); the real test
+  is the next OCT link.
+- **Cycles:** interval stays ~19,987 (frp does not change II or trip
+  counts); possibly a few cycles of extra pipeline depth per row/tile.
+- **Resources:** more FF/LUT for skid buffers and the frp control
+  (sized by pipeline depth × stream port width); small vs. run 28.
+- **Risks:** HLS may refuse frp for this loop (falls back to stp with a
+  warning) — stop if so. The enable may still fan out to memory CE
+  pins (HLS-generated memories may keep a CE driven by the valid
+  chain); the RTL check tells. Bit-exact must hold in cosim.

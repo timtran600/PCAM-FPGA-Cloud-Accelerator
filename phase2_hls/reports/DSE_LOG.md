@@ -3930,6 +3930,45 @@ Logs and reports are `reports/runNN_*`.
     run 11b, run 09, run 06. All five `.xo` files have the same kernel
     interface. `phase3_cloud/README.md` and `phase3_cloud/xclbin/README.md`
     updated to point at run 28.
+- **Run 28 OCT v++ link (2026-12-03, operator-run, read from operator screenshots;
+  the report files are in `/proj/octfpga-PG0/timtran/pcam_oct/link/` on OCT,
+  not yet in the repo):**
+  - Build machine `fpga-tools` (OCT build VM), Vitis 2023.2 at
+    `/fpga/Xilinx/Vitis/2023.2`, XRT 2.16.204 (2023.2 branch), 8 cores,
+    62 GB RAM. Platform `xilinx_u280_gen3x16_xdma_1_202211_1` confirmed
+    by `platforminfo -l`. No card on the build machine (0 devices).
+  - Command = `phase3_cloud/README.md` section 3.3 (`--kernel_frequency 300`,
+    `link.cfg` unchanged: one CU, `m_axi_gmem` on HBM[0], SLR0). Total
+    elapsed 6 h 57 min; 0 `ERROR` lines; `pcam_infer.xclbin` 56,512,216 B.
+    Linked `.xo` SHA-256 = run 28's (`055510029...3dddd`, `link_hashes.txt`).
+  - **Timing not met at 300 MHz; v++ scaled the kernel clock to 155 MHz**
+    (`AUTO-FREQ-SCALING-04`; `xclbinutil --info`: `ulp_ucs_aclk_kernel_00`
+    requested 300, achieved 155 MHz; `hbm_aclk` 450 MHz;
+    `aclk_kernel_01` 500 MHz). Routed timing at the 300 MHz constraint:
+    WNS -3.115 ns, TNS -200,273.969 ns, 238,303 of 1,210,873 endpoints
+    failing; WHS +0.006 ns.
+  - **Worst path** (`impl_1_hw_bb_locked_timing_summary_routed.rpt`
+    line 2133): inside conv4 (`conv3x3_stream_64_64_12_12_16_2`,
+    `SC_TILE_SC_ROW_SC_STEP` pipeline), from a pipeline control register
+    (`icmp_ln242_reg_15013_pp0_iter16_reg`) to the clock enable of a `c4w`
+    weight-bank output register (`p_ZZ10pcam_inferE3c4w_1_2_0_U/q1_reg[4]/CE`).
+    Data path 6.071 ns: logic 0.534 ns, route 5.537 ns (91.2%), 4 logic
+    levels. Reading (INFERENCE, one path seen): the pipeline's stall
+    enable fans out to every weight bank's read register; the wire, not
+    the logic, sets the clock.
+  - **Post-route kernel utilization** (`impl_1_kernel_util_routed.rpt`):
+    LUT 108,320 (9.16%), LUTAsMem 38,161, REG 135,457 (5.55%), BRAM 114
+    (6.27%), URAM 0, DSP 2,021 (22.41%). HLS estimated LUT 296,904, FF
+    475,295, BRAM 207, DSP 1,177. SLR0 (whole design incl. shell) CLB
+    55.15%, LUT 32.04%; SLR0<->SLR1 SLLs 7,236 (31.41%). SLR0 is not
+    full, so congestion is not the first suspect.
+  - **Predicted at 155 MHz** (not measured on the card): 155e6 / 19,987 =
+    7,755 tiles/s; one-tile call 182,055 cycles = 1.17 ms. Below the
+    10,000 tiles/s target, which needs >= 199.9 MHz.
+  - Host (`run_kernel_xrt.cpp`) compiled against XRT 2.16 with no source
+    change; the link line needs `-luuid` (XRT headers reference
+    `uuid_clear`). README and Makefile not yet updated.
+  - No hardware run yet.
 - **Link / implementation status (2026-11-30):**
   - No v++ link has been attempted anywhere, for any run.
   - No place-and-route data exists; every Fmax in this log is an HLS
