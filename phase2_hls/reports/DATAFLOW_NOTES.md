@@ -1630,3 +1630,22 @@ snapshot, logging chosen signals to VCD (scripts and results in
 - **Timing:** unchanged expected (291.39 MHz est.).
 - **Risks:** the cosim AXI model may cap outstanding reads lower; the
   bus probe can be rerun to check the achieved read rate.
+
+## Run 28 — csynth (5.3 min) and cosim, 3 and 4 tiles
+
+- **csim:** Vitis csim PASS 1,024/1,024 bit-exact.
+- **csynth:** est. Fmax **291.39 MHz**; not timing-closed. LUT 296,904
+  (+2), FF 475,295 (+3), DSP 1,177, BRAM_18K 207 (m_axi adapter still
+  30: no BRAM cost, unlike the ~+60 predicted), URAM 0.
+- **Cosim:** 3 tiles **PASS 3/3**, latency 222,029; 4 tiles **PASS
+  4/4**, latency 242,016. (15 and 17 min: the shorter runs simulate
+  far fewer cycles.)
+- **Interval: 19,987 cycles/tile** = conv4 (19,981) + 6, as predicted
+  (20.0-20.5K). 15,009.8 tiles/s at 300 MHz; 1.23x run 27, 27.35x run
+  12, 5.36x CPU, 0.309x GPU; 498.0 GMAC/s.
+- **Latency:** one-tile call ≈ 182,055 cycles (**≈607 µs**), was
+  639,864 (2,133 µs). A little above the 170-180K predicted.
+- **Against the proposal:** 10,000 tiles/s needs a clock ≥ 199.9 MHz.
+- **Next limit:** conv4, with conv3 (19,225), conv2 (18,865) and conv1
+  (18,721) within 7%. Further throughput needs all four halved; the
+  load stage (~12.8K) would then be next.

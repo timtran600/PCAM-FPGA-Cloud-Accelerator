@@ -11,7 +11,7 @@ figures for a design that has never been placed or routed.
 
 Util = LUT / FF / BRAM_18K / DSP / URAM, % of the U280.
 Fmax = HLS estimate (MHz).
-Cycles/tile: runs 00-12 = csynth tile latency; 18-27 = interval measured
+Cycles/tile: runs 00-12 = csynth tile latency; 18-28 = interval measured
 in RTL cosim.
 Speedup = FPGA tiles/s ÷ FP32 PyTorch tiles/s at the best batch size.
 
@@ -46,15 +46,16 @@ Speedup = FPGA tiles/s ÷ FP32 PyTorch tiles/s at the best batch size.
 | 25 | conv5 output channels x2 | OC_UNROLL=2 conv5 (source) | 22.8 / 18.2 / 5.1 / 13.0 / 0.0 | 291 | 26,510 | 11,316.5 | 2,153 µs† | 375.46 | 4.04x | 0.233x | ok (cosim), no gain |
 | 26 | Weight copy 8 bytes per iteration | flat LOAD_CONV_W, UNROLL factor=8 (source) | 33.7 / 20.8 / 5.1 / 13.6 / 0.0 | 291 | – | – | – | – | – | – | regressed in csynth; reverted |
 | 27 | pool1->conv2 FIFO from 4-tile sizing | stream s_x2 depth=49 | 22.8 / 18.2 / 5.1 / 13.0 / 0.0 | 291 | 24,585 | 12,202.6 | 2,133 µs† | 404.85 | 4.36x | 0.251x | ok (cosim) |
+| 28 | 64 outstanding m_axi reads | num_read_outstanding=64 (gmem) | 22.8 / 18.2 / 5.1 / 13.0 / 0.0 | 291 | 19,987 | 15,009.8 | 607 µs† | 497.99 | 5.36x | 0.309x | ok (cosim) |
 
-† Runs 18-27 latency = one-tile kernel call, extrapolated from the
+† Runs 18-28 latency = one-tile kernel call, extrapolated from the
 cosim totals (total = fixed + n × interval). It includes the per-call
 weight load. Runs 00-12 latency = tile latency only, weight load
 excluded.
 
-BRAM for runs 19-27 is the HLS figure. HLS leaves the load->conv1 FIFO
+BRAM for runs 19-28 is the HLS figure. HLS leaves the load->conv1 FIFO
 to "Vivado Default RAMs" and counts it as 1 BRAM_18K. Physically it
-needs at least 12 at 9,216 entries (runs 20-27), so those are ~5.2-5.4% BRAM.
+needs at least 12 at 9,216 entries (runs 20-28), so those are ~5.2-5.4% BRAM.
 
 ## Software baselines (FP32 PyTorch, measured 2026-11-29, `report/bench_baseline.json`)
 
@@ -88,12 +89,15 @@ needs at least 12 at 9,216 entries (runs 20-27), so those are ~5.2-5.4% BRAM.
 - **Run 26:** 8-byte weight reads made the per-call weight copy slower
   (134,445 -> 200,801 cycles) and LUT 22.8% -> 33.7%: store conflicts
   on the weight arrays. Reverted to run 25.
-- **Best measured overall:** run 27. 24,585 cycles/tile, 12,203
-  tiles/s at 300 MHz: 22.2x run 12, 4.36x the CPU, 0.25x the GPU.
-  pool1 -> conv2 FIFO 3 -> 49 from a 4-tile FIFO-sizing cosim.
-- **Against the proposal:** 24,585 < 30,000 cycles/tile, so 10,000
-  tiles/s holds at any clock >= 245.9 MHz. Est. Fmax 291.39 MHz, not
+- **Run 27:** pool1 -> conv2 FIFO 3 -> 49 from a 4-tile FIFO-sizing
+  cosim; 24,585 cycles/tile.
+- **Best measured overall:** run 28. 19,987 cycles/tile = conv4's
+  stage time, 15,010 tiles/s at 300 MHz: 27.4x run 12, 5.36x the CPU,
+  0.31x the GPU. A bus probe showed every m_axi read was single-beat
+  at 4.44 cycles; 64 outstanding reads fixed both the tile read and
+  the weight load. One-tile latency ≈ 607 µs (was 2,133 µs).
+- **Against the proposal:** 19,987 < 30,000 cycles/tile, so 10,000
+  tiles/s holds at any clock >= 199.9 MHz. Est. Fmax 291.39 MHz, not
   timing-closed; the real clock comes from the OCT v++ link.
-- **Open:** 4,604 cycles above the slowest csynth stage (conv4).
 - **Bit-exact:** every completed run matches `golden.py`. RTL cosim
   confirms it from run 18 on.
