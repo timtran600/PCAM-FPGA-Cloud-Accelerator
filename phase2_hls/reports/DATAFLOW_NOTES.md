@@ -1584,3 +1584,49 @@ SDK), and the fix did not need it.
   no longer the limit (all ≥ the tool's minimum). Next: an xsim probe
   logging every inter-stage FIFO's full/empty flags to find the stage
   that waits.
+
+## Run 27 — stall probes: the load stage's memory reads set the interval
+
+Two xsim re-runs of the compiled cosim with a `--debug typical`
+snapshot, logging chosen signals to VCD (scripts and results in
+`reports/run27_probe/`). No design change.
+
+- **FIFO flags (all 10 inter-stage FIFOs, 4 tiles):** in steady state
+  no FIFO is ever full, so no stage is held back by a later one.
+  s_x1 (load → conv1) is empty 20% of the time, and the downstream
+  s_x* FIFOs 20-26%: the chain is source-limited. The design probed
+  was the FIFO-sized RTL (713,619 cycles = run 27).
+- **Bus (m_axi gmem read channel, sampled every clock):**
+  - All 147,984 read requests are **single-beat** (ARLEN+1 = 1): no
+    bursts reach the bus, despite the "Inferred" bursts in the csynth
+    report.
+  - Request → data latency is 65 cycles (m_axi latency 64), and reads
+    complete one per **4.44 cycles**: the default 16 outstanding reads
+    over a 65-cycle latency.
+  - Tile reads: 3,456 requests of 8 bytes, **15,346 cycles per tile**
+    (csynth: 3,532). Load stage = 15,346 + emit 9,219 = 24,565 ≈ the
+    measured interval 24,585.
+  - Weights + params + tile 0: 137,616 requests, mostly 1 byte,
+    **612,558 cycles** (csynth: ~136K). This is ~95% of the one-tile
+    latency.
+- **Conclusion:** the excess over csynth stage times since run 24 is
+  the read rate of the m_axi port, not a conv stage or FIFO coupling.
+
+## Run 28 (`pcam_28_rd_outst64`) — prediction, committed before csynth
+
+- **Change (cfg only, one setting):** `num_read_outstanding=64` on the
+  gmem m_axi bundle (added to all four `syn.directive.interface` lines,
+  which share the bundle; default 16). Clone of run 27; source
+  identical (SHA `4DAC0849…`), so run 25's gate and csim stand.
+- **Mechanism:** 64 reads in flight over a 65-cycle latency allows ~1
+  request per cycle instead of 1 per 4.44.
+- **Tile read:** 15,346 → **~3.5K cycles**; load stage ~12.8K. The
+  bound moves to conv4 (19,981). **Interval ~20.0-20.5K** cycles/tile
+  (~14,600-15,000 tiles/s at 300 MHz).
+- **Weight load:** ~612K → **~140K cycles**; one-tile call ~640K →
+  **~170-180K cycles (~570-600 µs)**.
+- **Resources:** m_axi read data buffer grows with outstanding ×
+  burst length: up to ~+60 BRAM_18K (5.1% → ~6.6%); small LUT/FF.
+- **Timing:** unchanged expected (291.39 MHz est.).
+- **Risks:** the cosim AXI model may cap outstanding reads lower; the
+  bus probe can be rerun to check the achieved read rate.

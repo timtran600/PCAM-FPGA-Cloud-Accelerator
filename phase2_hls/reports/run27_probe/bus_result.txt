@@ -1,0 +1,14 @@
+total clock cycles: 713663
+read requests (AR): 147984  data beats (R): 147986
+ARLEN+1 histogram: [(1, 147983), (3, 1)]
+
+4 read-activity groups (gap > 200 cycles):
+  #    start      end  cycles     AR   beats cyc/beat  RVALID&!RREADY     first addr
+  0      117   612674  612558 137616  137618     4.45               0            0x0
+  1   621909   637254   15346   3456    3456     4.44               0        0x28d40
+  2   646489   661834   15346   3456    3456     4.44               0        0x2f940
+  3   671069   686414   15346   3456    3456     4.44               0        0x36540
+
+AR -> first beat latency: min 65, median 65, max 65 cycles over 147984 requests
+
+[exited with code 0]

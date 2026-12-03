@@ -1,0 +1,30 @@
+window start (load emits tile 0): cycle 612683  end: 713639
+conv5 output bursts start at cycles: [623803, 637746, 648797, 662326, 673377, 686906, 697957]  gaps: [13943, 11051, 13529, 11051, 13529, 11051]
+
+== window all: 100,956 cycles
+FIFO     full % (producer blocked)   empty % (consumer starved)
+s_x1                           0.0                         26.6
+s_c1                           0.0                         63.5
+s_x2                           0.0                         26.9
+s_c2                           0.0                         90.9
+s_x3                           0.0                         27.5
+s_c3                           0.0                         97.7
+s_x4                           0.0                         29.3
+s_c4                           0.0                         99.4
+s_x5                           0.0                         99.0
+s_c5                           0.0                         99.7
+
+== window steady (conv5 tile 1 -> last): 60,211 cycles
+FIFO     full % (producer blocked)   empty % (consumer starved)
+s_x1                           0.0                         20.1
+s_c1                           0.0                         60.3
+s_x2                           0.0                         20.4
+s_c2                           0.0                         90.1
+s_x3                           0.0                         21.8
+s_c3                           0.0                         97.6
+s_x4                           0.0                         26.0
+s_c4                           0.0                         99.4
+s_x5                           0.0                         98.6
+s_c5                           0.0                         99.7
+
+[exited with code 0]
