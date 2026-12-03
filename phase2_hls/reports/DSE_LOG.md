@@ -3835,9 +3835,11 @@ Logs and reports are `reports/runNN_*`.
 - **Changed:** `LOAD_CONV_W` became one flat loop over the same byte
   addresses, unrolled x8, to cut the per-call weight copy (134,445
   cycles) for single-tile latency.
-- **Result (csynth only):** reads widened to 64 bits, but the weight
-  arrays are not banked by (kh, kw) as assumed, so the 8 stores per
-  iteration conflict. conv1 copy 508 -> 128; conv3/4/5 II=8, latency
+- **Result (csynth only):** reads widened to 64 bits, but the 8 stores
+  per iteration serialise. The arrays are banked by (kh, kw) (run 25
+  storage report), but each unrolled copy's bank comes from `p % 9` at
+  run time, so HLS cannot prove the 8 stores hit different banks
+  (likely cause, not confirmed). conv1 copy 508 -> 128; conv3/4/5 II=8, latency
   unchanged; conv2 copy not pipelined, 4,684 -> 71,424. Total
   134,445 -> **200,801** cycles. LUT 296,669 -> 439,803 (33.7%), FF
   +67K, DSP +48 (index arithmetic and write muxes). csim 1,024/1,024

@@ -1518,11 +1518,15 @@ SDK), and the fix did not need it.
     -> 73,803 (**II 8**). Total **134,445 -> 200,801**.
   - Totals: LUT 296,669 -> **439,803 (33.7%)**, FF 474,891 -> 542,262
     (20.8%), DSP 1,177 -> 1,225 (13.6%), BRAM_18K 207, URAM 0.
-- **Why the prediction failed:** it assumed the conv weight arrays are
-  split by (kh, kw), so 8 consecutive bytes land in 8 banks. They are
-  not; the 8 stores share a write port and serialise (II 8), and the
-  per-copy `/ 9`, `% CIN` index logic plus wide write muxes cost the
-  LUTs. The tile stages are untouched, so the interval would equal run
+- **Why the prediction failed (likely cause, not confirmed):** the
+  arrays are banked by (kh, kw) as assumed — run 25's storage report
+  lists them split on all four indices (conv2: 576 memories of 8
+  words; conv5: 132 BRAM_18K). But each unrolled copy's bank is chosen
+  by `p % 9` at run time, so HLS cannot prove the 8 stores go to
+  different banks and serialises them (II 8). The per-copy `/ 9`,
+  `% CIN` index logic and the 9-way write muxes cost the LUTs.
+  (Corrected 2026-12-02; the first version of this note said the
+  arrays were not banked by (kh, kw).) The tile stages are untouched, so the interval would equal run
   25's.
 - **Decision (user):** stop the cosims (3-tile run killed at ~18:45),
   log csynth only, revert the source to run 25 (SHA `4DAC0849…`).
