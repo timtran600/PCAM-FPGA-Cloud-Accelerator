@@ -1,0 +1,3840 @@
+﻿=== pcam_infer C simulation ===
+tiles       : 128 (global indices 0..127)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 0..127)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 128..255)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 128..255)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 256..383)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 256..383)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 384..511)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 384..511)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 512..639)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 512..639)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 640..767)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 640..767)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 768..895)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 768..895)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 896..1023)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 896..1023)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 1024..1151)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 1024..1151)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 1152..1279)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 1152..1279)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 1280..1407)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 1280..1407)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 1408..1535)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 1408..1535)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 1536..1663)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 1536..1663)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 1664..1791)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 1664..1791)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 1792..1919)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 1792..1919)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 1920..2047)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 1920..2047)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 2048..2175)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 2048..2175)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 2176..2303)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 2176..2303)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 2304..2431)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 2304..2431)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 2432..2559)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 2432..2559)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 2560..2687)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 2560..2687)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 2688..2815)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 2688..2815)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 2816..2943)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 2816..2943)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 2944..3071)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 2944..3071)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 3072..3199)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 3072..3199)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 3200..3327)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 3200..3327)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 3328..3455)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 3328..3455)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 3456..3583)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 3456..3583)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 3584..3711)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 3584..3711)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 3712..3839)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 3712..3839)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 3840..3967)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 3840..3967)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 3968..4095)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 3968..4095)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 4096..4223)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 4096..4223)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 4224..4351)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 4224..4351)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 4352..4479)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 4352..4479)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 4480..4607)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 4480..4607)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 4608..4735)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 4608..4735)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 4736..4863)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 4736..4863)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 4864..4991)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 4864..4991)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 4992..5119)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 4992..5119)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 5120..5247)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 5120..5247)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 5248..5375)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 5248..5375)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 5376..5503)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 5376..5503)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 5504..5631)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 5504..5631)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 5632..5759)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 5632..5759)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 5760..5887)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 5760..5887)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 5888..6015)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 5888..6015)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 6016..6143)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 6016..6143)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 6144..6271)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 6144..6271)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 6272..6399)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 6272..6399)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 6400..6527)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 6400..6527)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 6528..6655)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 6528..6655)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 6656..6783)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 6656..6783)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 6784..6911)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 6784..6911)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 6912..7039)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 6912..7039)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 7040..7167)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 7040..7167)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 7168..7295)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 7168..7295)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 7296..7423)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 7296..7423)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 7424..7551)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 7424..7551)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 7552..7679)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 7552..7679)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 7680..7807)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 7680..7807)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 7808..7935)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 7808..7935)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 7936..8063)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 7936..8063)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 8064..8191)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 8064..8191)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 8192..8319)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 8192..8319)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 8320..8447)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 8320..8447)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 8448..8575)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 8448..8575)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 8576..8703)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 8576..8703)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 8704..8831)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 8704..8831)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 8832..8959)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 8832..8959)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 8960..9087)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 8960..9087)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 9088..9215)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 9088..9215)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 9216..9343)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 9216..9343)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 9344..9471)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 9344..9471)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 9472..9599)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 9472..9599)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 9600..9727)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 9600..9727)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 9728..9855)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 9728..9855)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 9856..9983)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 9856..9983)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 9984..10111)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 9984..10111)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 10112..10239)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 10112..10239)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 10240..10367)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 10240..10367)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 10368..10495)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 10368..10495)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 10496..10623)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 10496..10623)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 10624..10751)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 10624..10751)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 10752..10879)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 10752..10879)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 10880..11007)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 10880..11007)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 11008..11135)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 11008..11135)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 11136..11263)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 11136..11263)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 11264..11391)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 11264..11391)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 11392..11519)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 11392..11519)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 11520..11647)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 11520..11647)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 11648..11775)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 11648..11775)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 11776..11903)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 11776..11903)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 11904..12031)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 11904..12031)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 12032..12159)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 12032..12159)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 12160..12287)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 12160..12287)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 12288..12415)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 12288..12415)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 12416..12543)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 12416..12543)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 12544..12671)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 12544..12671)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 12672..12799)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 12672..12799)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 12800..12927)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 12800..12927)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 12928..13055)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 12928..13055)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 13056..13183)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 13056..13183)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 13184..13311)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 13184..13311)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 13312..13439)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 13312..13439)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 13440..13567)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 13440..13567)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 13568..13695)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 13568..13695)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 13696..13823)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 13696..13823)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 13824..13951)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 13824..13951)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 13952..14079)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 13952..14079)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 14080..14207)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 14080..14207)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 14208..14335)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 14208..14335)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 14336..14463)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 14336..14463)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 14464..14591)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 14464..14591)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 14592..14719)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 14592..14719)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 14720..14847)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 14720..14847)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 14848..14975)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 14848..14975)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 14976..15103)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 14976..15103)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 15104..15231)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 15104..15231)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 15232..15359)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 15232..15359)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 15360..15487)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 15360..15487)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 15488..15615)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 15488..15615)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 15616..15743)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 15616..15743)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 15744..15871)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 15744..15871)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 15872..15999)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 15872..15999)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 16000..16127)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 16000..16127)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 16128..16255)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 16128..16255)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 16256..16383)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 16256..16383)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 16384..16511)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 16384..16511)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 16512..16639)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 16512..16639)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 16640..16767)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 16640..16767)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 16768..16895)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 16768..16895)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 16896..17023)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 16896..17023)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 17024..17151)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 17024..17151)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 17152..17279)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 17152..17279)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 17280..17407)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 17280..17407)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 17408..17535)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 17408..17535)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 17536..17663)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 17536..17663)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 17664..17791)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 17664..17791)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 17792..17919)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 17792..17919)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 17920..18047)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 17920..18047)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 18048..18175)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 18048..18175)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 18176..18303)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 18176..18303)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 18304..18431)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 18304..18431)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 18432..18559)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 18432..18559)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 18560..18687)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 18560..18687)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 18688..18815)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 18688..18815)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 18816..18943)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 18816..18943)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 18944..19071)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 18944..19071)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 19072..19199)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 19072..19199)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 19200..19327)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 19200..19327)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 19328..19455)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 19328..19455)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 19456..19583)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 19456..19583)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 19584..19711)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 19584..19711)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 19712..19839)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 19712..19839)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 19840..19967)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 19840..19967)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 19968..20095)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 19968..20095)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 20096..20223)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 20096..20223)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 20224..20351)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 20224..20351)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 20352..20479)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 20352..20479)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 20480..20607)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 20480..20607)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 20608..20735)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 20608..20735)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 20736..20863)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 20736..20863)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 20864..20991)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 20864..20991)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 20992..21119)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 20992..21119)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 21120..21247)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 21120..21247)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 21248..21375)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 21248..21375)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 21376..21503)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 21376..21503)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 21504..21631)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 21504..21631)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 21632..21759)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 21632..21759)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 21760..21887)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 21760..21887)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 21888..22015)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 21888..22015)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 22016..22143)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 22016..22143)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 22144..22271)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 22144..22271)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 22272..22399)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 22272..22399)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 22400..22527)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 22400..22527)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 22528..22655)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 22528..22655)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 22656..22783)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 22656..22783)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 22784..22911)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 22784..22911)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 22912..23039)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 22912..23039)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 23040..23167)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 23040..23167)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 23168..23295)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 23168..23295)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 23296..23423)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 23296..23423)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 23424..23551)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 23424..23551)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 23552..23679)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 23552..23679)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 23680..23807)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 23680..23807)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 23808..23935)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 23808..23935)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 23936..24063)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 23936..24063)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 24064..24191)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 24064..24191)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 24192..24319)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 24192..24319)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 24320..24447)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 24320..24447)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 24448..24575)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 24448..24575)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 24576..24703)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 24576..24703)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 24704..24831)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 24704..24831)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 24832..24959)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 24832..24959)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 24960..25087)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 24960..25087)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 25088..25215)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 25088..25215)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 25216..25343)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 25216..25343)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 25344..25471)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 25344..25471)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 25472..25599)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 25472..25599)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 25600..25727)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 25600..25727)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 25728..25855)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 25728..25855)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 25856..25983)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 25856..25983)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 25984..26111)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 25984..26111)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 26112..26239)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 26112..26239)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 26240..26367)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 26240..26367)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 26368..26495)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 26368..26495)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 26496..26623)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 26496..26623)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 26624..26751)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 26624..26751)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 26752..26879)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 26752..26879)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 26880..27007)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 26880..27007)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 27008..27135)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 27008..27135)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 27136..27263)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 27136..27263)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 27264..27391)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 27264..27391)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 27392..27519)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 27392..27519)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 27520..27647)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 27520..27647)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 27648..27775)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 27648..27775)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 27776..27903)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 27776..27903)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 27904..28031)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 27904..28031)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 28032..28159)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 28032..28159)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 28160..28287)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 28160..28287)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 28288..28415)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 28288..28415)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 28416..28543)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 28416..28543)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 28544..28671)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 28544..28671)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 28672..28799)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 28672..28799)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 28800..28927)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 28800..28927)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 28928..29055)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 28928..29055)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 29056..29183)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 29056..29183)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 29184..29311)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 29184..29311)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 29312..29439)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 29312..29439)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 29440..29567)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 29440..29567)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 29568..29695)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 29568..29695)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 29696..29823)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 29696..29823)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 29824..29951)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 29824..29951)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 29952..30079)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 29952..30079)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 30080..30207)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 30080..30207)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 30208..30335)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 30208..30335)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 30336..30463)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 30336..30463)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 30464..30591)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 30464..30591)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 30592..30719)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 30592..30719)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 30720..30847)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 30720..30847)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 30848..30975)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 30848..30975)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 30976..31103)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 30976..31103)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 31104..31231)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 31104..31231)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 31232..31359)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 31232..31359)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 31360..31487)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 31360..31487)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 31488..31615)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 31488..31615)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 31616..31743)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 31616..31743)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 31744..31871)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 31744..31871)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 31872..31999)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 31872..31999)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 32000..32127)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 32000..32127)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 32128..32255)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 32128..32255)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 32256..32383)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 32256..32383)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 32384..32511)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 32384..32511)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 32512..32639)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 32512..32639)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648
+=== pcam_infer C simulation ===
+tiles       : 128 (global indices 32640..32767)
+artifacts   : C:/GitRepos/PCAMCNN/artifacts
+
+weights.bin : 139512 B consumed of 139512
+w_blob      : 134320 int8  (expected 134320)
+p_blob      : 1298 int32 (expected 1298)
+test_tiles  : 32768 tiles available
+golden      : 32768 scores
+
+running kernel...
+
+compared    : 128 tiles (global 32640..32767)
+PASS: 128/128 tiles bit-exact against the golden model
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1179648

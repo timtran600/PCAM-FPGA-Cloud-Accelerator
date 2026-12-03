@@ -15,13 +15,14 @@ model whose score for every tile is stored in `test_golden_scores.i32`.
 score exactly. There is no tolerance.** A run that is not bit-exact is a
 failed run, whatever its speed.
 
-**Status when this was written.** Nothing has run on hardware. No v++
-link has been attempted for any version of this kernel, so no achieved
-clock, utilization or timing figure exists. The XRT host backend
-(`run_kernel_xrt.cpp`) has never been compiled against real XRT headers;
-the first build may need small API fixes, and those belong in that file
-only. The kernel's RTL has not been co-simulated; it was verified in C
-simulation of the same C++ source, bit-exact on all 32,768 test tiles.
+**Status when this was written (2026-12-03).** Nothing has run on
+hardware. No v++ link has been attempted for any version of this kernel,
+so no achieved clock, utilization or timing figure exists. The XRT host
+backend (`run_kernel_xrt.cpp`) has never been compiled against real XRT
+headers; the first build may need small API fixes, and those belong in
+that file only. The kernel's C++ source is bit-exact on all 32,768 test
+tiles in C simulation, and its RTL is bit-exact in RTL co-simulation on
+3-tile and 4-tile calls (the RTL simulator is too slow for more).
 
 ---
 
@@ -55,7 +56,7 @@ hash means a different file; stop and find out why.
 
 | Put at `$P/...` | Copy from (source repo path) | Size (B) | SHA-256 |
 |---|---|---:|---|
-| `xo/pcam_infer.xo` | `phase3_cloud/xo/pcam_12_oc_conv2_part/pcam_infer.xo` | 9,589,303 | `C7C07D85B5BB03C5B25B43A834145C8F79E84DA5A48BCC847A604B5111975393` |
+| `xo/pcam_infer.xo` | `phase3_cloud/xo/pcam_28_rd_outst64/pcam_infer.xo` | 10,078,136 | `055510029CDD0D9A2D78F7F897C74C954F96E1220583CD5BD2319D842CF3DDDD` |
 | `artifacts/weights/weights.bin` | `artifacts/weights/weights.bin` | 139,512 | `35A4E7EA5509094696D2B2D6326B7E571CD07EBE043B6CD2A7B0E9AF2F277B65` |
 | `artifacts/weights/params.h` | `artifacts/weights/params.h` | 734 | `3E18302E7535598896D186E8D784C5B640955C956E0D5FA94F4BE7C4D2025181` |
 | `artifacts/vectors/test_golden_scores.i32` | `artifacts/vectors/test_golden_scores.i32` | 131,072 | `A4C0EA1B62BC9EB0F155957BDD6A4B5769788600806BF5B48291067B83F0291B` |
@@ -77,16 +78,25 @@ files are needed.
 
 ### Which `.xo` this is
 
-`pcam_infer.xo` is DSE run 12 (`pcam_12_oc_conv2_part`), the shipping
-design:
+`pcam_infer.xo` is DSE run 28 (`pcam_28_rd_outst64`), the shipping
+design: a streamed (DATAFLOW) pipeline of the five conv layers, with
+`num_read_outstanding=64` on the memory port.
 
 - HLS 2023.2, part `xcu280-fsvh2892-2L-e`, clock target 3.33 ns (300 MHz).
-- HLS estimate: 546,658 cycles per tile. At an assumed 300 MHz that is
-  about 549 tiles/s for one compute unit. **This is not timing-closed**:
-  HLS reported four modules over the 3.33 ns target (worst estimate
-  2.808 ns plus uncertainty). The real clock comes from the link.
-- HLS resource estimate: LUT 250,070, FF 340,897, BRAM_18K 497, URAM 0,
-  DSP 723 (about 57.5% of the LUTs in one SLR).
+- RTL co-simulation: 19,987 cycles per tile in steady state, plus a
+  fixed cost per kernel call of about 162,000 cycles (mostly the weight
+  load, which runs on every call). At an assumed 300 MHz that is about
+  15,000 tiles/s for one compute unit on large calls, and about 607 us
+  for a one-tile call. **This is not timing-closed**: the HLS estimate
+  is 291.39 MHz (3.432 ns), below the 300 MHz target. The real clock
+  comes from the link.
+- HLS resource estimate: LUT 296,904, FF 475,295, BRAM_18K 207, URAM 0,
+  DSP 1,177 (22.8% of the device's LUTs).
+- Fallback: run 12, `phase3_cloud/xo/pcam_12_oc_conv2_part/pcam_infer.xo`
+  (9,589,303 B, SHA-256
+  `C7C07D85B5BB03C5B25B43A834145C8F79E84DA5A48BCC847A604B5111975393`),
+  about 549 tiles/s at 300 MHz by the HLS estimate, never co-simulated. Its
+  interface is the same, so everything below applies unchanged.
 - Kernel interface (from `kernel.xml` inside the `.xo`): one AXI master
   `M_AXI_GMEM`, 512-bit, carrying `w_blob` / `p_blob` / `tiles` / `scores`
   (arguments 0-3, control offsets 0x10 / 0x1C / 0x28 / 0x34); `n_tiles`
@@ -275,9 +285,13 @@ If the build machine and the FPGA node are different machines, copy
 
 ### Why the cold start matters
 
-The kernel's zero padding sits in on-chip memory that starts at zero
-from the bitstream. The check that matters is several kernel invocations
-after a fresh `.xclbin` load, every one bit-exact. XRT skips the
+In run 28 the zero padding is produced by logic (a literal 0 for every
+tap outside the image), and the weights are reloaded on every call, so
+no known part of the result depends on memory contents left from the
+bitstream or from an earlier call. (The run 12 fallback does depend on
+bitstream-zeroed padding memory.) The cold start is kept as a check of
+that claim. The check that matters is several kernel invocations after a
+fresh `.xclbin` load, every one bit-exact. XRT skips the
 download if an `.xclbin` with the same UUID is already loaded, and
 `xbutil program` with the same file may be skipped as well. Step 1
 forces a real download, and step 2's `xbutil examine` (or `dmesg`)

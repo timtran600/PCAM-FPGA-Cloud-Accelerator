@@ -209,7 +209,7 @@
 | 25 | `pcam_25_oc2_conv5` | **Changed:** run 24 + conv5 computes 2 output channels per step (`OC_UNROLL` 1 -> 2). **Not improved:** conv5 stage halved in csynth (21,511 -> 10,759) but the measured interval moved only 11 cycles; the run 24 excess is not in conv5 | **26,510** (cosim, measured) | 26,510 | 1,251.5 | 296,669 (22.8%) | 474,891 (18.2%) | 207 (5.1%)* | 1,177 (13.0%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 3/3 and 4/4 tiles |
 | 26 | `pcam_26_wload8` | **Changed:** run 25 + conv weight copy as one flat loop, unroll 8 (64-bit reads). **Regressed (csynth):** reads widened, but stores to the weight arrays conflict: conv3-5 copies run at II=8 (no gain), conv2 copy not pipelined (4,684 -> 71,424). Weight copy 134,445 -> 200,801 cycles; LUT +143K. Reverted; cosim stopped | – (cosim stopped; tile stages = run 25) | – | – | 439,803 (33.7%) | 542,262 (20.8%) | 207 (5.1%)* | 1,225 (13.6%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | csim 1,024/1,024; no cosim |
 | 27 | `pcam_27_fifo_x2` | **Changed:** run 25 + pool1 -> conv2 FIFO depth 3 -> 49 (4-tile cosim FIFO sizing). **Improved:** interval 26,510 -> 24,585; 4-tile latency = the sizing tool's prediction (713,619) exactly | **24,585** (cosim, measured) | 24,585 | 1,349.5 | 296,902 (22.8%) | 475,292 (18.2%) | 207 (5.1%)* | 1,177 (13.0%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 3/3 and 4/4 tiles |
-| 28 | `pcam_28_rd_outst64` | **Changed:** run 27 + `num_read_outstanding=64` on the gmem m_axi bundle (default 16). **Improved:** reads were single-beat at 4.44 cycles each (run 27 bus probe); tile read and weight load now ~4x faster. Interval 24,585 -> 19,987 = conv4's stage + 6; one-tile call 639,864 -> 182,055 cycles | **19,987** (cosim, measured) | 19,987 | 1,660.0 | 296,904 (22.8%) | 475,295 (18.2%) | 207 (5.1%)* | 1,177 (13.0%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 3/3 and 4/4 tiles |
+| 28 | `pcam_28_rd_outst64` | **Changed:** run 27 + `num_read_outstanding=64` on the gmem m_axi bundle (default 16). **Improved:** reads were single-beat at 4.44 cycles each (run 27 bus probe); tile read and weight load now ~4x faster. Interval 24,585 -> 19,987 = conv4's stage + 6; one-tile call 639,864 -> 182,055 cycles. *Update 2026-12-03 (user decision): shipping design; `.xo` exported (package step only, no re-synthesis). See Hardware handoff.* | **19,987** (cosim, measured) | 19,987 | 1,660.0 | 296,904 (22.8%) | 475,295 (18.2%) | 207 (5.1%)* | 1,177 (13.0%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 3/3 and 4/4 tiles; **full test split 32,768/32,768** (C model, csim compiler g++ 6.2.0; see Hardware handoff, "Run 28 `.xo` provenance") |
 
 | Run | Speedup vs 00 | Tiles/s @300 MHz | Source commit | Directives (verbatim) | Report note |
 |---|---|---|---|---|---|
@@ -3924,6 +3924,12 @@ Logs and reports are `reports/runNN_*`.
     run 11b, run 09, run 06. All four `.xo` files have the same kernel
     interface. The self-contained OCT handoff (files, checksums, link,
     host build, run sequence) is `phase3_cloud/README.md`.
+  - **Update 2026-12-03 (user decision, run 28):** "ok lets export this
+    run to get done on the OCT". **Shipping design: run 28**
+    (`pcam_28_rd_outst64`; provenance below). Fallbacks in order: run 12,
+    run 11b, run 09, run 06. All five `.xo` files have the same kernel
+    interface. `phase3_cloud/README.md` and `phase3_cloud/xclbin/README.md`
+    updated to point at run 28.
 - **Link / implementation status (2026-11-30):**
   - No v++ link has been attempted anywhere, for any run.
   - No place-and-route data exists; every Fmax in this log is an HLS
@@ -3931,6 +3937,49 @@ Logs and reports are `reports/runNN_*`.
   - This machine has no U280 platform installed:
     `C:\Xilinx\Vitis\2023.2\base_platforms` has only vck190 / vek280 /
     vmk180 / zcu102 / zcu104. The link must run on the OCT build machine.
+- **Run 28 `.xo` provenance:**
+  - Exported with
+    `vitis-run --mode hls --package --config hls_config.cfg --work_dir pcam_28_rd_outst64`
+    from the run 28 component directory: the package step only
+    (`export_design -flow none`, log line 121), on the existing run 28
+    synthesis; no re-synthesis. 2026-12-03 00:25:48 -> 00:41:20, 15 min
+    30 s (the full split below ran at the same time). Archived log
+    `phase2_hls/reports/run28_rd_outst64_export.log` (185 lines):
+    `Generated output file pcam_28_rd_outst64/pcam_infer.xo` (line 173),
+    `Finished Command export_design ... Elapsed time: 922.563 seconds`
+    (line 175), `Total elapsed time: 0h 15m 30s` (line 183); exit code 0.
+    No ERROR or CRITICAL WARNING lines.
+  - Archived at `phase3_cloud/xo/pcam_28_rd_outst64/pcam_infer.xo`,
+    10,078,136 B, SHA-256
+    `055510029CDD0D9A2D78F7F897C74C954F96E1220583CD5BD2319D842CF3DDDD`
+    (equal to the component's own copy). Gitignored (`*.xo`); not
+    committed.
+  - Embedded `cpu_sources/pcam_infer.cpp` SHA-256
+    `4DAC0849F87E1A6D4C7309C1F4A47168F4F9C9F64807D6935EB1149D30847438`
+    = `phase2_hls/src/pcam_infer.cpp` = the component's copy = the source
+    the full split verified.
+  - The packaged RTL instantiates the gmem m_axi adapter with
+    `NUM_READ_OUTSTANDING(64)` (run 28's one change).
+  - `kernel.xml` ports and args identical to run 12 (port, arg and
+    control-protocol elements compared; the instance hierarchy differs,
+    as expected): one `M_AXI_GMEM`, 512-bit, `w_blob` / `p_blob` /
+    `tiles` / `scores` at 0x10 / 0x1C / 0x28 / 0x34; `S_AXI_CONTROL`
+    range 0x48, `n_tiles` at 0x40; `ap_ctrl_chain`. `link.cfg` and the
+    host apply unchanged.
+  - **Full test split, C-level: PASS 32,768/32,768** (256 x 128 shards,
+    18 workers, 00:26 -> 01:16, 50 min). Native build of the same
+    `tb_top.cpp` / `pcam_infer.cpp` with the csim compiler (MSYS2 g++
+    6.2.0, `build_native_csim.bat`); the MinGW g++ 8.3.0 build
+    (`build_native.bat`) no longer compiles: its win32 thread model has
+    no `std::mutex`, which `hls_stream.h` needs. Archived
+    `phase2_hls/reports/run28_full32768_summary.txt` and
+    `run28_full32768_shards.log`. RTL cosim 3/3 and 4/4 tiles (row 28).
+  - Not timing-closed (HLS estimate 291.39 MHz vs 300 MHz target). No
+    v++ link has been run; post-link Fmax unknown.
+  - **Zero border:** produced by logic in `conv3x3_stream` (literal 0
+    for taps outside the image); weights reloaded every call. No known
+    dependence on bitstream-initialised memory; the fresh-load hardware
+    test is kept as the check (`phase3_cloud/README.md` section 5).
 - **Run 12 `.xo` provenance:**
   - Exported with
     `vitis-run --mode hls --package --config hls_config.cfg --work_dir pcam_12_oc_conv2_part`

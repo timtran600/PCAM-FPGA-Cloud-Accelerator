@@ -1,0 +1,9 @@
+start      : 2026-12-03T00:26:11.1569424-05:00
+exe        : C:\GitRepos\PCAMCNN\phase2_hls\scripts\build\tb_native_csim.exe
+exe sha256 : 8B1DC31C53381B2D203A0659C01A3CB190DFFA2B47CA1D3CBB6323DD3FB31A91
+src sha256 : 4DAC0849F87E1A6D4C7309C1F4A47168F4F9C9F64807D6935EB1149D30847438
+tb sha256  : 880348C4F371A531243EDF4C1D34F7A6AC7A9D9FEE8712E95699BE1937339825
+shards     : 256 x 128 tiles, 18 workers, total 32768
+end        : 2026-12-03T01:16:28.9646904-05:00
+compared   : 32768 tiles in passing shards (of 32768 requested, tiles 0..32767)
+RESULT     : PASS: 32768/32768 tiles bit-exact against the golden model

@@ -101,3 +101,6 @@ needs at least 12 at 9,216 entries (runs 20-28), so those are ~5.2-5.4% BRAM.
   timing-closed; the real clock comes from the OCT v++ link.
 - **Bit-exact:** every completed run matches `golden.py`. RTL cosim
   confirms it from run 18 on.
+- **Shipping design (2026-12-03):** run 28, exported as `.xo` for the
+  OCT link (`phase3_cloud/README.md`). Its source is bit-exact on the full
+  test split, 32,768/32,768 tiles. Fallback: run 12.
