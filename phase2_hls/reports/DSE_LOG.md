@@ -3932,6 +3932,17 @@ Logs and reports are `reports/runNN_*`.
     run 11b, run 09, run 06. All five `.xo` files have the same kernel
     interface. `phase3_cloud/README.md` and `phase3_cloud/xclbin/README.md`
     updated to point at run 28.
+  - **Status 2026-12-08 (hardware, pc172):** run 28 (155 MHz) and run 27
+    (224.7 MHz) both link but **hang on the card** (CU starts, never
+    `ap_done`, even at `n_tiles = 0`). Run 12, the first fallback,
+    linked at **278 MHz** (3 h 5 min, `.xclbin` SHA-256 `185614ed…db2269a6`)
+    and **passes the full README section 5 sequence**: two cold-load
+    full-split passes and 5 timed passes, all 32,768/32,768 bit-exact;
+    both negative tests exit 1. Median kernel exec **533.16 tiles/s**,
+    run_kernel total 530.90 tiles/s. Details and logs:
+    `DATAFLOW_NOTES.md`, sections "Run 28 on the U280", "Run 27 — OCT
+    v++ link" and "Run 12 — OCT v++ link". The shipping designation is
+    unchanged pending a user decision.
 - **Run 28 OCT v++ link (2026-12-03, operator-run, read from operator screenshots;
   the report files are in `/proj/octfpga-PG0/timtran/pcam_oct/link/` on OCT,
   not yet in the repo):**

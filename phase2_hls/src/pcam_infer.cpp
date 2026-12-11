@@ -90,10 +90,8 @@ static px_t requantize(acc_t acc, acc_t m0, acc_t shift) {
 // of one channel is still taken over ic, kh, kw in the same order, and
 // acc_t wraps modulo 2^32 in any case, so the result is order-independent.
 //
-// Since run 14 the compute is one loop per row, SC_STEP, pipelined (from
-// the cfg until run 28; since run 29 by the pragma in the loop, style=frp:
-// a free-running pipeline, so the stall enable does not fan out to every
-// weight-bank read register): one iteration = one (output-channel group, input-channel chunk)
+// Since run 14 the compute is one loop per row, SC_STEP, pipelined from
+// the cfg: one iteration = one (output-channel group, input-channel chunk)
 // step of one pixel, ICU x 9 x OC_UNROLL MACs, fully unrolled inside. Run
 // 13's nested pixel / SC_OC / SC_IC loops let the auto-pipeline land on the
 // pixel loop and unroll SC_OC completely (DSE_LOG run 13); with a single
@@ -143,7 +141,6 @@ SC_TILE:
             int xx = 0, j = 0, oc0 = 0, icc = 0;
         SC_STEP:
             for (int it = 0; it < TRIP; it++) {
-#pragma HLS PIPELINE II=1 style=frp
                 const bool emit = (yy >= 1) && (xx >= 1);
                 if (j == 0 && xx <= W) {
                     // First step at this position: take the pixel, slide
@@ -493,8 +490,17 @@ LOAD_WEIGHTS:
         LOAD_CONV_W(c4w, WOFF_CONV4, CONV4_OUT, CONV4_IN)
         LOAD_CONV_W(c5w, WOFF_CONV5, CONV5_OUT, CONV5_IN)
 
-        for (int oc = 0; oc < FC_OUT; oc++)
-            for (int ic = 0; ic < FC_IN; ic++)
+        // Run 30: ic outer, oc inner (was oc outer, ic inner). Same bytes
+        // into the same fcw entries; only the read order changes. With ic
+        // inner the 256 reads were contiguous and HLS widened them into a
+        // 16-byte burst from 0x20BB0 (not 64 B aligned), the only widened
+        // w_blob access. On the card (run 27, 150 MHz, AIM counters) the
+        // kernel completed all 134,064 single-byte conv weight reads and
+        // stalled with 5 reads of that burst outstanding. Strided reads
+        // (256 B apart) are not widened, so FC weights are now read one
+        // byte per request like every conv weight.
+        for (int ic = 0; ic < FC_IN; ic++)
+            for (int oc = 0; oc < FC_OUT; oc++)
                 fcw[oc][ic] = w_blob[WOFF_FC + oc * FC_IN + ic];
 
         LOAD_PARAMS(c1b, c1m, c1s, POFF_CONV1, CONV1_OUT)

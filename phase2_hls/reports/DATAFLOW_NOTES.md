@@ -1736,3 +1736,329 @@ snapshot, logging chosen signals to VCD (scripts and results in
 - Not established whether `style=frp` or the pragma placement triggers
   it. Stopped (stop rule: csynth fails). `src/pcam_infer.cpp` still
   carries the pragma, so it does not synthesize as committed in 0087b03.
+
+## Run 28 on the U280 (OCT, 2026-12-05 to 12-07) — kernel hangs on the card; hw_emu (-g) passes
+
+Hardware: `pcam_infer.xclbin` (SHA-256 `42383cc2…40398`, from run 28 `.xo`
+`055510029…dddd`), DATA_CLK 155 MHz, shell `xilinx_u280_gen3x16_xdma_base_1`,
+XRT 2.16.204. Logs stay on OCT under `/proj/.../pcam_oct/results/`
+(not yet copied back).
+
+- **pc171:** fresh-load test (8,192 tiles/call) — run not COMPLETED in
+  600 s (`ert_cmd_state 8`). 1 tile, 30 s timeout — same. dmesg: KDS
+  "1 outstanding command on CU(0)" for the whole timeout; firewall
+  `0x0 (GOOD)`; DMA h2c only, c2h 0.
+- **pc172 (second card):** 1 tile hangs the same way. `xbutil validate`
+  PASSES (verify kernel, DMA ~11.4 GB/s, iops, mem-bw incl. HBM), so card,
+  XRT, ERT and HBM path work; the fault is specific to this `.xclbin`.
+- **Routed timing:** WHS +0.006 ns, THS 0 (hold met). WNS −3.115 ns is
+  against 300 MHz; the 155 MHz scaling covers it. Not a timing cause.
+- **xclbin IP_LAYOUT:** `AP_CTRL_CHAIN`, interrupt enabled, base 0x800000,
+  as expected.
+- **Register probe** (`phase3_cloud/host/regprobe.cpp`, xrt::ip, no
+  scheduler), pc172, 1 tile: ctrl `0x04 IDLE` before; all four 64-bit
+  args and n_tiles read back correctly; after ap_start ctrl = `0x01 START`
+  for 10 s (12.9 M reads), never DONE/READY, ISR 0; scores buffer still
+  holds the sentinel (not written). **The kernel starts and never
+  finishes.** Not an XRT/ERT problem.
+- **hw_emu** (same `.xo` and `link.cfg`, `v++ -t hw_emu`, 7.5 min link),
+  1 tile: m_axi_gmem RD = 8,601.125 KB, WR = 0.125 KB, and both flat from
+  emulation time ≤4.455 ms to 5.673 ms (≥1.2 ms ≈ 365 k cycles at the
+  emulated 300 MHz) with no completion. One tile is ~180 k cycles of
+  compute, so this looked like the hang reproducing in emulation.
+  **Corrected (waveform rerun, `-g` build, 2026-12-08):** with the
+  counters still frozen at the same values, the host printed
+  `PASS: 1/1 tiles bit-exact against the golden model` at emulation time
+  ~11.93 ms (wall 90 min 44 s). In this run the kernel completed, late
+  and correctly. The earlier non-`-g` emulation of the same `.xclbin`
+  ran 2 h 40 min wall without completing before it was stopped (no
+  counters in that build, so its emulation time is unknown).
+  - RD 8.6 MB vs ~167 KB of data needed (weights 134,320 + params 5,192
+    + tile 27,648 B): consistent with LOAD_WEIGHTS reading `w_blob` one
+    int8 per 64-byte beat (134,320 × 64 B ≈ 8,395 KB) — no burst
+    inference on the weight load. A throughput issue, separate from the
+    hang.
+  - WR 128 B: the only kernel output is `scores` (8 B for one tile), so
+    the score write appears to have been issued by ~4.45 ms emulation
+    time, yet completion was seen only at ~11.9 ms. What fills the
+    ~7.5 ms between (≈2.2 M cycles) is the open question; the waveform
+    from the passing `-g` run should show it.
+- Run 27 `.xo` exported for an emulation comparison (export only, 16 min
+  51 s): `phase3_cloud/xo/pcam_27_fifo_x2/pcam_infer.xo`, 10,100,723 B,
+  SHA-256 `60a13b30…78625b389`. kernel.xml ports/args/protocol identical
+  to run 28; RTL `NUM_READ_OUTSTANDING(16)` vs run 28's `(64)`. Its
+  embedded kernel source is today's `src/` (with the run 29 pragma); the
+  RTL is run 27's synthesis.
+- Cosim (runs 28, 3 and 4 tiles) passed with the same RTL; it does not
+  model the platform interconnect.
+- **Register probe, `n_tiles = 0`** (pc172, 2026-12-08): ctrl `0x01 START`
+  for 30 s (38.7 M reads), never DONE, ISR 0. With zero tiles the kernel
+  only runs LOAD_WEIGHTS and an empty DATAFLOW region, so on the card the
+  stall is in (or before the end of) the weight load, not in the tile
+  pipeline. In hw_emu the same `.xclbin` design completes the weight
+  load (RD 8.6 MB) and the tile, bit-exact. Even at one 64-byte beat
+  per weight byte, 134,320 serial reads at ~1 µs each would take ~0.13 s,
+  so 30 s is not slowness.
+
+## Run 27 — OCT v++ link (2026-12-08): 224.7 MHz achieved
+
+- Purpose: test whether run 28's `num_read_outstanding=64` causes the
+  on-card hang (run 27 = run 28 with the default 16).
+- Linked on the OCT build VM (Vitis 2023.2, same command and `link.cfg`
+  as run 28), 3 h 30 min. `.xo` SHA-256 `60a13b30…78625b389` (matches the
+  export). `.xclbin` 55,369,864 B, SHA-256 `03bd7879…469458fa`, UUID
+  `9bcfd2d6-2596-72b6-67d7-40c9781c92cb`; stored at
+  `/proj/octfpga-PG0/timtran/pcam_oct/link27/` with `link.log`.
+- **Timing failed at 300 MHz; v++ scaled the kernel clock to 224.7 MHz**
+  (AUTO-FREQ-SCALING-04; run 28: 155 MHz). HBM clock stays 450 MHz.
+  Worst path and WNS not yet read from the routed report.
+- If it runs: 224.7 MHz / 24,585 cycles (run 27 cosim interval) ≈ 9,140
+  tiles/s — arithmetic, not measured.
+- **Register probe, `n_tiles = 0`** (pc172, 2026-12-08, after hot reset
+  and `xbutil program`, UUID `9bcfd2d6…` loaded): device addresses
+  w 0x0, p 0x21000, tiles 0x23000, scores 0x2a000 (bank 0); p/tiles/
+  scores read back correctly (w is 0x0). ctrl `0x01 START` for 30 s
+  (39.7 M reads), never DONE, ISR 0. **Same hang as run 28.**
+- **Conclusion:** `num_read_outstanding=64` is not the cause of the
+  hang; run 27 (default 16) stops in the same place. Run 28's on-card
+  failure is therefore not specific to run 28. Remaining candidates
+  (none tested): the byte-wise LOAD_WEIGHTS reads on the real HBM path,
+  or something common to every linked design so far.
+
+## Run 12 — OCT v++ link requested (2026-12-08, user: baseline hardware from the array-based design)
+
+- Run 12 (`pcam_12_oc_conv2_part`) is the fastest array-based design
+  (546,658 cycles/tile, csynth) and the first fallback in the Hardware
+  handoff. Its `.xo` already exists (exported 2026-11-30, package step
+  only), so no new export: `phase3_cloud/xo/pcam_12_oc_conv2_part/pcam_infer.xo`,
+  9,589,303 B, SHA-256 `c7c07d85…5111975393`; full split bit-exact
+  (C level). Never linked for hardware before; hw_emu passed (emu12).
+- Run 12 has the same LOAD_WEIGHTS code (byte-wise `w_blob` reads,
+  source 5b5ab64 lines 281-310) as runs 27/28. So the link is also a
+  diagnostic: if run 12 hangs at `n_tiles = 0` too, the cause is common
+  to every design (weight load, interface or platform); if it runs, the
+  hang is specific to the DATAFLOW designs.
+- **Link result (2026-12-08):** 3 h 4 min 57 s, same command and
+  `link.cfg` as runs 27/28. Linked `.xo` SHA-256 `c7c07d85…5111975393`
+  (= the export). `.xclbin` SHA-256 `185614ed…db2269a6`, UUID
+  `b857975c-d43d-8c52-f7d9-f5d6bd4b6867`; stored at
+  `/proj/octfpga-PG0/timtran/pcam_oct/link12/` with `link.log`.
+  **Kernel clock achieved 278 MHz** (requested 300; `xclbinutil`
+  "Achieved Freq"); the grep of `link.log` for `AUTO-FREQ|ERROR|CRITICAL`
+  printed nothing. Worst path not yet read.
+- **Register probe, `n_tiles = 0`** (pc172, 2026-12-08, hot reset +
+  program, UUID `b857975c…`): same device addresses as run 27. ctrl
+  START -> `0x0E DONE IDLE READY` at **1.878 ms** (host poll time);
+  `ap_continue` -> IDLE. **Run 12 completes the weight load on the
+  card.** 1.878 ms at 278 MHz ≈ 522K cycles for 134,320 + 1,298 reads
+  (≈ 3.9 cycles/read; poll-timed, approximate).
+- **Consequence for runs 27/28:** the byte-wise LOAD_WEIGHTS code as
+  such works on this card, path and host. The hang is specific to the
+  DATAFLOW designs (their synthesized weight load, or their DATAFLOW
+  region even at `n_tiles = 0`). Not yet located.
+- **Register probe, `n_tiles = 1`** (pc172, same programmed `.xclbin`,
+  no reset between): START -> DONE at **3.752 ms** (poll time; weight
+  load + 1 tile), `ap_continue` -> IDLE. Tile 0 logits (33958, -36835),
+  score -70793 = golden -70793: **1/1 bit-exact on hardware**, first
+  hardware result of the project. Tile time ≈ 3.752 − 1.878 ≈ 1.9 ms
+  (poll-timed; run 12 csynth 546,658 cycles / 278 MHz = 1.97 ms).
+- **Fresh-load test, full split** (pc172, 2026-12-08; `xbutil reset` +
+  `program`, loaded Xclbin UUID `B857975C…` confirmed by `xbutil
+  examine`; `results_run12/01_fresh_load.log` on OCT): **PASS
+  32,768/32,768 tiles bit-exact against the golden model, exit 0.** First
+  full-split hardware result. 4 calls × 8,192 tiles, each exec
+  15.365 s. kernel exec 61.46 s = **533.2 tiles/s**; run_kernel total
+  530.5 tiles/s (one pass, not a stable median; timed run pending).
+  1.8756 ms/tile ≈ 521K cycles at 278 MHz, 4.6% under csynth's 546,658
+  (= 508.5 tiles/s predicted); difference not investigated.
+- **README section 5, rest of the sequence** (pc172, 2026-12-08; logs in
+  `/proj/octfpga-PG0/timtran/pcam_oct/results_run12/`, not yet in the repo):
+  - `02_neg_skip`: FAIL 8/8 not written (sentinel), **exit 1** as required.
+  - `03_neg_corrupt`: FAIL at tile 205, got 18326 vs corrupted golden
+    18327, **exit 1** as required.
+  - `04_full` (1 warm-up + 5 timed, block 8,192): every pass PASS
+    32,768/32,768, exit 0. Median **kernel exec 61.4597 s = 533.16
+    tiles/s**; run_kernel total 530.90 tiles/s; pass wall 528.55
+    tiles/s. Per-call exec 15.3648-15.3650 s across all 24 calls.
+  - `05_sweep` (exec tiles/s): n=1 247.8, n=64 523.7, n=1024 532.6,
+    n=8192 533.2; all bit-exact. n=1 exec 4.035 ms = weight load +
+    one tile + launch.
+  - `06_fresh_load2` (reset + program again): PASS 32,768/32,768,
+    exit 0, 533.16 tiles/s.
+- **Run 12 is the first working hardware design.** 6 full-split passes
+  bit-exact plus 1-tile and sweep calls, across two cold loads.
+- **Against the references** (all measured): 533 tiles/s is 0.19× the
+  FP32 CPU (2,799.6 tiles/s, `models/RESULTS.md`), 0.42× the int8-fq
+  CPU (1,272.7), 0.011× the FP32 GPU (48,626.1), and 5.3% of the
+  proposal's 10,000 tiles/s target.
+- **Run 12 routed reports lost (2026-12-08):** a second `v++ -l -t hw`
+  (same command) was started in `~/pcam_oct/link12` at 09:27, after the
+  first link had finished (xclbin 07:23). It renamed the first v++ log to
+  `v++_pcam_infer_161527.backup.log`, recreated `_x` (deleting the first
+  link's routed utilization and timing reports), overwrote `link.log`,
+  and then stopped at `create_bd` (no process left). The tested
+  `.xclbin` is intact: `link12/` and `/proj/.../link12/` copies both
+  SHA-256 `185614ed…db2269a6`. The first run's log still records
+  AUTO-FREQ-SCALING-04: 300 -> **278.0 MHz**, total 3 h 4 min 57 s. The
+  `link.log` copied to `/proj/.../link12/` is probably the second
+  (aborted) run's. Routed LUT/FF/BRAM/DSP and WNS for run 12: **not
+  available**; only the HLS estimate (DSE_LOG row 12).
+
+## Run 27 monitored relink (`link27dbg`, OCT, 2026-12-09) — route failed
+
+- Purpose: locate the on-card hang (read counts on `m_axi_gmem`,
+  protocol violations) and recover routed timing/utilization, which were
+  lost with the expired build VM for both run 27 and run 12.
+- Same `.xo` (SHA-256 `60a13b30…78625b389`), `link.cfg` and command as
+  the run 27 link, plus `--profile.data all:all:all --profile.stall
+  all:all --debug.protocol all` (v++: "Default memory will be used for
+  trace offload"; `trace_s2mm` inserted). First attempt (2026-12-09,
+  earlier VM) lost with the VM before finishing; second attempt below.
+- synth 17:12-18:00; impl 18:00-23:25, **failed in `route_design`**:
+  `[Route 35-162] 18534 signals failed to route due to routing
+  congestion`, `[Route 35-2] ... 19526 node overlaps`, `[Constraints
+  18-1000]` (conflicted nets include conv5 `SC_STEP` pipeline, the
+  LOAD_WEIGHTS loops, `gpb_U`, the debug hub), `[Common 17-39]
+  route_design failed`. No `.xclbin`.
+- Reading: run 27 alone routes (224.7 MHz); the added monitors, trace
+  offload and protocol checker push SLR0 routing past what fits. The
+  kernel was already routing-dominated (run 28 worst path 91% route).
+
+## Run 27 counters-only relink (`link27cnt`, OCT, 2026-12-10) — lost with the build VM
+
+- Same `.xo`, `link.cfg` and command as run 27 plus only
+  `--profile.data pcam_infer:all:all:counters` (no trace, stall monitor
+  or protocol checker), after the full-debug attempt failed to route.
+- synth 01:00-01:37 (37 min); impl from 01:37; router rip-up-and-reroute
+  global iteration 0 at 03:16:59, iteration 1 at 04:18:32 (~61 min per
+  iteration). `link.log` (written straight to `/proj`) ends there; at
+  13:36 the same day there was no Vivado process, no tmux server and no
+  `~/pcam_oct/link27cnt` on the build VM: **the VM was replaced and the
+  link lost** before routing finished. Whether it would have routed is
+  unknown.
+- Three monitored-link attempts of run 27 so far, no `.xclbin`: one lost
+  with a VM, one route failure (congestion), this one lost with a VM.
+- **Retry on a fresh VM (2026-12-10/11):** same command; synth
+  13:42-14:19, impl 14:19-**21:24 failed** (v++ total 7 h 46 min). No
+  `.xclbin`. Router overlap counts in `logs/link/vivado.log`: 180,812 ->
+  20,321 over the first five iterations, then a restart at 157,292
+  falling to 5,794 (line 5163 of the excerpt seen); routing did not
+  converge to 0 before impl failed. Final error lines not yet read.
+  Reading: even one counters-only AXI monitor beside run 27 in SLR0 does
+  not route; run 27 alone routes (224.7 MHz, 3 h 30 min).
+- **Final lines (`vivado.log` 5164-5440):** overlaps 4,492 at the last
+  iteration; `[Constraints 18-1000] Routing results verification failed
+  due to partially-conflicted nets` — the first ten are all conv3
+  weight/parameter memories (`c3w_29_U`, `c3w_33_U`, `c3w_15_U`,
+  `c3w_14_U`, `c3w_13_U` outputs, `c3b_U`); then `route_design failed`,
+  `Failed runs: impl_1`. The full-debug attempt's conflicted nets were
+  in conv5, LOAD_WEIGHTS and `gpb_U`. In both, the unroutable region is
+  the kernel's partitioned weight/parameter banks, the same structure as
+  run 28's worst timing path (`c4w` bank enables).
+- **Conclusion:** monitoring run 27 on the card is not possible with the
+  hardware debug flow at this placement (SLR0): any added debug IP makes
+  the kernel unroutable. No further monitored links planned.
+
+## Run 27 counters-only relink at 150 MHz (`link27c150`, OCT, 2026-12-11) — routes
+
+- Link-only change: same run 27 `.xo` (SHA-256 `60a13b30…78625b389`),
+  same `link.cfg` (HBM[0], SLR0) and `--profile.data
+  pcam_infer:all:all:counters` as `link27cnt`; only `--kernel_frequency
+  300` -> `--kernel_frequency 150`.
+- Router: rip-up-and-reroute global iterations 0 (02:34:45), 1
+  (02:50:31), 2 (02:51:32), then Phase 5 delay/skew optimisation at
+  02:53:03 and Phase 6 hold fix. Previous counters-only attempt at 300
+  MHz ran many iterations and failed at 4,492 overlaps.
+- **v++ link completed**, total 2 h 59 min 19 s; `pcam_infer.xclbin` and
+  `pcam_infer.ltx` created; `SLR0 ... verified as such in
+  implementation`; POST-VPL check 0 errors. Outputs copied to
+  `/proj/.../link27c150/`.
+- **Clock and timing:** `xclbinutil --info`: kernel clock Frequency 150
+  MHz, Achieved Freq **150 MHz** (no auto-scaling; the second clock, 500
+  MHz, is the platform's). `--kernel_frequency 150` is on the recorded
+  command line. Routed timing summary
+  (`impl_1_hw_bb_locked_timing_summary_routed.rpt`): **WNS +0.007 ns,
+  TNS 0, 0 failing of 1,222,403 endpoints; WHS +0.006 ns, THS 0, 0
+  failing of 1,220,546; pulse width 0 failing** — setup and hold both
+  met (first run 27 link with a known hold result).
+- `.xclbin` 56,494,995 B, SHA-256
+  `e7455cad5aaf87ac50e69bdb6e4c9078412ec28624d5ead478c70cb75d7b7f75`,
+  UUID `eab6e0f9-36d0-0bd0-8aad-c3b4a21d8afc`. Debug IPs: 1 AXI
+  Interface Monitor (`m_axi_gmem`-HBM[0]), 1 Accelerator Monitor.
+
+### pc172 probe, n_tiles = 0 (2026-12-11 10:5x GMT)
+
+- Hot reset, program, `regprobe --n-tiles 0 --poll-s 30`. Args read back
+  (p 0x21000, tiles 0x23000, scores 0x2a000; w at 0x0). START, 38.5 M
+  polls over 30 s, **ap_done never seen**, ISR 0 — **still hangs at a
+  timing-clean 150 MHz**, so the hang is not a setup/hold violation and
+  not clock-rate dependent (224.7 MHz build hung the same way).
+- `xbutil examine -r debug-ip-status` straight after, no reset:
+  - AIM `m_axi_gmem`-HBM[0]: **0 writes; 134,069 read transactions,
+    8,580.096 KB** (= 64 B per transaction, one 512-bit beat each);
+    **Outstanding 5**; last read address `0xfffffffffffe0bc0` (reads as
+    `0x20BC0` = byte 134,080 sign-extended from bit 17 — inside the FC
+    weights, 134,064-134,319); last read data `0xc9da4217262a47f3`.
+  - Accelerator Monitor: Starts 1, Ends 0, execution 0x10ddcf665 =
+    4,527,551,077 cycles = 30.18 s at 150 MHz (matches the poll window).
+    Stall counters 0 (stall profiling not in this link — not evidence).
+- **Where it stops:** conv1-conv5 weights are 134,064 B (WOFF_FC =
+  W_TOTAL - 256), each read as one single-byte transaction (csynth:
+  "Widen Fail ... unaligned"). 134,069 = 134,064 + 5. So **all conv
+  weights were read and the kernel stopped at the start of the FC weight
+  load**, with 5 read requests outstanding that never complete (data not
+  returned, or not accepted by the kernel). p_blob was never reached;
+  run_tiles was never entered.
+- The FC weight loop is the only w_blob access HLS widens (csynth:
+  "Widened 16", 256 B from 0x20BB0, not 64 B-aligned). **But run 12 has
+  the identical loop** (same pipeline, 332 cycles, II 1, depth 76,
+  ~10.8 K FF, same "Widened 16" burst) **and the identical m_axi
+  configuration** (8 -> 512 bit, latency 64, max burst 16, 16/16
+  outstanding), and run 12 completes on the same card. The stall point
+  is therefore located but not explained by that loop alone; cosim and
+  hw_emu (-g) both pass this design.
+
+- Reading so far: with the 150 MHz target the placer/router fit the
+  counter monitor beside run 27; congestion at 300 MHz was partly
+  timing-driven placement.
+
+## Run 30 (`pcam_30_fcload`) — prediction, committed before csynth
+
+- **Why:** the run 27 hardware probe above (`link27c150`, AIM counters)
+  stops the kernel at the FC weight load: 8,580.096 KB read = 134,064
+  beats x 64 B = exactly the conv1-conv5 weights (each a single-byte,
+  non-widened read); 134,069 read transactions = those + **5 issued for
+  the FC weights, none completed** (Outstanding 5). The FC loop is the
+  only `w_blob` access HLS widens ("Widened 16", 256 B from 0x20BB0, not
+  64 B aligned). Run 12 has the same widened loop and works, so the
+  widened read is the stall point but not proven to be the cause; this
+  run tests it.
+- **Base:** run 27 (`pcam_27_fifo_x2`, cfg unchanged), not run 28, so the
+  hardware result compares directly with the probed run 27 `.xclbin`.
+  `src/pcam_infer.cpp` first restored to the run 27/28 source (SHA-256
+  `4DAC0849…`, removing the run 29 frp pragma that crashed csynth).
+- **Change (source, one loop):** the FC weight copy is loop-interchanged,
+  `ic` outer / `oc` inner (was `oc` outer / `ic` inner). Same index
+  expression, same bytes into the same `fcw[oc][ic]` entries; no
+  arithmetic, quantization or layout change. Consecutive reads are now
+  `FC_IN` bytes apart, so HLS should not widen them. New source SHA-256
+  `3f306133…2e3ca6`.
+- **Expected csim:** 1,024/1,024 (pure reorder of a copy).
+- **Expected csynth:** M_AXI table: the FC `w_blob` access no longer
+  "Widened" (Widen Fail or no burst); FC load loop 256 iterations, II 1,
+  about the same ~330 cycles; its ~10.8 K FF should mostly go. Tile
+  stages, interval (24,585), est. Fmax 291.39 MHz unchanged.
+- **Expected cosim:** 3/3 and 4/4 bit-exact, interval 24,585.
+- **Hardware test plan:** full 32,768 split (native) before export;
+  export `.xo`; OCT link identical to `link27c150` (150 MHz, counters);
+  pc172 `regprobe --n-tiles 0`, then AIM counters.
+  - Fixed: `ap_done` at n_tiles 0, then n_tiles 1 and the README section
+    5 sequence.
+  - Not fixed but moved: reads get past the FC weights into `p_blob`
+    (the LOAD_PARAMS loops are also widened, three interleaved bursts per
+    loop) -> the widened-access hypothesis gains support; the next run
+    would make the parameter reads non-widened.
+  - Not moved (still 5 outstanding at the FC weights): widening is not
+    the cause.
+- **Risk:** HLS may still widen or burst the strided pattern (check the
+  M_AXI table; stop if the FC access is still "Widened").
