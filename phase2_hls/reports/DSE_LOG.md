@@ -211,6 +211,7 @@
 | 27 | `pcam_27_fifo_x2` | **Changed:** run 25 + pool1 -> conv2 FIFO depth 3 -> 49 (4-tile cosim FIFO sizing). **Improved:** interval 26,510 -> 24,585; 4-tile latency = the sizing tool's prediction (713,619) exactly | **24,585** (cosim, measured) | 24,585 | 1,349.5 | 296,902 (22.8%) | 475,292 (18.2%) | 207 (5.1%)* | 1,177 (13.0%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 3/3 and 4/4 tiles |
 | 28 | `pcam_28_rd_outst64` | **Changed:** run 27 + `num_read_outstanding=64` on the gmem m_axi bundle (default 16). **Improved:** reads were single-beat at 4.44 cycles each (run 27 bus probe); tile read and weight load now ~4x faster. Interval 24,585 -> 19,987 = conv4's stage + 6; one-tile call 639,864 -> 182,055 cycles. *Update 2026-12-03 (user decision): shipping design; `.xo` exported (package step only, no re-synthesis). See Hardware handoff.* | **19,987** (cosim, measured) | 19,987 | 1,660.0 | 296,904 (22.8%) | 475,295 (18.2%) | 207 (5.1%)* | 1,177 (13.0%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 3/3 and 4/4 tiles; **full test split 32,768/32,768** (C model, csim compiler g++ 6.2.0; see Hardware handoff, "Run 28 `.xo` provenance") |
 | 29 | `pcam_29_frp` | **Changed:** run 28 + `style=frp` on the `SC_STEP` pipeline directive (aimed at the run 28 OCT link's worst path: conv4 stall enable -> `c4w` bank CE). **Not applied:** HLS accepted the line (HLS 200-1465) but built the five conv pipelines stall-style again with no message; conv4's `c4w_*_ce0` is still gated by `ap_block_pp0_stage0_11001` (RTL). Est. Fmax 291.39 -> 269.54 MHz. Stopped before cosim (stop rule). **Attempt 2 (same run, user decision): `#pragma HLS PIPELINE II=1 style=frp` in the source, cfg pipeline line removed:** csim 1,024/1,024, but csynth crashed in the HLS clang front end after 11 s (HLS 200-1715, `clang frontend command failed due to signal`); no RTL | – (cosim stopped) | – | – | 297,045 (22%) | 473,858 (18%) | 207 (5%) | 1,177 (13%) | 0 (0.0%) | 269.54 MHz est. — **not timing-closed** | csim 1,024/1,024; no cosim |
+| 30 | `pcam_30_fcload` | **Changed:** run 27 + FC weight copy loop-interchanged (`ic` outer, `oc` inner): same bytes, same `fcw` entries; the FC `w_blob` read is no longer widened (csynth: "Fail — Stride is incompatible"). **Aim:** the run 27 card hang, which AIM counters located at the widened FC read (all 134,064 conv weight beats read, 5 FC reads outstanding). **Neutral (cosim):** interval unchanged; one-call latency +814 cycles (256 single-byte FC reads). Hardware effect not yet tested | **24,585** (cosim, measured) | 24,585 | 1,349.5 | 296,727 (22.8%) | 465,399 (17.8%) | 207 (5.1%)* | 1,177 (13.0%) | 0 (0.0%) | 291.39 MHz est. — **not timing-closed** (HLS 200-871) | **yes, RTL cosim** 3/3 and 4/4 tiles; **full test split 32,768/32,768** (C model, csim compiler g++ 6.2.0) |
 
 | Run | Speedup vs 00 | Tiles/s @300 MHz | Source commit | Directives (verbatim) | Report note |
 |---|---|---|---|---|---|
@@ -245,6 +246,7 @@
 | 27 | 1,283.28x | 12,202.6 — **not timing-closed** | 2507fc3 (cfg + component) | run 25 cfg with `syn.directive.stream=run_tiles s_x2 depth=49` | Interval = lat 4 tiles 713,619 - lat 3 tiles 689,034. 1.08x run 25; 22.24x run 12. 4,604 above conv4's stage (19,981). |
 | 28 | 1,578.49x | 15,009.8 — **not timing-closed** | 04b65eb (cfg + component) | run 27 cfg with `num_read_outstanding=64` on all four `syn.directive.interface` lines (one bundle) | Interval = lat 4 tiles 242,016 - lat 3 tiles 222,029. 1.23x run 27; 27.35x run 12. = conv4 stage (19,981) + 6. |
 | 29 | – | – | 76aa332 (cfg + component) | run 28 cfg with `syn.directive.pipeline=location=conv3x3_stream/SC_STEP II=1 style=frp` | frp not applied to the conv pipelines (RTL check); no performance figure. Archived `run29_frp_csynth.rpt`, `run29_frp_synth.log`. |
+| 30 | 1,283.28x | 12,202.6 — **not timing-closed** | fc31f85 (source + component) | = run 27 cfg; source: FC weight copy `for ic { for oc { fcw[oc][ic] = w_blob[WOFF_FC + oc * FC_IN + ic]; } }` | Interval = lat 4 tiles 714,433 - lat 3 tiles 689,848 = run 27's exactly. FC load 331 cycles, FF 10,801 -> 896. Archived `run30_fcload_*`. |
 
 ## Run 00 notes (2026-11-24, baseline — `pcam_base`, classic `sol1`)
 
@@ -3879,6 +3881,25 @@ Logs and reports are `reports/runNN_*`.
   BRAM unchanged at 30). Est. Fmax unchanged.
 - **Now:** the design is compute-bound again: conv4 19,981, conv3
   19,225, conv2 18,865, conv1 18,721, load ~12.8K, conv5 10,759.
+
+### Run 30 `pcam_30_fcload` — FC weight read not widened (hang fix attempt)
+- **Found by:** run 27 on the card at 150 MHz with AIM counters
+  (`DATAFLOW_NOTES.md`, "Run 27 counters-only relink at 150 MHz"): at
+  `n_tiles = 0` the kernel read all 134,064 conv weight bytes (one beat
+  each), then stopped with 5 reads of the FC weight load outstanding.
+  The FC loop was the only widened `w_blob` access (16-byte, from
+  0x20BB0, not 64 B aligned). Run 12 has the same widened loop and works,
+  so this is a test of the widened read as cause, not a proven fix.
+- **Changed:** source only, FC weight copy loop order (`ic` outer). Base
+  run 27 (cfg unchanged) so the card result compares with the probed run
+  27 build. `src/` first restored to the run 27/28 source (removing the
+  run 29 pragma).
+- **Result:** csim 1,024/1,024; RTL cosim 3/3, 4/4; full split
+  32,768/32,768 (g++ 6.2.0), all bit-exact. FC read "Fail — Stride is
+  incompatible" (not widened, no burst). Interval **24,585** (= run 27);
+  one-call latency +814 cycles; FF -9,893, LUT -175; est. Fmax unchanged.
+- **Next:** export `.xo`, OCT link as `link27c150` (150 MHz, counters),
+  pc172 `n_tiles = 0` probe.
 
 ### Cosim testbench fix (applies to runs 19-20)
 - With fewer than 4 tiles, cosim failed after the testbench passed

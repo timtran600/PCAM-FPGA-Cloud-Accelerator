@@ -2062,3 +2062,38 @@ XRT 2.16.204. Logs stay on OCT under `/proj/.../pcam_oct/results/`
     the cause.
 - **Risk:** HLS may still widen or burst the strided pattern (check the
   M_AXI table; stop if the FC access is still "Widened").
+
+## Run 30 — csim and csynth (5.3 min): FC read no longer widened
+
+- csim (`vitis-run --csim`, 23 min 20 s): **PASS 1,024/1,024** bit-exact.
+- csynth: `Finished Command csynth_design` after 317 s; v++ then stopped
+  by the watchdog (exploration-run rule; exit code non-zero by design).
+- **M_AXI table:** the FC `w_blob` access (src line 504) is now **"Fail —
+  Stride is incompatible" (214-230)**: no widening, no burst. Every other
+  access (conv weight loads, p_blob, tiles, scores) unchanged from run 27.
+- FC load pipeline `VITIS_LOOP_502_21_VITIS_LOOP_503_22`: 331 cycles
+  (run 27: 332), II 1, depth 75, trip 256; **FF 896 (run 27: 10,801)**,
+  LUT 2,593 (2,781).
+- Totals: LUT 296,727 (run 27: 296,902), FF 465,399 (475,292), BRAM 207,
+  DSP 1,177, URAM 0 — unchanged except the removed widening buffer.
+  `run_tiles` and all stage modules identical to run 27. Est. Fmax
+  **291.39 MHz** (unchanged; HLS 200-871 present — not timing-closed at
+  300 MHz, as run 27).
+- As predicted. Archived `run30_fcload_csynth.rpt`, `run30_fcload_synth.log`,
+  `run30_fcload_csim.log`. Next: RTL cosim 3 and 4 tiles.
+
+## Run 30 — cosim and full split: bit-exact, interval unchanged
+
+- RTL cosim (`vitis-run --cosim`): **3/3 PASS** (latency 689,848 cycles,
+  31-32 min) and **4/4 PASS** (714,433, 34 min 44 s). Interval =
+  714,433 - 689,848 = **24,585 cycles/tile = run 27 exactly**. One-call
+  latency +814 vs run 27 (713,619 -> 714,433): the 256 FC weights are
+  now 256 single-byte requests instead of one widened burst.
+  (First cosim pair was cut off by a session end at 06:51 and rerun;
+  the first n3 report was overwritten by n4, so n3 was run a third time
+  to record its latency.) Archived `run30_fcload_cosim_n{3,4}.{rpt,log}`.
+- Full test split, native build with csim's compiler (g++ 6.2.0,
+  `tb_native_csim.exe` SHA-256 `8B1DC31C…`), source `3F306133…`:
+  **PASS 32,768/32,768**, 256 shards x 128, 1 h 17 min.
+- All local gates pass. Next: export `.xo` (package only), then the OCT
+  link and pc172 probe.
