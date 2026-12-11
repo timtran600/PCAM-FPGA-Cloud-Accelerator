@@ -2097,3 +2097,16 @@ XRT 2.16.204. Logs stay on OCT under `/proj/.../pcam_oct/results/`
   **PASS 32,768/32,768**, 256 shards x 128, 1 h 17 min.
 - All local gates pass. Next: export `.xo` (package only), then the OCT
   link and pc172 probe.
+
+## Run 30 — `.xo` exported (package only, 15 min 6 s)
+
+- `vitis-run --package` on the run 30 synthesis (no re-synthesis):
+  `pcam_infer.xo` 10,075,536 B, SHA-256
+  `89bb8b5b9506ddf7faa083eb044b81e9a1eb27e7383f1ffd0eb628821b997ebc`.
+  Embedded `cpu_sources/pcam_infer.cpp` = run 30 source (`3f306133…`).
+  Copied to `phase3_cloud/xo/pcam_30_fcload/pcam_infer.xo` (git-ignored).
+- OCT plan: `/proj/.../pcam_oct/xo/pcam_infer_run30.xo`; link in
+  `~/pcam_oct/link30c150` with the `link27c150` command (150 MHz,
+  `--profile.data pcam_infer:all:all:counters`, same `link.cfg`), outputs
+  copied to `/proj/.../link30c150/`; pc172 `regprobe --n-tiles 0` then
+  `xbutil examine -r debug-ip-status`.
