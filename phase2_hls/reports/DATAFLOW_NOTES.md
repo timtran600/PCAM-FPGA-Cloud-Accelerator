@@ -2340,3 +2340,20 @@ in `/proj/.../pcam_oct/results_run30c250/` (not copied to the repo).
   clock each memory access costs more kernel cycles, and the tile/weight
   reads start to limit conv4-bound overlap again. An AIM/stall probe at
   250 MHz would be needed to confirm.
+
+## Two-node run: run 30 at 250 MHz on two U280s (plan and prediction)
+
+- User decision (2026-12-12): scale across multiple U280s using two
+  nodes (one card each). No HLS or link change: both nodes program
+  link30c250 (`b27bd0c8…525d`) from `/proj`.
+- Method: the existing host, unchanged, on each node, started at the same
+  wall-clock second. Node A `--first 0 --n-tiles 16384`, node B
+  `--first 16384 --n-tiles 16384`, each `--block 8192 --warmup 1 --reps 5`
+  plus a fresh-load test. Each half is checked bit-exact, so together
+  they cover all 32,768 tiles. Combined throughput = 32,768 / (slower
+  node's median time). Two processes on two hosts with no shared timer:
+  report it as two cards side by side, not one system.
+- Prediction: each node ~11,800 tiles/s kernel exec on its half (2 calls
+  of 8,192, same as one card); combined **~23,600 tiles/s kernel exec**,
+  ~21,600 run_kernel total (2 × 10,828). Nodes share nothing in the timed
+  region (the tiles file is read outside it), so close to 2×.
