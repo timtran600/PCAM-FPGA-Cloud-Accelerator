@@ -2202,3 +2202,17 @@ device HEALTHY; CU `pcam_infer_1` at 0x800000. Logs in
   for this reason.
 - Caveats: counters-only debug build at 150 MHz (timing met: WNS
   +0.016, WHS +0.006); the AIM/AM monitors are still in the design.
+
+## Run 30 link at 200 MHz, no debug monitors (link30c200) — plan and prediction
+
+- User decision (2026-12-12): push the run 30 kernel clock to 200 MHz.
+- Same `.xo` (`pcam_infer_run30.xo`, `89bb8b5b…7ebc`) and `link.cfg`
+  (HBM[0], SLR0) as link30c150. Changes vs link30c150:
+  `--kernel_frequency 150` -> `200`, and `--profile.data` removed (the
+  AIM/AM monitors were for locating the hang, which is fixed; they add
+  routing load). README §3.3 command otherwise.
+- Prediction (written before the link): routes at 200 MHz without
+  scaling (run 27, same compute, no monitors, closed at 224.7 MHz).
+  Bit-exact 32,768/32,768. Throughput, if conv4 still sets ~19,989
+  cycles/tile and the per-call weight load stays ~331 K cycles: about
+  200e6 / 20,029 ≈ **9,985 tiles/s** kernel exec (estimate only).
