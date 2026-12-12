@@ -2278,3 +2278,25 @@ figures below are from the operator's grep of those logs.
   Bit-exact 32,768/32,768 at whatever clock is achieved. Throughput at
   ~20,040 cycles/tile (measured at 200 MHz, incl. weight load): 250 MHz
   -> ~12,475 tiles/s; 224.7 MHz -> ~11,213 tiles/s (estimates only).
+
+### link30c250 — routes at 250 MHz (prediction wrong)
+
+- First attempt was started on pc172 by mistake (no `v++` there; nothing
+  built; empty `link30c250` dirs left in `~` on pc172 and in `/proj`).
+  Rerun on fpga-tools.
+- `xclbinutil --info`: kernel clock Frequency 250 MHz, **Achieved Freq
+  250 MHz** — no scaling. Command line `--kernel_frequency 250`, no
+  `--profile` options, `.xo` = `pcam_infer_run30.xo`.
+- Routed timing summary: WNS +0.016 ns, TNS 0, 0 failing of 1,210,150;
+  WHS +0.006 ns, THS 0, 0 failing of 1,208,415; pulse width 0 failing of
+  365,841. Met.
+- **Prediction was wrong:** expected scaling to ~225 MHz (from run 27's
+  224.7 MHz at a 300 MHz target). It closed at 250 MHz as asked.
+- Note: WNS +0.016 / WHS +0.006 are identical in link30c150, link30c200
+  and link30c250, so the design-wide worst path is probably not in the
+  kernel clock domain (e.g. platform logic). INFERENCE; the per-clock
+  section of the timing report was not checked. The kernel-clock slack
+  at 250 MHz is therefore not known from this summary.
+- Link elapsed time and `.xclbin` SHA-256 not in the pasted output
+  (pending).
+- Next: pc172 README §5 sequence into `results_run30c250/`.
