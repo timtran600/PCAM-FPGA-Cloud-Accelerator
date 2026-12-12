@@ -3900,6 +3900,10 @@ Logs and reports are `reports/runNN_*`.
   one-call latency +814 cycles; FF -9,893, LUT -175; est. Fmax unchanged.
 - **Next:** export `.xo`, OCT link as `link27c150` (150 MHz, counters),
   pc172 `n_tiles = 0` probe.
+- **Hardware result (2026-12-12):** the fix works. link30c150 completes
+  at `n_tiles = 0` and passes the full README section 5 sequence,
+  32,768/32,768 bit-exact on every pass; median kernel exec 7,489.2
+  tiles/s at 150 MHz. See Hardware handoff, "Status 2026-12-12".
 
 ### Cosim testbench fix (applies to runs 19-20)
 - With fewer than 4 tiles, cosim failed after the testbench passed
@@ -3963,6 +3967,22 @@ Logs and reports are `reports/runNN_*`.
     run_kernel total 530.90 tiles/s. Details and logs:
     `DATAFLOW_NOTES.md`, sections "Run 28 on the U280", "Run 27 — OCT
     v++ link" and "Run 12 — OCT v++ link". The shipping designation is
+    unchanged pending a user decision.
+  - **Status 2026-12-12 (hardware, pc172): run 30 works.** link30c150
+    (run 30 `.xo` `89bb8b5b…7ebc`, 150 MHz, AIM/AM counters; routed WNS
+    +0.016, WHS +0.006; `.xclbin` SHA-256 `aef8c8f1…86fd`, UUID
+    `9e2ffc9e-2922-dab3-bd40-be058e2fb70b`) **passes the full README
+    section 5 sequence**: two cold-load full-split passes and 1 warm-up
+    + 5 timed passes, all 32,768/32,768 bit-exact; sweep n = 1/64/1024/8192
+    all bit-exact; both negative tests fail as intended. Median kernel
+    exec **7,489.2 tiles/s** (14.05× run 12), run_kernel total 7,068.4,
+    pass wall 6,677.1. The `n_tiles = 0` probe completes in 331,392
+    cycles with 0 reads outstanding, so the run 27 hang was the widened
+    FC weight read. On-card ~19,989 cycles/tile (cosim interval 24,585).
+    Details: `DATAFLOW_NOTES.md`, "Run 30 counters-only link at 150 MHz"
+    and the pc172 sections after it. Raw logs on OCT in
+    `/proj/.../pcam_oct/results_run30/` (not in the repo). Next:
+    link30c200 (200 MHz, no monitors). The shipping designation is
     unchanged pending a user decision.
 - **Run 28 OCT v++ link (2026-12-03, operator-run, read from operator screenshots;
   the report files are in `/proj/octfpga-PG0/timtran/pcam_oct/link/` on OCT,
