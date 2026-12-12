@@ -2130,3 +2130,33 @@ XRT 2.16.204. Logs stay on OCT under `/proj/.../pcam_oct/results/`
   output (pending).
 - Next: pc172 `regprobe --n-tiles 0 --poll-s 30`, then
   `xbutil examine -r debug-ip-status` with no reset in between.
+
+### pc172 probe, n_tiles = 0 — **ap_done seen (first dataflow build to finish on the card)**
+
+- Hot reset (`--force`), `xbutil program` link30c150, `regprobe --n-tiles
+  0 --poll-s 30`. xclbin UUID `9e2ffc9e-2922-dab3-bd40-be058e2fb70b`.
+  Args read back (p 0x21000, tiles 0x23000, scores 0x2a000; w at 0x0).
+  START at t = 1 µs, **ctrl 0x0E [DONE IDLE READY] at t = 2.210 ms**
+  (2,633 polls); ISR 0; after ap_continue ctrl 0x04 [IDLE].
+- `xbutil examine -r debug-ip-status` straight after, no reset:
+  - AIM `m_axi_gmem`-HBM[0]: 0 writes; **134,400 read transactions,
+    8,601.728 KB = 134,402 beats of 64 B; Outstanding 0**; last read
+    address 0x22440 (p_blob base 0x21000 + 5,184 = the beat holding the
+    last p_blob byte, 5,192 B).
+  - Reading of the count (INFERENCE from the layout, not separately
+    measured): 134,064 conv weight reads + 256 single-byte FC reads
+    (the run 30 change) = 134,320 transactions = W_TOTAL; the remaining
+    80 transactions / 82 beats are the p_blob read.
+  - Accelerator Monitor: Starts 1, **Ends 1**; execution 0x50e80 =
+    **331,392 cycles = 2.209 ms at 150 MHz** (matches the 2.210 ms poll;
+    331,392 / 2.210 ms = 149.95 MHz, consistent with the 150 MHz kernel
+    clock — `xclbinutil` frequency lines still not pasted). Stall
+    counters 0 (stall profiling not in this link — not evidence).
+- **Conclusion:** with the FC weight read no longer widened, the
+  weight + parameter load completes and the kernel signals done. The
+  run 27 hang (5 FC reads outstanding at 0x20BC0) is gone in the same
+  build flow at the same clock; the widened FC read was the cause of
+  that stall. Not yet shown: correctness or completion with tiles.
+- Next: `regprobe --n-tiles 1`, then the README §5 sequence (fresh load,
+  two negative tests, full timed run, sweep, second fresh load) into
+  `results_run30/`.
