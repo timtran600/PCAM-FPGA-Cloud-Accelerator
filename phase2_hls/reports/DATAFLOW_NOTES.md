@@ -2160,3 +2160,45 @@ XRT 2.16.204. Logs stay on OCT under `/proj/.../pcam_oct/results/`
 - Next: `regprobe --n-tiles 1`, then the README §5 sequence (fresh load,
   two negative tests, full timed run, sweep, second fresh load) into
   `results_run30/`.
+
+### pc172, n_tiles = 1 and the README §5 sequence — **all pass (run 30 works on hardware)**
+
+link30c150 (run 30, 150 MHz, counters-only), xclbin UUID
+`9e2ffc9e-2922-dab3-bd40-be058e2fb70b`. `xbutil examine` after program:
+DATA_CLK (kernel clock) **150 MHz**, KERNEL_CLK 500 MHz, hbm_aclk 450 MHz;
+device HEALTHY; CU `pcam_infer_1` at 0x800000. Logs in
+`/proj/.../pcam_oct/results_run30/` on OCT (not copied to the repo).
+
+- `regprobe --n-tiles 1`: ap_done at 2.443 ms; tile 0 logits
+  (33958, -36835), score -70793 = golden -70793; 1/1 match.
+- Step 1-3 (hot reset `--force`, program, fresh-load test):
+  **PASS 32,768/32,768 bit-exact**, exit 0. Exec 4.375583 s.
+- Step 4 negative tests: `--test-skip-kernel` **FAIL 8/8 not written**
+  (as intended); `--test-corrupt-golden 205` **FAIL at tile 205, got 18326
+  golden 18327** (as intended).
+- Step 5 full run (1 warm-up + 5 timed, block 8192): **all 6 passes
+  32,768/32,768 bit-exact**. Median: kernel exec 4.375375 s =
+  **7,489.2 tiles/s**; run_kernel total 4.635846 s = 7,068.4 tiles/s;
+  pass wall 4.907499 s = 6,677.1 tiles/s. Exec per 8,192-tile call
+  1.0938 s, spread < 0.01 ms across 24 calls.
+- Step 6 sweep (exec / run_kernel total, all bit-exact): n=1 380.5 /
+  348.4; n=64 5,753.1 / 5,227.0; n=1024 7,366.8 / 6,885.7; n=8192
+  7,489.1 / 7,075.2 tiles/s.
+- Step 7 second cold load (hot reset, program, fresh-load):
+  **PASS 32,768/32,768**, exec 7,488.6 tiles/s.
+- **Against the references** (measured, kernel exec median): 7,489.2
+  tiles/s = **14.05× run 12** (533.16), 2.68× the FP32 CPU (2,799.6),
+  5.88× the int8-fq CPU (1,272.7), 0.154× the FP32 GPU (48,626.1), and
+  74.9% of the proposal's 10,000 tiles/s target.
+- **Cycles per tile on the card:** 1.093856 s / 8,192 = 133.53 µs =
+  20,029 cycles at 150 MHz; less the 331,392-cycle per-call weight load
+  (n_tiles 0 probe) spread over 8,192 tiles (40 cycles), **~19,989
+  cycles/tile**. That is below run 30's cosim interval (24,585) and
+  within 2 cycles of run 28's cosim interval (19,987 = conv4 stage + 6).
+  INFERENCE (not measured on the card): the HBM read path returns data
+  faster than the cosim AXI model at 16 outstanding, so on hardware the
+  pipeline is held by conv4, not by the tile/weight reads. The earlier
+  "about 6,100 tiles/s ceiling" (cosim interval at 150 MHz) was wrong
+  for this reason.
+- Caveats: counters-only debug build at 150 MHz (timing met: WNS
+  +0.016, WHS +0.006); the AIM/AM monitors are still in the design.
