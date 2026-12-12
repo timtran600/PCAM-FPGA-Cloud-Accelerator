@@ -3904,6 +3904,8 @@ Logs and reports are `reports/runNN_*`.
   at `n_tiles = 0` and passes the full README section 5 sequence,
   32,768/32,768 bit-exact on every pass; median kernel exec 7,489.2
   tiles/s at 150 MHz. See Hardware handoff, "Status 2026-12-12".
+  At 200 MHz (link30c200, no monitors): all pass, median kernel exec
+  9,979.97 tiles/s.
 
 ### Cosim testbench fix (applies to runs 19-20)
 - With fewer than 4 tiles, cosim failed after the testbench passed
@@ -3984,6 +3986,19 @@ Logs and reports are `reports/runNN_*`.
     `/proj/.../pcam_oct/results_run30/` (not in the repo). Next:
     link30c200 (200 MHz, no monitors). The shipping designation is
     unchanged pending a user decision.
+  - **Status 2026-12-12 (hardware, pc172): run 30 at 200 MHz.**
+    link30c200 (same `.xo`, `--kernel_frequency 200`, no monitors;
+    achieved 200 MHz, WNS +0.016, WHS +0.006, 0 failing; `.xclbin`
+    SHA-256 `2021d6df…3e2a`, UUID `8eb667f2-c922-e286-b089-9494fe75a093`)
+    **passes the full README section 5 sequence**: two cold-load
+    full-split passes and 1 warm-up + 5 timed passes, all 32,768/32,768
+    bit-exact; sweep all bit-exact; both negative tests fail as intended.
+    Median kernel exec **9,979.97 tiles/s** (99.8% of the 10,000 tiles/s
+    target; 18.72× run 12; 3.56× FP32 CPU; 7.84× int8 CPU; 0.205× GPU),
+    run_kernel total 9,257.9, pass wall 8,624.3. Predicted ~9,985.
+    Details: `DATAFLOW_NOTES.md`, "pc172, link30c200 README §5
+    sequence". Raw logs on OCT in `/proj/.../results_run30c200/`. The
+    shipping designation is unchanged pending a user decision.
 - **Run 28 OCT v++ link (2026-12-03, operator-run, read from operator screenshots;
   the report files are in `/proj/octfpga-PG0/timtran/pcam_oct/link/` on OCT,
   not yet in the repo):**

@@ -2233,3 +2233,36 @@ device HEALTHY; CU `pcam_infer_1` at 0x800000. Logs in
   failing of 365,285** — setup and hold met at 200 MHz. Prediction
   (routes at 200 MHz without scaling) holds.
 - Next: pc172 README §5 sequence into `results_run30c200/`.
+
+### pc172, link30c200 README §5 sequence — **all pass, 9,980 tiles/s at 200 MHz**
+
+`xbutil examine` after program: DATA_CLK (kernel clock) **200 MHz**,
+xclbin UUID `8EB667F2-C922-E286-B089-9494FE75A093`. Logs on OCT in
+`/proj/.../pcam_oct/results_run30c200/` (not copied to the repo); the
+figures below are from the operator's grep of those logs.
+
+- Fresh load (hot reset `--force`, program): **PASS 32,768/32,768**,
+  exec 9,979.7 tiles/s.
+- Negative tests: `--test-skip-kernel` FAIL 8/8 not written;
+  `--test-corrupt-golden 205` FAIL at tile 205 (got 18326, golden 18327).
+  Both fail as intended.
+- Full run (1 warm-up + 5 timed, block 8192): **all 6 passes 32,768/32,768
+  bit-exact**. Median **kernel exec 3.283376 s = 9,979.97 tiles/s**;
+  run_kernel total 3.539463 s = 9,257.9 tiles/s; pass wall 3.799508 s =
+  8,624.3 tiles/s. Exec per pass 3.283310-3.283388 s.
+- Sweep (exec / run_kernel total, all bit-exact): n=1 415.1 / 372.1;
+  n=64 7,269.4 / 6,474.3; n=1024 9,779.7 / 9,017.0; n=8192 9,980.1 /
+  9,290.0 tiles/s.
+- Second cold load: **PASS 32,768/32,768**, exec 9,979.6 tiles/s.
+- **Prediction check:** predicted ~9,985 tiles/s; measured 9,979.97
+  (-0.05%).
+- **Against the references** (kernel exec median): **99.8% of the
+  proposal's 10,000 tiles/s target**; 18.72× run 12 (533.16); 1.333×
+  run 30 at 150 MHz (7,489.2; clock ratio 1.333); 3.56× the FP32 CPU
+  (2,799.6); 7.84× the int8-fq CPU (1,272.7); 0.205× the FP32 GPU
+  (48,626.1).
+- **Cycles per tile on the card:** 0.820835 s / 8,192 × 200 MHz = 20,040
+  per tile including the per-call weight load; ~20,000 after removing it
+  (assuming the load is still ~331 K cycles; not re-probed at 200 MHz).
+  Throughput scaled with the clock, so the per-tile cycle count is
+  unchanged from 150 MHz to within 0.1%.
