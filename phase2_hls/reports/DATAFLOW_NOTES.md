@@ -2300,3 +2300,43 @@ figures below are from the operator's grep of those logs.
 - Link elapsed time and `.xclbin` SHA-256 not in the pasted output
   (pending).
 - Next: pc172 README §5 sequence into `results_run30c250/`.
+- Link elapsed **3 h 28 min 59 s**; `.xclbin` SHA-256
+  `b27bd0c8a9cef6c98694d3014599c742e60a42c86da4b02b619b35b49676525d`;
+  `.xo` re-checked `89bb8b5b…7ebc`.
+
+### pc172, link30c250 README §5 sequence — **all pass, 11,801 tiles/s at 250 MHz (target exceeded)**
+
+`xbutil examine` after program: DATA_CLK (kernel clock) **250 MHz**,
+xclbin UUID `2E49A57B-A4CF-B3E1-5B93-35EF456D57BE`, HEALTHY. Logs on OCT
+in `/proj/.../pcam_oct/results_run30c250/` (not copied to the repo).
+
+- Fresh load (hot reset `--force`, program): **PASS 32,768/32,768**,
+  exec 11,800.1 tiles/s.
+- Negative tests: `--test-skip-kernel` FAIL 8/8 not written;
+  `--test-corrupt-golden 205` FAIL at tile 205 (got 18326, golden 18327).
+  Both fail as intended.
+- Full run (1 warm-up + 5 timed, block 8192): **all 6 passes 32,768/32,768
+  bit-exact**. Median **kernel exec 2.776761 s = 11,800.80 tiles/s**
+  (84.7 µs/tile); run_kernel total 3.026289 s = 10,827.8 tiles/s; pass
+  wall 3.272113 s = 10,014.3 tiles/s. Exec per pass 2.776716-2.776788 s.
+- Sweep (exec / run_kernel total, all bit-exact): n=1 451.1 / 410.2;
+  n=64 8,356.3 / 7,435.5; n=1024 11,539.1 / 10,434.1; n=8192 11,800.6 /
+  10,841.3 tiles/s.
+- Second cold load: **PASS 32,768/32,768**, exec 11,799.7 tiles/s.
+- **Against the references** (kernel exec median): **1.180× the
+  proposal's 10,000 tiles/s target**; 22.13× run 12; 1.182× run 30 at
+  200 MHz; 4.22× the FP32 CPU (2,799.6); 9.27× the int8-fq CPU (1,272.7);
+  0.243× the FP32 GPU (48,626.1). End-to-end (run_kernel total, incl.
+  H2D/D2H) 10,828 and whole pass incl. file reads 10,014 also exceed
+  10,000.
+- **Prediction check:** predicted ~12,475 tiles/s if 250 MHz held;
+  measured 11,800.8 (-5.4%). The clock part of the prediction (scaling to
+  ~225 MHz) was wrong, see above.
+- **Cycles per tile rose with the clock:** 0.694199 s / 8,192 × 250 MHz
+  = **21,185 cycles/tile** (incl. per-call weight load) vs 20,040 at
+  200 MHz and 20,029 at 150 MHz (+5.7%). Throughput rose 1.182× for a
+  1.25× clock. INFERENCE (not measured): the HBM side runs on its own
+  450 MHz clock with a roughly fixed latency in ns, so at a faster kernel
+  clock each memory access costs more kernel cycles, and the tile/weight
+  reads start to limit conv4-bound overlap again. An AIM/stall probe at
+  250 MHz would be needed to confirm.

@@ -3906,6 +3906,8 @@ Logs and reports are `reports/runNN_*`.
   tiles/s at 150 MHz. See Hardware handoff, "Status 2026-12-12".
   At 200 MHz (link30c200, no monitors): all pass, median kernel exec
   9,979.97 tiles/s.
+  At 250 MHz (link30c250, no monitors): all pass, median kernel exec
+  11,800.80 tiles/s (above the 10,000 tiles/s target).
 
 ### Cosim testbench fix (applies to runs 19-20)
 - With fewer than 4 tiles, cosim failed after the testbench passed
@@ -3998,6 +4000,20 @@ Logs and reports are `reports/runNN_*`.
     run_kernel total 9,257.9, pass wall 8,624.3. Predicted ~9,985.
     Details: `DATAFLOW_NOTES.md`, "pc172, link30c200 README §5
     sequence". Raw logs on OCT in `/proj/.../results_run30c200/`. The
+    shipping designation is unchanged pending a user decision.
+  - **Status 2026-12-12 (hardware, pc172): run 30 at 250 MHz exceeds the
+    target.** link30c250 (same `.xo`, `--kernel_frequency 250`, no
+    monitors; achieved 250 MHz, 0 failing endpoints; link 3 h 29 min;
+    `.xclbin` SHA-256 `b27bd0c8…525d`, UUID
+    `2e49a57b-a4cf-b3e1-5b93-35ef456d57be`) **passes the full README
+    section 5 sequence**: two cold-load full-split passes and 1 warm-up +
+    5 timed passes, all 32,768/32,768 bit-exact; sweep all bit-exact;
+    both negative tests fail as intended. Median kernel exec
+    **11,800.80 tiles/s** (1.18× the 10,000 tiles/s target; 22.13× run
+    12; 4.22× FP32 CPU; 9.27× int8 CPU; 0.243× GPU), run_kernel total
+    10,827.8, pass wall 10,014.3. 21,185 cycles/tile on the card (20,040
+    at 200 MHz). Details: `DATAFLOW_NOTES.md`, "pc172, link30c250 README
+    §5 sequence". Raw logs on OCT in `/proj/.../results_run30c250/`. The
     shipping designation is unchanged pending a user decision.
 - **Run 28 OCT v++ link (2026-12-03, operator-run, read from operator screenshots;
   the report files are in `/proj/octfpga-PG0/timtran/pcam_oct/link/` on OCT,
