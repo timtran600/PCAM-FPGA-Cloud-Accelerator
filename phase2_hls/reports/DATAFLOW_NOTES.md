@@ -2266,3 +2266,15 @@ figures below are from the operator's grep of those logs.
   (assuming the load is still ~331 K cycles; not re-probed at 200 MHz).
   Throughput scaled with the clock, so the per-tile cycle count is
   unchanged from 150 MHz to within 0.1%.
+
+## Run 30 link at 250 MHz, no debug monitors (link30c250) — plan and prediction
+
+- User decision (2026-12-12): push run 30 to 250 MHz. Same `.xo`
+  (`89bb8b5b…7ebc`), `link.cfg` and command as link30c200; only
+  `--kernel_frequency 200` -> `250`.
+- Prediction (written before the link): **timing likely fails at 250 MHz
+  and v++ scales the kernel clock down**, to near 225 MHz. Basis: run 27
+  (same compute, no monitors) at a 300 MHz target was scaled to 224.7 MHz.
+  Bit-exact 32,768/32,768 at whatever clock is achieved. Throughput at
+  ~20,040 cycles/tile (measured at 200 MHz, incl. weight load): 250 MHz
+  -> ~12,475 tiles/s; 224.7 MHz -> ~11,213 tiles/s (estimates only).
