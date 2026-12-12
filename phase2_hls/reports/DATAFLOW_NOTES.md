@@ -2216,3 +2216,13 @@ device HEALTHY; CU `pcam_infer_1` at 0x800000. Logs in
   Bit-exact 32,768/32,768. Throughput, if conv4 still sets ~19,989
   cycles/tile and the per-call weight load stays ~331 K cycles: about
   200e6 / 20,029 ≈ **9,985 tiles/s** kernel exec (estimate only).
+
+### link30c200 — link completed
+
+- v++ link completed in **2 h 54 min 31 s**; POST-VPL check 0 errors;
+  `pcam_infer.xclbin` and `.ltx` created; copied to `/proj/.../link30c200/`.
+- `.xclbin` SHA-256
+  `2021d6df74704f96d3085055d456b024d2f8df297683c0ec1b15f60173f23e2a`;
+  `.xo` SHA-256 re-checked `89bb8b5b…7ebc` (= run 30 export).
+- Achieved kernel clock and routed timing: pending (`xclbinutil --info`,
+  timing summary).
