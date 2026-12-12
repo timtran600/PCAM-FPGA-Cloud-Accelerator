@@ -2224,5 +2224,12 @@ device HEALTHY; CU `pcam_infer_1` at 0x800000. Logs in
 - `.xclbin` SHA-256
   `2021d6df74704f96d3085055d456b024d2f8df297683c0ec1b15f60173f23e2a`;
   `.xo` SHA-256 re-checked `89bb8b5b…7ebc` (= run 30 export).
-- Achieved kernel clock and routed timing: pending (`xclbinutil --info`,
-  timing summary).
+- `xclbinutil --info`: kernel clock Frequency 200 MHz, **Achieved Freq
+  200 MHz** (no scaling; 450/500 MHz are the platform's clocks). Command
+  line `--kernel_frequency 200`, no `--profile` options (no monitors),
+  `.xo` = `pcam_infer_run30.xo`.
+- Routed timing summary: **WNS +0.016 ns, TNS 0, 0 failing of 1,209,809
+  endpoints; WHS +0.006 ns, THS 0, 0 failing of 1,208,074; pulse width 0
+  failing of 365,285** — setup and hold met at 200 MHz. Prediction
+  (routes at 200 MHz without scaling) holds.
+- Next: pc172 README §5 sequence into `results_run30c200/`.
