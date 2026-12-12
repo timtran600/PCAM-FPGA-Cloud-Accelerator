@@ -2110,3 +2110,23 @@ XRT 2.16.204. Logs stay on OCT under `/proj/.../pcam_oct/results/`
   `--profile.data pcam_infer:all:all:counters`, same `link.cfg`), outputs
   copied to `/proj/.../link30c150/`; pc172 `regprobe --n-tiles 0` then
   `xbutil examine -r debug-ip-status`.
+
+## Run 30 counters-only link at 150 MHz (link30c150) — routes
+
+- OCT `v++ --link` of the run 30 `.xo` (`/proj/.../xo/pcam_infer_run30.xo`,
+  SHA-256 `89bb8b5b…7ebc` re-checked on OCT = local export) with the
+  `link27c150` command (`--kernel_frequency 150`,
+  `--profile.data pcam_infer:all:all:counters`, same `link.cfg`).
+  Completed in **2 h 48 min 49 s**; POST-VPL check 0 errors;
+  `pcam_infer.xclbin` and `pcam_infer.ltx` created; outputs copied to
+  `/proj/.../link30c150/`.
+- Routed timing summary (`impl_1_hw_bb_locked_timing_summary_routed.rpt`):
+  **WNS +0.016 ns, TNS 0, 0 failing of 1,222,203 endpoints; WHS +0.006 ns,
+  THS 0, 0 failing of 1,220,346; pulse width 0 failing of 370,113** —
+  setup and hold met.
+- `.xclbin` 58,010,131 B, SHA-256
+  `aef8c8f128c8f11add82f32d571bad3941aace312f8262b61075ae67a56586fd`.
+  Kernel clock / UUID lines from `xclbinutil --info` not in the pasted
+  output (pending).
+- Next: pc172 `regprobe --n-tiles 0 --poll-s 30`, then
+  `xbutil examine -r debug-ip-status` with no reset in between.
