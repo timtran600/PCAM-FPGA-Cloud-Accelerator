@@ -2357,3 +2357,34 @@ in `/proj/.../pcam_oct/results_run30c250/` (not copied to the repo).
   of 8,192, same as one card); combined **~23,600 tiles/s kernel exec**,
   ~21,600 run_kernel total (2 × 10,828). Nodes share nothing in the timed
   region (the tiles file is read outside it), so close to 2×.
+
+### Two-node run (pc170 + pc171, run 30 @250 MHz) — **all 32,768 tiles bit-exact, 23,590 tiles/s combined**
+
+- Nodes pc170 and pc171: XRT 2.16.204, shell
+  `xilinx_u280_gen3x16_xdma_base_1` (logic UUID 283BAB8F…A5D7), one card
+  each at 0000:37:00.1. Both programmed with link30c250: DATA_CLK
+  **250 MHz**, xclbin UUID `2E49A57B-A4CF-B3E1-5B93-35EF456D57BE`.
+  Script `phase3_cloud/host/run_half.sh` (copied by scp; a terminal paste
+  of it was garbled and not run). Logs on OCT in
+  `/proj/.../pcam_oct/results_2node/{pc170_half0,pc171_half1}/`.
+- **pc170, tiles 0-16,383:** fresh load PASS 16,384/16,384; full run
+  (1 warm-up + 5 timed) all PASS 16,384/16,384. Median kernel exec
+  1.389080 s = 11,794.9 tiles/s; run_kernel total 1.513313 s = 10,826.6;
+  pass wall 1.637320 s = 10,006.6.
+- **pc171, tiles 16,384-32,767:** fresh load PASS 16,384/16,384; full
+  run all PASS 16,384/16,384. Median kernel exec 1.388393 s = 11,800.7
+  tiles/s; run_kernel total 1.510882 s = 10,844.0; pass wall 1.632679 s
+  = 10,035.0.
+- **Overlap:** timed runs started at 1797119896.053 (pc170) and .039
+  (pc171), 14 ms apart, and ended at .157 / .111 (+11.1 s each), so the
+  two cards ran at the same time. (Node clocks assumed NTP-synced; not
+  separately checked.)
+- **Combined** (32,768 tiles / slower node's median time, pc170):
+  **kernel exec 23,589.7 tiles/s**; run_kernel total 21,653.2; pass wall
+  20,013.2. = **1.999× one card** (11,800.8), 2.36× the 10,000 tiles/s
+  target, 44.2× run 12, 8.43× FP32 CPU, 18.5× int8-fq CPU, 0.485× FP32
+  GPU. Prediction ~23,600 kernel exec / ~21,600 run_kernel total: met.
+- Caveat for the report: two independent host processes on two nodes,
+  each timing its own half; the combined figure is two cards side by
+  side, not one host driving two cards. Negative tests and the sweep were
+  not rerun on the two nodes.

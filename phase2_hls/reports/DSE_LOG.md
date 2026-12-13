@@ -4015,6 +4015,14 @@ Logs and reports are `reports/runNN_*`.
     at 200 MHz). Details: `DATAFLOW_NOTES.md`, "pc172, link30c250 README
     §5 sequence". Raw logs on OCT in `/proj/.../results_run30c250/`. The
     shipping designation is unchanged pending a user decision.
+  - **Status 2026-12-12 (hardware, two nodes): run 30 @250 MHz on two
+    U280s.** pc170 (tiles 0-16,383) and pc171 (16,384-32,767), link30c250
+    on each, timed runs started within 14 ms of each other. Every pass on
+    both nodes bit-exact (fresh load + 1 warm-up + 5 timed each), so all
+    32,768 tiles. Combined median kernel exec **23,589.7 tiles/s**
+    (1.999× one card, 2.36× the target), run_kernel total 21,653.2, pass
+    wall 20,013.2. Two host processes side by side, not one host driving
+    two cards. Details: `DATAFLOW_NOTES.md`, "Two-node run".
 - **Run 28 OCT v++ link (2026-12-03, operator-run, read from operator screenshots;
   the report files are in `/proj/octfpga-PG0/timtran/pcam_oct/link/` on OCT,
   not yet in the repo):**
